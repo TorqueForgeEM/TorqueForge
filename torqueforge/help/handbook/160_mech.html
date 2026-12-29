@@ -1,0 +1,147 @@
+<html><head><meta charset="utf-8"><title>Rotor Mechanics: Centrifugal Force</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="155_demag.html">‹ previous: 16&nbsp;&nbsp;Demagnetisation, Short Circuit and Magnet Losses</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="165_sim.html">next ›: 18&nbsp;&nbsp;Simulation Model (Simulink)</a></td></tr></table><a name="ch-mech"></a><h1 id="ch-mech">17&nbsp;&nbsp;Rotor Mechanics: Centrifugal Force</h1>
+<a name="s-160_mech-1"></a><h2 id="s-160_mech-1">17.1&nbsp;&nbsp;Overview</h2>
+<p>FEMM has no structural solver. TorqueForge therefore uses FEMM only to <i>mesh</i> the rotor and solves the
+elasticity problem itself (<code class="file">femm/mechanics.py</code>): plane stress (thin laminations), linear elastic,
+linear triangular elements (CST). The load is the centrifugal force. Because the problem is linear and the load grows with <i>ω</i><sup>2</sup>,
+it is solved <i>once</i> at <i>ω</i> = 1&#8239;rad/s; all speeds follow by scaling:</p>
+<p class="eq" align="center"><img src="../math/57686a0f77827e3a.png" width="296" height="20"></p>
+<p>Evaluation speed, overspeed factor and yield strength therefore act live, without a new run.</p>
+<a name="s-160_mech-2"></a><h2 id="s-160_mech-2">17.2&nbsp;&nbsp;Model and meshing</h2>
+<ul><li><b>Sector</b>: one pole pitch 180°/<i>p</i> (consequent pole: one pole pair 360°/<i>p</i>), independent of the magnetic symmetry sector,
+        because mechanically every pole is the same (the magnet polarity plays no role).</li><li><b>Own FEMM model</b> of the rotor only, up to just above <i>r</i><sub><i>out</i></sub>: above it lies a thin air layer of thickness
+        min&#8239;(<i>δ</i>/3;&#8197;0.5&#8239;mm). It is drawn with the same routines as the magnetic model
+        (<code>_draw_generic_rotor</code>; SPMSM with exact arcs).
+        Wedges and pole separators are separate regions as in the magnetic model (mesh size 1.5<i>h</i>).</li><li><b>Mesh</b>: element size <i>h</i> in the lamination 0.25&#8239;mm (coarse), 0.125&#8239;mm (normal) or 0.0625&#8239;mm (fine); magnets <i>h</i>, coils 1.5<i>h</i>,
+        shaft 4<i>h</i>, arcs ≤ <i>h</i>/<i>r</i><sub><i>out</i></sub>. The two sector cuts get periodic boundary conditions; FEMM thereby creates the same nodes on both
+        edges, which the cyclic coupling requires. FEMM solves a trivial field problem only so that nodes and elements can be read out.</li><li><b>Assignment</b>: each triangle gets the region from the preview polygons via its centroid:
+        lamination, magnet, field coil, wedge/separator, shaft; everything else is air and carries nothing.</li><li><b>Loose parts</b>: solid parts without connection to the shaft make the stiffness matrix singular, e.&#8239;g. a field coil
+        that is surrounded all round by its slot insulation (air in the magnetic model). Closed air pockets that touch a loose part
+        and are not open to the air gap therefore become <i>slot insulation</i> (solid). Whatever is still loose after that is removed and reported.</li></ul>
+<a name="s-160_mech-3"></a><h2 id="s-160_mech-3">17.3&nbsp;&nbsp;Finite elements</h2>
+<p>For a triangle with corners (<i>x</i><sub><i>i</i></sub>,<i>y</i><sub><i>i</i></sub>), <i>b</i><sub><i>i</i></sub> = <i>y</i><sub><i>j</i></sub>−<i>y</i><sub><i>k</i></sub>, <i>c</i><sub><i>i</i></sub> = <i>x</i><sub><i>k</i></sub>−<i>x</i><sub><i>j</i></sub> and area <i>A</i> the strain-displacement matrix is</p>
+<table class="eqrow" align="center" cellspacing="0" cellpadding="4"><tr><td valign="middle"><img src="../math/ccbb97057c9aa04c.png" width="40" height="17" style="vertical-align: middle"></td><td valign="middle"><table class="matrix" cellspacing="0" cellpadding="3"><tr><td align="center"><i>b</i><sub>1</sub></td><td align="center">0</td><td align="center"><i>b</i><sub>2</sub></td><td align="center">0</td><td align="center"><i>b</i><sub>3</sub></td><td align="center">0</td></tr><tr><td align="center">0</td><td align="center"><i>c</i><sub>1</sub></td><td align="center">0</td><td align="center"><i>c</i><sub>2</sub></td><td align="center">0</td><td align="center"><i>c</i><sub>3</sub></td></tr><tr><td align="center"><i>c</i><sub>1</sub></td><td align="center"><i>b</i><sub>1</sub></td><td align="center"><i>c</i><sub>2</sub></td><td align="center"><i>b</i><sub>2</sub></td><td align="center"><i>c</i><sub>3</sub></td><td align="center"><i>b</i><sub>3</sub></td></tr></table></td><td valign="middle">,&emsp;&emsp;<img src="../math/ffcefd1e7bf2183c.png" width="56" height="18" style="vertical-align: middle"></td><td valign="middle"><table class="matrix" cellspacing="0" cellpadding="3"><tr><td align="center">1</td><td align="center"><i>ν</i></td><td align="center">0</td></tr><tr><td align="center"><i>ν</i></td><td align="center">1</td><td align="center">0</td></tr><tr><td align="center">0</td><td align="center">0</td><td align="center"><img src="../math/32da49c5c09a4ad3.png" width="24" height="17" style="vertical-align: middle"></td></tr></table></td></tr></table>
+<p>(plane stress), the element stiffness <b><i>K</i></b><sub><i>e</i></sub> = <i>A</i>&#8239;<b><i>B</i></b><sup>T</sup><b><i>D</i></b><b><i>B</i></b> (the thickness cancels).
+The centrifugal force is a linear body force <b><i>b</i></b> = <i>ρ</i><i>ω</i><sup>2</sup>(<i>x</i>,<i>y</i>); the consistent nodal loads are exactly</p>
+<p class="eq" align="center"><img src="../math/4f1cb044f4175531.png" width="408" height="36"></p>
+<p>The assembly is vectorised into a sparse matrix (scipy). Small systems (coarse mesh) are factorised
+directly (SuperLU, minimum-degree ordering of <b><i>K</i></b> + <b><i>K</i></b><sup>T</sup>). Larger ones are solved with conjugate gradients,
+preconditioned with a smoothed-aggregation multigrid method (rigid-body modes as near null space, Chebyshev smoothing),
+followed by iterative refinement with the true residual until the normwise backward error is below 10<sup>−14</sup> – the same solution
+as the direct solver (deviation ≈ 10<sup>−12</sup>), but without its memory demand: SuperLU reserves about 0.7&#8239;kB per
+non-zero entry (fine mesh over 15&#8239;GB, now about 4&#8239;GB).</p>
+<p><b>Cyclic symmetry</b>: each node <i>j</i> on the cut at Θ is coupled with its partner <i>i</i> on the cut at 0° (same radius):</p>
+<p class="eq" align="center"><img src="../math/435116101594b41d.png" width="409" height="20"></p>
+<p>The node at the origin is fixed; a tangential degree of freedom at the outermost node of the 0° cut removes, per body, the
+remaining rigid-body rotation (the centrifugal force has no moment, the reaction is zero). A ring without an origin node (free bore,
+outer rotor) needs only the rotation: translations are excluded by the cyclic coupling.</p>
+<p><b>Stresses</b> per element: <b><i>σ</i></b> = <b><i>D</i></b><b><i>B</i></b><b><i>u</i></b><sub><i>e</i></sub>; von Mises stress (plane)</p>
+<p class="eq" align="center"><img src="../math/ea5de89014e22b15.png" width="213" height="26"></p>
+<a name="s-160_mech-4"></a><h2 id="s-160_mech-4">17.4&nbsp;&nbsp;Materials</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Region</th><th><i>E</i> [GPa]</th><th><i>ν</i></th><th><i>ρ</i> [kg/m<sup>3</sup>]</th></tr>
+<tr><td>Lamination</td><td>200 (adjustable)</td><td>0.29</td><td>from the iron-loss data (e.&#8239;g. 7650)</td></tr>
+<tr><td>Magnet, “mass only” (default)</td><td>1</td><td>0.24</td><td>density of the grade (NdFeB about 7500–7600, ferrite 5000; own values 7500)</td></tr>
+<tr><td>Magnet, “bonded, load-bearing”</td><td>160</td><td>0.24</td><td>likewise</td></tr>
+<tr><td>Field coil</td><td>2</td><td>0.3</td><td><i>ρ</i><sub><i>L</i></sub>&#8239;<i>k</i><sub><i>Cu</i>,<i>f</i></sub> + 1200&#8239;(1−<i>k</i><sub><i>Cu</i>,<i>f</i></sub>); conductor <i>ρ</i><sub><i>L</i></sub>: copper 8900, aluminium 2700</td></tr>
+<tr><td>Wedges, pole separators</td><td colspan="3">from the wedge material of the Materials tab (e.&#8239;g. EP GC 203: 24 / 0.2 / 1900)</td></tr>
+<tr><td>Slot insulation</td><td>3</td><td>0.35</td><td>1400</td></tr>
+<tr><td>Shaft (steel; not for “Air” with a free bore)</td><td>210</td><td>0.3</td><td>7850</td></tr>
+</table>
+<p>Touching parts are connected (bonded), except the shaft. “Mass only” means a compliant connection: the magnets load the lamination
+with their centrifugal force but carry hardly anything themselves. This is conservative for the bridges. Surface magnets under a sleeve always get
+their true stiffness (160&#8239;GPa): they are pressed between sleeve and lamination; a compliant layer would underestimate the
+pre-stress.</p>
+<p><b>Shaft–hub connection</b> (Materials › Shaft, <code>mech_shaft</code>): the default is the <b>free bore</b> – the shaft holds nothing
+(exact for clearance and transition fits, a feather key or an opened press fit). For this, the common nodes of shaft and lamination are
+duplicated; a steel shaft is a separate body (free solid disc, checked against its yield strength), a non-magnetic shaft (“Air”)
+is missing entirely. A bonded shaft lowers the bore stress to about a third (spoke rotor: <i>S</i> = 2.0 instead of 0.7) and carries
+tension in the joint – this is admissible only for one-piece rotors (option <b>bonded</b>). <b>Press fit</b>: interference <i>δ</i> as
+an eigenstrain <i>δ</i>/<i>a</i> of the shaft (second load case, pre-stress), joint connected as long as it is under compression; the joint pressure is reported
+together with the speed at which it first becomes zero locally – above that the results are not valid. The press fit increases the bore stress
+compared with the free bore.</p>
+<p><b>Hollow shaft</b> (Geometry › Rotor, <code>r_bore</code>, script <code>shaft_bore_radius</code>; 0 = solid shaft, default): the shaft fills the
+ring <i>r</i><sub><i>bore</i></sub>…<i>r</i><sub><i>in</i></sub>, the bore is air in every model – in the cross-section, in the FEMM model (own label “Air”, for magnetic
+and non-magnetic shafts), in the mechanics and in the 3D model. Mechanically the shaft is thus a ring with a free inner surface: as a free
+body, in the press fit (joint pressure, for a lamination ring <i>a</i> = <i>r</i><sub><i>in</i></sub>…<i>b</i>: <img src="../math/f7ca900928bd8a8c.png" width="294" height="21" style="vertical-align: middle"> with
+<i>c</i> = <i>r</i><sub><i>bore</i></sub>) and at the lift-off speed; its strength check applies to the ring (largest stress at the bore). Minimum wall
+<i>r</i><sub><i>in</i></sub>−<i>r</i><sub><i>bore</i></sub> ≥ 1&#8239;mm. Outer rotors have no shaft (the stator lies inside); in double rotors the inner rotor has the
+hollow shaft.</p>
+<p><b>Sleeve</b>: it is checked (fibre composite: hoop stress, metal: von Mises stress) with the larger of two models: the
+connected model with the pre-stress of the interference, and the sleeve that holds the surface magnets alone (adhesive without tension,
+free rotating ring <i>a</i>…<i>b</i> under the mean magnet pressure <img src="../math/911d8d7f2a944d50.png" width="136" height="20" style="vertical-align: middle">, Lamé):</p>
+<p class="eq" align="center"><img src="../math/441bcae34f2cdf6f.png" width="569" height="26"></p>
+<p>If the magnets lift off the lamination, the interference no longer helps: the failure speed is that of the retention model, as long as the pre-stress
+alone does not exceed the strength. Contact pressure of the sleeve: positive in compression; lift-off speeds of the mean value and of the first location.
+ The yield strength <i>R</i><sub><i>p</i>0.2</sub> of the lamination (default 350&#8239;MPa) is in the Materials tab.
+Laminates and plastics of the wedges are treated as isotropic with their values in the laminate plane or in the flow direction, respectively.</p>
+<p><b>Strength of the wedges</b>: the peak von Mises stress of the wedges and pole separators (averaged as in the lamination) is checked against the
+strength of their material – <i>R</i><sub><i>p</i>0.2</sub> for metals, tensile or flexural strength for laminates and plastics –, with
+safety factor and the speed at which it is reached. Density and stiffness enter the solution (new run), the strength acts live.</p>
+<a name="s-160_mech-5"></a><h2 id="s-160_mech-5">17.5&nbsp;&nbsp;Results</h2>
+<p>The mechanics model covers one rotor; for double-rotor machines the inner or outer rotor is selected in the mechanics card
+(<code>mech_rotor</code>) and the computation is repeated for the other one. The maximum speed <i>n</i><sub><i>max</i></sub> is under Operating Point › <b class="ui">Drive Limits</b>;
+it is also the speed axis of the torque-speed curve and the efficiency map.</p>
+<p>The evaluation is at <i>n</i><sub><i>eval</i></sub> = <i>k</i><sub><i>over</i></sub>&#8239;<i>n</i><sub><i>max</i></sub> (overspeed factor, default 1.2):</p>
+<ul><li>maximum von Mises stress per region and the radius of the maximum in the lamination,</li><li>safety factor <i>S</i> = <i>R</i><sub><i>p</i>0.2</sub>/<i>σ</i><sub><i>vM</i>,<i>max</i></sub> and the speed at which the lamination yields:
+<p class="eq" align="center"><img src="../math/40df4b08d1e1d849.png" width="118" height="30"></p></li><li>radial growth of the rotor surface (maximum, mean) and its share of the air gap,</li><li>safety factors and failure speeds of sleeve, wedges and shaft; every safety factor below 1 and every joint opening before <i>n</i><sub><i>eval</i></sub>
+  is shown as a warning at the start of the section (search up to 10<sup>7</sup>&#8239;min<sup>−1</sup>),</li><li>rotor mass of the mechanics model for the stack length (lamination without stacking factor, with shaft and sleeve; differs from the mass table).</li></ul>
+<p>Field view: von Mises stress for one pole or the whole rotor (colour scale up to the largest averaged peak, saturated above), exaggerated deformation with |<b><i>u</i></b>|.
+Plot: maximum stress per region over the speed with yield strength, <i>n</i><sub><i>max</i></sub> and overspeed.</p>
+<a name="fig-auto17"></a><div class="figure" id="fig-auto17"><img src="figures/mech_ipmsm_stress.png" width="49%"><img src="figures/mech_ipmsm_deform.png" width="49%"><img src="figures/mech_ipmsm_speed.png" width="80%"><p class="caption"><b>Figure 25:</b> IPMSM at 12&#8239;000&#8239;min<sup>−1</sup>: von Mises stress (maximum at the centre bridge), exaggerated deformation, maximum stress over the speed.</p></div>
+<a name="fig-auto18"></a><div class="figure" id="fig-auto18"><img src="figures/mech_synrm_stress.png" width="49%"><img src="figures/mech_eesm_stress.png" width="49%"><p class="caption"><b>Figure 26:</b> SynRM with tangential bridges only (whole rotor: the segments between the barriers bend the bridges; red above the yield strength)
+and salient-pole EESM (the coil mass loads the pole-shoe tips).</p></div>
+<a name="s-160_mech-6"></a><h2 id="s-160_mech-6">17.6&nbsp;&nbsp;Verification and limits</h2>
+<p>Checked against the analytical solution of the rotating solid disc (plane stress), in 45°, 90° and full models:</p>
+<p class="eq" align="center"><img src="../math/38dd503a725a4844.png" width="485" height="24"></p>
+<p>Deviation: displacement below 1&#8239;%, stresses 3–5&#8239;% (linear elements). The radial growth is practically independent of the mesh.
+Stress peaks at sharp corners are singularities of linear elasticity and grow slightly with a finer mesh
+(in the IPMSM example the maximum at 12&#8239;000&#8239;min<sup>−1</sup> is about 500&#8239;MPa with normal and fine mesh). For thin bridges the fine mesh should be chosen.</p>
+<table class="assume" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Assumption</p><p>Linear elastic, no plasticity, no contact mechanics (touching parts connected; sleeve and press fit valid only up to lift-off),
+no temperature (enter interferences at operating temperature) and no magnetic forces, no torque. The results are a design estimate, not a proof of strength.</p></td></tr></table>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="155_demag.html">‹ previous: 16&nbsp;&nbsp;Demagnetisation, Short Circuit and Magnet Losses</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="165_sim.html">next ›: 18&nbsp;&nbsp;Simulation Model (Simulink)</a></td></tr></table></body></html>

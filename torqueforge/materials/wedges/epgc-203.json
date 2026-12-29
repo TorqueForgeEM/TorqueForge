@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "id": "epgc-203",
+ "name": "EP GC 203",
+ "trade_name": "Glass-cloth epoxy laminate EP GC 203 (HGW 2372.4, G11)",
+ "manufacturer": "Typical values",
+ "category": "insulating",
+ "family": "Glass-epoxy laminate",
+ "density": 1900.0,
+ "youngs_modulus_gpa": 24.0,
+ "poisson": 0.2,
+ "strength_mpa": 300.0,
+ "strength_kind": "tensile",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.3,
+ "max_temperature_c": 155.0,
+ "source": {
+  "document": "EN 60893-3-2 EP GC 203",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Tensile strength 300 MPa (ISO 527), flexural strength 400 MPa (ISO 178), flexural modulus 24 GPa (in-plane, taken as the isotropic modulus).",
+   "Density 1.85 … 2.0 g/cm³ depending on the supplier; thermal class F (155 °C), some suppliers H.",
+   "Poisson's ratio: typical in-plane value of glass-cloth laminates."
+  ]
+ }
+}

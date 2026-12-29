@@ -1,0 +1,98 @@
+<h1 id="ch-models">Modellübersicht: welches Modell hinter welchem Ergebnis steht</h1>
+<p class="lead">TorqueForge rechnet mit wenigen Modellen, die aufeinander aufbauen. Grundlage fast aller Ergebnisse ist das
+zweidimensionale, magnetostatische FEMM-Modell des Maschinenquerschnitts. Daraus folgen gespeicherte Rohdaten:
+Feldverläufe über eine elektrische Periode, Flusskennfelder und das Verlustkennfeld. Aus diesen Rohdaten werden alle
+weiteren Größen ohne neue Feldrechnung abgeleitet. Eigene Finite-Elemente-Rechnungen ergänzen das Modell an zwei
+Stellen: im Nut-Submodell für die AC-Wicklungsverluste und in der Rotormechanik. Dieses Kapitel ordnet jedes Ergebnis
+seinem Modell zu und nennt die Annahmen. Die Einzelheiten stehen in den genannten Kapiteln.</p>
+
+<h2 id="sec-models-flow">Datenfluss</h2>
+<div class="figure" id="fig-dataflow"><img src="figures/overview_dataflow.png" width="100%"><p class="caption">Datenfluss von den
+Eingaben bis zu den Ergebnissen. Die Feldlösungen (blau) sind die einzigen aufwendigen Rechnungen. Ihre Rohdaten
+(gelb) werden im Projekt gespeichert. Die abgeleiteten Größen (orange) berechnet das Programm sofort neu, wenn sich
+eine ihrer Eingaben ändert. Quelle: <code class="file">core.py</code>, <code class="file">femm/runner.py</code>,
+<code class="file">femm/efficiency.py</code>.</p></div>
+<p>Die Trennung in Rohdaten und abgeleitete Größen erklärt, welche Änderung welchen Aufwand kostet (Kapitel&nbsp;{ref:ch-arch}):</p>
+<ul>
+<li><b>Neuer FEMM-Lauf nötig:</b> Änderungen an Geometrie, Wicklung, Materialien mit Einfluss auf das Feld (B–H-Kurve,
+Magnetsorte und -temperatur), an den Strömen des Betriebspunkts oder des Kennfeldgitters, am Netz oder an der
+Schrägung.</li>
+<li><b>Ohne FEMM, sofort:</b> Drehzahl, Verlustkoeffizienten der Bleche, Wicklungs- und Magnettemperatur im
+Widerstand, Zwischenkreisspannung, Schaltung (Stern/Dreieck), Kalibrierfaktoren, Betriebsstrategie, Lastprofil.
+Das magnetostatische Feld hängt nicht von der Drehzahl ab. Die Verluste skalieren mit der Frequenz exakt nach ihrem
+Verlustmodell.</li>
+</ul>
+
+<h2 id="sec-models-table">Modell je Ergebnis</h2>
+<p class="tcaption" id="tab-models">Ergebnisse, ihr Modell, die wichtigsten Annahmen und das Kapitel mit den
+Einzelheiten.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th width="21%">Ergebnis</th><th width="29%">Modell</th><th width="38%">Annahmen und Grenzen</th><th width="12%">Kapitel</th></tr>
+<tr><td>Drehmoment, Welligkeit, Flussverkettung, Gegen-EMK, Klemmenspannung (Single OP, Rotation, Open Circuit)</td>
+<td>FEMM 2D magnetostatisch, multistatisch: je Rotorlage eine Lösung, Stromvektor im Rotorsystem fest; Drehmoment
+aus dem Luftspaltelement</td>
+<td>Eisen nichtlinear (B–H-Kurve), Magnete linear; eingeprägte sinusförmige Phasenströme; keine Wirbelstromrückwirkung
+im Feld; Stirnraum nur über Widerstand und Wicklungslänge</td>
+<td>{ref:ch-femm}, {ref:ch-static}</td></tr>
+<tr><td>Schrägung (Stufenschrägung)</td><td>Mehrschnittmodell: N FEMM-Schnitte mit verdrehtem Rotor, Mittelwert</td>
+<td>exakt im 2D-Modell; kein axialer Fluss zwischen den Segmenten</td><td>{ref:sec-skew}</td></tr>
+<tr><td>Flusskennfelder <span class="m">\psi_d, \psi_q</span>, Induktivitäten, MTPA</td>
+<td>FEMM auf einem Gitter <span class="m">(i_d, i_q[, i_f])</span>, Interpolation</td>
+<td>Sättigung und Kreuzkopplung enthalten; Auflösung durch das Gitter und die Rotorlagen begrenzt</td>
+<td>{ref:ch-fluxmap}</td></tr>
+<tr><td>Drehmoment-Drehzahl-Kennlinie, Grenzkennlinien</td>
+<td>Flusskennfelder mit Strom- und Spannungsgrenze (<span class="m">R_s</span>, <span class="m">U_{dc}</span>), quasistationär</td>
+<td>Grundschwingungsmodell im dq-System; Spannungsgrenze der Raumzeigermodulation</td><td>{ref:ch-ts}</td></tr>
+<tr><td>Eisenverluste</td><td>Nachrechnung des FEMM-Felds <span class="m">B(t)</span> je Element: Fourier-Zerlegung,
+Bertotti-Ansatz je Harmonischer</td>
+<td>keine Feldrückwirkung der Verluste; Koeffizienten aus Datenblattwerten; Faktor <span class="m">k_{Fe}</span> der
+Kalibrierung</td><td>{ref:sec-iron}</td></tr>
+<tr><td>Wirbelstromverluste in Magneten, Bandage und Rotorkeilen</td>
+<td><span class="m">A_z(t)</span> aus FEMM, Stromdichte mit der Nebenbedingung „Nettostrom null“ je Leiter, 2D mit
+Endkorrektur</td>
+<td>widerstandsbegrenzt: keine Rückwirkung der Wirbelströme auf das Feld (gilt, solange die Eindringtiefe groß gegen
+das Bauteil ist)</td><td>{ref:ch-demag}, {ref:sec-wedgeloss}</td></tr>
+<tr><td>Kupferverluste (DC), Feldwicklung</td><td>analytisch: Widerstand aus Windungslänge, Leiterquerschnitt,
+Temperatur</td><td>Wickelkopf über den Faktor <span class="m">k_{ew}</span>; Kalibrierfaktor <span class="m">k_R</span></td>
+<td>{ref:ch-cu}</td></tr>
+<tr><td>AC-Wicklungsverluste (Skin- und Proximity-Effekt)</td>
+<td>eigenes FE-Nut-Submodell mit aufgelösten Leitern (<code class="file">torqueforge_transient</code>), Randwerte aus
+FEMM; Methoden A, B, B+, C</td>
+<td>je nach Methode Niederfrequenznäherung (A), Frequenzbereich (B) oder mit Feldrückwirkung (B+, C)</td>
+<td>{ref:ch-ac}</td></tr>
+<tr><td>Verlust- und Wirkungsgradkennfelder</td>
+<td>Verlustkennfeld: FEMM-Rotationen auf einem polaren Stromgitter; Skalierung mit der Drehzahl; Optimierung der
+Betriebsstrategie je Punkt</td>
+<td>Genauigkeit über die Voreinstellung (Ultra fast bis Accurate); Ultra fast nur Flusskennfelder (keine Eisen-, Magnet-
+und AC-Verluste)</td><td>{ref:ch-eff}</td></tr>
+<tr><td>Verluste und Energie entlang des Lastprofils</td><td>Wirkungsgradkennfelder, Fahrzeug- und Zyklusmodell</td>
+<td>quasistationär: jeder Zeitpunkt ist ein Betriebspunkt des Kennfelds</td><td>{ref:ch-lp}</td></tr>
+<tr><td>Entmagnetisierung, kritischer Strom</td><td>FEMM: Feldstärke entlang der Magnetisierung je Magnetelement,
+Vergleich mit dem Knie der <span class="m">J(H)</span>-Kurve</td>
+<td>lineare Magnete: erkennt den Beginn irreversibler Entmagnetisierung, nicht ihren Verlauf</td>
+<td>{ref:ch-demag}</td></tr>
+<tr><td>Dreiphasiger Kurzschluss</td><td>Zeitintegration der dq-Gleichungen mit den Flusskennfeldern</td>
+<td>Drehzahl konstant; Grundschwingungsmodell</td><td>{ref:ch-demag}</td></tr>
+<tr><td>Spannungen und Verformung des Rotors</td><td>eigenes FE (lineare Dreiecke, ebener Spannungszustand) auf dem
+FEMM-Netz, zyklische Symmetrie</td><td>linear elastisch; Fliehkraft als einzige Last</td><td>{ref:ch-mech}</td></tr>
+<tr><td>Simulink-Modell</td><td>Tabellen aus eigenen FEMM-Flusskennfeldern, Differential- und Inversfluss-Modell</td>
+<td>Gültigkeit innerhalb des Kennfeldbereichs</td><td>{ref:ch-sim}</td></tr>
+<tr><td>TorqueForge 3D</td><td>3D-Magnetostatik (NGSolve) für Axial- und Transversalflussmaschinen</td>
+<td>eigenes Handbuch (Buch „TorqueForge 3D“)</td><td>{ref:ch-3d}</td></tr>
+</table>
+
+<h2 id="sec-models-common">Gemeinsame Annahmen</h2>
+<div class="assume"><p class="boxtitle">Annahmen aller Feldrechnungen</p>
+<ul>
+<li><b>Zweidimensional:</b> Feld im Querschnitt, konstant über die Paketlänge. Stirnstreufelder und axiale Flüsse
+fehlen. Der Wickelkopf geht nur in den Widerstand und die Kupfermasse ein.</li>
+<li><b>Magnetostatisch:</b> Die Wirbelströme im Feldmodell fehlen. Die Wirbelstromverluste werden aus dem
+wirbelstromfreien Feld nachgerechnet (Ausnahme: AC-Methoden B+ und C, Kapitel&nbsp;{ref:ch-ac}).</li>
+<li><b>Eingeprägte Ströme:</b> Die Phasenströme sind sinusförmig mit dem Stromvektor des Betriebspunkts.
+Pulsumrichter-Oberschwingungen werden nicht berechnet.</li>
+<li><b>Temperaturen:</b> Wicklungs- und Magnettemperatur sind Eingaben (Abschnitt&nbsp;{ref:sec-magtemp}), keine Ergebnisse
+eines thermischen Modells.</li>
+<li><b>Materialdaten:</b> Die B–H-Kurven und Verlustdaten stammen aus der Materialdatenbank oder aus eigenen
+Eingaben. Die Kalibrierung (Abschnitt&nbsp;{ref:sec-cal}) gleicht systematische Abweichungen an Messungen an.</li>
+</ul></div>
+<p>Kapitel&nbsp;{ref:ch-limits} beschreibt die Grenzen im Einzelnen.</p>

@@ -1,0 +1,95 @@
+<h1 id="ch-femm">Das FEMM-Modell</h1>
+<h2 id="sec-sym">Symmetrie</h2>
+<p>Gezeichnet wird nur der kleinste symmetrische Sektor (<code>model_symmetry</code>). Mit <span class="m">t = \gcd(Q,p)</span>:</p>
+<ul><li>Ist <span class="m">Q/t</span> gerade (und der Rotor antiperiodisch), wiederholt sich eine halbe Periode mit umgekehrtem Vorzeichen:
+  Sektor <span class="m">180^\circ/t</span> mit <i>antiperiodischen</i> Rändern, <span class="m">Q/(2t)</span> Nuten, <span class="m">p/t</span> Pole, <span class="m">2t</span> Wiederholungen.</li><li>sonst Sektor <span class="m">360^\circ/t</span> mit <i>periodischen</i> Rändern (<span class="m">t</span> Wiederholungen); für <span class="m">t=1</span> die Vollmaschine.</li></ul>
+<p>Folgepolrotoren sind nicht antiperiodisch: Dort wiederholen sich nur ganze Polpaare. Alternativ kann die Vollmaschine gewählt werden.
+Beispiel <span class="m">Q=48</span>, <span class="m">2p=8</span>: <span class="m">t=4</span>, <span class="m">Q/t=12</span> gerade, also ein <span class="m">45^\circ</span>-Sektor mit 6 Nuten und 1 Pol, antiperiodisch, <span class="m">\times8</span>.</p>
+<h2>Luftspaltelement</h2>
+<p>Rotor und Stator sind über ein <i>Air-Gap Element</i> (AGE) zwischen zwei Bögen bei <span class="m">r_{out}+\delta/3</span> (Rotorseite) und
+<span class="m">r_{out}+2\delta/3</span> (Statorseite) gekoppelt. Die Rotorlage ist der Innenwinkel des AGE (<code>mi_modifyboundprop(AGE, 10, angle)</code>).
+Eine Drehung erfordert deshalb kein Neuzeichnen und kein Neuvernetzen. Das Drehmoment folgt aus dem Luftspaltfeld
+(<code>mo_gapintegral(AGE, 0)</code>, bereits auf die ganze Maschine bezogen). AGE-Format: 6 (periodisch) bzw. 7 (antiperiodisch).
+In der Vollmaschine wird der Ring zwischen den AGE-Bögen nicht vernetzt (<code>&lt;No Mesh&gt;</code>).</p>
+<p>Außenläufer: der Rotor liegt außerhalb des AGE; seine Lage ist der <i>Außenwinkel</i>, gesetzt mit
+<code>mi_modifyboundprop(AGE, 11, angle)</code>; da <code>mo_gapintegral</code> das Moment auf den inneren Teil liefert, ist
+das Rotormoment dessen Reaktion (<span class="m">-1</span>). Der Rotor ist ein Ring vom AGE-Bogen bis zu seinem Außenradius (A0-Rand), der
+Stator endet innen an <span class="m">R_{in}</span> (A0). Doppelrotor: zwei AGE (<code>AGE</code>, <code>AGE2</code>), Moment
+<span class="m">T = T_{AGE} - T_{AGE2}</span> (Gap-Integrale), die Spulenseiten der Außennuten haben eigene Materialien
+(<code>Coil A+ o</code>, …), Gruppen (<span class="m">20\ldots25</span>) und Stromdichten (gleiche Durchflutung, eigene Fläche); die
+Flussverkettung summiert beide Seiten, jeweils durch die eigene Spulenseitenfläche geteilt. Zwei Erregerwicklungen
+(EESM-Doppelrotor) liegen in Reihe (<code>Field +/-</code>, <code>Field o+/o-</code>). Für die Eisenverluste ist das Statorjoch der
+Bereich zwischen den Nutgründen (<code>FemmModel.yoke_band</code>).</p>
+<h2>Skizze und Topologieprüfung</h2>
+<p>Das Modell wird zuerst als FEMM-unabhängige <code>Sketch</code> beschrieben: Knoten (zusammengeführt innerhalb einer Toleranz),
+Liniensegmente, Kreisbögen (in Stücke <span class="m">\le90^\circ</span> geteilt, mit maximalem Segmentwinkel), Blocklabels (Material, Netzgröße, Magnetrichtung, Gruppe).
+<code>finalize</code> teilt Segmente und Bögen an darauf liegenden Knoten und entfernt Duplikate.
+<code>region_report</code> prüft vor jedem Lösen die Topologie: Alle Kanten werden polygonisiert, und jedes geschlossene Gebiet muss genau ein Label tragen.
+Gemeldet werden Gebiete ohne Label, Gebiete mit mehreren Labels und Labels außerhalb jedes Gebiets.
+Bei Problemen bricht der Lauf mit einer Fehlermeldung ab, bevor FEMM gestartet wird.
+<code>pair_periodic</code> benennt die Segmente auf den beiden Sektorrändern paarweise für die (anti)periodischen Randbedingungen.</p>
+<h2>Netzgrößen</h2>
+<p><code>mesh_sizes</code> leitet die Elementgrößen aus der Geometrie ab. Mit dem Gütefaktor <span class="m">s</span>
+(coarse 1,0 · normal 1,6 · fine 2,5 · very fine 4,0):</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Bereich</th><th>Elementgröße</th></tr>
+<tr><td>Luftspalt</td><td><span class="m">\delta/(2s)</span></td></tr>
+<tr><td>Magnet</td><td><span class="m">h_m/(2s)</span></td></tr>
+<tr><td>Eisen</td><td><span class="m">b_z/(1{,}5s)</span></td></tr>
+<tr><td>Spule</td><td><span class="m">\min(B_{s1},H_{s2})/(2s)</span></td></tr>
+<tr><td>Welle</td><td><span class="m">3\times</span> Eisen</td></tr>
+<tr><td>AGE-Bogen</td><td><span class="m">\delta/(2s R_{in})</span> in Grad</td></tr>
+<tr><td>Bögen sonst</td><td><span class="m">\max(\text{AGE},\,0{,}25^\circ)</span></td></tr>
+</table>
+<p>Bei „Automatic“ wählt der Netzgenerator alle Größen selbst. Luftgebiete im Rotor erhalten</p>
+<div class="eq">h_{Luft} = \min\big(h_{Eisen},\;\max(h_{Luftspalt},\,t/2)\big)</div>
+<p>mit der mittleren Dicke <span class="m">t = 2A/U</span> des Gebiets (Fläche <span class="m">A</span>, Umfang <span class="m">U</span>); Gebiete am Luftspalt erhalten die Luftspaltgröße.</p>
+<h2>Statormodell</h2>
+<p>Für jede Nut des Sektors werden die Konturlinien aus dem Nutprofil (Öffnung, Keil, Spulenraum, Trennlinie zwischen den Spulenseiten,
+bei Eckenradius exakte Bögen) gezeichnet. Die Zahnköpfe sind exakte Bögen auf <span class="m">R_{in}</span> zwischen den Öffnungen, der Außenrand ein Bogen auf <span class="m">R_{out}</span>
+mit Randbedingung <span class="m">A=0</span> (<code>A0</code>). Labels: Keil (Luft), Statoreisen im Joch bei <span class="m">(R_{out}+R_{in}+h_s)/2</span>, eine Spulenseite je Halbnut.</p>
+<h2>Rotormodell</h2>
+<p><b>SPMSM</b> wird direkt aus den Parametern mit exakten Bögen gezeichnet (Magnetflächen liegen auf Kreisen).</p>
+<p><b>Alle übrigen Rotoren</b> entstehen aus der Vorschaugeometrie (<code>_draw_generic_rotor</code>):</p>
+<ol><li>Rotor für die Polzahl des Sektors erzeugen; Rollen zuordnen: <code>iron</code> → Rotoreisen, <code>shaft</code> → Welle,
+        <code>magnets_*</code> → Magnet, <code>coil*</code> → Erregerspule, <code>wedge</code>, <code>separator_*</code> → Keil (Material
+        <code>Wedge</code>, Gruppe 31; sich berührende Stücke, z.&#8239;B. die beiden Hälften eines Polseparators im Vollmodell, sind ein Keil,
+        ihre Umrisse stehen in <code>FemmModel.wedge_pieces</code>). Alles andere im Rotor wird Luft
+        (Barrieren, Isolationen, Nutöffnungen, Pollücken, rotorseitiger Luftspalt).</li><li>Polygone bereinigen (<code>_clean</code>): kollineare Punkte und Nullbreitenspitzen aus Boolesche Operationen entfernen;
+        Stücke unter <span class="m">0{,}05</span>&#8239;mm<span class="m">^2</span> (Splitter zwischen unterschiedlich diskretisierten Bögen) verwerfen.</li><li>Restluft = Rotorgebiet bis zum AGE-Bogen minus Festkörper, berechnet auf einem Fanggitter von <span class="m">10^{-7}</span>&#8239;mm.
+        Sonst würden Ecken aus verschiedenen Booleschen Operationen nullbreite Kanäle bilden, die getrennte Lufttaschen verbinden.</li><li>Kanten, die Kreise mit <span class="m">r_{in}</span>, <span class="m">r_{out}</span> oder <span class="m">r_{Fe}</span> annähern, werden durch exakte Bögen ersetzt (Ecken zuvor auf den Kreis gezogen);
+        Kanten auf den Sektorrändern entfallen (dort zeichnet das Modell selbst).</li><li>Labels: Eisen, Welle, Luft (eine je Tasche, auch bei Taschen, die nur über einen Hals der Breite null verbunden sind),
+        Magnet mit Magnetisierungsrichtung, Erregerspule mit Vorzeichen.</li></ol>
+<h2>Elementgruppen und Randbedingungen</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Gruppe</th><th>Inhalt</th></tr>
+<tr><td>1</td><td>Rotor: Luft, Welle, Erregerspulen, AGE-Innenbogen</td></tr>
+<tr><td>2</td><td>Stator: Keile, Luft, AGE-Außenbogen</td></tr>
+<tr><td>3</td><td>Statoreisen</td></tr>
+<tr><td>4</td><td>Rotoreisen</td></tr>
+<tr><td>5</td><td>Magnete</td></tr>
+<tr><td><span class="m">10+2k+\{0,1\}</span></td><td>Spulenseiten Phase <span class="m">k\in\{0,1,2\}</span>, positiv/negativ</td></tr>
+</table>
+<p>Die Gruppen 1, 4 und 5 bewegen sich mit dem Rotor; für die Darstellung werden deren Knoten um die Rotorlage gedreht.
+Randbedingungen: <code>A0</code> (Format 0) außen, Sektorränder Format 4 (periodisch) oder 5 (antiperiodisch), AGE Format 6/7.</p>
+<h2>Materialien in FEMM</h2>
+<p>Bibliotheksmaterialien werden mit <code>mi_getmaterial</code> geholt und umbenannt, damit mehrere Rollen dieselbe Bibliotheksstelle nutzen
+(z.&#8239;B. „Stator iron“ und „Rotor iron“). Die Bleche erhalten den Stapelfaktor als Blechfüllung und die mit <span class="m">k_H</span> kalibrierte
+B–H-Kurve, die Magnete <span class="m">B_r</span> und <span class="m">H_c</span> bei Magnettemperatur und mit <span class="m">k_{Br}</span> (Abschnitte&nbsp;{ref:sec-lam}–{ref:sec-cal}). Spulenmaterialien <code>Coil A+</code> … <code>Coil C-</code> und <code>Field +</code>/<code>Field -</code> sind lineare Materialien
+(<span class="m">\mu_r=1</span>) mit Quellstromdichte <span class="m">J</span> in A/mm<span class="m">^2</span>; zwischen den Lösungen wird nur <span class="m">J</span> verändert.</p>
+<h2 id="sec-skew">Rotor-Stufenschrägung (Mehrschnittmodell)</h2>
+<p>Geometry › <b class="ui">Active Length – Stator and Rotor</b>: Stufenzahl <span class="m">N_{sk}</span> (<code>skew_steps</code>, 1 = ungeschrägt) und Schrägungswinkel <span class="m">\theta_{sk}</span>
+(<code>skew_angle</code>, ° mech.), für jeden Rotortyp (<code class="file">femm/skew.py</code>). Der Rotor besteht aus <span class="m">N_{sk}</span> axialen Segmenten gleicher Länge,
+Segment <span class="m">k</span> ist gedreht um</p>
+<div class="eq">\theta_k = \theta_{sk}\Big(\frac{k+\frac12}{N_{sk}}-\frac12\Big),\qquad k = 0\ldots N_{sk}-1,</div>
+<p>symmetrisch zur ungeschrägten Lage – die Stufennäherung einer stetigen Schrägung um <span class="m">\theta_{sk}</span> (eine Nutteilung <span class="m">360^\circ/Q</span> tilgt die
+Nutharmonischen, eine Rastperiode <span class="m">360^\circ/\operatorname{kgV}(Q,2p)</span> die Grundwelle des Rastmoments). Jede Analyse löst einen 2D-Schnitt je
+Segment (gleiche Statorströme, Rotor um <span class="m">\theta_k</span> gedreht, volle Paketlänge; ein Batch): Drehmoment und Flussverkettungen sind die
+Mittelwerte der Schnitte je Lage, Flusskennfelder und Stromwinkel-Sweep mitteln <span class="m">\psi_d</span>, <span class="m">\psi_q</span> (im System des ungeschrägten Rotors) und
+Moment je Punkt, die Verluste sind das Mittel der Verluste der Schnitte, die Verlustkennfelder mitteln ihre Verlustintegrale, die
+Entmagnetisierungsprüfung nimmt die Lagen aller Schnitte. Das ist für eine Stufenschrägung im 2D-Modell exakt (kein Schrägungsfaktor;
+axialer Fluss zwischen den Segmenten nicht modelliert). Die Lösungszahl vervielfacht sich mit <span class="m">N_{sk}</span> (Kapitel&nbsp;{ref:ch-plan}). Die Magnete
+werden in die Segmente geteilt (ihre axiale Segmentierung folgt den Stufen oder einem Vielfachen davon), die Feldbilder zeigen den
+mittleren Schnitt. Eine Warnung erscheint, wenn der Stufenschritt <span class="m">\theta_{sk}/N_{sk}</span> ein ganzes Vielfaches der Rastperiode oder der
+Nutteilung ist (dann sieht jedes Segment dasselbe Rastmoment). Beispiel (IPMSM, 54 Nuten, 3 Stufen über eine Nutteilung): Rastmoment
+0,91 <span class="m">\to</span> 0,06&#8239;Nm, Welligkeit 4,1 <span class="m">\to</span> 1,9&#8239;Nm, mittleres Drehmoment <span class="m">-0{,}5</span>&#8239;%.</p>

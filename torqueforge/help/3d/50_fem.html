@@ -1,0 +1,188 @@
+<html><head><meta charset="utf-8"><title>3D finite-element magnetostatics</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="40_gui.html">‹ previous: 4&nbsp;&nbsp;The GUI: machine classes and 3D views</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="60_axial_flux.html">next ›: 6&nbsp;&nbsp;Axial-flux machines</a></td></tr></table><a name="s-50_fem-0"></a><h1 id="s-50_fem-0">5&nbsp;&nbsp;3D finite-element magnetostatics</h1>
+
+<p>The solver lives in <code>torqueforge3d/fem/</code> and uses NGSolve. It solves the magnetostatic field of the 3D
+model at one rotor position and one excitation, with the same materials, sources, symmetry and evaluation formulas as
+the 2D FEMM model, so that its results can be compared number for number.</p>
+<table class="code" width="100%" cellspacing="0" cellpadding="6"><tr><td><pre>from torqueforge3d.fem.mesh import build_prism_mesh
+from torqueforge3d.fem.solver import solve
+
+pm = build_prism_mesh(m3, mesh_scale=1.5, dz_max=10.0, dz_end=1.5)   # 2D mesh extruded in graded layers
+sol = solve(m3, pm, nonlinear=True, anisotropic=False)
+sol.torque(), sol.flux_linkage(), sol.field_flux_linkage(), sol.gap_field()</pre></td></tr></table>
+
+<a name="s-50_fem-1"></a><h2 id="s-50_fem-1">5.1&nbsp;&nbsp;Prism mesh</h2>
+<p>Radial machines are extrusions of their cross-section, piecewise in z. A prism mesh exploits this: the cross-section
+is meshed once in 2D and the triangles are extruded through z-layers. Compared with tetrahedra this needs far fewer
+elements (the thin air gap needs small elements only in the cross-section, not along the stack) and the mesh is exactly
+z-invariant wherever the model is – which makes the 2.5D equivalence check exact up to round-off.</p>
+<ul>
+<li><b>Cross-section</b> (<code>cross_section_mesh</code>): the faces of all 2D regions are built with the shared-edge
+CAD outlines of <code>occ.EdgeCache</code>, glued and meshed by Netgen with the FEMM mesh sizes of the block labels ×
+<code>mesh_scale</code>; the AGE band gets two element layers across. The two sector edges are identified periodically
+(rotation by the sector angle), so both carry the same nodes.</li>
+<li><b>Axial levels</b> (<code>axial_levels</code>): every axial slice of the layout is divided into layers, starting
+with <code>dz_end</code> at interfaces inside the domain (stack and rotor ends) and growing by a factor 1.3 up to
+<code>dz_max</code> (default a quarter of the outer radius). The level set always contains the slice boundaries.</li>
+<li><b>Domains and boundaries:</b> every prism gets the domain (region name) of the 3D region that contains its 2D region
+in that slice. Boundaries: <code>outer</code> (outer surface), <code>ends</code> (lowest and highest z),
+<code>sym</code> (z = 0 of a half model) and <code>side0</code>/<code>side1</code> with periodic point identification
+on every level.</li>
+<li><b>Units:</b> the mesh is in metres (the model in mm) – one place for the unit conversion.</li>
+</ul>
+
+<a name="fig-mesh2d"></a><div class="figure" id="fig-mesh2d"><img src="figures/mesh_cross_section.png" width="100%">
+<p class="caption"><b>Figure 10:</b> 2D Netgen mesh of the SPMSM sector at mesh scale 1.5 (the base of the prism mesh), coloured by
+region; right: zoom on the air gap with the AGE band (yellow, two element layers across).</p></div>
+
+<a name="fig-layers"></a><div class="figure" id="fig-layers"><img src="figures/mesh_layers.png" width="100%">
+<p class="caption"><b>Figure 11:</b> Layer interfaces of the prism mesh over the meridional section of the SPMSM with 10 mm overhang,
+25 mm end space, axially half model: fine layers (1.5 mm) at the stator end (z = 50 mm) and the rotor end (z = 60 mm),
+growing by 1.3 up to 10 mm; right: layer thickness over z.</p></div>
+
+<a name="fig-prisms"></a><div class="figure" id="fig-prisms"><img src="figures/mesh_prisms_3d.png" width="78%">
+<p class="caption"><b>Figure 12:</b> Prism columns around the air gap of the same mesh between z = 30 and 70 mm: rotor side (blue), AGE
+band (yellow), stator side (grey). The layers refine towards the two end faces.</p></div>
+
+<a name="s-50_fem-2"></a><h2 id="s-50_fem-2">5.2&nbsp;&nbsp;Formulation</h2>
+<p>The unknown is the magnetic vector potential <b>A</b> in H(curl) – lowest-order Nédélec edge elements,
+<code>nograds=True</code> (the gradient part of the space is removed) – with B = curl A. The solution minimises the
+energy functional</p>
+<p style="margin-left: 30px">W(A) = Σ<sub>domains</sub> ∫ w(B) dV − ∫ H<sub>c</sub> · B dV − ∫ J · A dV +
+½ ε ν<sub>0</sub> ∫ |A|² dV</p>
+<ul>
+<li><b>w(B)</b> = ½ ν |B|² for linear materials, and the co-energy integral ∫<sub>0</sub><sup>|B|</sup> H(b) db of the
+(homogenised) B–H curve for nonlinear iron;</li>
+<li><b>H<sub>c</sub></b> along the magnetisation direction of the region: FEMM's <code>magdir</code>, a constant angle or
+a formula in <code>theta</code> (e.g. Halbach arrays) evaluated per integration point;</li>
+<li><b>J</b> = J<sub>z</sub> e<sub>z</sub> in the coil sides and field coils (the FEMM current density in MA/m² × 10⁶) –
+exactly the 2D excitation;</li>
+<li>the small regularisation (ε = 10⁻³ by default) together with <code>nograds</code> makes the system definite.</li>
+</ul>
+<p>The energy is minimised by a <b>damped Newton</b> method: each step solves the linearised system, and the step is
+halved while the energy would rise. A linear problem converges in one step; nonlinear 3D runs typically need
+8 to 15 Newton steps. The linear systems are solved directly (sparse Cholesky) up to 250 000 prisms, above with
+CG preconditioned by BDDC.</p>
+
+<a name="s-50_fem-3"></a><h3 id="s-50_fem-3">5.2.1&nbsp;&nbsp;Boundary conditions and symmetry</h3>
+<ul>
+<li><code>outer</code>: n × A = 0 – the A = 0 boundary of the 2D model.</li>
+<li><code>ends</code>: n × A = 0, i.e. B · n = 0 – the flux is parallel to the end planes. This is exactly the condition
+under which the extruded 3D model reproduces 2D, and in a model with end space it closes the coil-side currents.</li>
+<li><code>sym</code> (half model): n × A = 0 on z = 0, i.e. B<sub>z</sub> = 0 on the symmetry plane – valid because
+currents and magnets are symmetric in z.</li>
+<li>Sector sides: periodic or anti-periodic like the 2D model (<code>Periodic(fes, phase=[-1])</code>). Edge DOFs are
+tangential and rotation-invariant, so no vector rotation is needed.</li>
+</ul>
+
+<a name="s-50_fem-4"></a><h2 id="s-50_fem-4">5.3&nbsp;&nbsp;Materials</h2>
+<p><code>fem/materials.py</code> takes the materials exactly as the 2D model sends them to FEMM:</p>
+<ul>
+<li>library materials: B–H curve (nonlinear) or μ<sub>r</sub>/H<sub>c</sub> from FEMM's material library, with the
+B–H calibration (<code>h_scale</code>: H × k<sub>H</sub>) and the stacking factor as FEMM applies them;</li>
+<li>other materials: linear μ<sub>r</sub>, coercivity H<sub>c</sub> along <code>magdir</code>, source current density;</li>
+<li><b>laminated iron</b> (stacking factor k &lt; 1, FEMM lamination in the x-y plane): in the plane
+B<sub>eff</sub>(H) = k · B<sub>Fe</sub>(H) + (1 − k) · μ<sub>0</sub> H, as in FEMM;</li>
+<li><b>anisotropic option</b>: along z the sheets and the insulation are in series,
+ν<sub>z</sub> = k · ν<sub>Fe</sub> + (1 − k) · ν<sub>0</sub> (with the initial ν<sub>Fe</sub>); the energy density
+becomes the in-plane co-energy of (B<sub>x</sub>, B<sub>y</sub>) plus ½ ν<sub>z</sub> B<sub>z</sub>². Without the option
+the iron is isotropic with the in-plane curve;</li>
+<li>regions outside the axial length of their part (end space, overhang) are air; coil sides and field coils continue
+there as air conductors with their current density.</li>
+</ul>
+
+<a name="s-50_fem-5"></a><h2 id="s-50_fem-5">5.4&nbsp;&nbsp;Evaluation</h2>
+<p>All quantities are evaluated as in the 2D model (<code>torqueforge.femm.runner._torque_psi</code>) and refer to the
+whole machine (× sector repeats, × 2 for an axial half model):</p>
+<ul>
+<li><b>Flux linkage</b> of phase X: ψ<sub>X</sub> = repeats · N<sub>side</sub> / a · Σ ± ∫<sub>side</sub> A<sub>z</sub> dV
+/ A<sub>side</sub> (N<sub>side</sub> turns per coil side, a parallel paths, A<sub>side</sub> the area of one coil side,
++ for <code>Coil X+</code>, − for <code>Coil X-</code>); the field winding ψ<sub>f</sub> analogously with the turns per
+pole.</li>
+<li><b>Torque</b> by Arkkio's method over the AGE band: T = repeats / (μ<sub>0</sub> (r<sub>o</sub> − r<sub>i</sub>))
+∫<sub>band</sub> r B<sub>r</sub> B<sub>θ</sub> dV, summed over all bands (a rotor outside its band: the reaction).</li>
+<li><b>Air-gap field</b> B<sub>r</sub>, B<sub>θ</sub> (and B<sub>z</sub>) on a circle in the band at a chosen z.</li>
+</ul>
+
+<a name="s-50_fem-6"></a><h3 id="s-50_fem-6">5.4.1&nbsp;&nbsp;Gauge-invariant flux linkage</h3>
+<p>In 2D, A<sub>z</sub> is unique and ψ follows from the mean A<sub>z</sub> of the coil sides. In 3D only the line
+integral of A along a <i>closed</i> loop is gauge-invariant (it equals the flux through the loop). Without end windings
+the coil sides continue straight through the end region to the end planes, where n × A = 0: the tangential A vanishes
+there, so the (missing) return path on the end plane contributes nothing and the integral of A<sub>z</sub> over the
+full conductor length is a closed-loop integral. This <b>closed-loop flux linkage</b> is the default
+(<code>flux_linkage(end_conductors=True)</code>); in the 2.5D setting it equals the 2D value. The integral over the
+active length alone (<code>end_conductors=False</code>) depends on the gauge of A (here fixed implicitly by
+<code>nograds</code> and the regularisation) and is reported for comparison only. Consequently, the flux linkage with an
+end region includes the field of the straight conductor extensions in the end space – a modelling choice that the end
+windings (P7) will replace.</p>
+
+<a name="s-50_fem-7"></a><h2 id="s-50_fem-7">5.5&nbsp;&nbsp;Rotor motion</h2>
+<p>A rotor position is a new model: <code>rotor_motion.rotate_rotor</code> turns the rotor regions and wraps them into
+the sector (section 3.3), the cross-section is meshed again and the stator currents are set to the values of that
+position. This remeshing costs about 3–20 s per position and adds some mesh noise to the torque ripple; it was accurate
+enough for V2. A sliding band that reconnects a structured band mesh instead (P5) is planned for speed.</p>
+
+<a name="s-50_fem-8"></a><h2 id="s-50_fem-8">5.6&nbsp;&nbsp;A first look at the 3D field</h2>
+<a name="fig-field"></a><div class="figure" id="fig-field"><img src="figures/field_overhang_spmsm.png" width="100%">
+<p class="caption"><b>Figure 13:</b> Coarse 3D solution generated by <code>make_figures.py</code> (SPMSM, open circuit, 10 mm overhang per
+side, half model, 25 mm end space, mesh scale 3). Left: |B| in the meridional plane through a magnet with the
+direction of (B<sub>z</sub>, B<sub>r</sub>); the stator teeth and yoke end at z = 50 mm, the magnet and rotor at
+z = 60 mm, where the overhanging magnet drives flux axially into the stator end. Right: B<sub>r</sub> in the AGE band
+over the sector at several z – unchanged in the middle of the stack, slightly higher just inside the stator end,
+roughly halved over the overhang and vanishing beyond the rotor end. Illustration only.</p></div>
+
+<a name="s-50_fem-9"></a><h2 id="s-50_fem-9">5.7&nbsp;&nbsp;NGSolve 2D reference</h2>
+<p><code>fem/solve2d.py</code> solves the same cross-section in A<sub>z</sub> (H1) with the same materials. It separates
+the comparison 3D ↔ FEMM into FEMM 2D ↔ NGSolve 2D (same physics, other code: transfer of materials and excitation, mesh,
+air-gap treatment) and NGSolve 2D ↔ NGSolve 3D (same code: the 3D formulation itself).</p>
+
+<a name="s-50_fem-10"></a><h2 id="s-50_fem-10">5.8&nbsp;&nbsp;Effort</h2>
+<p>Typical sector models: 2.5D runs had 81 000 to 277 000 unknowns and took 1.6 to
+24 s per static solution; the 3D runs with end region (SPMSM, half model, mesh scale 1.5) had 203 000 to 394 000
+unknowns and took 63 to 296 s. An EESM with overhang has about 1 million unknowns on mesh scale 1.5.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="40_gui.html">‹ previous: 4&nbsp;&nbsp;The GUI: machine classes and 3D views</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="60_axial_flux.html">next ›: 6&nbsp;&nbsp;Axial-flux machines</a></td></tr></table></body></html>

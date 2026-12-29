@@ -1,0 +1,260 @@
+<html><head><meta charset="utf-8"><title>Operating point, materials and calibration</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="050_wdg.html">‹ previous: 5&nbsp;&nbsp;Winding</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="070_femm.html">next ›: 7&nbsp;&nbsp;The FEMM model</a></td></tr></table><a name="ch-exc"></a><h1 id="ch-exc">6&nbsp;&nbsp;Operating point, materials and calibration</h1>
+<a name="s-060_exc-1"></a><h2 id="s-060_exc-1">6.1&nbsp;&nbsp;The Operating-Point step</h2>
+<p>The winding (turns per coil <i>N</i><sub><i>c</i></sub>, parallel paths <i>a</i>, copper fill factor <i>k</i><sub><i>Cu</i></sub>, phase resistance) is in the Windings step,
+the operating point in the Operating-Point step. The latter has four groups:</p>
+<ul><li><b class="ui">Drive Limits</b> – what the drive can deliver: largest phase current <i>Î</i><sub><i>max</i></sub> (peak, <code>current_max</code>,
+        default 200&#8239;A, four times that of the single operating point), for EESM and HESM the smallest and largest field current <i>I</i><sub><i>f</i>,<i>min</i></sub>
+        (<code>field_current_min</code>, default 0) and <i>I</i><sub><i>f</i>,<i>max</i></sub> (<code>field_current_max</code>, default 10&#8239;A), DC-link voltage <i>U</i><sub><i>dc</i></sub> and maximum speed <i>n</i><sub><i>max</i></sub>.
+        <b>These limits</b>, not the currents of the single operating point, determine the current range of the flux maps
+        (0…<i>k</i><i>Î</i><sub><i>max</i></sub>, field current steps <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>), the current angle sweep, the loss maps, the limit curve of the
+        torque–speed characteristic and efficiency map, the losses along the load profile, the electrical limit
+        <img src="../math/8e33b9e462158dae.png" width="44" height="20" style="vertical-align: middle"> and the overcurrent of the demagnetisation check. <i>U</i><sub><i>dc</i></sub> is the voltage limit of the characteristic and the
+        maps, <i>n</i><sub><i>max</i></sub> the speed axis of the characteristic and the efficiency map and the rating speed of the mechanics
+        (<i>k</i><sub><i>over</i></sub><i>n</i><sub><i>max</i></sub>). As for the single operating point, the limit currents are shown with their current density in the conductor: <i>Ĵ</i><sub><i>Cu</i>,<i>max</i></sub>
+        (<code>J_cu_max</code>) or <i>J</i><sub><i>f</i>,<i>Cu</i>,<i>max</i></sub> (<code>J_f_cu_max</code>). One of the two is driving, the other follows (grey) from the
+        conductor cross-section; a click on it makes it driving (a fixed current density then stays even when the number of turns
+        changes, and <i>Î</i><sub><i>max</i></sub> follows). <b class="ui">Details</b> shows the phase voltage limit <i>Û</i> and <img src="../math/3c9317ed31ae6f31.png" width="69" height="20" style="vertical-align: middle">.</li><li><b class="ui">Single Operating Point</b> – speed <i>n</i> and currents of the single operating point at which rotation, single position and open circuit
+        (Results › <b class="ui">Single OP</b>) are computed: <b class="ui">Stator winding – 3-phase AC</b> (phase current or current density, current angle <i>γ</i>) and
+        <b class="ui">Field winding – DC</b> (EESM/HESM: field current or current density in the field conductor). Induced voltages and iron losses are evaluated at
+        <i>n</i> without a new FEMM run. If the point lies outside the drive limits (<i>Î</i> &gt; <i>Î</i><sub><i>max</i></sub>, |<i>I</i><sub><i>f</i></sub>| &gt; <i>I</i><sub><i>f</i>,<i>max</i></sub>, <i>n</i> &gt; <i>n</i><sub><i>max</i></sub>),
+        a warning appears.</li><li><b class="ui">Drive Temperatures</b> – temperature of the stator and field winding (resistances) and of the magnets with the resulting <i>B</i><sub><i>r</i></sub> and
+        <i>H</i><sub><i>c</i></sub> (Section&nbsp;<a href="060_exc.html#sec-magtemp">6.5</a>).</li><li><b class="ui">Load Profile</b> – drive cycle with vehicle model, duty cycle or imported profile (Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>).</li></ul>
+<p>Each winding block shows a one-line summary (RMS current and current density; field: <i>J</i><sub><i>f</i></sub>, <i>R</i><sub><i>f</i></sub>, <i>U</i><sub><i>f</i></sub>, <i>P</i><sub><i>f</i></sub>),
+the full table is behind <b class="ui">Details</b>. Warnings (<code>_update_op_warning</code> in <code class="file">gui/app.py</code>) appear when the single operating point
+lies outside the drive limits (<i>Î</i> &gt; <i>Î</i><sub><i>max</i></sub>, |<i>I</i><sub><i>f</i></sub>| &gt; <i>I</i><sub><i>f</i>,<i>max</i></sub>, <i>I</i><sub><i>f</i></sub> &lt; <i>I</i><sub><i>f</i>,<i>min</i></sub>, <i>n</i> &gt; <i>n</i><sub><i>max</i></sub>), when
+<i>I</i><sub><i>f</i>,<i>min</i></sub> lies outside its limits, when the point has no current and when the field voltage |<i>R</i><sub><i>f</i></sub><i>I</i><sub><i>f</i></sub>| at the field current
+of the point or at the largest |<i>I</i><sub><i>f</i></sub>| of the range exceeds <i>U</i><sub><i>dc</i></sub>. There is no longer a warning for current densities; the current densities themselves
+are in the tables. Whether <i>Î</i><sub><i>max</i></sub> lies above the critical current is stated in the results table of the critical current (Chapter&nbsp;<a href="155_demag.html#ch-demag">16</a>).</p>
+<a name="s-060_exc-2"></a><h2 id="s-060_exc-2">6.2&nbsp;&nbsp;Stator current and current density</h2>
+<p>For the stator, <i>either</i> the phase current <i>Î</i> <i>or</i> the current density in the conductor <i>Ĵ</i><sub><i>Cu</i></sub> is specified; both are <b>peak values</b>
+(RMS value = peak value<img src="../math/b514899fa3bfdfe6.png" width="29" height="18" style="vertical-align: middle">) and are coupled via the conductor cross-section of one turn:</p>
+<p class="eq" align="center"><img src="../math/23d6f2cbb6dead5d.png" width="200" height="24"></p>
+<p>If <i>Ĵ</i><sub><i>Cu</i></sub> is changed, <i>Î</i> = <i>Ĵ</i><sub><i>Cu</i></sub>&#8239;<i>a</i>&#8239;<i>A</i><sub><i>Cu</i></sub> follows; if the winding changes, <i>Î</i> is kept and <i>Ĵ</i><sub><i>Cu</i></sub> is recomputed.</p>
+<p>In the FEMM model every coil side (half a slot) is <i>homogenised</i>: it carries a uniform source current density.
+A coil side contains <i>N</i><sub><i>slot</i></sub>/2 turns (the same for single and double layer), each turn carries <i>Î</i>/<i>a</i>:</p>
+<p class="eq" align="center"><img src="../math/0720c8d15518e152.png" width="248" height="24"></p>
+<p>(The backend also knows a pure current-density excitation <code>current_density</code>, which the user interface no longer offers.)</p>
+<p>Instantaneous values of the three phases at phase angle <i>φ</i> (B lagging):</p>
+<p class="eq" align="center"><img src="../math/c5cba311bad3df2e.png" width="392" height="20"></p>
+<p>The coil side of a phase with sign <i>σ</i> receives <i>J</i> = <i>σ</i>&#8239;<i>Ĵ</i>cos&#8239;(<i>φ</i>−120°<i>k</i>).</p>
+<p><b>Current angle</b>: in the user interface always <i>γ</i> in the rotor reference frame (measured from the q-axis). <i>φ</i> relative to phase A
+is hidden; scripts can still set it (<code>current_angle_reference=&quot;phase_a&quot;</code>), projects with <i>φ</i> are converted to
+<i>γ</i> when opened. The conversion uses the d-axis position <i>θ</i> from Chapter&nbsp;<a href="090_dq.html#ch-dq">8</a>:</p>
+<p class="eq" align="center"><img src="../math/f221606064e708f9.png" width="113" height="16"></p>
+<a name="sec-waveform"></a><h3 id="sec-waveform">6.2.1&nbsp;&nbsp;Current waveform of the single operating point</h3>
+<p>For the single operating point (single position, rotation and their copper and AC losses) another current waveform can be given instead of
+the sinusoid: <b class="ui">Current waveform</b> under <b class="ui">Stator winding – 3-phase AC</b> (<code class="file">waveform.py</code>).
+Phase A carries <i>i</i><sub><i>A</i></sub> = <i>Î</i>&#8239;<i>w</i>(<i>φ</i>), phases B and C the same shape 120° and 240° later; <i>φ</i> is, as
+above, the phase angle of the current reference, i.e. the angle at which a sinusoidal current would peak. The current angle <i>γ</i>
+therefore shifts every waveform as it shifts the sinusoid; a shape symmetric about <i>φ</i> = 0 keeps its fundamental at <i>γ</i>.</p>
+<ul>
+<li><b class="ui">Sinusoidal</b>: <i>w</i> = cos&#8239;<i>φ</i> (default).</li>
+<li><b class="ui">Block</b>: <i>w</i> = ±1 over the conduction width <i>β</i> (<b class="ui">Conduction width</b>) around 0° and 180°, 0 in between;
+at an edge the mean ½. <i>β</i> = 120° is the block commutation of a brushless DC drive (fundamental
+<img src="../math/94cf6cc3141309dd.png" width="117" height="18" style="vertical-align: middle">, rms value <img src="../math/2933431ffc4485b7.png" width="44" height="20" style="vertical-align: middle">), <i>β</i> = 180° a square wave.</li>
+<li><b class="ui">Trapezoidal</b>: ±1 over the flat top <i>β</i><sub><i>flat</i></sub>, linear ramps to 0 at ±<i>β</i>/2.</li>
+<li><b class="ui">Sinusoidal + harmonics</b>: <img src="../math/ab75cde8ca79ad9f.png" width="186" height="28" style="vertical-align: middle"> with order <i>n</i>, amplitude
+<i>a</i><sub><i>n</i></sub> (relative to the fundamental) and phase <i>φ</i><sub><i>n</i></sub>, e.g. the inverter harmonics <i>n</i> = 5,7.</li>
+<li><b class="ui">Custom table</b>: points (<i>θ</i>,&#8239;<i>i</i><sub><i>A</i></sub>) in p.u. of <i>Î</i> over one electrical period, interpolated linearly and
+repeated periodically; two points at the same <i>θ</i> make a step (the mean at the step). With four columns
+(<i>θ</i>,&#8239;<i>i</i><sub><i>A</i></sub>,&#8239;<i>i</i><sub><i>B</i></sub>,&#8239;<i>i</i><sub><i>C</i></sub>) every phase has its own course (e.g. unbalanced currents). The editor (<b class="ui">Edit Table…</b>)
+offers templates (120° block, square wave, trapezoid, six-step current, sinusoid), CSV import and export, pasting from a spreadsheet and a preview of the three currents.</li>
+</ul>
+<p><i>Î</i> scales <i>w</i> as it is: for block, trapezoid and a table normalised to 1 it is the peak value, for
+<b class="ui">Sinusoidal + harmonics</b> the fundamental amplitude. Below the form the peak, rms value, fundamental (amplitude and phase)
+and THD of the chosen waveform are shown; the drive-limit warning checks the actual peak against <i>Î</i><sub><i>max</i></sub>.
+If the three currents do not sum to zero (e.g. a square wave with <i>β</i> = 180°, multiples of 3 among the harmonics),
+the program points it out: a zero sequence cannot flow in a star connection without neutral conductor; FEMM imposes the currents nevertheless.</p>
+<p>The copper losses of the rotation follow from the imposed currents in any case (<img src="../math/12c87c423e301c72.png" width="90" height="21" style="vertical-align: middle">, <code>copper_losses</code>
+in <code class="file">core.py</code>), so the rms value of the waveform enters correctly. Symmetries: the 1/6-period reconstruction and the half period
+of the rotation require the current waveform to have them as well (<i>i</i>(<i>φ</i> + 180°) = −<i>i</i>(<i>φ</i>) and
+<i>i</i><sub><i>A</i></sub>(<i>φ</i> + 60°) = −<i>i</i><sub><i>B</i></sub>(<i>φ</i>), ...). Block, trapezoid and harmonics of odd order satisfy this; otherwise the rotation is solved over a full
+period without halving (the solution count in the Analyses tab shows it). Flux maps, loss maps, efficiency map, current angle sweep,
+demagnetisation check, simulation model and the AC-loss maps stay sinusoidal – the d-q description requires it. A changed current waveform
+makes only the single position, the rotation and the AC losses of the operating point stale. Checked with FEMM on the SPMSM template (<code class="file">tests/test_waveform.py</code>):
+the table of the 120° block gives the same torques as the generated block waveform, the imposed currents equal <i>Î</i>&#8239;<i>w</i>(<i>φ</i>).</p>
+<p><b>Copper fill factor</b> <i>k</i><sub><i>Cu</i></sub>: conductor cross-section per turn <i>A</i><sub><i>Cu</i></sub> = <i>k</i><sub><i>Cu</i></sub><i>A</i><sub><i>slot</i></sub>/<i>N</i><sub><i>slot</i></sub> (with <i>A</i><sub><i>slot</i></sub> = 2<i>A</i><sub><i>side</i></sub>),
+equivalent wire diameter <img src="../math/1a62b55736d02035.png" width="84" height="20" style="vertical-align: middle">. The Windings step shows the winding data, the Operating-Point step the currents and current densities
+(peak and RMS value), each as a table.</p>
+<a name="s-060_exc-4"></a><h2 id="s-060_exc-4">6.3&nbsp;&nbsp;Field winding (EESM, HESM)</h2>
+<p>The field coil of one pole side has the area <i>A</i><sub><i>f</i></sub> (from the geometry). With <i>N</i><sub><i>f</i></sub> turns per pole and field current <i>I</i><sub><i>f</i></sub>:</p>
+<p class="eq" align="center"><img src="../math/16648cef59b9b8fb.png" width="190" height="17"></p>
+<p><i>N</i><sub><i>f</i></sub> and <i>k</i><sub><i>Cu</i>,<i>f</i></sub> are in the Windings step, the direct current <i>I</i><sub><i>f</i></sub> in the Operating-Point step. As for the stator, it is coupled with the current density in the
+field conductor <i>J</i><sub><i>f</i>,<i>Cu</i></sub> = <i>I</i><sub><i>f</i></sub>/<i>A</i><sub><i>f</i>,<i>Cu</i></sub>, <i>A</i><sub><i>f</i>,<i>Cu</i></sub> = <i>k</i><sub><i>Cu</i>,<i>f</i></sub><i>A</i><sub><i>f</i></sub>/<i>N</i><sub><i>f</i></sub>: one of the two quantities is specified. The counter-clockwise side of a north pole carries + <i>J</i><sub><i>f</i></sub>, the other −<i>J</i><sub><i>f</i></sub>; for south poles the other way round.
+The current density homogenised over the coil is <i>J</i><sub><i>f</i></sub> = <i>k</i><sub><i>Cu</i>,<i>f</i></sub>&#8239;<i>J</i><sub><i>f</i>,<i>Cu</i></sub>. Field resistance and copper mass follow from the mean
+turn length with the end-winding factor of the field winding <i>k</i><sub><i>ew</i>,<i>f</i></sub> (<code>cu_end_factor_field</code>, default 1; Windings step, Chapter&nbsp;<a href="130_cu.html#ch-cu">12</a>);
+it is evaluated live, the FEMM results stay valid.</p>
+<p><b>Field current range <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>.</b> Under <b class="ui">Drive Limits</b>, next to <i>I</i><sub><i>f</i>,<i>max</i></sub>, is the smallest
+field current <i>I</i><sub><i>f</i>,<i>min</i></sub> (<code>field_current_min</code>, default 0). Maps, strategies, torque–speed and the
+demagnetisation check use <i>i</i><sub><i>f</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>; the field current steps keep the step width of the preset,
+both ends and <i>i</i><sub><i>f</i></sub> = 0 (if in the range) are steps. For every machine with a field winding,
+−<i>I</i><sub><i>f</i>,<i>max</i></sub> ≤ <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; <i>I</i><sub><i>f</i>,<i>max</i></sub> (<code>field_range_problem</code> in <code class="file">femm/model.py</code>). A positive value is a
+minimum excitation that the drive maintains. A negative value needs a four-quadrant converter (H-bridge) that can reverse the field current:
+<b>EESM</b> – the rotor field reverses (e.g. for a simulation model with inverse flux maps over both signs of <i>i</i><sub><i>f</i></sub>,
+Chapter&nbsp;<a href="165_sim.html#ch-sim">18</a>); <b>HESM</b> – a negative field current weakens magnets in <b class="ui">aiding</b> polarity (field weakening
+via the rotor: more torque and power at high speed), but the magnets are also exposed to the demagnetising end (Chapter&nbsp;<a href="155_demag.html#ch-demag">16</a>). Values
+outside these limits are named errors. The field copper losses <i>R</i><sub><i>f</i></sub><i>i</i><sub><i>f</i></sub><sup>2</sup> are symmetric; the field voltage warning
+checks the largest |<i>R</i><sub><i>f</i></sub><i>I</i><sub><i>f</i></sub>| against <i>U</i><sub><i>dc</i></sub>. A change of <i>I</i><sub><i>f</i>,<i>min</i></sub> makes flux maps, loss maps,
+current angle sweep and demagnetisation outdated, not the rotation.</p>
+<p><b>Magnets and d-axis of the HESM.</b> The magnets reinforce the field winding at positive field current; a negative
+field current (<i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0) weakens them. The d-axis is the axis of the field winding and the magnets, the same for every field
+current.
+The 2D detail results (MTPA, inductances) apply at the strongest excitation <i>I</i><sub><i>f</i>,<i>max</i></sub>. If the
+field winding outweighs the magnets at negative field current, the open-circuit flux reverses (<i>ψ</i><sub><i>d</i></sub> &lt; 0): these steps give no positive torque in the
+motor quadrant, but the strategies choose the field current over the whole range. The open-circuit flux per step
+is given by the flux maps, that at both ends of the range by the demagnetisation check.</p>
+<a name="s-060_exc-5"></a><h2 id="s-060_exc-5">6.4&nbsp;&nbsp;Materials</h2>
+<p>The Materials tab lists all components of the selected machine (only those present):</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Component</b></th><th><b>Material and model</b></th></tr>
+<tr><td>Stator/rotor lamination</td><td>one lamination grade each: B–H curve <i>and</i> iron loss data coupled (Section&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>); linear <i>μ</i><sub><i>r</i></sub> or own B–H curve from the material database</td></tr>
+<tr><td>Stator winding</td><td>homogenised, <i>μ</i><sub><i>r</i></sub> = 1; conductor copper or aluminium (resistance)</td></tr>
+<tr><td>Slot opening, wedge</td><td>air, <i>μ</i><sub><i>r</i></sub> = 1</td></tr>
+<tr><td>Air gap</td><td>air; contains the air-gap element</td></tr>
+<tr><td>Permanent magnets</td><td>grades of the material database (unknown grade names are rejected): sintered NdFeB (72 grades, organised by temperature class N, M, H, SH, UH, EH, AH; X/Z: smaller <i>α</i><sub><i>Br</i></sub>) and sintered hard ferrites (25 anisotropic Y grades according to SJ/T 10410, organised into standard and H/BH with increased coercivity; insulator, so no magnet losses; <i>α</i><sub><i>HcJ</i></sub> &gt; 0: critical at low temperature – the check over temperature goes down to −40&#8239;°C) with <i>B</i><sub><i>r</i></sub>, <i>μ</i><sub><i>r</i></sub>, <i>H</i><sub><i>cJ</i></sub>, temperature coefficients, conductivity (magnet losses) and density of the grade (mass, inertia, mechanics; data sheet via <b>Data sheet</b>) or own values: <i>H</i><sub><i>c</i></sub> = <i>B</i><sub><i>r</i></sub>/(<i>μ</i><sub>0</sub><i>μ</i><sub><i>r</i></sub>), linear demagnetisation curve; segmentation over width and length</td></tr>
+<tr><td>Field winding</td><td>homogenised, <i>μ</i><sub><i>r</i></sub> = 1; conductor copper or aluminium</td></tr>
+<tr><td>Shaft</td><td>non-magnetic (air) or steel 1010; shaft–hub connection (free bore, press fit, bonded) for the mechanics (Chapter&nbsp;<a href="160_mech.html#ch-mech">17</a>)</td></tr>
+<tr><td>Sleeve (SPM, optional)</td><td>material with conductivity (sleeve losses), density, <i>E</i>, <i>ν</i>, strength and interference</td></tr>
+<tr><td>Rotor wedges, pole separators (EESM)</td><td>a material from the wedge database (13 materials with typical values, organised into insulating,
+magnetic, metallic; data sheet via <b>Data sheet</b>) or own values: constant <i>μ</i><sub><i>r</i></sub> in the FEMM model, conductivity for
+the wedge losses (Section&nbsp;<a href="100_static.html#sec-wedgeloss">9.4.5</a>), density, <i>E</i>, <i>ν</i> and strength for the mechanics</td></tr>
+<tr><td>Barriers, gaps, cut-outs</td><td>air</td></tr>
+</table>
+<p>When a material is hovered over or changed, the corresponding component is highlighted in the cross-section (<code>MaterialGroup.regions</code>).</p>
+<a name="sec-lam"></a><h3 id="sec-lam">6.4.1&nbsp;&nbsp;Lamination grades: B–H curve and loss data coupled</h3>
+<p>Stator and rotor each select a <b>lamination grade</b> (<code class="file">femm/materials.py</code>). A grade is <i>one</i> material: its B–H curve goes into the
+FEMM model, its loss data (sheet thickness <i>d</i>, conductivity <i>σ</i>, density <i>ρ</i>, specific loss <i>P</i><sub><i>ref</i></sub> at <i>B</i><sub><i>ref</i></sub>/<i>f</i><sub><i>ref</i></sub>, stacking factor <i>k</i><sub><i>s</i></sub>)
+into the iron losses. The material database has 30 generic grades (22 non-oriented electrical steels, 8 cobalt–iron grades), each with a
+calculated typical initial magnetisation curve and coefficients fitted to calculated typical losses; the default is <code>m330-35a</code> with the loss model
+<i>Bertotti, coefficients over <i>B</i></i> (<code>bertotti_b</code>). For <i>Linear <i>μ</i><sub><i>r</i></sub></i> and <i>Custom</i> each lamination additionally has
+its own hysteresis exponent <i>α</i> and excess coefficient <i>k</i><sub><i>e</i></sub>.</p>
+<p><b>Stacking factor</b> <i>k</i><sub><i>s</i></sub> (iron fraction of the stack; selecting a grade sets a typical value for its sheet thickness):
+<i>one</i> value for everything. It is the lamination fill of the FEMM steel,</p>
+<p class="eq" align="center"><img src="../math/c82a32cfe8ce5d64.png" width="204" height="16"></p>
+<p>it scales the iron mass (<i>k</i><sub><i>s</i></sub><i>ρ</i><i>V</i>), and the iron losses use the flux density in the steel <i>B</i>/<i>k</i><sub><i>s</i></sub> instead of the stack average that FEMM delivers.
+A change requires a new FEMM run.</p>
+<ul><li><b>Grades of the material database</b> (<code class="file">torqueforge/materials</code>): non-oriented electrical steels
+        (M235-35A … M940-50A, HP grades, thin NO grades 0.20–0.35&#8239;mm) and cobalt-iron alloys (calculated typical values of generic grades). Typical
+        initial magnetisation curve (continued into saturation for FEMM) and loss coefficients, fitted to the typical losses <i>P</i>(<i>B</i>,<i>f</i>)
+        (50&#8239;Hz … 2&#8239;kHz). <b>Data sheet</b> opens the data sheet of the grade (characteristics, basis of the data, B–H curve,
+        loss curves with fit, all coefficients). <b>Loss model</b>: Bertotti with coefficients over <i>B</i>, fitted to all
+        data points (default), or with constant coefficients (fitted up to 1.5&#8239;T), also with the classical <i>k</i><sub><i>c</i></sub>. The info
+        on the grade gives the fit error of each model (poor fit marked) and up to which <i>B</i> the data reach.</li><li><b>Linear <i>μ</i><sub><i>r</i></sub></b> and <b>Custom</b> (B–H curve of a material from the database): loss data as entered.</li></ul>
+<p>Stator teeth and yoke are evaluated with the stator lamination, the rotor with the rotor lamination (rotation, loss map, efficiency);
+the loss integrals of the rotor use its <i>α</i>. The density of the rotor lamination enters the mechanics.
+A change between grades with the same B–H curve and the same stacking factor keeps the FEMM results; only the losses are recomputed live.</p>
+<p><b>Show B–H</b> switches the right-hand side to the <b class="ui">B–H Curves</b> view: the B–H curves of the stator and rotor lamination or the
+demagnetisation lines <i>B</i> = <i>μ</i><sub>0</sub><i>μ</i><sub><i>r</i></sub>(<i>H</i> + <i>H</i><sub><i>c</i></sub>) of the magnets (switch in the view; <i>H</i> axis linear, optionally logarithmic).
+Each component has a colour; the data-sheet curve is dashed (on top), the calibrated curve solid, for magnets
+likewise the reference without <i>k</i><sub><i>Br</i></sub>. When an entry in a
+material list is hovered over, its curve appears as a preview (the view switches to the matching kind); the curves in use are slightly greyed out.</p>
+<a name="sec-magtemp"></a><h2 id="sec-magtemp">6.5&nbsp;&nbsp;Magnet temperature</h2>
+<p>For PM machines the remanence follows the magnet temperature <i>T</i><sub><i>M</i></sub> (Operating Point) with the reversible temperature coefficient <i>α</i><sub><i>Br</i></sub>
+of the magnet (Materials; default −0.12&#8239;%/K for NdFeB, SmCo about −0.035&#8239;%/K, ferrite about −0.2&#8239;%/K):</p>
+<p class="eq" align="center"><img src="../math/5dd3928822d0e35e.png" width="385" height="21"></p>
+<p>The linear demagnetisation line keeps its permeability <i>μ</i><sub><i>r</i></sub>, <i>H</i><sub><i>c</i></sub> follows <i>B</i><sub><i>r</i></sub>. Library and own values are taken as
+20&#8239;°C values; <i>k</i><sub><i>Br</i></sub> is the remanence factor of the calibration. The magnet temperature enters the FEMM model (a change discards the results).
+The B–H view shows the line at the magnet temperature.</p>
+<a name="sec-lossmodels"></a><h2 id="sec-lossmodels">6.6&nbsp;&nbsp;Loss models</h2>
+<p>The <b class="ui">Loss Models</b> tab collects every input that decides how the losses are computed:</p>
+<ul>
+<li><b>Iron Losses</b>: the evaluation (<b class="ui">Iron-loss evaluation</b>: harmonic superposition, time domain with rainflow or with the Lavers correction and its factor
+<i>k</i><sub><i>L</i></sub>, Section&nbsp;<a href="100_static.html#sec-iron-time">9.4.2</a>), per lamination the loss model and the loss data (own data) and the loss factor <i>k</i><sub><i>Fe</i></sub>, below them the effective coefficients.</li>
+<li><b>Phase Resistance (Copper Losses)</b> and <b>AC Winding Losses</b> with the factors <i>k</i><sub><i>R</i></sub>, <i>k</i><sub><i>Rf</i></sub> and <i>k</i><sub><i>AC</i>,<i>cal</i></sub>.</li>
+<li><b>Magnet Losses</b> (conductivity, segmentation, <i>k</i><sub><i>PM</i></sub>), <b>Sleeve Losses</b> and <b>Wedge Losses</b> (conductivity of own materials, <i>k</i><sub><i>SL</i></sub>, <i>k</i><sub><i>WD</i></sub>), where the machine has these parts.</li>
+<li><b>Mechanical Losses</b>: bearing friction and windage (Section&nbsp;<a href="060_exc.html#sec-friction">6.6.1</a>).</li>
+</ul>
+<p>The grades and materials themselves are chosen in the Materials tab; the values are the same as there and in the Calibration tab and are stored in the same place of the project.
+Not modelled: inverter losses and PWM harmonics, stray load losses. In TorqueForge&nbsp;3D (axial and transverse flux) the tab shows the copper losses only.</p>
+<a name="sec-friction"></a><h3 id="sec-friction">6.6.1&nbsp;&nbsp;Mechanical losses (friction, windage)</h3>
+<p>The mechanical losses <i>P</i><sub><i>fw</i></sub>(<i>n</i>) depend on the speed only, not on the current. They therefore move no operating point of a strategy and are added to the total like the iron
+losses: at the operating point (result <i>mechanical</i>, drag torque <i>P</i>/Ω) and in every cell of the efficiency map (<i>P</i><sub><i>in</i></sub> = <i>T</i>Ω + <i>P</i><sub><i>loss</i></sub>,
+generating <i>P</i><sub><i>el</i></sub> = <i>T</i>Ω−<i>P</i><sub><i>loss</i></sub>), live, without a new run. The drive-cycle losses include them (<i>E_fw</i>), below the first map column at the actual speed.
+<b class="ui">Mechanical losses</b> chooses the model:</p>
+<ul>
+<li><b>Off</b> (default): no mechanical losses.</li>
+<li><b>Estimate</b> (from the geometry): bearings after Palmgren (load-independent part), per bearing</li>
+</ul>
+<p class="eq" align="center"><img src="../math/6c69d16920ed5957.png" width="676" height="18"></p>
+<p>with the kinematic viscosity <i>ν</i> of the lubricant at operating temperature [mm²/s], <i>n</i> in rpm and the mean bearing diameter <i>d</i><sub><i>m</i></sub> = (<i>d</i> + <i>D</i>)/2 [mm].
+The bore <i>d</i> follows from the shaft: 80&#8239;% of the shaft diameter at the lamination (the stepped bearing seat), down to a multiple of 5&#8239;mm (outer runners: the stationary axle in the stator bore);
+with the outer diameter of a deep-groove ball bearing of the 62 series, <i>D</i> ≈ 1.6&#8239;<i>d</i> + 15 mm, <i>d</i><sub><i>m</i></sub> ≈ 1.3&#8239;<i>d</i> + 7.5 mm.
+Defaults: two bearings, <i>f</i><sub>0</sub> = 1 (grease-lubricated deep-groove ball bearings about 0.7 … 2), <i>ν</i> = 20&#8239;mm²/s. The load term <i>M</i><sub>1</sub> = <i>f</i><sub>1</sub><i>P</i><sub>1</sub><i>d</i><sub><i>m</i></sub> (rotor weight) is neglected.
+Plus the windage of the air gap (Taylor–Couette flow, Bilgen and Boulos) and of the two rotor end faces (rotating disc):</p>
+<p class="eq" align="center"><img src="../math/f303b3f2df9a20b7.png" width="592" height="25"></p>
+<p><i>C</i><sub><i>d</i></sub> = 10&#8239;(<i>δ</i>/<i>r</i>)<sup>0.3</sup>/Re<sub><i>δ</i></sub> (Re<sub><i>δ</i></sub> &lt; 64), 2&#8239;(<i>δ</i>/<i>r</i>)<sup>0.3</sup>/Re<sub><i>δ</i></sub><sup>0.6</sup> (&lt; 500), 1.03&#8239;(<i>δ</i>/<i>r</i>)<sup>0.3</sup>/Re<sub><i>δ</i></sub><sup>0.5</sup> (&lt; 10⁴),
+else 0.065&#8239;(<i>δ</i>/<i>r</i>)<sup>0.3</sup>/Re<sub><i>δ</i></sub><sup>0.2</sup>; <i>C</i><sub><i>M</i></sub> = max&#8239;(3.87/Re<sub><i>r</i></sub><sup>0.5</sup>, 0.146/Re<sub><i>r</i></sub><sup>0.2</sup>) (laminar or turbulent, the larger: continuous, turbulent above Re<sub><i>r</i></sub> ≈ 5.5·10<sup>4</sup>).
+<i>r</i>: rotor radius at the air gap, <i>δ</i>: air gap, <i>L</i>: stack length, <i>r</i><sub><i>i</i></sub>,<i>r</i><sub><i>o</i></sub>: inner and outer radius of the end faces; air at about 60&#8239;°C
+(<i>ρ</i> = 1.06&#8239;kg/m³, <i>μ</i> = 2.0·10<sup>−5</sup>&#8239;Pa&#8239;s). The roughness factor <i>k</i><sub><i>r</i></sub> is 1 for a smooth cylinder, about 1.5 … 2.5 for slotted or salient rotors; 0 leaves the windage out.
+Seals, fans and oil drag are not included. The default SPMSM (shaft diameter 70&#8239;mm, so <i>d</i> = 55&#8239;mm) gets about 120&#8239;W at 5000&#8239;rpm and 400&#8239;W at 10&#8239;000&#8239;rpm, mostly bearing friction.</p>
+<ul>
+<li><b>Loss curve (table)</b>: a table of speed [rpm] and loss [W], e.g. from a run-down test (<b class="ui">Edit Loss Curve…</b>). It starts with the estimate, which the editor can put back at any time.
+Linear between the points, <i>P</i>(0) = 0 unless given, above the last point a power law through the last two (exponent 1 … 3).</li>
+</ul>
+<p><b class="ui">Show Mechanical Losses</b> shows the losses over the speed in the right-hand tab <b class="ui">Mechanical Losses</b>: the estimate stacked by its parts (bearings, air gap, end faces) or the loss curve with its points and the estimate for comparison, below it the drag torque <i>P</i>/Ω. The speed of the operating point and the maximum speed are marked. While the mechanical losses are off, the tab shows the estimate faded as a preview – it then enters no total.</p>
+<p>In a script: <code>model.set_mechanical_losses("estimate", bearing_friction_factor=1.5)</code>, <code>model.set_mechanical_losses("table", curve=[(5000, 80), (10000, 250)])</code>, <code>model.mechanical_losses(n)</code>.</p>
+<a name="sec-cal"></a><h2 id="sec-cal">6.7&nbsp;&nbsp;Calibration</h2>
+<p>The Calibration tab contains factors on the material data to fit the model to measurements (1 = material data unchanged,
+limited below to 0.05, <i>k</i><sub><i>Br</i></sub> to 0.1, with no upper limit). Next to the tab the B–H view opens with the calibrated curves. The loss and resistance factors are edited in the <b class="ui">Loss Models</b> tab (Section&nbsp;<a href="060_exc.html#sec-lossmodels">6.6</a>); the Calibration tab keeps the saturation and remanence factors.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Group</b></th><th><b>Factor</b></th><th><b>acts on</b></th><th><b>new run</b></th></tr>
+<tr><td>Stator lamination</td><td>saturation <i>k</i><sub><i>H</i></sub></td><td>field strength that the polarisation of the stator lamination needs: <i>B</i> = <i>J</i>(<i>H</i>/<i>k</i><sub><i>H</i></sub>) + <i>μ</i><sub>0</sub><i>H</i>, the vacuum part <i>μ</i><sub>0</sub><i>H</i> unscaled (linear lamination: <i>μ</i><sub><i>r</i></sub>/<i>k</i><sub><i>H</i></sub>)</td><td>yes</td></tr>
+<tr><td>Stator lamination</td><td>iron losses <i>k</i><sub><i>Fe</i></sub></td><td>all iron losses of the stator (hysteresis, eddy current, excess)</td><td>no, live</td></tr>
+<tr><td>Rotor lamination</td><td>saturation <i>k</i><sub><i>H</i></sub></td><td>likewise for the B–H curve of the rotor</td><td>yes</td></tr>
+<tr><td>Rotor lamination</td><td>iron losses <i>k</i><sub><i>Fe</i></sub></td><td>all iron losses of the rotor</td><td>no, live</td></tr>
+<tr><td>Magnets (PM)</td><td><i>k</i><sub><i>Br</i></sub></td><td>remanence after the temperature correction, <i>H</i><sub><i>c</i></sub> follows</td><td>yes</td></tr>
+<tr><td>Magnets (PM)</td><td>magnet losses <i>k</i><sub><i>PM</i></sub></td><td>eddy-current losses of the magnets (e.g. PWM current ripple and field reaction, not in the model)</td><td>no, live</td></tr>
+<tr><td>Sleeve</td><td>sleeve losses <i>k</i><sub><i>SL</i></sub></td><td>eddy-current losses of the sleeve</td><td>no, live</td></tr>
+<tr><td>Rotor wedges (EESM)</td><td><i>k</i><sub><i>WD</i></sub></td><td>eddy-current losses of the rotor wedges and pole separators</td><td>no, live</td></tr>
+<tr><td>Windings</td><td><i>k</i><sub><i>R</i></sub>, <i>k</i><sub><i>Rf</i></sub></td><td>estimated phase and field resistance (copper losses, voltage drop, field voltage)</td><td>no, live</td></tr>
+</table>
+<p><i>k</i><sub><i>H</i></sub> &gt; 1 means more field strength for the same flux density; the steel saturates earlier (e.g. damage from punching and pressing).
+<i>k</i><sub><i>Fe</i></sub> is a manufacturing allowance (typically 1.2 … 2). A manually specified phase resistance is used unchanged.
+Projects store the calibration and the magnet temperature.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="050_wdg.html">‹ previous: 5&nbsp;&nbsp;Winding</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="070_femm.html">next ›: 7&nbsp;&nbsp;The FEMM model</a></td></tr></table></body></html>

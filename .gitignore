@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# FEMM model/result files generated during runs
+*.fem
+*.ans
+temp*/
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+
+# Installer build (packaging/build.ps1)
+.venv-build/
+packaging/build/
+packaging/vendor/
+
+# Own field solver: compiler environment and object files (native/build.sh)
+.tools/
+native/build/

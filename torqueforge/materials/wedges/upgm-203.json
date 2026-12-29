@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "upgm-203",
+ "name": "UP GM 203",
+ "trade_name": "Glass-mat polyester laminate UP GM 203 (HM 2471)",
+ "manufacturer": "Typical values",
+ "category": "insulating",
+ "family": "Glass-polyester laminate",
+ "density": 1900.0,
+ "youngs_modulus_gpa": 14.0,
+ "poisson": 0.25,
+ "strength_mpa": 120.0,
+ "strength_kind": "tensile",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.25,
+ "max_temperature_c": 155.0,
+ "source": {
+  "document": "EN 60893-3-5 UP GM 203",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Glass-mat polyester, the classic low-cost wedge material; thermal class F (155 °C).",
+   "Typical values: tensile strength ≈ 120 MPa, flexural strength ≈ 200 MPa, flexural modulus ≈ 14 GPa."
+  ]
+ }
+}

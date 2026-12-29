@@ -1,0 +1,114 @@
+<html><head><meta charset="utf-8"><title>Limitations of the current state</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="65_transverse_flux.html">‹ previous: 7&nbsp;&nbsp;Transverse-flux machines</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="80_future.html">next ›: 9&nbsp;&nbsp;Future work</a></td></tr></table><a name="s-70_limitations-0"></a><h1 id="s-70_limitations-0">8&nbsp;&nbsp;Limitations of the current state</h1>
+
+<p>The 3D extension covers three machine classes: the radial-flux machines of TorqueForge (3D model, 3D view and a
+3D magnetostatic solver run from Python and the command line), the axial-flux machines (chapter
+<a href="60_axial_flux.html">6</a>) and the transverse-flux machines (chapter <a href="65_transverse_flux.html">7</a>), both solved in the GUI. The
+following limitations apply to the state of the branch on the date of this document; most are deliberate scope
+decisions of the roadmap, not defects.</p>
+
+<a name="s-70_limitations-1"></a><h2 id="s-70_limitations-1">8.1&nbsp;&nbsp;Physics not modelled</h2>
+<ul>
+<li><b>No end windings (radial flux).</b> Coil sides and field coils continue straight through the end region and close
+at the end planes of the domain (n × A = 0). The end-winding field, its leakage inductance and its flux linkage are
+therefore missing, and the flux linkage of a model with end space contains the field of these straight extensions
+instead (chapter <a href="50_fem.html">5</a>). End windings were excluded on purpose for now (P7). The tooth coils of the axial-flux
+3D model and the hoop coils of the transverse-flux model are closed coils.</li>
+<li><b>Skew.</b> The radial-flux 3D model and its 3D FEM have no skew. The 2D analyses of the radial-flux machines
+have a rotor step skew (multi-slice FEMM), which the 3D view draws as turned axial segments. The axial-flux machines
+have tooth skew and magnet skew (a stepped skew from slice to slice in 2.5D, the exact shape in the 3D model). The transverse-flux machines
+have no skew.</li>
+<li><b>Magnetostatics only.</b> No eddy currents in magnets, sleeves, shaft, solid back irons or laminations; the
+magnet segmentation of the Materials step is drawn in 3D but not modelled in the FEM model.</li>
+<li><b>No forces other than torque.</b> The axial reluctance force on an offset rotor and the axial attraction of the
+discs of an axial-flux machine are not evaluated.</li>
+<li><b>No iron losses in 3D.</b> Hence no efficiency map and no losses along a load profile for the axial- and
+transverse-flux machines; their tables give the copper losses only.</li>
+<li><b>Lamination model.</b> The anisotropic option of the radial-flux solver uses a series reluctivity with the
+initial ν<sub>Fe</sub> along the stack; interlaminar eddy currents and measured axial material data are not included.</li>
+<li><b>Transverse flux:</b> one phase and one pole pair are modelled; the three-phase machine follows by superposition,
+exact for magnetically independent phases – the coupling between the phase rings (leakage across the phase gap, a
+shared rotor back iron) is not modelled.</li>
+</ul>
+
+<a name="s-70_limitations-2"></a><h2 id="s-70_limitations-2">8.2&nbsp;&nbsp;Numerics and workflow</h2>
+<ul>
+<li><b>Rotation by remeshing.</b> Every rotor position is a new mesh. A sliding band (P5) is not implemented; it is not
+needed for accuracy (V2) and would mainly speed up rotation studies and remove mesh noise from the torque ripple.
+Remeshing takes well under a second of a 3D position now; the axial-flux rotations solve only the positions the winding
+symmetry does not give.</li>
+<li><b>Size.</b> A radial-flux sector model with end region at the default mesh scale 1.5 has a few 10⁵ unknowns.
+Wound-field rotors are larger: the EESM had to run on mesh scale 2.5 because scale 1.5 gives about 1 million unknowns.
+Full 3D models and fine meshes need a workstation.</li>
+<li><b>Radial-flux 3D results as numbers.</b> The radial-flux 3D studies return torque, ψ<sub>abc</sub>,
+ψ<sub>f</sub> and air-gap fields, not <code>FemmResult</code>/<code>SweepResult</code>-like objects: the dq
+transformation, back-EMF harmonics, flux maps and torque–speed curves of the 2D post-processing are not available on
+radial-flux 3D results (P4). For the axial- and transverse-flux machines flux maps, the current angle sweep, the
+torque–speed envelope and the demagnetisation check are available: their data go into the radial-flux result classes
+(<code>docs/3d/ANALYSES3D.md</code>).</li>
+<li><b>GUI scope.</b> The GUI solves the radial-flux machines with FEMM only; their 3D FEM runs from Python and the
+command line. The axial- and transverse-flux machines are solved in the GUI.</li>
+<li><b>Axial half model</b> (radial flux) requires a centred rotor (offset 0); with an offset the full axial length is
+solved.</li>
+<li><b>Gauge.</b> Only the closed-loop flux linkage is gauge-invariant; the active-length value is a diagnostic.</li>
+</ul>
+
+<a name="s-70_limitations-3"></a><h2 id="s-70_limitations-3">8.3&nbsp;&nbsp;Accuracy</h2>
+<ul>
+<li>The radial-flux end-effect results (overhang, offset, lamination) are mesh-converged and plausible, but
+<b>not independently confirmed</b>.</li>
+<li>The transverse-flux reference machines of Kaiser et al. (2023) are rebuilt from published and estimated
+dimensions: the torque of the model is 14–30 % below the published values (chapter <a href="65_transverse_flux.html">7</a>).</li>
+</ul>
+
+<a name="s-70_limitations-4"></a><h2 id="s-70_limitations-4">8.4&nbsp;&nbsp;Distribution</h2>
+<ul>
+<li>The OpenGL view needs a working OpenGL driver; without pyqtgraph/PyOpenGL the view shows a message instead of the
+model.</li>
+</ul>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="65_transverse_flux.html">‹ previous: 7&nbsp;&nbsp;Transverse-flux machines</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="80_future.html">next ›: 9&nbsp;&nbsp;Future work</a></td></tr></table></body></html>

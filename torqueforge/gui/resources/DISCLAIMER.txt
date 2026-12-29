@@ -1,0 +1,154 @@
+TorqueForge - Disclaimer
+========================
+
+Copyright (c) 2026 Felix Burkard and Adrian Schäfer. Licensor: Felix Burkard ("Licensor").
+
+Please read this notice carefully. By clicking "Accept" or "Yes, don't show again" you agree to it.
+
+What you may do with TorqueForge ("Software") is determined by its license alone ("License"): the PolyForm Strict
+License 1.0.0, or a commercial license, if one has been agreed with Licensor in writing. This notice adds no conditions
+to the License. The PolyForm License permits use for noncommercial purposes only, and neither distributing the Software
+nor changing it (exception: section 5); any other use, including an evaluation
+by a company for its business, needs a commercial license. None is available yet; if you are interested, write to
+licence@torqueforge.de. For warranty and liability, sections 7 and 8 of this notice apply in place of the section "No
+Liability" of the PolyForm License where they are more favourable to you. Nothing in this notice restricts rights that
+you have under mandatory law, in particular as a consumer. There is a German version of this notice; for users in
+Germany, Austria and Switzerland the German version prevails.
+
+
+1. Nature of the Software
+   TorqueForge is an engineering tool for the preliminary design and analysis of electric machines. Its
+   results are computed with numerical and simplified models: two-dimensional magnetostatic finite element
+   analysis with the built-in field solver or the separate program FEMM (a rotor step skew as several 2D
+   slices); for axial- and transverse-flux machines (TorqueForge 3D) also 2.5D slices and three-dimensional
+   magnetostatic finite element analysis; and analytical models and approximations, among others for iron and
+   copper losses, eddy-current losses in magnets, sleeves and rotor wedges, mechanical losses, temperatures,
+   torque-speed characteristics, efficiency maps, load profiles and drive cycles, flux maps, control
+   strategies (e.g. MTPA, field weakening), short-circuit currents, demagnetisation, centrifugal stresses and
+   deformation.
+   These models neglect or simplify effects such as end effects and three-dimensional fields (2D analysis),
+   the reaction field of eddy currents, manufacturing tolerances and the influence of punching and assembly
+   on the material, as well as dynamic, fatigue and failure behaviour. In particular:
+   a) magnets are modelled with a linear demagnetisation line; the demagnetisation check finds only the
+      onset of irreversible demagnetisation (where the field passes the knee of the magnet curve), not the
+      loss of remanence and the performance after it;
+   b) eddy-current losses in magnets, sleeves and rotor wedges are computed from the 2D field without the
+      reaction of the eddy currents (resistance limited) and with an analytical end correction; they are
+      overestimated where the skin depth is small compared with the segments;
+   c) short-circuit currents are computed at constant speed without the damping by rotor eddy currents;
+   d) copper losses are DC losses at the given winding temperature unless a method for the AC winding losses
+      (skin and proximity effect, circulating currents) is selected; mechanical losses (friction, windage)
+      are off unless selected and are then only an estimate or your own input; inverter (PWM) harmonics are
+      not evaluated automatically. Efficiencies are overestimated where losses are left out, most at high
+      speed;
+   e) temperatures are inputs of the electromagnetic analyses. The optional thermal model (radial-flux
+      machines with one air gap) estimates them with a thermal network and heat-transfer correlations; its
+      results depend strongly on contact resistances, cooling conditions and the computed losses;
+   f) for axial- and transverse-flux machines only copper losses are evaluated; iron losses and eddy-current
+      losses are missing, so their efficiencies are overestimated.
+   Results depend on the inputs, the mesh, the material data, the calibration factors and the limits of
+   the models. They are approximations and may be inaccurate, incomplete or wrong.
+
+
+2. No substitute for independent verification and professional judgement
+   The results are intended to support qualified persons with expert knowledge of electric machines. They
+   do not replace engineering judgement, independent calculation, measurement, prototype testing or the
+   qualification and approval of a product. You are solely responsible for
+   a) the correctness and completeness of all inputs, including geometry, windings, materials and
+      operating points;
+   b) checking the plausibility of all results and verifying them independently before relying on them;
+   c) all design, purchasing, manufacturing, operating and safety decisions based on the results; and
+   d) compliance of your products with applicable laws, standards and regulations (e.g. IEC 60034, product
+      safety, machinery and functional safety requirements).
+
+
+3. No safety-critical use as the sole basis
+   The Software has not been developed, tested or certified for safety-critical applications and does not
+   meet the requirements of functional safety standards (e.g. IEC 61508, ISO 26262). Results on mechanical
+   strength, overspeed, burst speed, deformation, temperatures, demagnetisation, voltage limits, currents
+   and losses must never be the sole basis for decisions whose failure could cause injury to persons,
+   damage to property or the environment, for example in vehicles, aviation, medical devices, nuclear
+   facilities, lifting equipment or other safety-related systems. Rotating machines can fail with high
+   energy; such failures must be prevented by independent design verification, adequate safety margins and
+   testing.
+
+
+4. Material data, libraries and examples
+   Material data (lamination steels, B-H curves, loss data, magnets, conductors), default values, example
+   models and fitted or estimated values (e.g. loss coefficients fitted to published loss data and their
+   extrapolation beyond the measured flux densities and frequencies) are provided for
+   convenience only. They are partly taken from third-party sources or estimated, have not been verified for
+   your application and may deviate from the properties of the material you actually use. The data sheets
+   and confirmed values of the material manufacturer prevail.
+
+
+5. Third-party software
+   The Software uses third-party components under their own licenses, among others NGSolve / Netgen for the
+   3D finite element analysis (TorqueForge 3D). FEMM 5, which can be chosen as the 2D field solver, is an
+   independent program by David Meeker that is not part of the Software and is licensed under its own terms.
+   Licensor has no control over FEMM, the operating system or other third-party components and assumes no
+   responsibility for their function, availability or results, except to the extent that Licensor is liable
+   under section 8. MATLAB and Simulink are registered trademarks of The MathWorks, Inc.; Windows and Excel
+   are trademarks of the Microsoft group of companies. Other product and company names mentioned in the
+   Software or its documentation may be trademarks of their respective owners. Their mention does not imply
+   any affiliation with or endorsement by those owners.
+   The License does not restrict your rights in third-party components under their own licenses. As far as
+   the GNU Lesser General Public License of such components requires it, Licensor also permits you, in
+   addition to the License, to modify the Software for your own use and to reverse engineer it for debugging
+   such modifications. This permission does not cover passing on the Software or modified versions of it.
+   The terms of all other third-party components remain unaffected.
+
+
+6. Scripts, project files, your results and your system
+   Licensor claims no rights in your projects and results. Whether you may use the Software to produce them
+   depends on the License.
+   The scripting interface runs Python scripts with the full rights of your user account. Only run scripts
+   and open project files from sources you trust. Computations can run for a long time and use a large
+   share of the processor, memory and disk of your computer. You are responsible for backing up your data
+   regularly and appropriately; results and project files should be saved and archived independently of the
+   Software.
+
+
+7. Warranty
+   The Software is provided with the functionality described in its documentation. No guarantee (Garantie,
+   Beschaffenheitsgarantie) for particular properties, accuracy of results or suitability for a particular
+   purpose is given, unless Licensor has expressly agreed to it in writing. Warranty for a paid license is
+   governed by the commercial license, if one has been agreed; the statutory rights of consumers remain
+   unaffected. For versions provided free of charge (e.g. the publicly available source code under the PolyForm
+   Strict License, trial, evaluation or beta versions) Licensor is liable for defects only if
+   Licensor fraudulently concealed them. Section 8 a) remains unaffected.
+
+
+8. Limitation of liability
+   a) Licensor is liable without limitation for intent and gross negligence, for injury to life, body or
+      health, under the German Product Liability Act (Produkthaftungsgesetz) or other mandatory product
+      liability law, for fraudulently concealed defects and to the extent Licensor has given a guarantee.
+   b) For slight negligence, Licensor is liable only for breach of an essential contractual obligation (an
+      obligation whose fulfilment makes the proper performance of the contract possible in the first place
+      and on whose compliance the licensee regularly relies), and limited to the damage that is typical and
+      foreseeable at the time the contract was concluded.
+   c) For versions provided free of charge, Licensor is liable only in the cases of section 8 a).
+   d) Any further liability, whatever its legal basis, is excluded. In particular, and subject to
+      section 8 a) and b), Licensor is not liable for damage resulting from the use of results without
+      independent verification, from incorrect inputs, from use contrary to sections 2 and 3, or from
+      the failure of third-party software. Except in the cases of section 8 a), Licensor is liable for loss
+      of data only up to the effort of restoring the data from backups made regularly and appropriately by
+      the user.
+   e) The above limitations also apply in favour of Licensor's employees, representatives and agents.
+
+
+9. Export control and sanctions
+   The Software is not offered or licensed to the Government of Russia, to legal persons, entities or bodies
+   established in Russia, or to the Republic of Belarus, its government and its public bodies, or to persons
+   acting on their behalf or at their direction (Regulations (EU) No 833/2014 and (EC) No 765/2006). You are
+   responsible for complying with the export-control and sanctions law that applies to you.
+
+
+10. Final provisions
+   This notice is governed by the laws of the Federal Republic of Germany; consumers keep the protection of the
+   mandatory law of the country in which they live. If a commercial license has been agreed, its final
+   provisions apply. Should any provision be invalid, the validity of the remaining provisions remains
+   unaffected.
+
+Contact: info@torqueforge.de / https://torqueforge.de
+Commercial licenses are not available yet. If you are interested, write to licence@torqueforge.de.

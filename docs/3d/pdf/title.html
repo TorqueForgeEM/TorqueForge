@@ -1,0 +1,16 @@
+<p class="ttitle">TorqueForge 3D</p>
+<p class="tsub">3D models and 3D magnetostatic FEM from the 2D cross-section<br>Documentation of the current state and the planned work</p>
+<p class="tmeta">Package <code>torqueforge3d/</code>: radial-, axial- and transverse-flux machines, as of the generation date below</p>
+<p class="tmeta">Document generated {date} by <code>docs/3d/pdf/build_pdf.py</code> ({chapters} chapter files)</p>
+<div class="figure"><img src="figures/viewer_exploded_matplotlib.png" width="60%"></div>
+<p class="abstract-h">Abstract</p>
+<p class="abstract">TorqueForge is a design tool for electric machines whose analyses run on 2D finite-element models (FEMM 5).
+The package <code>torqueforge3d</code> adds (i) a 3D model of every radial-flux machine built
+from the same 2D cross-section (rotor overhang, axial offset, end space, axial symmetry plane), exported as a conformal
+STEP model, with an interactive 3D view in the GUI; (ii) a 3D magnetostatic finite-element solver on NGSolve (H(curl)
+vector potential, Newton with the FEMM B–H curves, (anti-)periodic sectors, prism meshes), run for the radial-flux
+machines from Python and the command line: it quantifies rotor overhang, axial offset and lamination anisotropy; (iii) axial-flux machines
+(four topologies with surface magnets and tooth coils), solved in the GUI with 2.5D FEMM slices, in 3D or with a hybrid
+of both; (iv) transverse-flux machines (six core types), solved in 3D, one phase with the three-phase
+machine by superposition. Both 3D machine classes run rotation, open circuit, flux maps, torque–speed and the
+demagnetisation check. The document describes the architecture, the modelling and the planned work.</p>

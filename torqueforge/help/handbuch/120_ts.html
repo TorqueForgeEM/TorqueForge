@@ -1,0 +1,112 @@
+<html><head><meta charset="utf-8"><title>Drehmoment-Drehzahl-Kennlinie</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="110_fluxmap.html">‹ zurück: 10&nbsp;&nbsp;Flusskennfelder</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="130_cu.html">weiter ›: 12&nbsp;&nbsp;Kupferverluste</a></td></tr></table><a name="ch-ts"></a><h1 id="ch-ts">11&nbsp;&nbsp;Drehmoment-Drehzahl-Kennlinie</h1>
+<a name="s-120_ts-1"></a><h2 id="s-120_ts-1">11.1&nbsp;&nbsp;Methoden</h2>
+<dl>
+<dt><b>Fast (Standard)</b></dt><dd>Nur der Stromwinkel wird bei <i>Î</i><sub><i>max</i></sub> = konst. gefahren, <i>γ</i><sub><i>min</i></sub>…<i>γ</i><sub><i>max</i></sub> (Standard 0…90°, 10 Winkel
+  einschließlich der Enden) plus ein Leerlaufpunkt, also 11 Lösungen (<code>CurrentAngleSweep</code>). Ein engerer Bereich spart Lösungen, die Schätzung
+  nutzt aber nur Winkel darin: Ein MTPA-Winkel unter <i>γ</i><sub><i>min</i></sub> wird nicht gefunden, die Feldschwächung endet bei <i>γ</i><sub><i>max</i></sub> (die Hinweise der
+  Ergebnisse sagen das). Die Flüsse bei Teilstrom werden linear zum Leerlauf interpoliert und über <i>γ</i> kubisch (<code>CubicSpline</code>, ab 4 Winkeln):
+<p class="eq" align="center"><img src="../math/e966ebcdd7052b4d.png" width="240" height="26"></p>
+<p>Exakt bis zur Eckdrehzahl und in der Feldschwächung bei Vollstrom. Die Teillastsättigung (MTPV-Bereich) wird angenähert, typisch mit weniger als 2&#8239;% Drehmomentfehler.
+  EESM mit <i>I</i><sub><i>f</i>,<i>min</i></sub> = 0: Erregerstrom fest auf <i>I</i><sub><i>f</i>,<i>max</i></sub>. HESM und EESM mit <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 (<code>analysis_plan</code>, <code>ts_field_fractions</code>): derselbe Sweep bei Erregerstufen im
+  Abstand <img src="../math/fbe46e5613c127c9.png" width="42" height="17" style="vertical-align: middle"> über <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>, beide Enden eingeschlossen – <img src="../math/94c4f17ffce60e49.png" width="80" height="17" style="vertical-align: middle"> (3×11 = 33
+  Lösungen), −<i>I</i><sub><i>f</i>,<i>max</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> (5×11 = 55); die Flüsse werden wie bei den Kennfeldmethoden mit Splines entlang <i>i</i><sub><i>f</i></sub>
+  interpoliert und <i>i</i><sub><i>f</i></sub> bei jeder Drehzahl mit optimiert. Bei einer HESM mit <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0 läuft die Kennlinie mit negativem Erregerstrom (Schwächung der Magnete)
+  in die Feldschwächung weiter; bei einer EESM kehrt ein negativer Erregerstrom das Rotorfeld um, die Suche wählt <i>i</i><sub><i>f</i></sub> im ganzen Bereich.</p></dd>
+<dt><b>Medium – flux maps at fixed rotor position</b></dt><dd>Eigene Flusskennfelder auf dem groben polaren Gitter (<i>γ</i> = −90…90°, <i>k</i> = 1) bei fester
+  Rotorlage: 53 Lösungen (je Erregerstufe).</dd>
+<dt><b>Accurate – flux maps with rotor rotation</b></dt><dd>Dasselbe Gitter, jeder Punkt über 1/6 Rotation mit 6 Lagen gemittelt: 318 Lösungen, frei von
+  der Nutungswelligkeit einer einzelnen Lage.</dd>
+</dl>
+<p>Bei den Kennfeldmethoden werden <i>ψ</i><sub><i>d</i></sub> und <i>ψ</i><sub><i>q</i></sub> mit bikubischen Splines über (<i>I</i>,<i>γ</i>) interpoliert; die Teillastsättigung ist korrekt.
+Ist <b class="ui">Flux map generation</b> angehakt, nutzt die Schätzung <i>immer</i> diese Flusskennfelder mit ihren Einstellungen (Gitter, Rotorlage, Bereich);
+die Methodenauswahl ist dann ausgeblendet. EESM: Bei den Kennfeldmethoden wird <i>i</i><sub><i>f</i></sub> = 0…<i>I</i><sub><i>f</i>,<i>max</i></sub> bei jeder Drehzahl zusammen mit <i>I</i> und <i>γ</i>
+optimiert (Erregerkupferverluste werden hierbei nicht berücksichtigt; erst auf 41 Stufen, dann stetig), allgemein über
+<i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> mit derselben Schrittweite (−<i>I</i><sub><i>f</i>,<i>max</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>: 81 Stufen), sodass die Kennlinie einer HESM mit
+<i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0 nicht bei <i>i</i><sub><i>f</i></sub> = 0 endet.</p>
+<a name="s-120_ts-2"></a><h2 id="s-120_ts-2">11.2&nbsp;&nbsp;Betriebsstrategie</h2>
+<dl>
+<dt><b>MTPA + field weakening (MTPV)</b></dt><dd>(Standard) Bei jeder Drehzahl das größte Drehmoment innerhalb von Strom- und Spannungsgrenze:
+  MTPA unterhalb, Feldschwächung (<i>i</i><sub><i>d</i></sub> &lt; 0) und MTPV oberhalb der Eckdrehzahl (Suche unten).</dd>
+<dt><b>Constant flux (CF) – <i>i</i><sub><i>d</i></sub> = 0</b></dt><dd>Nur <i>γ</i> = 0 (die Spalte <i>γ</i> = 0 des feinen Gitters, <i>i</i><sub><i>d</i></sub> = 0 exakt): Das Drehmoment kommt allein aus <i>i</i><sub><i>q</i></sub>.
+  Oberhalb der Eckdrehzahl sinkt der Strom so, dass die Spannung an der Grenze bleibt (keine Feldschwächung); die Kennlinie endet, wo die
+  Leerlaufspannung <i>ω</i><i>ψ</i><sub><i>d</i>0</sub> die Grenze erreicht. Die Grundlage muss <i>γ</i> = 0 enthalten. EESM: Der Erregerstrom wird weiterhin optimiert.</dd>
+</dl>
+<p>Der Wechsel wirkt live, ohne neuen FEMM-Lauf.</p>
+<a name="s-120_ts-3"></a><h2 id="s-120_ts-3">11.3&nbsp;&nbsp;Exakte Drehzahlsuche</h2>
+<p>Das Kennfeld wird auf einem feinen polaren Gitter innerhalb des Stromkreises ausgewertet (121 Ströme 0…<i>Î</i><sub><i>max</i></sub>, <i>γ</i> in 0,05°-Schritten
+über den Winkelbereich der Grundlage; EESM: 41 interpolierte Erregerstufen 0…<i>I</i><sub><i>f</i>,<i>max</i></sub>).
+Für jeden Punkt mit <i>T</i> &gt; 0 steigt die Spannung monoton mit <i>ω</i>:</p>
+<p class="eq" align="center"><img src="../math/a7a2cce2571b4e91.png" width="474" height="22"></p>
+<p>Jeder Punkt besitzt daher eine höchste zulässige Drehzahl</p>
+<p class="eq" align="center"><img src="../math/6e43406c8266cd33.png" width="514" height="25"></p>
+<p>Der beste Punkt bei Drehzahl <i>ω</i> ist der mit dem größten Drehmoment unter allen Punkten mit <i>ω</i><sub><i>max</i></sub> ≥ <i>ω</i>.
+Nach <i>ω</i><sub><i>max</i></sub> absteigend sortiert, ist das ein laufendes Maximum, das per binärer Suche für alle Drehzahlen gleichzeitig abgelesen wird
+(<code>_best_per_speed</code>). Das Ergebnis ist exakt auf dem Gitter und unabhängig von der Zahl der Drehzahlpunkte (301 Punkte bis <i>n</i><sub><i>max</i></sub>).
+Kein Betriebsbereich wird vorgeschrieben: MTPA, Feldschwächung und näherungsweise MTPV ergeben sich aus der Suche.
+Die Spannungsgrenze ist <img src="../math/2e8ff198771d5f7a.png" width="93" height="18" style="vertical-align: middle"> im Stern und <i>U</i><sub><i>dc</i></sub> im Dreieck.</p>
+<a name="s-120_ts-4"></a><h2 id="s-120_ts-4">11.4&nbsp;&nbsp;Stufenlose Verfeinerung</h2>
+<p>Ein reines Gitter hielte den Strom auf seinen Stufen (<i>Î</i><sub><i>max</i></sub>/120), während <i>γ</i> steigt, um die Spannung zu halten, und spränge dann zur
+nächsten Stufe: Sägezahn in <i>γ</i>, Treppen in <i>I</i> (und bei der EESM in <i>i</i><sub><i>f</i></sub>). Deshalb wird das Gitteroptimum bei jeder Drehzahl
+stufenlos verfeinert (<code>_continuous_current</code>), direkt an den Splines der jeweiligen Grundlage (kartesisch, polar, Winkelsweep, EESM-Kennfelder):</p>
+<ul><li><b>Strom</b>: bei jedem Winkel der höchste Strom innerhalb <i>Î</i><sub><i>max</i></sub> und der Spannungsgrenze. Entlang <i>I</i> ist <i>v</i><sup>2</sup> konvex, die zulässigen Ströme
+        bilden ein Intervall; dessen oberes Ende liegt über der höchsten zulässigen von 11 Stufen und wird mit Regula falsi (Illinois) eingegrenzt.
+        Ist keine Stufe zulässig (starke Erregung bei hoher Drehzahl: ein schmales Fenster um das Spannungsminimum), wird zuerst das Minimum per
+        Goldenem Schnitt gesucht.</li><li><b>Winkel</b> <i>γ</i>: Goldener Schnitt im Bereich ±0,5° um das Beste eines 0,5°-Rasters über den ganzen Winkelbereich.</li><li><b>Erregerstrom</b> (EESM): Goldener Schnitt innerhalb von zwei groben Stufen um das Gitteroptimum, jeder Kandidat mit eigenem bestem <i>γ</i>
+        und Strom; nur dort, wo die Spannung begrenzt. Bei vollem (bzw. kleinstem) Erregerstrom wird nur gesucht, wenn ein Schritt nach innen Drehmoment gewinnt.</li></ul>
+<p>Ein Gitterpunkt bleibt erhalten, wo er besser ist. So springen <i>I</i>, <i>γ</i> und <i>i</i><sub><i>f</i></sub> weder zwischen Stufen noch zwischen benachbarten Drehzahlen.</p>
+<p><b>Kennwerte</b>: Eckdrehzahl (Drehzahl, bei der der Stillstandsoptimalpunkt die Spannungsgrenze erreicht, aus derselben quadratischen Gleichung),
+Drehmoment unterhalb der Eckdrehzahl, Leistung an der Eckdrehzahl, maximale Leistung und deren Drehzahl, höchste Drehzahl mit <i>T</i> &gt; 0.
+Entlang der Kennlinie: <i>I</i>, <i>γ</i>, <i>v</i>, cos&#8239;<i>φ</i> und bei EESM <i>i</i><sub><i>f</i></sub>.</p>
+<a name="fig-auto12"></a><div class="figure" id="fig-auto12"><img src="figures/torque_speed.png" width="75%"><img src="figures/torque_speed_op.png" width="75%"><p class="caption"><b>Abbildung 14:</b> Drehmoment-Drehzahl-Kennlinie der IPMSM (<i>U</i><sub><i>dc</i></sub> = 400&#8239;V, Stern, <i>Î</i><sub><i>max</i></sub> = 100&#8239;A, <i>R</i><sub><i>s</i></sub> = 30&#8239;mΩ, aus den Flusskennfeldern mit feinem polarem Gitter):
+Eckdrehzahl 1957&#8239;min<sup>−1</sup>, 118,6&#8239;Nm, <i>P</i><sub><i>max</i></sub> = 26,8&#8239;kW; darunter Spannung, Strom, Winkel und Leistungsfaktor.</p></div>
+<table class="assume" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Annahme</p><p>Flüsse aus einer einzigen Rotorlage (außer bei über die Rotation gemittelten Kennfeldern), 2D-Modell ohne Wickelkopfstreuung, Spannung nur als Grundwelle, Verluste vernachlässigt.
+Die Kennlinie ist eine Luftspaltdrehmoment-Grenzkennlinie. Die Grenzkennlinie des Wirkungsgradkennfelds (aus den Verlustkennfeldern, über
+die Periode gemittelt; beim Preset Ultra fast aus 1 … 24 Lagen über 60° el., Abschnitt&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>) ist die Grundlage der
+Lastprofilauswertung; weicht die Schätzung um mehr als 2&#8239;% davon ab, erklärt ein Hinweis den Unterschied (<code>limit_comparison_note</code>).</p></td></tr></table>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="110_fluxmap.html">‹ zurück: 10&nbsp;&nbsp;Flusskennfelder</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="130_cu.html">weiter ›: 12&nbsp;&nbsp;Kupferverluste</a></td></tr></table></body></html>

@@ -1,0 +1,226 @@
+<h1 id="ch-demag">Entmagnetisierung, Kurzschluss und Magnetverluste</h1>
+<p>Dieses Kapitel beschreibt, wie TorqueForge die Permanentmagnete prüft: die <b>Entmagnetisierungsprüfung</b> an einzelnen Lastfällen
+(Karte <b class="ui">Demagnetisation check (single current points)</b> im Analyses-Tab), den <b>dreiphasigen Kurzschluss</b> als einen dieser Lastfälle,
+den <b>kritischen Strom</b> (Option <b class="ui">Critical current of the magnets (re-solved, over the temperature)</b> derselben Karte) mit den
+Karten über der d-q-Ebene und über dem Wirkungsgradkennfeld sowie die <b>Wirbelstromverluste der Magnete</b> (und der Bandage), die aus der
+Rotation über eine volle Periode und aus dem Verlustkennfeld folgen. Alle Felder stammen aus FEMM (2D, magnetostatisch, lineare Magnete,
+Kapitel&nbsp;{ref:ch-femm}); der Kurzschlussverlauf ist eine Zeitintegration der d-q-Gleichungen im Programm, die Magnetverluste sind eine
+Nachbearbeitung der FEMM-Felder. Die Prüfung gibt es nur für Rotoren mit Magneten (SPMSM, IPMSM, HESM, …); die EESM hat keine Magnete
+und keine Prüfung. Die Kurzfassung der Annahmen steht in Kapitel&nbsp;{ref:ch-limits}, die Darstellung der Ergebnisse in
+Kapitel&nbsp;{ref:ch-results}.</p>
+
+<h2 id="sec-demag">Entmagnetisierungsprüfung</h2>
+<h3>Kriterium je Magnetelement</h3>
+<p>FEMM rechnet die Magnete als lineares Material (Abschnitt&nbsp;{ref:sec-magtemp}): <span class="m">\bm B = \mu_0\mu_r(\bm H + H_c\hat{\bm m})</span> mit der
+Magnetisierungsrichtung <span class="m">\hat{\bm m}</span> und <span class="m">H_c = B_r(T_M)/(\mu_0\mu_r)</span> bei der Magnettemperatur <span class="m">T_M</span> (Operating Point).
+Aus der Flussdichte jedes Magnetelements folgt deshalb die Feldstärke längs der Magnetisierung
+(<code class="file">femm/demag.py</code>, <code>h_parallel</code>):</p>
+<div class="eq" id="eq-demag-hpar">H_\parallel = \frac{\bm B\cdot\hat{\bm m}}{\mu_0\mu_r} - H_c .</div>
+<p><span class="m">\hat{\bm m}</span> ist die Richtung des Magnet-Labels des Teilstücks, in dem das Element liegt (Umrisse der Magnete im Modell). Richtungen als Ausdruck in <span class="m">\theta</span> (Polwinkel, z.&#8239;B. <code>theta+180</code> oder das Halbach-Gesetz) werden wie in FEMM
+je Element ausgewertet. Ein Element ist irreversibel entmagnetisiert, wo das Gegenfeld das Knie der intrinsischen <span class="m">J(H)</span>-Kurve überschreitet:</p>
+<div class="eq align" id="eq-demag-knee">H_\parallel &amp;&lt; -H_k(T_M),\\ H_k(T) &amp;= k\,H_{cJ,20}\,\max\big(1+\alpha_{HcJ}\,(T-20^\circ\mathrm C),\,0\big),</div>
+<p>mit dem Knickfaktor <span class="m">k</span> (<b class="ui">Knee field H_k / H_cJ</b>, Standard 0,9 – für rechteckige gesinterte NdFeB-Kurven konservativ),
+<span class="m">H_{cJ,20}</span> und <span class="m">\alpha_{HcJ}</span> aus dem Materials-Tab (Sorten der Datenbank: Katalogwerte; eigene Magnete: Standard 955&#8239;kA/m und
+<span class="m">-0{,}6</span>&#8239;%/K; <code class="file">femm/settings.py</code>, <code>magnet_demag_data</code>). Jeder Lastfall wird an <span class="m">n_{pos}</span> Rotorlagen über eine Nutteilung gelöst
+(<b class="ui">Rotor positions over one slot pitch</b>, Standard 6; Lage <span class="m">k</span>: <span class="m">\vartheta_0 + k\cdot360^\circ/(Q\,n_{pos})</span>), der Stromvektor bleibt dabei im
+Rotorsystem fest. Mit Stufenschrägung werden die Lagen aller Schnitte zusammen ausgewertet (Abschnitt&nbsp;{ref:sec-skew}). Je Element zählt die ungünstigste Lage:</p>
+<div class="eq" id="eq-demag-margin">\Delta H_e = \min_{\text{Lagen}} H_{\parallel,e} + H_k ,\qquad s = \frac{\sum_{e:\,\Delta H_e&lt;0} A_e}{\sum_e A_e} .</div>
+<p><span class="m">\Delta H_e</span> ist die <b>Reserve</b> (<code>margin</code>; negativ: entmagnetisiert), <span class="m">s</span> der <b>entmagnetisierte Volumenanteil</b> (Flächenanteil im 2D-Modell,
+auch je Magnetstück). Ein Lastfall gilt als sicher, solange <span class="m">s \le s_{tol}</span> (<b class="ui">Tolerated demagnetised volume [%]</b>, Standard 1&#8239;%): Einzelne
+Elemente an scharfen Magnetecken tragen eine lokale Feldspitze des FE-Modells; <span class="m">s_{tol}=0</span> urteilt nach dem schlechtesten Element.
+<span class="m">H_{cJ}</span>, <span class="m">\alpha_{HcJ}</span>, <span class="m">k</span> und <span class="m">s_{tol}</span> werden in der Prüfung live ausgewertet (kein neuer Lauf); die Magnettemperatur dagegen geht über
+<span class="m">B_r(T_M)</span> in die FEMM-Lösungen ein. Abbildung&nbsp;{ref:fig-demag-bh} zeigt die Arbeitspunkte aller Magnetelemente einer Beispielmaschine auf der
+Entmagnetisierungsgeraden.</p>
+<div class="figure" id="fig-demag-bh"><img src="figures/demag_bh.png" width="85%"><p class="caption">Arbeitspunkte der Magnetelemente
+(<span class="m">H_\parallel</span> an der ungünstigsten von 3 Rotorlagen, <span class="m">B_\parallel = \mu_0\mu_r(H_\parallel+H_c)</span>) im Leerlauf und im Überstromfall
+<span class="m">-i_d = 2\hat I_{max}</span>, mit der linearen Geraden des FEMM-Modells, der intrinsischen Polarisation <span class="m">J = B-\mu_0H</span> und dem Knie
+<span class="m">-H_k</span>. Standard-IPMSM <code>ipmsm_v</code> (N42, 20&#8239;°C, <span class="m">\hat I_{max} = 200</span>&#8239;A), FEMM; Skript
+<code class="file">docs/handbook/make_figures_demag.py</code>. Elemente links vom Knie sind entmagnetisiert; das lineare Modell rechnet sie weiter auf der Geraden.</p></div>
+<p>Die Ansichten <b class="ui">Demagnetisation – &lt;Lastfall&gt;</b> im Tab <b class="ui">Demagnetisation</b> färben nur die Magnete: <b class="ui">H_d/H_k – Magnet Utilisation</b>
+mit <span class="m">H_d = -\min H_\parallel</span> (1 = Knie bei der Magnettemperatur, darüber rot) oder <b class="ui">H_d – Field in the Magnets</b>; dazu die Felder der ersten
+Lage jedes Lastfalls (Kapitel&nbsp;{ref:ch-static}).</p>
+
+<h3>Lastfälle</h3>
+<p>Alle Lastfälle sind einzelne Stromvektoren <span class="m">(i_d, i_q)</span> (Scheitelwerte, amplitudeninvariante d-q-Transformation, Kapitel&nbsp;{ref:ch-dq}),
+bezogen auf die Stromgrenze <span class="m">\hat I_{max}</span> (Operating Point › Drive Limits, Kapitel&nbsp;{ref:ch-exc}); ohne <span class="m">\hat I_{max}&gt;0</span> bricht die Prüfung ab
+(<code class="file">femm/runner.py</code>, <code>_run_demag</code>). Geprüft (bewertet) werden nur Überstrom, Kurzschluss und benutzerdefinierter Betriebspunkt
+(<code>CHECK_CASES</code>); Leerlauf und q-Achse sind Hilfslösungen.</p>
+<p class="tcaption" id="tab-demag-cases">Lastfälle der Entmagnetisierungsprüfung und ihre Einstellungen (Standardwerte in Klammern)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Fall</th><th>Strom</th><th>Lagen</th><th>Einstellungen</th><th>Zweck</th></tr>
+<tr><td>Leerlauf <code>noload</code></td><td><span class="m">i_d = i_q = 0</span></td><td><span class="m">n_{pos}</span></td><td>–</td><td>Bezug des kritischen Stroms, <span class="m">\psi_{PM}</span> des linearen Kurzschlussmodells</td></tr>
+<tr><td>Überstrom <code>overcurrent</code></td><td><span class="m">i_d = -k_{OC}\hat I_{max}</span>, <span class="m">i_q = 0</span></td><td><span class="m">n_{pos}</span></td><td><b class="ui">Case: overcurrent −i_d = k_OC·Î_max</b> (an), <b class="ui">Overcurrent factor k_OC</b> (2)</td><td>tiefste Feldschwächung, Überstromgrenze des Umrichters; wird immer gelöst (Stützstelle des Kurzschlusses), nur bewertet, wenn angehakt</td></tr>
+<tr><td>q-Achse <code>q_axis</code></td><td><span class="m">i_d = 0</span>, <span class="m">i_q = \hat I_{max}</span></td><td>1</td><td>–</td><td><span class="m">L_q</span> bzw. <span class="m">\psi_q(i_q)</span> des Kurzschlussmodells (nicht bewertet)</td></tr>
+<tr><td>Kurzschluss <code>short_circuit</code></td><td>Spitze <span class="m">\min i_d</span> des Übergangs (Abschnitt&nbsp;{ref:sec-sc})</td><td><span class="m">n_{pos}</span></td><td><b class="ui">Case: three-phase short circuit (peak)</b> (an), <b class="ui">Short-circuit current</b> (Automatic), Vorfehlerpunkt, Drehzahl</td><td>aktiver Kurzschluss des Umrichters; nicht bei Erregerwicklung (HESM)</td></tr>
+<tr><td>Eigener Punkt <code>own</code></td><td><span class="m">i_d = -\hat I\sin\gamma</span>, <span class="m">i_q = \hat I\cos\gamma</span></td><td><span class="m">n_{pos}</span></td><td><b class="ui">Case: custom operating point Î, γ</b> (aus), <span class="m">\hat I</span> (100&#8239;A), <span class="m">\gamma</span> (90°)</td><td>z.&#8239;B. Überlastspitze oder bekannter Fehlerstrom</td></tr>
+<tr><td>d-q-Karte</td><td>polares Gitter <span class="m">\hat I = 0\ldots k\hat I_{max}</span>, <span class="m">\gamma = -90\ldots90^\circ</span></td><td><span class="m">n_{pos}</span> je Punkt</td><td><b class="ui">Map: demagnetisation over the d-q plane</b> (aus), <span class="m">k</span> (3), 7 Stromstufen, 13 Winkel</td><td>Anteil über der Stromebene, kritischer Strom je Winkel</td></tr>
+<tr><td>Kurzschlusskarte</td><td>Kurzschlussspitze je Betriebspunkt des Wirkungsgradkennfelds</td><td><span class="m">n_{pos}</span> je Punkt</td><td><b class="ui">Map: short circuit over the efficiency map</b> (aus), Strategie (Maximum efficiency), 12 Drehzahlen, 8 Momente</td><td>Anteil über Drehzahl und Moment</td></tr>
+</table>
+<p>Alle Lösungen haben die Magnettemperatur des Operating Point; die Ströme sind beim Stromdichte-Antrieb der Skripte Stromdichten (dann
+wird der Kurzschluss mit dem manuellen Faktor gerechnet). Die Zahl der Lösungen (<span class="m">N_{demag}</span>) nennt der Analyseplan (Kapitel&nbsp;{ref:ch-plan}).</p>
+
+<h3>HESM: das ungünstigere Ende des Erregerstrombereichs</h3>
+<p>Bei der hybrid erregten Maschine wirkt die Erregerwicklung auf die Magnete wie ein zweiter, rotorfester d-Strom. Ob der schwächende oder
+der verstärkende Erregerstrom die Magnete stärker gegenmagnetisiert, hängt vom Flusspfad ab (Reihen- oder Parallelpfad); das Programm nimmt keines
+an. Weil <span class="m">H_\parallel</span> bis auf Sättigung linear in <span class="m">i_f</span> ist, liegt der ungünstigste Erregerstrom an einem Ende von
+<span class="m">I_{f,min}\ldots I_{f,max}</span> (Drive Limits). Leerlauf und Überstrom (ohne Überstromfall: Leerlauf) werden an beiden Enden gelöst; maßgebend ist das Ende
+mit dem kleineren Feld beim tolerierten Volumenanteil (<code>_demag_field_level</code>, <code>field_at_share</code>):</p>
+<div class="eq">H_{s_{tol}}(i_f) = \min\Big\{h : \frac{\sum_{e:\,\min H_{\parallel,e} \le h} A_e}{\sum_e A_e} \ge s_{tol}\Big\},\qquad i_f^\ast = \arg\min_{i_f\in\{I_{f,min},\,I_{f,max}\}} H_{s_{tol}}(i_f).</div>
+<p>Dieser Vergleich hängt weder von <span class="m">H_k</span> noch von Temperatur und Sorte ab, wohl aber von der Toleranz (eine neue Toleranz macht die Prüfung veraltet).
+Alle Lastfälle, das Nachlösen des kritischen Stroms und die d-q-Karte laufen bei <span class="m">i_f^\ast</span>; die Ergebnistabelle nennt <span class="m">i_f^\ast</span>, beide Werte
+<span class="m">H_{s_{tol}}</span> und den Leerlauffluss <span class="m">\psi_d</span> an beiden Enden. Zahlenbeispiele der Standard-HESM stehen in Kapitel&nbsp;{ref:ch-limits}. Die EESM hat keine
+Magnete; ihr Erregerbereich spielt hier keine Rolle.</p>
+
+<h2 id="sec-sc">Dreiphasiger Kurzschluss</h2>
+<p>Der Kurzschlussfall ist der aktive Kurzschluss des Umrichters bei konstanter Drehzahl (<code class="file">femm/short_circuit.py</code>). Mit allen Strangspannungen null
+gilt im Rotorsystem (Verbraucherzählpfeil, amplitudeninvariant)</p>
+<div class="eq" id="eq-sc-ode">\frac{d\psi_d}{dt} = -R_s\,i_d + \omega\,\psi_q,\qquad \frac{d\psi_q}{dt} = -R_s\,i_q - \omega\,\psi_d ,\qquad \omega = 2\pi p\,\frac{n}{60},</div>
+<p>ab dem Betriebspunkt vor dem Fehler <span class="m">(i_{d0}, i_{q0})</span>. Integriert wird über 3 elektrische Perioden mit 240 Schritten je Periode (Runge-Kutta 4. Ordnung
+auf den Flüssen); die Ströme folgen aus den Flüssen durch Invertieren der Flusskennlinien (gedämpftes Newton-Verfahren, <code>simulate</code>). Der für die
+Entmagnetisierung gelöste Punkt ist der Augenblick des negativsten <span class="m">i_d</span> (<code>peak_id</code>, <code>peak_iq</code>); <span class="m">\max|i|</span> und der Mittelwert des letzten
+Viertels (Dauerkurzschlussstrom, nur wenn abgeklungen) werden zusätzlich angegeben. Die Flusskennlinien kommen aus einem von vier Modellen
+(<b class="ui">Short-circuit current</b>):</p>
+<ul><li><b>Automatic</b> (Standard): die Flusskennfelder (Kapitel&nbsp;{ref:ch-fluxmap}), wenn der ganze Übergang in ihnen liegt – Sättigung und Kreuzkopplung exakt
+        innerhalb der Kennfelder; sonst <b>gesättigte FEMM-Kennlinien</b> (<code>saturated_short_circuit</code>): <span class="m">\psi_d(i_d)</span> als monotone kubische Interpolation
+        (PCHIP, außerhalb linear fortgesetzt) durch FEMM-Lösungen auf dem Pfad des Kurzschlusses – Leerlauf, <span class="m">-k_{OC}\hat I_{max}</span>, der Vorfehlerpunkt und die
+        Spitze selbst –, <span class="m">\psi_q(i_q)</span> ungerade durch q-Achsen-Lösungen bei <span class="m">0{,}25</span>, <span class="m">0{,}5</span> und <span class="m">1\cdot\hat I_{max}</span>, skaliert auf <span class="m">\psi_q</span> des Vorfehlerpunkts
+        (Kreuzsättigung nur über diese Punkte). Die Spitze wird nachgelöst und als Stützstelle aufgenommen, bis sie sich um weniger als 0,5&#8239;% ändert (höchstens
+        8 Lösungen); die letzte gelöste Spitze ist der Lastfall. Laut Programm liegt das typisch innerhalb ±2&#8239;% einer Flusskennfeld-Simulation, die den Kurzschluss abdeckt.</li><li><b>Flux maps</b>: wie oben mit den Flusskennfeldern; <span class="m">i_q&lt;0</span> über die Spiegelsymmetrie des Rotors
+        (<span class="m">\psi_q(i_d,-i_q) = 2g(i_d)-\psi_q(i_d,i_q)</span>, <span class="m">\psi_d(i_d,-i_q) = \psi_d(i_d,i_q) - 2i_q g'(i_d)</span> mit <span class="m">g(i_d) = \psi_q(i_d,0)</span>, <code>maps_flux</code>); außerhalb
+        der Kennfelder linear mit den differentiellen Induktivitäten am Rand fortgesetzt – nicht konservativ (Hinweis; Kennfeldbereich <span class="m">k</span> vergrößern).
+        Ohne Flusskennfelder: gesättigte FEMM-Kennlinien.</li><li><b>Linear</b>: <span class="m">\psi_d = \psi_{PM}+L_di_d</span>, <span class="m">\psi_q = L_qi_q</span>, mit <span class="m">L_d</span> als Sekante bei <span class="m">i_d=-\hat I_{max}</span> und <span class="m">L_q</span> bei
+        <span class="m">i_q=\hat I_{max}</span> aus Flusskennfeld oder Stromwinkel-Sweep, sonst aus den eigenen Lösungen (Leerlauf, <span class="m">-k_{OC}\hat I_{max}</span>, q-Achse). Ungedämpft
+        (<span class="m">R_s=0</span>) läuft die Abweichung vom Dauerkurzschluss <span class="m">-\psi_{PM}/L_d</span> auf einer Ellipse:
+        <div class="eq" id="eq-sc-linear">i_{d,min} = -\frac{\psi_{PM}}{L_d} - \sqrt{\Big(i_{d0}+\frac{\psi_{PM}}{L_d}\Big)^2 + \Big(\frac{L_q}{L_d}\,i_{q0}\Big)^2},</div>
+        aus dem Leerlauf <span class="m">-2\psi_{PM}/L_d</span>. Gerechnet wird mit Widerstand wie oben. Bei vergrabenen Magneten ist <span class="m">L_d</span> bei <span class="m">-\hat I</span> größer als auf
+        dem Weg zur Spitze: Die Spitze wird unterschätzt (laut Programm <span class="m">-25\ldots-36</span>&#8239;% bei einer IPM) – als nicht konservativ gekennzeichnet.</li><li><b>Manual</b>: <span class="m">i_d = -k_{SC}\hat I_{max}</span>, <span class="m">i_q=0</span> (<b class="ui">Short-circuit factor k_SC</b>, Standard 2); kein Übergang, keine Drehzahl.</li></ul>
+<p><b>Vorfehlerpunkt</b> (<b class="ui">Operating point before the fault</b>): der MTPA-Punkt bei <span class="m">\hat I_{max}</span> (Standard, aus Flusskennfeld oder Stromwinkel-Sweep,
+sonst lineares MTPA), Leerlauf oder ein eigener Punkt <span class="m">(\hat I_0,\gamma_0)</span>; aus Last ist die Spitze höher als aus dem Leerlauf.
+<b>Drehzahl</b> (<b class="ui">Speed of the short circuit</b>): standardmäßig die Eckdrehzahl, bei der der MTPA-Punkt bei <span class="m">\hat I_{max}</span> die Spannungsgrenze
+<span class="m">\hat u_{max}</span> (aus <span class="m">U_{dc}</span> und Schaltung) erreicht,</p>
+<div class="eq">\hat u_{max}^2 = (R_si_d - \omega\psi_q)^2 + (R_si_q + \omega\psi_d)^2 \;\Rightarrow\; \omega_b = \frac{-b+\sqrt{b^2-ac}}{a},\quad a = \psi_d^2+\psi_q^2,\; b = R_s(i_q\psi_d - i_d\psi_q),\; c = R_s^2|i|^2-\hat u_{max}^2</div>
+<p>(<code>base_speed</code>), begrenzt auf <span class="m">n_{max}</span>; wahlweise eine eigene Drehzahl. Fehlen Flusskennfeld und Stromwinkel-Sweep, rechnet die Prüfung dafür einen
+eigenen Stromwinkel-Sweep bei <span class="m">\hat I_{max}</span>. <span class="m">R_s</span> ist der Strangwiderstand bei der Wicklungstemperatur (Kapitel&nbsp;{ref:ch-cu}); weil eine kalte Wicklung
+weniger dämpft, rechnet das Programm denselben Übergang zusätzlich mit <span class="m">R_s/(1+0{,}00393\,(T_{Cu}-20^\circ\mathrm C))</span> und nennt dessen Spitze im Hinweis
+(geprüft wird der warme Fall). Wirbelströme im Rotor (Magnete, Bandage, Eisen), die den Übergang dämpfen, sind vernachlässigt – konservativ.</p>
+<div class="figure" id="fig-demag-sc"><img src="figures/demag_shortcircuit.png" width="85%"><p class="caption">Dreiphasiger Kurzschluss der Standard-IPMSM
+<code>ipmsm_v</code> aus dem MTPA-Punkt bei <span class="m">\hat I_{max} = 200</span>&#8239;A bei der Eckdrehzahl 1258&#8239;min<span class="m">^{-1}</span>, Modell „Automatic“ (hier die
+Flusskennfelder bis <span class="m">1{,}5\hat I_{max}</span>, die den Übergang abdecken); markiert ist die mit FEMM gelöste Spitze von <span class="m">-i_d</span>, gepunktet der
+Überstromfall <span class="m">-2\hat I_{max}</span>. Skript <code class="file">docs/handbook/make_figures_demag.py</code>.</p></div>
+<p>Die <b>Kurzschlusskarte</b> (<code>_run_demag_scmap</code>) wiederholt den Übergang für Betriebspunkte des Wirkungsgradkennfelds der gewählten Strategie
+(<span class="m">n_s</span> Drehzahlen über den Bereich plus die Eckdrehzahl, je Drehzahl der Punkt auf der Hüllkurve und <span class="m">n_t-1</span> Momente darunter;
+<code>short_circuit_points</code>), jeweils bei seiner Drehzahl und aus seinem Strom, und löst die Spitze jedes Punkts mit FEMM. Ihre Flüsse kommen aus den
+Flusskennfeldern oder, ohne sie, aus dem Verlustkennfeld (bis <span class="m">\hat I_{max}</span>, darüber linear fortgesetzt); „Automatic“ heißt hier Flusskennfeld, ohne
+Nachlösen der Spitze.</p>
+
+<h2 id="sec-critcur">Kritischer Strom</h2>
+<p>Der kritische Strom eines Lastfalls ist der Strombetrag längs seiner Stromrichtung, bei dem mehr als <span class="m">s_{tol}</span> des Magnetvolumens das Knie
+überschreitet. Zwischen den FEMM-Lösungen längs der Richtung – Leerlauf (<span class="m">|i|=0</span>), der Fall selbst und die Nachlösungen (<code>ladders</code>) – ist
+<span class="m">H_\parallel</span> stückweise linear in <span class="m">|i|</span>. Je Element ergibt das den kleinsten Strom, bei dem es an irgendeiner Lage <span class="m">-H_k</span> erreicht
+(<code>element_currents</code>; jenseits der letzten Lösung längs ihres letzten Abschnitts fortgesetzt), und daraus mit den Flächen den kritischen Strom:</p>
+<div class="eq" id="eq-demag-ic">I_c = \min\Big\{I : \frac{\sum_{e:\,I_e \le I} A_e}{\sum_e A_e} &gt; s_{tol}\Big\},\qquad I_e = \min\{|i| : H_{\parallel,e}(|i|) = -H_k\}.</div>
+<p><b>Nachlösen</b> (<code>_refine_critical</code>, <code>refinement_current</code>): Eine lineare Extrapolation aus Leerlauf und einem Fall liegt bei sättigendem Rotor bis
+80&#8239;% daneben (bei vergrabenen Magneten auf der unsicheren Seite). Deshalb wird der Fall am Schätzwert <span class="m">I_c</span> neu gelöst (Sekante bzw. Regula falsi,
+neben einer vorhandenen Lösung 1&#8239;% jenseits davon; liegen nur Lösungen darüber, mindestens 10&#8239;% unter ihnen, nur darunter mindestens 10&#8239;% über ihnen), bis zwei
+Lösungen <span class="m">I_c</span> auf 1&#8239;% einschließen (<code>CRIT_RTOL</code>; höchstens 8 Nachlösungen je Fall, gesucht bis <span class="m">4\max(|i_{Fall}|,\hat I_{max})</span>).
+Dafür braucht der Lauf die Koerzitivdaten; Sorte, <span class="m">H_{cJ}</span>, Knickfaktor und Toleranz sind deshalb Einstellungen des kritischen Stroms (neue Werte machen ihn
+veraltet, die Prüfung nicht).</p>
+<p><b>Über der Magnettemperatur</b> skaliert der Leerlaufanteil des Feldes mit <span class="m">B_r(T)</span> (Sättigung der gerechneten Temperatur behalten), der Stromanteil bleibt,
+das Knie folgt <span class="m">H_{cJ}(T)</span> (<code>temperature_field</code>):</p>
+<div class="eq" id="eq-demag-temp">H_\parallel(T) = H_\parallel(T_M) + \Big(\frac{1+\alpha_{Br}(T-20^\circ\mathrm C)}{1+\alpha_{Br}(T_M-20^\circ\mathrm C)} - 1\Big)\,H_{\parallel,0}(T_M),\qquad H_k(T) = k\,H_{cJ}(T).</div>
+<p>Die Kurve läuft über 41 Temperaturen von <span class="m">\min(20^\circ\mathrm C, T_M)</span> (Ferrit mit steigendem <span class="m">H_{cJ}</span>: ab <span class="m">-40^\circ</span>C) bis 40&#8239;K über
+<span class="m">\max(T_M, T_{w,max})</span> der Sorte und endet, wo das lineare <span class="m">H_{cJ}(T)</span> null erreicht. Sie wird nachgelöst (bis 8 weitere Lösungen je Fall), bis Lösungen
+jeden Punkt im Strom innerhalb des Faktors 1,5 einschließen (<code>CURVE_RATIO</code>; nicht für Punkte unter <span class="m">0{,}25\hat I_{max}</span>); nicht eingeschlossene Teile
+sind gestrichelt und mit Hinweis versehen. Liegt <span class="m">\hat I_{max}</span> über dem kritischen Strom des Überstromfalls, warnt das Programm (Ergebnistabelle und
+Operating-Point-Tab): Feldschwächung an der Stromgrenze entmagnetisiert die Magnete.</p>
+<div class="figure" id="fig-demag-share"><img src="figures/demag_share.png" width="85%"><p class="caption">Entmagnetisierter Volumenanteil längs der
+Lastfälle Überstrom (<span class="m">-i_d</span>) und Kurzschlussspitze (Richtung von <span class="m">(i_{d},i_{q})</span> der Spitze) mit den FEMM-Lösungen (Punkte, stückweise linear
+dazwischen, <code>share_along</code>), der Toleranz 1&#8239;% und dem kritischen Strom <span class="m">I_c</span>. Standard-IPMSM <code>ipmsm_v</code>, N42, 20&#8239;°C, 3 Lagen.</p></div>
+<p>Die <b>d-q-Karte</b> (<code>DemagMap</code>) wertet den Anteil <span class="m">s</span> auf dem polaren Stromgitter live aus; ihr kritischer Strom je Winkel ist linear zwischen den
+Gitterströmen interpoliert, also nicht nachgelöst (<code>map_critical_current</code>). Die Ergebnistabelle nennt den größten Anteil innerhalb
+<span class="m">|i|\le\hat I_{max}</span> und den kritischen Strom bei <span class="m">\gamma = 90^\circ</span>.</p>
+
+<h3>Beispiel</h3>
+<p>Standard-IPMSM <code>ipmsm_v</code> mit Standardeingaben (N42, <span class="m">T_M = 20^\circ</span>C, <span class="m">H_k = 0{,}9\cdot955 = 860</span>&#8239;kA/m,
+<span class="m">\hat I_{max} = 200</span>&#8239;A), 3 Lagen je Nutteilung (<code class="file">docs/handbook/make_figures_demag.py</code>):</p>
+<p class="tcaption" id="tab-demag-example">Ergebnisse der Prüfung und des kritischen Stroms der Standard-IPMSM (FEMM)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Lastfall</th><th><span class="m">i_d / i_q</span> [A]</th><th>min. Reserve [kA/m]</th><th>entmagn. Anteil</th><th>Ergebnis</th><th><span class="m">I_c</span> [A]</th><th>Lösungen längs des Falls</th></tr>
+<tr><td>Überstrom (<span class="m">-i_d</span>)</td><td class="num">−400 / 0</td><td class="num">−984</td><td class="num">97,1&#8239;%</td><td>DEMAGNETISED</td><td class="num">143</td><td>0, 50, 59, 89, 133, 142, 143, 146, 164, 232, 400</td></tr>
+<tr><td>Kurzschluss (Spitze)</td><td class="num">−197 / −19</td><td class="num">−759</td><td class="num">4,28&#8239;%</td><td>DEMAGNETISED</td><td class="num">144</td><td>0, 50, 63, 94, 142, 143, 144, 156, 198</td></tr>
+</table>
+<p>Der Kurzschluss lief bei der Eckdrehzahl 1258&#8239;min<span class="m">^{-1}</span> aus dem MTPA-Punkt <span class="m">(-170, 106)</span>&#8239;A mit <span class="m">R_s = 172{,}9</span>&#8239;m<span class="m">\Omega</span>; die
+Flusskennfelder (für dieses Beispiel bis <span class="m">1{,}5\,\hat I_{max}</span>) decken ihn ab. Mit kalter Wicklung (<span class="m">131{,}5</span>&#8239;m<span class="m">\Omega</span>) wäre die Spitze
+<span class="m">i_d = -212</span>&#8239;A (Hinweis). Beide kritischen Ströme sind durch FEMM-Lösungen auf 1&#8239;% bestätigt und liegen unter <span class="m">\hat I_{max} = 200</span>&#8239;A: Das Programm
+warnt, dass Feldschwächung an der Stromgrenze die Magnete entmagnetisiert. Über der Magnettemperatur (20 bis 120&#8239;°C <span class="m">= T_{w,max}+40</span>&#8239;K) sinkt
+der kritische Strom bis auf 34&#8239;A bei 120&#8239;°C; die Lösung bei 50&#8239;A in den Listen stammt aus dem Nachlösen der Temperaturkurve (Untergrenze
+<span class="m">0{,}25\hat I_{max}</span>). Der steile Anstieg des Überstromfalls bei etwa 245&#8239;A (Abbildung&nbsp;{ref:fig-demag-share}) liegt zwischen den Lösungen bei 232 und
+400&#8239;A, ist also linear interpoliert.</p>
+
+<h2 id="sec-magloss">Wirbelstromverluste der Magnete</h2>
+<p>Die Magnetverluste (<code class="file">femm/magnet_losses.py</code>) entstehen aus der Rotation über eine volle elektrische Periode beim Betriebspunkt (Kapitel&nbsp;{ref:ch-static})
+und aus jedem Punkt des Verlustkennfelds (Kapitel&nbsp;{ref:ch-eff}). Im 2D-Modell fließen die Wirbelströme längs des Pakets. Jedes Magnetsegment <span class="m">k</span>
+(Fläche <span class="m">S_k</span>) ist gegen seine Nachbarn isoliert; der konstante Potentialgradient längs <span class="m">z</span> macht seinen Nettostrom null:</p>
+<div class="eq" id="eq-pm-j">J = -\sigma\Big(\frac{\partial A_z}{\partial t} - C_k(t)\Big),\qquad C_k = \frac{1}{S_k}\int_{S_k}\frac{\partial A_z}{\partial t}\,dS .</div>
+<p><span class="m">A_z</span> jedes Magnetelements wird über die Periode im Rotorsystem (das Rotornetz dreht sich mit) Fourier-zerlegt; Harmonische <span class="m">n</span>
+(<span class="m">\omega_n = n\omega_1</span>) trägt zur zeitlich gemittelten Verlustdichte bei:</p>
+<div class="eq" id="eq-pm-p">p = \sum_n \frac{\sigma\,\omega_n^2}{2}\,\big|\hat A_n - \langle\hat A_n\rangle_k\big|^2,\qquad P = \sigma f_1^2\,S_{eff}.</div>
+<p>Berücksichtigt sind damit alle zeitlichen Harmonischen des Feldes im Rotorsystem, die die Rotorlagen auflösen (Nutharmonische, Wicklungsoberfelder,
+Sättigungseffekte des Betriebspunkts); Stromoberschwingungen (PWM) fehlen, weil die Ströme sinusförmig sind. Ist <span class="m">Q/p</span> nicht ganzzahlig, wiederholt sich das
+Rotorfeld erst nach <span class="m">p/\mathrm{ggT}(Q,p)</span> Perioden: Dann wird die Ableitung <span class="m">\partial A/\partial t</span> innerhalb der gerechneten Periode zerlegt
+(<code>window_rate_spectrum</code>; der Gesamtverlust ist exakt, das Spektrum liegt in Bins von <span class="m">f_1</span>, Hinweis). Weil das Feld nicht von <span class="m">\sigma</span> abhängt, ist der Verlust
+<span class="m">\propto\sigma</span> und <span class="m">\propto f_1^2</span>: Drehzahl, Leitfähigkeit und Segmentierung wirken live.</p>
+<ul><li><b>Leitfähigkeit</b>: Sorten der Datenbank bringen ihre eigene (quer zur Magnetisierung), eigene Magnete <b class="ui">Electrical conductivity σ [MS/m]</b>
+        (Standard 0,67&#8239;MS/m); Ferrit ist ein Isolator (keine Magnetverluste), 0 schaltet sie ab. Der Faktor <span class="m">k_{PM}</span> (Calibration, Abschnitt&nbsp;{ref:sec-cal})
+        multipliziert <span class="m">\sigma</span>.</li><li><b>Segmente über die Breite</b> <span class="m">N_c</span> (<b class="ui">Segments across the magnet width</b>, 1…16): In der Nachbearbeitung wird jedes Magnetstück
+        der Zeichnung in <span class="m">N_c</span> gleiche Streifen geteilt (lange Seite eines geraden Magneten, Bogen eines Magneten auf einem Kreis); nur die Mittelwerte
+        <span class="m">\langle\hat A_n\rangle_k</span> ändern sich. An Sektorkanten geschnittene Magnete werden zusammengesetzt, in Lagen gezeichnete Magnete (Nord-/Südhälfte)
+        vereinigt.</li><li><b>Axiale Segmente</b> <span class="m">N_{ax}</span> und endliche Länge: In einem Segment der Länge <span class="m">l = L/N_{ax}</span> schließen sich die Ströme über die
+        Enden. Der 2D-Strom jedes Segments wird in Breitenmoden <span class="m">\cos(m\pi x/b)</span> (<span class="m">m = 1\ldots24</span>, <span class="m">b</span> Segmentbreite) zerlegt; jede Mode
+        verliert gegenüber 2D
+        <div class="eq" id="eq-pm-km">k_m = 1-\frac{2r}{\pi}\tanh\frac{\pi}{2r},\qquad r = \frac{b}{m\,l}</div>
+        (dünne Platte, Feld normal dazu; <code>mode_factor</code>); der Rest (Änderung über die Dicke, feinere Moden) behält den 2D-Wert. Ein über die Breite gleichförmiges Feld
+        (Mode 1) wird mit der ganzen Breite korrigiert, Nutharmonische, die im Magneten wechseln, kaum.</li></ul>
+<p>Das Verlustkennfeld speichert je Punkt die materialunabhängigen Integrale <span class="m">S[p, N_c, m]</span> für <span class="m">N_c = 1\ldots16</span> und jede Mode (<code>magnet_integrals</code>);
+<code>effective_integral</code> gewichtet sie mit <span class="m">k_m</span> und rechnet auf Paketlänge und ganze Maschine hoch. Ausgegeben werden Gesamtverlust, Wert ohne Endkorrektur,
+Verlust je Magnet, Endfaktor <span class="m">k_{ax}</span>, Verlust je Harmonischer, Verlustdichte (Ansicht <b class="ui">Single OP – Magnet Loss Density</b>), dominante Ordnung mit Eindringtiefe
+<span class="m">\delta = 1/\sqrt{\pi f\mu_0\mu_r\sigma}</span> und Breite der Wirbelstromschleifen (Segmentbreite / mittlere Mode).</p>
+<p><b>Grenze: widerstandsbegrenzt.</b> Die Rückwirkung der Wirbelströme auf das Feld fehlt. Sind die Schleifen der dominanten Harmonischen breiter als <span class="m">\delta</span>,
+warnt das Programm: Der Verlust ist dann überschätzt. Weitere Hinweise: mehr als 10&#8239;% des Verlusts in den drei höchsten aufgelösten Harmonischen (mehr Lagen nötig) und
+weniger als <span class="m">4Q/p</span> Lagen je Periode (Nutharmonische zu grob aufgelöst).</p>
+<div class="figure" id="fig-magloss-seg"><img src="figures/demag_magloss_seg.png" width="85%"><p class="caption">Magnetverluste der Standard-IPMSM <code>ipmsm_v</code>
+(Rotation über eine volle Periode, 72 Lagen, <span class="m">\hat I = 50</span>&#8239;A, <span class="m">\gamma = 0</span>, 3000&#8239;min<span class="m">^{-1}</span>, N42 mit 0,667&#8239;MS/m) über der Zahl der
+Segmente über die Breite für 1, 4 und 10 axiale Segmente, dazu der 2D-Wert ohne Endkorrektur; alle Werte live aus derselben FEMM-Rotation
+(<code>magnet_losses</code>), logarithmische Achse.</p></div>
+<p>Im Beispiel (Abbildung&nbsp;{ref:fig-magloss-seg}) sind es ohne Segmentierung 0,474&#8239;W (2D 0,554&#8239;W, Endfaktor <span class="m">k_{ax}\approx0{,}85</span> bei
+<span class="m">b = 24</span>&#8239;mm, <span class="m">l = 100</span>&#8239;mm). Die dominante Ordnung ist 18 (<span class="m">= Q/p</span>, Nutharmonische im Rotorsystem, 2700&#8239;Hz) mit
+<span class="m">\delta = 11{,}6</span>&#8239;mm; ihre Wirbelstromschleifen sind 23&#8239;mm breit, das Programm warnt deshalb vor Überschätzung. Vier Segmente über die Breite senken
+den Verlust auf 0,054&#8239;W; axiale Segmente wirken vor allem auf die über die Breite gleichförmige Mode und verlieren mit feiner Breitenteilung an Wirkung.</p>
+
+<h3 id="sec-sleeveloss">Bandage</h3>
+<p>Eine leitfähige Bandage (<code class="file">femm/sleeve.py</code>) ist ein geschlossener Ring: Ihre Ströme laufen längs des Pakets und schließen sich über die Enden,
+der Nettostrom des <i>ganzen</i> Rings ist null, <span class="m">J = -\sigma(\partial A/\partial t - C(t))</span> mit <span class="m">C</span> als Mittel über den Ring (im antiperiodischen Sektor
+<span class="m">C = 0</span> aus Symmetrie). Der 2D-Strom wird in Umfangsordnungen <span class="m">\nu</span> zerlegt, jede mit dem Endfaktor <span class="m">k_\nu</span> nach Gl.&nbsp;({ref:eq-pm-km}) mit
+<span class="m">r = \pi R/(\nu l)</span>. Auch hier ist der Verlust widerstandsbegrenzt und <span class="m">\propto\sigma f_1^2</span>; bei <span class="m">\mu_0\sigma\omega t/\alpha &gt; 0{,}3</span>
+(<span class="m">t</span> Dicke, <span class="m">\alpha = \nu/R</span>) oder einer Dicke über <span class="m">\delta</span> warnt das Programm vor Schirmwirkung (Verlust überschätzt). Metallische Keile:
+Abschnitt&nbsp;{ref:sec-wedgeloss}.</p>
+
+<h2>Ergebnisse und Skripte</h2>
+<p>Die Ergebnistabelle (Kapitel&nbsp;{ref:ch-results}) hat die Abschnitte <b class="ui">Demagnetisation check</b> (Sorte, Temperaturen, <span class="m">H_{cJ}</span>, <span class="m">H_k</span>, Lagen,
+<span class="m">\hat I_{max}</span>, HESM-Erregerstrom, Kurzschlussmodell mit Drehzahl, <span class="m">R_s</span>, Vorfehlerpunkt und Spitze, je Fall Strom, kleinste Reserve, Anteil und
+<b>safe</b>/<b>DEMAGNETISED</b>, Karten, Hinweise) und <b class="ui">Critical current (demagnetisation)</b> (kritischer Strom je Fall mit „confirmed by a FEMM solution“ oder
+„estimate“, Lösungen längs des Falls, kleinster Wert über der Temperatur, Vergleich mit <span class="m">\hat I_{max}</span>); die Magnetverluste stehen in
+<b class="ui">Losses (full rotation)</b> (Abschnitt&nbsp;{ref:sec-losstable}). Graphen im Tab <b class="ui">Demagnetisation</b>: <b class="ui">Demagnetisation: demagnetised share vs. current</b>
+und <b class="ui">Critical current: over the magnet temperature</b> (nur mit kritischem Strom), <b class="ui">Demagnetisation: short-circuit current</b>, d-q-Karte und Kurzschlusskarten;
+<b class="ui">Magnet losses: harmonics and magnets</b> bei den Verlusten. In Skripten: <code>run_demagnetization</code>, <code>run_critical_current</code>, Ergebnisse
+<code>demagnetization_result</code>, <code>critical_current_result</code>, <code>demagnetization</code> (live), <code>demagnetization_map</code>, <code>short_circuit_map</code> und
+<code>magnet_losses</code>, <code>sleeve_losses</code> (Kapitel&nbsp;{ref:ch-api}).</p>
+
+<div class="assume"><p class="boxtitle">Annahmen und Grenzen</p>
+<ul><li>Magnete linear (<span class="m">\mu_r</span> konstant bis zum Knie); die Prüfung findet den <i>Beginn</i> der irreversiblen Entmagnetisierung. Feld und
+        Remanenzverlust danach werden nicht berechnet; Elemente hinter dem Knie bleiben im Modell auf der Geraden.</li><li>Knie als fester Bruchteil <span class="m">k</span> von <span class="m">H_{cJ}</span>; <span class="m">H_{cJ}(T)</span> und <span class="m">B_r(T)</span> linear (reversible Koeffizienten), Gültigkeit
+        endet, wo <span class="m">H_{cJ}(T)</span> null würde (Hinweis).</li><li>2D-Feld: keine Endeffekte; Feldspitzen an scharfen Magnetecken sind Netzeffekte und durch die Volumentoleranz abgefangen.</li><li>Lastfälle sind stationäre Stromvektoren, im Rotorsystem fest, über eine Nutteilung gelöst; die Magnettemperatur ist eine Eingabe.</li><li>Kurzschluss bei konstanter Drehzahl; Dämpfung durch Rotorwirbelströme vernachlässigt (konservativ); Flusskennfelder außerhalb ihres
+        Bereichs und das lineare Modell bei vergrabenen Magneten nicht konservativ (gekennzeichnet); „Automatic“ mit gesättigten Kennlinien hat
+        Kreuzkopplung nur über die gelösten Punkte.</li><li>Kritischer Strom: <span class="m">H_\parallel</span> stückweise linear zwischen den Lösungen; bestätigt erst, wenn Lösungen ihn auf 1&#8239;% einschließen; über der
+        Temperatur Sättigung der gerechneten Temperatur behalten.</li><li>Magnet- und Bandagenverluste widerstandsbegrenzt (keine Feldrückwirkung, überschätzt bei Schleifen breiter als <span class="m">\delta</span>); sinusförmige
+        Ströme, keine PWM; Endeffekt über den analytischen Faktor <span class="m">k_m</span> einer dünnen Rechteckplatte.</li></ul></div>

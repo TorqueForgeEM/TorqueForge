@@ -1,0 +1,17 @@
+# downloaded or built (VERSIONS.txt, link_own.sh)
+tools/
+build_own/
+web_dbg/
+web/pyodide/
+# written by pack.py
+web/torqueforge.zip
+web/qtweb.zip
+web/ezdxf.zip
+web/later/
+web/licenses/
+web/LICENSE.txt
+# results and trials
+out/
+dbg/
+__pycache__/
+*.pyc

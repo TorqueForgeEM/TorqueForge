@@ -1,0 +1,30 @@
+# NGSolve for the Windows setup (packaging/ngsolve/build.ps1): only when started by hand or on the branch ngsolve-build
+name: NGSolve
+on:
+  workflow_dispatch:
+  push:
+    branches: [ngsolve-build]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          pwsh -File packaging\ngsolve\build.ps1 -Python python -Out wheel -Work C:\n
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ngsolve-wheel
+          path: wheel/*.whl
+      - uses: actions/upload-artifact@v4
+        if: always()  # as compiled, before delvewheel: the long step is not lost when the last one fails
+        with:
+          name: ngsolve-wheel-raw
+          path: C:/n/dist/*.whl

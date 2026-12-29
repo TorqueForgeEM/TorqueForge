@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "al-7075-t6",
+ "name": "EN AW-7075 T6",
+ "trade_name": "Aluminium alloy EN AW-7075 (AlZn5.5MgCu), T6",
+ "manufacturer": "Typical values",
+ "category": "metal",
+ "family": "Aluminium alloy",
+ "density": 2810.0,
+ "youngs_modulus_gpa": 72.0,
+ "poisson": 0.33,
+ "strength_mpa": 480.0,
+ "strength_kind": "yield",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": 0.0515,
+ "conductivity_ms_m": 19.417,
+ "thermal_conductivity": 130.0,
+ "max_temperature_c": 120.0,
+ "source": {
+  "document": "EN 755-2 (extruded bars, minimum R_p0.2); alloy data sheets (physical properties)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "High-strength aluminium for wedges of high-speed rotors: R_p0.2 ≥ 480 MPa (extruded bar T6, EN 755-2).",
+   "Conductivity ≈ 19.4 MS/m (≈ 33 % IACS)."
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+<h1 id="ch-models">Model overview: which model is behind which result</h1>
+<p class="lead">TorqueForge computes with a few models that build on one another. The basis of almost all results is the
+two-dimensional, magnetostatic FEMM model of the machine cross-section. From it follow stored raw data:
+field waveforms over one electrical period, flux maps and the loss map. All further quantities are derived from
+these raw data without a new field computation. Own finite-element computations complement the model in two
+places: in the slot submodel for the AC winding losses and in the rotor mechanics. This chapter assigns each result
+to its model and states the assumptions. The details are in the chapters named.</p>
+
+<h2 id="sec-models-flow">Data flow</h2>
+<div class="figure" id="fig-dataflow"><img src="figures/overview_dataflow.png" width="100%"><p class="caption">Data flow from the
+inputs to the results. The field solutions (blue) are the only expensive computations. Their raw data
+(yellow) are stored in the project. The program recomputes the derived quantities (orange) immediately when
+one of their inputs changes. Source: <code class="file">core.py</code>, <code class="file">femm/runner.py</code>,
+<code class="file">femm/efficiency.py</code>.</p></div>
+<p>The separation into raw data and derived quantities explains which change costs which effort (Chapter&nbsp;{ref:ch-arch}):</p>
+<ul>
+<li><b>New FEMM run needed:</b> changes to geometry, winding, materials that affect the field (B–H curve,
+magnet grade and temperature), to the currents of the operating point or of the map grid, to the mesh or to the
+skew.</li>
+<li><b>Without FEMM, immediately:</b> speed, loss coefficients of the laminations, winding and magnet temperature in the
+resistance, DC-link voltage, connection (star/delta), calibration factors, operating strategy, load profile.
+The magnetostatic field does not depend on the speed. The losses scale exactly with the frequency according to their
+loss model.</li>
+</ul>
+
+<h2 id="sec-models-table">Model per result</h2>
+<p class="tcaption" id="tab-models">Results, their model, the main assumptions and the chapter with the
+details.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th width="21%">Result</th><th width="29%">Model</th><th width="38%">Assumptions and limits</th><th width="12%">Chapter</th></tr>
+<tr><td>Torque, ripple, flux linkage, back EMF, terminal voltage (Single OP, Rotation, Open Circuit)</td>
+<td>FEMM 2D magnetostatic, multistatic: one solution per rotor position, current vector fixed in the rotor frame; torque
+from the air-gap element</td>
+<td>iron nonlinear (B–H curve), magnets linear; impressed sinusoidal phase currents; no eddy-current reaction
+on the field; end region only through resistance and winding length</td>
+<td>{ref:ch-femm}, {ref:ch-static}</td></tr>
+<tr><td>Skew (step skew)</td><td>Multi-slice model: N FEMM slices with rotated rotor, mean value</td>
+<td>exact within the 2D model; no axial flux between the segments</td><td>{ref:sec-skew}</td></tr>
+<tr><td>Flux maps <span class="m">\psi_d, \psi_q</span>, inductances, MTPA</td>
+<td>FEMM on a grid <span class="m">(i_d, i_q[, i_f])</span>, interpolation</td>
+<td>saturation and cross-coupling included; resolution limited by the grid and the rotor positions</td>
+<td>{ref:ch-fluxmap}</td></tr>
+<tr><td>Torque-speed characteristic, limit curves</td>
+<td>Flux maps with current and voltage limit (<span class="m">R_s</span>, <span class="m">U_{dc}</span>), quasi-stationary</td>
+<td>fundamental-wave model in the dq frame; voltage limit of space-vector modulation</td><td>{ref:ch-ts}</td></tr>
+<tr><td>Iron losses</td><td>Post-processing of the FEMM field <span class="m">B(t)</span> per element: Fourier decomposition,
+Bertotti approach per harmonic</td>
+<td>no field reaction of the losses; coefficients from datasheet values; factor <span class="m">k_{Fe}</span> of the
+calibration</td><td>{ref:sec-iron}</td></tr>
+<tr><td>Eddy-current losses in magnets, sleeve and rotor wedges</td>
+<td><span class="m">A_z(t)</span> from FEMM, current density with the constraint “net current zero” per conductor, 2D with
+end correction</td>
+<td>resistance-limited: no reaction of the eddy currents on the field (valid as long as the skin depth is large compared with
+the part)</td><td>{ref:ch-demag}, {ref:sec-wedgeloss}</td></tr>
+<tr><td>Copper losses (DC), field winding</td><td>analytical: resistance from turn length, conductor cross-section,
+temperature</td><td>end winding through the factor <span class="m">k_{ew}</span>; calibration factor <span class="m">k_R</span></td>
+<td>{ref:ch-cu}</td></tr>
+<tr><td>AC winding losses (skin and proximity effect)</td>
+<td>own FE slot submodel with resolved conductors (<code class="file">torqueforge_transient</code>), boundary values from
+FEMM; methods A, B, B+, C</td>
+<td>depending on the method low-frequency approximation (A), frequency domain (B) or with field reaction (B+, C)</td>
+<td>{ref:ch-ac}</td></tr>
+<tr><td>Loss and efficiency maps</td>
+<td>Loss map: FEMM rotations on a polar current grid; scaling with the speed; optimisation of the
+operating strategy per point</td>
+<td>accuracy via the preset (Ultra fast to Accurate); Ultra fast flux maps only (no iron, magnet
+and AC losses)</td><td>{ref:ch-eff}</td></tr>
+<tr><td>Losses and energy along the load profile</td><td>Efficiency maps, vehicle and cycle model</td>
+<td>quasi-stationary: every instant is an operating point of the map</td><td>{ref:ch-lp}</td></tr>
+<tr><td>Demagnetisation, critical current</td><td>FEMM: field strength along the magnetisation per magnet element,
+comparison with the knee of the <span class="m">J(H)</span> curve</td>
+<td>linear magnets: detects the onset of irreversible demagnetisation, not its progression</td>
+<td>{ref:ch-demag}</td></tr>
+<tr><td>Three-phase short circuit</td><td>Time integration of the dq equations with the flux maps</td>
+<td>speed constant; fundamental-wave model</td><td>{ref:ch-demag}</td></tr>
+<tr><td>Stresses and deformation of the rotor</td><td>own FE (linear triangles, plane stress) on the
+FEMM mesh, cyclic symmetry</td><td>linear elastic; centrifugal force as the only load</td><td>{ref:ch-mech}</td></tr>
+<tr><td>Simulink model</td><td>Tables from own FEMM flux maps, differential and inverse-flux model</td>
+<td>valid within the map range</td><td>{ref:ch-sim}</td></tr>
+<tr><td>TorqueForge 3D</td><td>3D magnetostatics (NGSolve) for axial-flux and transverse-flux machines</td>
+<td>its own handbook (book “TorqueForge 3D”)</td><td>{ref:ch-3d}</td></tr>
+</table>
+
+<h2 id="sec-models-common">Common assumptions</h2>
+<div class="assume"><p class="boxtitle">Assumptions of all field computations</p>
+<ul>
+<li><b>Two-dimensional:</b> field in the cross-section, constant over the stack length. End leakage fields and axial fluxes
+are missing. The end winding enters only the resistance and the copper mass.</li>
+<li><b>Magnetostatic:</b> The eddy currents are missing in the field model. The eddy-current losses are post-computed from the
+eddy-current-free field (exception: AC methods B+ and C, Chapter&nbsp;{ref:ch-ac}).</li>
+<li><b>Impressed currents:</b> The phase currents are sinusoidal with the current vector of the operating point.
+Inverter PWM harmonics are not computed.</li>
+<li><b>Temperatures:</b> Winding and magnet temperature are inputs (Section&nbsp;{ref:sec-magtemp}), not results
+of a thermal model.</li>
+<li><b>Material data:</b> The B–H curves and loss data come from the material database or from own
+inputs. The calibration (Section&nbsp;{ref:sec-cal}) compensates systematic deviations against measurements.</li>
+</ul></div>
+<p>Chapter&nbsp;{ref:ch-limits} describes the limits in detail.</p>

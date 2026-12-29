@@ -1,0 +1,61 @@
+<html><head><meta charset="utf-8"><title>Verification</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="080_solve.html">‹ previous: 23&nbsp;&nbsp;Solving and parallelisation</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="220_limits.html">next ›: 25&nbsp;&nbsp;Assumptions and limits</a></td></tr></table><a name="ch-verif"></a><h1 id="ch-verif">24&nbsp;&nbsp;Verification</h1>
+<p>The test suite (<code>uv run pytest</code>, more than 1800 tests including TorqueForge 3D; FEMM tests with the marker <code>femm</code>) checks, among other things:</p>
+<ul><li><b>Geometry</b>: all types valid, seed points inside the region, a rotor larger than the bore is rejected, a parallel slot has constant width;
+        areas of all types (sector and full view) against stored reference values (<code class="file">tests/data/geometry_areas.json</code>).</li><li><b>Winding</b>: fundamental winding factors, symmetry, single-layer rule, zone plan, harmonics <i>q</i> = 2, coil-span selection, matrix, parallel-path rules.</li><li><b>FEMM model</b>: symmetry, segment/arc division, clean topology for every rotor type, magnet directions, full model without periodicity,
+        excitation quantities, material groups, highlight regions.</li><li><b>With FEMM</b>: SPMSM solution, reluctance torque of the IPMSM, field flux of the EESM; 45° sector and 360° model identical;
+        1/6 rotation equal to the full period and mean torque equal to 1.5<i>p</i><i>ψ</i><sub><i>d</i></sub><i>i</i><sub><i>q</i></sub> (within 0.5&#8239;%); half period equal to full period;
+        parallel instances bit-identical; cancellation; unique model files per process; stacking factor as lamination fill; outer rotor and double rotor.</li><li><b>Maps</b>: MTPA, inductances and <i>I</i><sub><i>ch</i></sub> of a linear machine; torque-speed of a linear IPM; MTPV lowers the current;
+        fast method equal to the map for linear machines; polar equal to Cartesian; EESM field maps; continuous current and field current in field weakening;
+        delta raises the voltage limit; angle range of the sweep; constant flux (<i>i</i><sub><i>d</i></sub> = 0, base speed); the solution counts of flux map and loss map
+        documented in the help, README and handbook equal to the analysis plan.</li><li><b>Load profile</b>: vehicle model, load cycles exact, sample points without an operating point not counted as 0&#8239;W, import with line messages.</li><li><b>Skew, DXF, demagnetisation</b>: multi-slice equal to the mean of the slices; DXF export and import give the same machine;
+        critical current bracketed by FEMM solutions, short-circuit peak against reference.</li><li><b>Losses</b>: material reproduces <i>P</i><sub><i>ref</i></sub>; pulsating vs. rotating field; open-circuit point of the loss map equal to the classical iron-loss calculation (10<sup>−9</sup>);
+        frequency scaling; strategies (MTPA minimum copper losses, ME minimum total losses, weighting lowers rotor losses, <i>η</i> definition, CF keeps <i>i</i><sub><i>d</i></sub> = 0);
+        part-load field weakening stays on the voltage limit; power as ordinate.</li><li><b>Field view</b>: click value, colour limits per quantity, exact nodal values from element means, field lines, F+/F− labels.</li><li><b>Projects and API</b>: inputs and outputs are preserved on saving, damaged, foreign and newer files are rejected;
+        every type survives the round trip through a Python script, user interface and API compute the same, the reference documentation is up to date.</li><li><b>Mechanics</b>: rotating disk analytically (sector and full model), <i>n</i><sup>2</sup> scaling, yield speed; with FEMM real rotors (stresses, radial growth, mass, no loose parts).</li></ul>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="080_solve.html">‹ previous: 23&nbsp;&nbsp;Solving and parallelisation</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="220_limits.html">next ›: 25&nbsp;&nbsp;Assumptions and limits</a></td></tr></table></body></html>

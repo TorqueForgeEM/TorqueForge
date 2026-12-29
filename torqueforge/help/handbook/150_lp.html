@@ -1,0 +1,122 @@
+<html><head><meta charset="utf-8"><title>Load Profile, Drive Cycles and Losses along the Profile</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="140_eff.html">‹ previous: 14&nbsp;&nbsp;Loss and Efficiency Maps</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="155_demag.html">next ›: 16&nbsp;&nbsp;Demagnetisation, Short Circuit and Magnet Losses</a></td></tr></table><a name="ch-lp"></a><h1 id="ch-lp">15&nbsp;&nbsp;Load Profile, Drive Cycles and Losses along the Profile</h1>
+<p>A <b>load profile</b> is a time series of the machine's speed and shaft torque (positive torque: motoring, negative:
+braking/generating; <code class="file">loadprofile/</code>). It is set in the Operating Point step (<b class="ui">Load Profile</b>); the analysis
+<b class="ui">Drive-cycle losses</b> (<code>run_cycle_losses</code>) evaluates the losses along the profile from the efficiency map – without a FEMM run
+of its own; it ticks the efficiency map as well (greyed out). The card <b class="ui">Drive-Cycle Losses</b> (symbol <img src="../math/7ec939e6afae5e82.png" width="8" height="33" style="vertical-align: middle">) in the
+Analyses step has only the setting <b class="ui">Evaluated with</b>; its <b class="ui">Run</b> computes the efficiency map (if it is still
+missing) and then the losses along the profile.</p>
+<a name="s-150_lp-1"></a><h2 id="s-150_lp-1">15.1&nbsp;&nbsp;Sources</h2>
+<dl>
+<dt><b>Drive cycle with vehicle model</b></dt><dd>Vehicle speed <i>v</i>(<i>t</i>) of a standard cycle or of an imported cycle (CSV: time [s],
+  speed [km/h]; mph or m/s according to the header line). Longitudinal dynamics:
+<p class="eq" align="center"><img src="../math/719509220dcd1031.png" width="457" height="25"></p>
+<p><i>λ</i> contains the machine rotor (inertia <i>J</i> from the geometry, <i>n</i><sub><i>M</i></sub> machines), referred to the wheels, and a separate share
+  for the wheels and the drivetrain. Machine torque <i>T</i> = <i>F</i><i>r</i>/(<i>i</i>&#8239;<i>η</i><sub><i>G</i></sub>&#8239;<i>n</i><sub><i>M</i></sub>) when driving and <i>T</i> = <i>F</i><i>r</i>&#8239;<i>η</i><sub><i>G</i></sub>/(<i>i</i>&#8239;<i>n</i><sub><i>M</i></sub>) when braking
+  (gearbox efficiency <i>η</i><sub><i>G</i></sub>), speed <i>n</i> = <i>v</i>&#8239;<i>i</i>/<i>r</i> (gear ratio <i>i</i>, dynamic wheel radius <i>r</i>). Sampling with the time step
+  (default 1&#8239;s; linearly interpolated, a step coarser than the cycle data samples without averaging, note), repetitions selectable.
+  Default values: typical passenger car.</p></dd>
+<dt><b>Duty cycle according to IEC 60034-1</b></dt><dd>S1 continuous duty, S2 short-time duty, S3 intermittent periodic duty, S6 continuous operation
+  periodic duty, each at the machine's speed and torque; evaluated exactly (the segment boundaries are the sample points).</dd>
+<dt><b>Imported load profile</b></dt><dd>CSV with time [s], speed [min<sup>−1</sup>], torque [Nm], evaluated at its own sample points;
+  unreadable lines are reported with line and reason.</dd>
+</dl>
+<p><b>Drive cycles</b> (<code class="file">loadprofile/cycles/</code>, sources and licenses in <code class="file">packaging/THIRD_PARTY_NOTICES.txt</code>): NEDC (ECE-15 × 4 +
+EUDC), WLTC class 3b / 3a / 2 / 1 (WLTP, UN GTR No.&nbsp;15), Artemis CADC Urban, Rural Road, Motorway 130 / 150 and the
+dynamometer cycles of the US EPA UDDS, FTP-75, HWFET, US06, SC03, LA92, NYCC.</p>
+<a name="s-150_lp-2"></a><h2 id="s-150_lp-2">15.2&nbsp;&nbsp;Evaluation</h2>
+<p>Every sample point is interpolated in the efficiency map (strategy <b class="ui">Evaluated with</b>, default maximum efficiency, otherwise the first
+map; <code>core.profile_maps</code>; a choice that is not ticked falls back to maximum efficiency, with a note; with the preset
+<b class="ui">Ultra fast</b> there is only the MTPA map with the copper losses alone, Section&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>): motoring points in the motor map, braking points in the generator map (solved generator points, otherwise the mirrored
+motor operation, Section&nbsp;<a href="140_eff.html#sec-generator">14.5</a>). Braking torque above the generator limit is taken by the mechanical brake; motor torque above the
+limit curve is reported and evaluated at the limit. <b>Sample points without an operating point</b> – above <i>n</i><sub><i>max</i></sub> or beyond the
+speed that the map reaches within <i>Î</i><sub><i>max</i></sub> and <i>U</i><sub><i>dc</i></sub> – are not evaluated and never counted as 0&#8239;W: the first
+note gives their time, their share, the reason and the shaft energy demanded there; energies, cycle efficiency and Wh/km apply to
+the remaining sample points and say so. Below the first map speed the first column is scaled exactly with the speed
+(hysteresis ∝ <i>n</i>, eddy current ∝ <i>n</i><sup>2</sup>, excess ∝ <i>n</i><sup>1.5</sup>; no iron losses at standstill); standstill with torque
+is booked separately. With several drive machines the energies apply per machine (Wh/km of the vehicle in the note).</p>
+<a name="sec-lp-energy"></a><h2 id="sec-lp-energy">15.3&nbsp;&nbsp;Interpolation and energy balance</h2>
+<p>The interpolation (<code>loadprofile._MapInterp</code>) works column by column: in each speed column of the map linearly over the torque
+(the valid grid points and the point on the limit curve), then linearly between the two neighbouring columns. A column without an
+operating point at this torque gives NaN – the sample point then counts as without an operating point. The machine torque is limited to the
+limit curves, <i>T</i><sub><i>M</i></sub> = min&#8239;(<i>T</i>,<i>T</i><sub><i>env</i>,<i>mot</i></sub>) when motoring and <i>T</i><sub><i>M</i></sub> = −min&#8239;(−<i>T</i>,<i>T</i><sub><i>env</i>,<i>gen</i></sub>) when braking; the rest
+of the braking torque goes to the mechanical brake, <i>P</i><sub><i>brake</i></sub> = (<i>T</i><sub><i>M</i></sub>−<i>T</i>)&#8239;<i>ω</i>. With <i>P</i><sub><i>mech</i></sub> = <i>T</i><sub><i>M</i></sub>&#8239;<i>ω</i> and
+<i>P</i><sub><i>el</i></sub> = <i>P</i><sub><i>mech</i></sub> + <i>P</i><sub><i>loss</i></sub>, <code>loadprofile.evaluate</code> integrates every power with trapezoidal weights
+(<code>LoadProfile.dt</code>) over the evaluated sample points <i>k</i> ∈ <i>K</i>:</p>
+<p class="eq" align="center"><img src="../math/11de505140363878.png" width="428" height="18"><br><img src="../math/69bdf731bf6e429e.png" width="197" height="33"></p>
+<p>From this (sums each over the sample points with the stated condition):</p>
+<p class="eq" align="center"><img src="../math/732ced0112926c6c.png" width="669" height="34"><br><img src="../math/0be50d0107783bc0.png" width="464" height="26"></p>
+<p><i>E</i><sub><i>idle</i></sub> are the losses at <i>T</i> = 0 and <i>n</i> &gt; 0 (idling, coasting, pauses of S6), <i>E</i><sub><i>hold</i></sub> those at
+<i>n</i> = 0 with torque (holding, starting; copper losses only), both counted as consumed. The loss energy per component is
+<i>E</i><sub><i>x</i></sub> of <i>P</i><sub><i>Cu</i></sub> (including the AC share, if any, Chapter&nbsp;<a href="135_ac.html#ch-ac">13</a>), <i>P</i><sub><i>f</i></sub>, iron (hysteresis, eddy current, excess),
+<i>P</i><sub><i>PM</i></sub>, <i>P</i><sub><i>SL</i></sub>, <i>P</i><sub><i>WD</i></sub>; the net electrical energy <img src="../math/eb199398fa38622c.png" width="92" height="20" style="vertical-align: middle"> divided by the distance of the
+evaluated sample points gives Wh/km. Standstill without torque has no losses. For sample points without an operating point the first note gives the
+shaft energy demanded there, <img src="../math/cfd8587548bfeeaa.png" width="157" height="20" style="vertical-align: middle">, separately for motor and braking operation.</p>
+<a name="sec-lp-run"></a><h2 id="sec-lp-run">15.4&nbsp;&nbsp;When the losses are computed</h2>
+<p>The evaluation itself is fast: the columns of every map quantity are prepared once, a re-evaluation takes about 0.02&#8239;s. The
+window (<code class="file">gui/app.py</code>, <code>_derived</code>) nevertheless does not compute it on every input, because it needs the efficiency maps:
+ticking the card or a changed input of profile or map names the losses in the note <b class="ui">Stale – re-run: …</b>;
+<b class="ui">Run Analyses</b> (or <b class="ui">Run</b> of the card) evaluates them – after the FEMM run with the maps of this run, as soon as these are finished in the
+background, and without a FEMM run when all FEMM analyses are done and only the maps are recomputed. With the
+project, the losses shown are saved together with their inputs and shown again on opening if these inputs and the
+saved maps match (Chapter&nbsp;<a href="180_project.html#ch-project">20</a>).</p>
+<p><b>Results</b>: cycle efficiency, motoring and generating efficiency and energies, loss energy by component
+(stator copper, field copper, iron, magnets, sleeve, wedges), idle losses, net electrical energy (per km for drive cycles),
+mechanical brake, time above the limits. Plots (Results › <b class="ui">Load Profile</b>): quantities over time (stacked, freely selectable via <b class="ui">Signals</b> above each plot, <b class="ui">+ Plot</b> adds an empty one,
+also every quantity of the efficiency map along the profile), losses and loss energy over time, loss energy by component,
+loss energy over speed and torque; the profile can be drawn into the torque-speed curve and the efficiency maps
+(spans without an operating point shaded). The view <b class="ui">Load Profile</b> on the right shows cycle and operating points as a speed-torque map with
+<i>n</i><sub><i>max</i></sub>, the torque limit of the latest results and the electrical limit (torque at <i>Î</i><sub><i>max</i></sub>, then <img src="../math/3c9317ed31ae6f31.png" width="69" height="20" style="vertical-align: middle">)
+and follows every input live. Export (<b class="ui">Export CSV…</b> / <b class="ui">Export Excel…</b>, selection <b class="ui">Drive-Cycle Losses</b>):
+<code class="file">load_profile.csv</code> with every quantity the plots show (vehicle speed and acceleration, driving resistances,
+wheel force, torque and power, speed and torque of the machine, every quantity of the efficiency map along the profile, losses,
+loss energy, whether a sample point was evaluated; each can be deselected) and <code class="file">load_profile_vehicle.csv</code> with the vehicle and
+cycle data the profile was generated with (Chapter&nbsp;<a href="170_results.html#ch-results">19</a>); <b class="ui">Export Load Profile…</b> writes the machine's profile (time, speed,
+torque). Scripts: <code>model.set_load_profile(...)</code>, <code>import_drive_cycle</code>, <code>import_load_profile</code>, <code>load_profile()</code>,
+<code>results.profile_losses</code>.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="140_eff.html">‹ previous: 14&nbsp;&nbsp;Loss and Efficiency Maps</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="155_demag.html">next ›: 16&nbsp;&nbsp;Demagnetisation, Short Circuit and Magnet Losses</a></td></tr></table></body></html>

@@ -1,0 +1,43 @@
+/* Stylesheet of the TorqueForge 3D documentation – Qt rich-text CSS subset (QTextDocument).
+   Units: px = 1/96 in (the document is laid out at 96 dpi), pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 125%; }
+h1 { font-size: 20pt; font-weight: 600; color: #1e3a8a; margin-top: 0px; margin-bottom: 14px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 16px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 4px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 120%; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 8.5pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: center; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+table.datasm { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+               margin-bottom: 10px; }
+table.datasm th { background-color: #e5e7eb; font-weight: 600; font-size: 7pt; text-align: center; border-color: #9ca3af; }
+table.datasm td { font-size: 7.5pt; border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+/* table of contents */
+p.toctitle { font-size: 20pt; font-weight: 600; color: #1e3a8a; margin-bottom: 14px; }
+table.toc { border-style: none; }
+td.toc1n { font-weight: 600; font-size: 10.5pt; color: #1e3a8a; padding-top: 7px; width: 34px; }
+td.toc1 { font-weight: 600; font-size: 10.5pt; color: #1e3a8a; padding-top: 7px; }
+td.toc1p { font-weight: 600; font-size: 10.5pt; color: #1e3a8a; padding-top: 7px; text-align: right; }
+td.toc2n { width: 34px; }
+td.toc2 { font-size: 9.5pt; color: #374151; }
+td.toc2p { font-size: 9.5pt; color: #374151; text-align: right; }
+/* title page */
+p.ttitle { font-size: 30pt; font-weight: 700; color: #1e3a8a; margin-top: 150px; margin-bottom: 4px; }
+p.tsub { font-size: 15pt; color: #374151; margin-bottom: 40px; }
+p.tmeta { font-size: 10pt; color: #4b5563; margin-bottom: 3px; }
+p.abstract-h { font-size: 11pt; font-weight: 600; color: #1e3a8a; margin-top: 30px; margin-bottom: 4px; }
+p.abstract { font-size: 9.5pt; color: #1f2937; line-height: 130%; }

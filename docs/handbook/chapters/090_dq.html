@@ -1,0 +1,18 @@
+<h1 id="ch-dq">dq-Koordinaten und Konventionen</h1>
+<p><b>Achse von Phase A</b>: Die Richtung positiver Flussverkettung von Phase A folgt aus dem Leiterzeiger:</p>
+<div class="eq">\theta_A = \arg\Big(\sum_{s}\sum_{c\in s,\;c\in A}\sigma_c\,e^{\,j p (s+\frac12)\frac{2\pi}{Q}}\Big) - 90^\circ ,</div>
+<p>eine Spule mit positiver Seite bei <span class="m">\vartheta_1</span> verkettet Fluss, der <span class="m">90^\circ</span> el. hinter dem Leiterzeiger liegt (FEMM-Vorzeichenkonvention, an der SPMSM geprüft).</p>
+<p><b>d-Achse</b>: Mitte des ersten Rotorpols. Ihre Lage, gesehen von der Phase-A-Achse, ist bei mechanischer Rotorlage <span class="m">\vartheta_{m}</span></p>
+<div class="eq">\theta = p\,\vartheta_m + 90^\circ - \theta_A .</div>
+<p><b>Park-Transformation</b> (amplitudeninvariant):</p>
+<div class="eq align">x_d &amp;= \tfrac23\big(x_a\cos\theta + x_b\cos(\theta-120^\circ) + x_c\cos(\theta+120^\circ)\big),\\
+x_q &amp;= -\tfrac23\big(x_a\sin\theta + x_b\sin(\theta-120^\circ) + x_c\sin(\theta+120^\circ)\big).</div>
+<p><b>Stromvektor</b>: Amplitude <span class="m">\hat I</span> und Winkel <span class="m">\gamma</span> von der q-Achse,</p>
+<div class="eq">i_d = -\hat I\sin\gamma,\qquad i_q = \hat I\cos\gamma .</div>
+<p><span class="m">\gamma&gt;0</span> bedeutet Feldschwächung (<span class="m">i_d&lt;0</span>), <span class="m">\gamma&lt;0</span> Feldstärkung.</p>
+<p><b>Drehmoment aus den Flüssen</b>:</p>
+<div class="eq">T = \tfrac32\,p\,(\psi_d i_q - \psi_q i_d).</div>
+<p><b>Spannung</b> (Grundwelle, stationär, elektrische Kreisfrequenz <span class="m">\omega = 2\pi n p/60</span>):</p>
+<div class="eq">v_d = R_s i_d - \omega\psi_q,\qquad v_q = R_s i_q + \omega\psi_d,\qquad v = \sqrt{v_d^2+v_q^2}\le v_{max} = \frac{U_{dc}}{\sqrt3}.</div>
+<p>Die Spannungsgrenze entspricht dem Scheitel der Strangspannung bei Raumzeigermodulation (SVPWM).
+<b>Leistungsfaktor</b>: <span class="m">\cos\varphi = \cos\big(\operatorname{atan2}(v_q,v_d)-\operatorname{atan2}(i_q,i_d)\big)</span>.</p>

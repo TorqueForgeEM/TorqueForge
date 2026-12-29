@@ -1,0 +1,62 @@
+<html><head><meta charset="utf-8"><title>TorqueForge 3D</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="220_limits.html">‹ previous: 25&nbsp;&nbsp;Assumptions and limits</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="900_parameter.html">next ›: A&nbsp;&nbsp;Parameter reference</a></td></tr></table><a name="ch-3d"></a><h1 id="ch-3d">26&nbsp;&nbsp;TorqueForge 3D</h1>
+<p><code>uv run --group 3d python -m torqueforge3d.gui</code> or <code class="file">TorqueForge.bat</code> starts the TorqueForge window with the package
+<code class="file">torqueforge3d</code> (dependency group <code>3d</code>); <code>uv run torqueforge</code> starts the 2D window without it. The Windows installer contains
+both parts. TorqueForge 3D adds:</p>
+<ul><li>for the radial-flux machines a <b class="ui">3D Model</b> view (skew, magnet segments, exploded view, cuts; for display only, in the
+        material colours – solving is done with FEMM as in this handbook) and the geometry export as STEP;</li><li>in <b class="ui">Results</b> › <b class="ui">Fields</b> the switch <b class="ui">2D</b> | <b class="ui">3D</b>: every field view of the results on the 3D model, with the same
+        menus as on the cross-section. The field of the cross-section holds along the whole active length (2D model; with skew that of the chosen slice on
+        every segment), the rotor stands at its position; parts beyond the active length are grey. <b class="ui">Thermal – Cross-Section Temperature</b>
+        shows the 3D temperature field of the thermal model (slices along the axis, end windings, housing, end caps, bearings and coolant from the
+        nodes of the network). Colouring by field or temperature exists only here, not in <b class="ui">3D Model</b>;</li><li>the machine classes <b>Axial Flux</b> (AFM: single stator/rotor, double rotor, double stator, multi-stack; 2.5D slices with
+        FEMM, 3D FE model with NGSolve or a combination) and <b>Transverse Flux</b> (TFM: UI, U, claw-pole, Z, E core and
+        toothed disks; 3D FE model with NGSolve) with single position, rotation, open circuit, flux maps, torque-speed characteristic and
+        demagnetisation check. Losses there are copper losses only (no iron and eddy-current losses), so for them there is
+        no efficiency map, no load-profile losses and (for now) no rotor mechanics in the user interface.</li></ul>
+<p>Documentation: <code class="file">docs/3d/README.md</code>, <code class="file">AFM.md</code>, <code class="file">TFM.md</code>, <code class="file">ANALYSES3D.md</code>.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="220_limits.html">‹ previous: 25&nbsp;&nbsp;Assumptions and limits</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="900_parameter.html">next ›: A&nbsp;&nbsp;Parameter reference</a></td></tr></table></body></html>

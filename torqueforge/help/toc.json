@@ -1,0 +1,3511 @@
+[
+ {
+  "id": "handbuch",
+  "title": "TorqueForge – Handbuch",
+  "lang": "de",
+  "parts": [
+   {
+    "title": "Teil I – Einstieg",
+    "chapters": [
+     {
+      "file": "010_einfuehrung",
+      "num": "1",
+      "title": "Einführung",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "1.1",
+        "title": "Zweck und Umfang",
+        "id": "s-010_einfuehrung-1",
+        "level": 2
+       },
+       {
+        "num": "1.2",
+        "title": "Installation und Start",
+        "id": "s-010_einfuehrung-2",
+        "level": 2
+       },
+       {
+        "num": "1.3",
+        "title": "Aufbau dieser Dokumentation",
+        "id": "s-010_einfuehrung-3",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "015_modelle",
+      "num": "2",
+      "title": "Modellübersicht: welches Modell hinter welchem Ergebnis steht",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "2.1",
+        "title": "Datenfluss",
+        "id": "sec-models-flow",
+        "level": 2
+       },
+       {
+        "num": "2.2",
+        "title": "Modell je Ergebnis",
+        "id": "sec-models-table",
+        "level": 2
+       },
+       {
+        "num": "2.3",
+        "title": "Gemeinsame Annahmen",
+        "id": "sec-models-common",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "030_gui",
+      "num": "3",
+      "title": "Bedienoberfläche und Arbeitsablauf",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "3.1",
+        "title": "Fensteraufbau",
+        "id": "s-030_gui-1",
+        "level": 2
+       },
+       {
+        "num": "3.2",
+        "title": "Bedienelemente",
+        "id": "s-030_gui-2",
+        "level": 2
+       },
+       {
+        "num": "3.3",
+        "title": "Typischer Arbeitsablauf",
+        "id": "s-030_gui-3",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Teil II – Das Maschinenmodell",
+    "chapters": [
+     {
+      "file": "040_geo",
+      "num": "4",
+      "title": "Geometrie",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "4.1",
+        "title": "Konventionen",
+        "id": "s-040_geo-1",
+        "level": 2
+       },
+       {
+        "num": "4.2",
+        "title": "Stator",
+        "id": "sec-stator",
+        "level": 2
+       },
+       {
+        "num": "4.2.1",
+        "title": "Nutbemessung",
+        "id": "s-040_geo-3",
+        "level": 3
+       },
+       {
+        "num": "4.2.2",
+        "title": "Nutkontur und Aufbau",
+        "id": "s-040_geo-4",
+        "level": 3
+       },
+       {
+        "num": "4.3",
+        "title": "Rotortopologien",
+        "id": "s-040_geo-5",
+        "level": 2
+       },
+       {
+        "num": "4.3.1",
+        "title": "EESM mit Schenkelpolen",
+        "id": "s-040_geo-6",
+        "level": 3
+       },
+       {
+        "num": "4.3.2",
+        "title": "EESM ohne Schenkel (Zylinderrotor)",
+        "id": "s-040_geo-7",
+        "level": 3
+       },
+       {
+        "num": "4.3.3",
+        "title": "Oberflächenmagnete",
+        "id": "s-040_geo-8",
+        "level": 3
+       },
+       {
+        "num": "4.3.4",
+        "title": "Vergrabene Magnete",
+        "id": "s-040_geo-9",
+        "level": 3
+       },
+       {
+        "num": "4.3.5",
+        "title": "Synchronreluktanz",
+        "id": "s-040_geo-10",
+        "level": 3
+       },
+       {
+        "num": "4.3.6",
+        "title": "Magnetisierungsrichtungen",
+        "id": "s-040_geo-11",
+        "level": 3
+       },
+       {
+        "num": "4.3.7",
+        "title": "Zusammenbau und Gültigkeit",
+        "id": "s-040_geo-12",
+        "level": 3
+       },
+       {
+        "num": "4.3.8",
+        "title": "DXF-Import und -Export",
+        "id": "sec-dxf",
+        "level": 3
+       },
+       {
+        "num": "4.3.9",
+        "title": "Außenläufer und Doppelrotor",
+        "id": "sec-arrangements",
+        "level": 3
+       },
+       {
+        "num": "4.4",
+        "title": "Bemaßungs-Overlay",
+        "id": "s-040_geo-15",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "050_wdg",
+      "num": "5",
+      "title": "Wicklung",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "5.1",
+        "title": "Nutenstern und Zonenplan",
+        "id": "s-050_wdg-1",
+        "level": 2
+       },
+       {
+        "num": "5.2",
+        "title": "Wicklungsfaktor und Oberwellen",
+        "id": "s-050_wdg-2",
+        "level": 2
+       },
+       {
+        "num": "5.3",
+        "title": "Windungszahlen",
+        "id": "s-050_wdg-3",
+        "level": 2
+       },
+       {
+        "num": "5.4",
+        "title": "Parallele Zweige",
+        "id": "s-050_wdg-4",
+        "level": 2
+       },
+       {
+        "num": "5.5",
+        "title": "Stern- und Dreieckschaltung",
+        "id": "sec-connection",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "060_exc",
+      "num": "6",
+      "title": "Betriebspunkt, Materialien und Kalibrierung",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "6.1",
+        "title": "Der Operating-Point-Schritt",
+        "id": "s-060_exc-1",
+        "level": 2
+       },
+       {
+        "num": "6.2",
+        "title": "Statorstrom und Stromdichte",
+        "id": "s-060_exc-2",
+        "level": 2
+       },
+       {
+        "num": "6.2.1",
+        "title": "Stromform des Einzelbetriebspunkts",
+        "id": "sec-waveform",
+        "level": 3
+       },
+       {
+        "num": "6.3",
+        "title": "Erregerwicklung (EESM, HESM)",
+        "id": "s-060_exc-4",
+        "level": 2
+       },
+       {
+        "num": "6.4",
+        "title": "Materialien",
+        "id": "s-060_exc-5",
+        "level": 2
+       },
+       {
+        "num": "6.4.1",
+        "title": "Blechsorten: B–H-Kurve und Verlustdaten gekoppelt",
+        "id": "sec-lam",
+        "level": 3
+       },
+       {
+        "num": "6.5",
+        "title": "Magnettemperatur",
+        "id": "sec-magtemp",
+        "level": 2
+       },
+       {
+        "num": "6.6",
+        "title": "Verlustmodelle (Loss Models)",
+        "id": "sec-lossmodels",
+        "level": 2
+       },
+       {
+        "num": "6.6.1",
+        "title": "Mechanische Verluste (Reibung, Lüftung)",
+        "id": "sec-friction",
+        "level": 3
+       },
+       {
+        "num": "6.7",
+        "title": "Kalibrierung",
+        "id": "sec-cal",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "070_femm",
+      "num": "7",
+      "title": "Das FEMM-Modell",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "7.1",
+        "title": "Symmetrie",
+        "id": "sec-sym",
+        "level": 2
+       },
+       {
+        "num": "7.2",
+        "title": "Luftspaltelement",
+        "id": "s-070_femm-2",
+        "level": 2
+       },
+       {
+        "num": "7.3",
+        "title": "Skizze und Topologieprüfung",
+        "id": "s-070_femm-3",
+        "level": 2
+       },
+       {
+        "num": "7.4",
+        "title": "Netzgrößen",
+        "id": "s-070_femm-4",
+        "level": 2
+       },
+       {
+        "num": "7.5",
+        "title": "Statormodell",
+        "id": "s-070_femm-5",
+        "level": 2
+       },
+       {
+        "num": "7.6",
+        "title": "Rotormodell",
+        "id": "s-070_femm-6",
+        "level": 2
+       },
+       {
+        "num": "7.7",
+        "title": "Elementgruppen und Randbedingungen",
+        "id": "s-070_femm-7",
+        "level": 2
+       },
+       {
+        "num": "7.8",
+        "title": "Materialien in FEMM",
+        "id": "s-070_femm-8",
+        "level": 2
+       },
+       {
+        "num": "7.9",
+        "title": "Rotor-Stufenschrägung (Mehrschnittmodell)",
+        "id": "sec-skew",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "090_dq",
+      "num": "8",
+      "title": "dq-Koordinaten und Konventionen",
+      "appendix": false,
+      "sections": []
+     }
+    ]
+   },
+   {
+    "title": "Teil III – Analysen und Berechnungsverfahren",
+    "chapters": [
+     {
+      "file": "100_static",
+      "num": "9",
+      "title": "Einzelpunkt, Rotation und Verluste",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "9.1",
+        "title": "Einzelpunkt (statische Lösung)",
+        "id": "s-100_static-1",
+        "level": 2
+       },
+       {
+        "num": "9.2",
+        "title": "Rotation (multistatisch)",
+        "id": "s-100_static-2",
+        "level": 2
+       },
+       {
+        "num": "9.3",
+        "title": "Leerlauf",
+        "id": "sec-oc",
+        "level": 2
+       },
+       {
+        "num": "9.4",
+        "title": "Eisenverluste",
+        "id": "sec-iron",
+        "level": 2
+       },
+       {
+        "num": "9.4.1",
+        "title": "Verlustmodell",
+        "id": "s-100_static-5",
+        "level": 3
+       },
+       {
+        "num": "9.4.2",
+        "title": "Zeitbereich (transientes Bertotti-Modell)",
+        "id": "sec-iron-time",
+        "level": 3
+       },
+       {
+        "num": "9.4.3",
+        "title": "Auswertung",
+        "id": "s-100_static-7",
+        "level": 3
+       },
+       {
+        "num": "9.4.4",
+        "title": "Verlusttabelle",
+        "id": "sec-losstable",
+        "level": 3
+       },
+       {
+        "num": "9.4.5",
+        "title": "Wirbelstromverluste der Rotorkeile (EESM)",
+        "id": "sec-wedgeloss",
+        "level": 3
+       }
+      ]
+     },
+     {
+      "file": "110_fluxmap",
+      "num": "10",
+      "title": "Flusskennfelder",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "10.1",
+        "title": "Gitter",
+        "id": "s-110_fluxmap-1",
+        "level": 2
+       },
+       {
+        "num": "10.1.1",
+        "title": "Adaptive Stufen",
+        "id": "sec-adaptive",
+        "level": 3
+       },
+       {
+        "num": "10.2",
+        "title": "Interpolation",
+        "id": "s-110_fluxmap-3",
+        "level": 2
+       },
+       {
+        "num": "10.3",
+        "title": "Abgeleitete Größen",
+        "id": "s-110_fluxmap-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "120_ts",
+      "num": "11",
+      "title": "Drehmoment-Drehzahl-Kennlinie",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "11.1",
+        "title": "Methoden",
+        "id": "s-120_ts-1",
+        "level": 2
+       },
+       {
+        "num": "11.2",
+        "title": "Betriebsstrategie",
+        "id": "s-120_ts-2",
+        "level": 2
+       },
+       {
+        "num": "11.3",
+        "title": "Exakte Drehzahlsuche",
+        "id": "s-120_ts-3",
+        "level": 2
+       },
+       {
+        "num": "11.4",
+        "title": "Stufenlose Verfeinerung",
+        "id": "s-120_ts-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "130_cu",
+      "num": "12",
+      "title": "Kupferverluste",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "12.1",
+        "title": "Strangwiderstand",
+        "id": "s-130_cu-1",
+        "level": 2
+       },
+       {
+        "num": "12.2",
+        "title": "Erregerwicklung",
+        "id": "s-130_cu-2",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "135_ac",
+      "num": "13",
+      "title": "AC-Wicklungsverluste",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "13.1",
+        "title": "Skin- und Proximity-Effekt",
+        "id": "sec-ac-phys",
+        "level": 2
+       },
+       {
+        "num": "13.2",
+        "title": "Die aufgelösten Leiter",
+        "id": "sec-ac-wdg",
+        "level": 2
+       },
+       {
+        "num": "13.3",
+        "title": "Die Feldquelle",
+        "id": "sec-ac-field",
+        "level": 2
+       },
+       {
+        "num": "13.4",
+        "title": "Die Methoden",
+        "id": "sec-ac-methods",
+        "level": 2
+       },
+       {
+        "num": "13.4.1",
+        "title": "A – Resistance-limited (hybrid)",
+        "id": "s-135_ac-5",
+        "level": 3
+       },
+       {
+        "num": "13.4.2",
+        "title": "B – Slot eddy-current model (submodel)",
+        "id": "s-135_ac-6",
+        "level": 3
+       },
+       {
+        "num": "13.4.3",
+        "title": "B+ – Coupled slot model (iterated)",
+        "id": "s-135_ac-7",
+        "level": 3
+       },
+       {
+        "num": "13.4.4",
+        "title": "C – Transient reference",
+        "id": "s-135_ac-8",
+        "level": 3
+       },
+       {
+        "num": "13.5",
+        "title": "Einstellungen und Verfügbarkeit",
+        "id": "sec-ac-avail",
+        "level": 2
+       },
+       {
+        "num": "13.6",
+        "title": "AC-Verluste in den Wirkungsgradkennfeldern",
+        "id": "sec-ac-map",
+        "level": 2
+       },
+       {
+        "num": "13.7",
+        "title": "Wo die Ergebnisse erscheinen",
+        "id": "sec-ac-results",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "140_eff",
+      "num": "14",
+      "title": "Verlust- und Wirkungsgradkennfelder",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "14.1",
+        "title": "Verlustkennfeld (FEMM)",
+        "id": "s-140_eff-1",
+        "level": 2
+       },
+       {
+        "num": "14.1.1",
+        "title": "Presets der Verlustkennfelder",
+        "id": "sec-eff-presets",
+        "level": 3
+       },
+       {
+        "num": "14.2",
+        "title": "Feine Interpolation",
+        "id": "s-140_eff-3",
+        "level": 2
+       },
+       {
+        "num": "14.3",
+        "title": "Ablauf der Kennfeldberechnung",
+        "id": "s-140_eff-4",
+        "level": 2
+       },
+       {
+        "num": "14.4",
+        "title": "Betriebsstrategien",
+        "id": "sec-strat",
+        "level": 2
+       },
+       {
+        "num": "14.5",
+        "title": "Generatorbetrieb",
+        "id": "sec-generator",
+        "level": 2
+       },
+       {
+        "num": "14.6",
+        "title": "Darstellung",
+        "id": "s-140_eff-7",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "150_lp",
+      "num": "15",
+      "title": "Lastprofil, Fahrzyklen und Verluste entlang des Profils",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "15.1",
+        "title": "Quellen",
+        "id": "s-150_lp-1",
+        "level": 2
+       },
+       {
+        "num": "15.2",
+        "title": "Auswertung",
+        "id": "s-150_lp-2",
+        "level": 2
+       },
+       {
+        "num": "15.3",
+        "title": "Interpolation und Energiebilanz",
+        "id": "sec-lp-energy",
+        "level": 2
+       },
+       {
+        "num": "15.4",
+        "title": "Wann die Verluste berechnet werden",
+        "id": "sec-lp-run",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "155_demag",
+      "num": "16",
+      "title": "Entmagnetisierung, Kurzschluss und Magnetverluste",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "16.1",
+        "title": "Entmagnetisierungsprüfung",
+        "id": "sec-demag",
+        "level": 2
+       },
+       {
+        "num": "16.1.1",
+        "title": "Kriterium je Magnetelement",
+        "id": "s-155_demag-2",
+        "level": 3
+       },
+       {
+        "num": "16.1.2",
+        "title": "Lastfälle",
+        "id": "s-155_demag-3",
+        "level": 3
+       },
+       {
+        "num": "16.1.3",
+        "title": "HESM: das ungünstigere Ende des Erregerstrombereichs",
+        "id": "s-155_demag-4",
+        "level": 3
+       },
+       {
+        "num": "16.2",
+        "title": "Dreiphasiger Kurzschluss",
+        "id": "sec-sc",
+        "level": 2
+       },
+       {
+        "num": "16.3",
+        "title": "Kritischer Strom",
+        "id": "sec-critcur",
+        "level": 2
+       },
+       {
+        "num": "16.3.1",
+        "title": "Beispiel",
+        "id": "s-155_demag-7",
+        "level": 3
+       },
+       {
+        "num": "16.4",
+        "title": "Wirbelstromverluste der Magnete",
+        "id": "sec-magloss",
+        "level": 2
+       },
+       {
+        "num": "16.4.1",
+        "title": "Bandage",
+        "id": "sec-sleeveloss",
+        "level": 3
+       },
+       {
+        "num": "16.5",
+        "title": "Ergebnisse und Skripte",
+        "id": "s-155_demag-10",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "160_mech",
+      "num": "17",
+      "title": "Rotormechanik: Fliehkraft",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "17.1",
+        "title": "Überblick",
+        "id": "s-160_mech-1",
+        "level": 2
+       },
+       {
+        "num": "17.2",
+        "title": "Modell und Vernetzung",
+        "id": "s-160_mech-2",
+        "level": 2
+       },
+       {
+        "num": "17.3",
+        "title": "Finite Elemente",
+        "id": "s-160_mech-3",
+        "level": 2
+       },
+       {
+        "num": "17.4",
+        "title": "Werkstoffe",
+        "id": "s-160_mech-4",
+        "level": 2
+       },
+       {
+        "num": "17.5",
+        "title": "Ergebnisse",
+        "id": "s-160_mech-5",
+        "level": 2
+       },
+       {
+        "num": "17.6",
+        "title": "Verifikation und Grenzen",
+        "id": "s-160_mech-6",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "165_sim",
+      "num": "18",
+      "title": "Simulationsmodell (Simulink)",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "18.1",
+        "title": "Ablauf und Dateien",
+        "id": "sec-sim-flow",
+        "level": 2
+       },
+       {
+        "num": "18.2",
+        "title": "Kennfelder des Simulationsmodells",
+        "id": "sec-sim-maps",
+        "level": 2
+       },
+       {
+        "num": "18.3",
+        "title": "Die vier Modelle",
+        "id": "sec-sim-models",
+        "level": 2
+       },
+       {
+        "num": "18.3.1",
+        "title": "Gemeinsame Gleichungen",
+        "id": "sec-sim-common",
+        "level": 3
+       },
+       {
+        "num": "18.3.2",
+        "title": "Differentialinduktivitäten (diff L)",
+        "id": "sec-sim-dl",
+        "level": 3
+       },
+       {
+        "num": "18.3.3",
+        "title": "Inverser Fluss (inverse flux)",
+        "id": "sec-sim-if",
+        "level": 3
+       },
+       {
+        "num": "18.4",
+        "title": "Ein- und Ausgänge",
+        "id": "sec-sim-io",
+        "level": 2
+       },
+       {
+        "num": "18.4.1",
+        "title": "Verlassen der Kennfelder",
+        "id": "sec-sim-outside",
+        "level": 3
+       },
+       {
+        "num": "18.5",
+        "title": "Berechnung der Tabellen",
+        "id": "sec-sim-tables",
+        "level": 2
+       },
+       {
+        "num": "18.5.1",
+        "title": "Spiegelung auf i_q < 0",
+        "id": "sec-sim-mirror",
+        "level": 3
+       },
+       {
+        "num": "18.5.2",
+        "title": "Tabellenverfeinerung",
+        "id": "sec-sim-refine",
+        "level": 3
+       },
+       {
+        "num": "18.5.3",
+        "title": "Inverse Kennfelder",
+        "id": "sec-sim-inverse",
+        "level": 3
+       },
+       {
+        "num": "18.6",
+        "title": "Einstellungen",
+        "id": "sec-sim-options",
+        "level": 2
+       },
+       {
+        "num": "18.7",
+        "title": "Ergebnistab und Scripting",
+        "id": "sec-sim-results",
+        "level": 2
+       },
+       {
+        "num": "18.8",
+        "title": "Prüfung und Genauigkeit",
+        "id": "sec-sim-valid",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Teil IV – Ergebnisse und Schnittstellen",
+    "chapters": [
+     {
+      "file": "170_results",
+      "num": "19",
+      "title": "Ergebnisse und Export",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "19.1",
+        "title": "Ergebnistabelle",
+        "id": "s-170_results-1",
+        "level": 2
+       },
+       {
+        "num": "19.2",
+        "title": "Diagramme",
+        "id": "s-170_results-2",
+        "level": 2
+       },
+       {
+        "num": "19.3",
+        "title": "Bildexport",
+        "id": "s-170_results-3",
+        "level": 2
+       },
+       {
+        "num": "19.4",
+        "title": "CSV- und Excel-Export",
+        "id": "s-170_results-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "180_project",
+      "num": "20",
+      "title": "Projektdateien",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "20.1",
+        "title": "Aufbau der Datei",
+        "id": "s-180_project-1",
+        "level": 2
+       },
+       {
+        "num": "20.2",
+        "title": "Inhalt",
+        "id": "sec-project-content",
+        "level": 2
+       },
+       {
+        "num": "20.3",
+        "title": "Öffnen",
+        "id": "s-180_project-3",
+        "level": 2
+       },
+       {
+        "num": "20.4",
+        "title": "Speichern",
+        "id": "s-180_project-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "190_api",
+      "num": "21",
+      "title": "Skript-Schnittstelle (Python, MATLAB)",
+      "appendix": false,
+      "sections": []
+     }
+    ]
+   },
+   {
+    "title": "Teil V – Rechenablauf und Qualität",
+    "chapters": [
+     {
+      "file": "200_plan",
+      "num": "22",
+      "title": "Analyseplan und Lösungsanzahlen",
+      "appendix": false,
+      "sections": []
+     },
+     {
+      "file": "080_solve",
+      "num": "23",
+      "title": "Lösen und Parallelisierung",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "23.1",
+        "title": "Studien, Jobs und Batches",
+        "id": "s-080_solve-1",
+        "level": 2
+       },
+       {
+        "num": "23.2",
+        "title": "Parallele FEMM-Instanzen",
+        "id": "s-080_solve-2",
+        "level": 2
+       },
+       {
+        "num": "23.3",
+        "title": "Eigener Feldlöser",
+        "id": "sec-ownsolver",
+        "level": 2
+       },
+       {
+        "num": "23.4",
+        "title": "Halbwellensymmetrie",
+        "id": "sec-halfwave",
+        "level": 2
+       },
+       {
+        "num": "23.5",
+        "title": "Extraktion",
+        "id": "sec-extract",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "210_verif",
+      "num": "24",
+      "title": "Verifikation",
+      "appendix": false,
+      "sections": []
+     },
+     {
+      "file": "220_limits",
+      "num": "25",
+      "title": "Annahmen und Grenzen",
+      "appendix": false,
+      "sections": []
+     },
+     {
+      "file": "230_3d",
+      "num": "26",
+      "title": "TorqueForge 3D",
+      "appendix": false,
+      "sections": []
+     }
+    ]
+   },
+   {
+    "title": "Anhang",
+    "chapters": [
+     {
+      "file": "900_parameter",
+      "num": "A",
+      "title": "Parameterreferenz",
+      "appendix": true,
+      "sections": [
+       {
+        "num": "A.1",
+        "title": "Geometry › Stator",
+        "id": "pt-geometry-stator",
+        "level": 2
+       },
+       {
+        "num": "A.2",
+        "title": "Geometry › Rotor",
+        "id": "pt-geometry-rotor",
+        "level": 2
+       },
+       {
+        "num": "A.3",
+        "title": "Windings",
+        "id": "pt-windings",
+        "level": 2
+       },
+       {
+        "num": "A.4",
+        "title": "Windings › AC Winding Losses",
+        "id": "pt-windings-ac-winding-losses",
+        "level": 2
+       },
+       {
+        "num": "A.5",
+        "title": "Operating Point",
+        "id": "pt-operating-point",
+        "level": 2
+       },
+       {
+        "num": "A.6",
+        "title": "Operating Point › Load Profile",
+        "id": "pt-operating-point-load-profile",
+        "level": 2
+       },
+       {
+        "num": "A.7",
+        "title": "Materials",
+        "id": "pt-materials",
+        "level": 2
+       },
+       {
+        "num": "A.8",
+        "title": "Analyses",
+        "id": "pt-analyses",
+        "level": 2
+       },
+       {
+        "num": "A.9",
+        "title": "Calibration",
+        "id": "pt-calibration",
+        "level": 2
+       },
+       {
+        "num": "A.10",
+        "title": "FEMM",
+        "id": "pt-femm",
+        "level": 2
+       },
+       {
+        "num": "A.11",
+        "title": "Weitere Eingaben",
+        "id": "pt-weitere",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "250_symbolverzeichnis",
+      "num": "B",
+      "title": "Symbolverzeichnis",
+      "appendix": true,
+      "sections": []
+     },
+     {
+      "file": "020_arch",
+      "num": "C",
+      "title": "Softwarearchitektur",
+      "appendix": true,
+      "sections": [
+       {
+        "num": "C.1",
+        "title": "Module",
+        "id": "s-020_arch-1",
+        "level": 2
+       },
+       {
+        "num": "C.2",
+        "title": "Datenfluss",
+        "id": "s-020_arch-2",
+        "level": 2
+       },
+       {
+        "num": "C.3",
+        "title": "Parameterdefinitionen",
+        "id": "s-020_arch-3",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "handbook",
+  "title": "TorqueForge – Handbook",
+  "lang": "en",
+  "parts": [
+   {
+    "title": "Part I – Getting started",
+    "chapters": [
+     {
+      "file": "010_einfuehrung",
+      "num": "1",
+      "title": "Introduction",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "1.1",
+        "title": "Purpose and scope",
+        "id": "s-010_einfuehrung-1",
+        "level": 2
+       },
+       {
+        "num": "1.2",
+        "title": "Installation and start",
+        "id": "s-010_einfuehrung-2",
+        "level": 2
+       },
+       {
+        "num": "1.3",
+        "title": "Structure of this documentation",
+        "id": "s-010_einfuehrung-3",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "015_modelle",
+      "num": "2",
+      "title": "Model overview: which model is behind which result",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "2.1",
+        "title": "Data flow",
+        "id": "sec-models-flow",
+        "level": 2
+       },
+       {
+        "num": "2.2",
+        "title": "Model per result",
+        "id": "sec-models-table",
+        "level": 2
+       },
+       {
+        "num": "2.3",
+        "title": "Common assumptions",
+        "id": "sec-models-common",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "030_gui",
+      "num": "3",
+      "title": "User interface and workflow",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "3.1",
+        "title": "Window layout",
+        "id": "s-030_gui-1",
+        "level": 2
+       },
+       {
+        "num": "3.2",
+        "title": "Controls",
+        "id": "s-030_gui-2",
+        "level": 2
+       },
+       {
+        "num": "3.3",
+        "title": "Typical workflow",
+        "id": "s-030_gui-3",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Part II – The machine model",
+    "chapters": [
+     {
+      "file": "040_geo",
+      "num": "4",
+      "title": "Geometry",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "4.1",
+        "title": "Conventions",
+        "id": "s-040_geo-1",
+        "level": 2
+       },
+       {
+        "num": "4.2",
+        "title": "Stator",
+        "id": "sec-stator",
+        "level": 2
+       },
+       {
+        "num": "4.2.1",
+        "title": "Slot dimensioning",
+        "id": "s-040_geo-3",
+        "level": 3
+       },
+       {
+        "num": "4.2.2",
+        "title": "Slot contour and assembly",
+        "id": "s-040_geo-4",
+        "level": 3
+       },
+       {
+        "num": "4.3",
+        "title": "Rotor topologies",
+        "id": "s-040_geo-5",
+        "level": 2
+       },
+       {
+        "num": "4.3.1",
+        "title": "EESM with salient poles",
+        "id": "s-040_geo-6",
+        "level": 3
+       },
+       {
+        "num": "4.3.2",
+        "title": "EESM without salient poles (cylindrical rotor)",
+        "id": "s-040_geo-7",
+        "level": 3
+       },
+       {
+        "num": "4.3.3",
+        "title": "Surface magnets",
+        "id": "s-040_geo-8",
+        "level": 3
+       },
+       {
+        "num": "4.3.4",
+        "title": "Buried magnets",
+        "id": "s-040_geo-9",
+        "level": 3
+       },
+       {
+        "num": "4.3.5",
+        "title": "Synchronous reluctance",
+        "id": "s-040_geo-10",
+        "level": 3
+       },
+       {
+        "num": "4.3.6",
+        "title": "Magnetisation directions",
+        "id": "s-040_geo-11",
+        "level": 3
+       },
+       {
+        "num": "4.3.7",
+        "title": "Assembly and validity",
+        "id": "s-040_geo-12",
+        "level": 3
+       },
+       {
+        "num": "4.3.8",
+        "title": "DXF import and export",
+        "id": "sec-dxf",
+        "level": 3
+       },
+       {
+        "num": "4.3.9",
+        "title": "Outer rotor and double rotor",
+        "id": "sec-arrangements",
+        "level": 3
+       },
+       {
+        "num": "4.4",
+        "title": "Dimension overlay",
+        "id": "s-040_geo-15",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "050_wdg",
+      "num": "5",
+      "title": "Winding",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "5.1",
+        "title": "Slot star and layout",
+        "id": "s-050_wdg-1",
+        "level": 2
+       },
+       {
+        "num": "5.2",
+        "title": "Winding factor and harmonics",
+        "id": "s-050_wdg-2",
+        "level": 2
+       },
+       {
+        "num": "5.3",
+        "title": "Numbers of turns",
+        "id": "s-050_wdg-3",
+        "level": 2
+       },
+       {
+        "num": "5.4",
+        "title": "Parallel paths",
+        "id": "s-050_wdg-4",
+        "level": 2
+       },
+       {
+        "num": "5.5",
+        "title": "Star and delta connection",
+        "id": "sec-connection",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "060_exc",
+      "num": "6",
+      "title": "Operating point, materials and calibration",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "6.1",
+        "title": "The Operating-Point step",
+        "id": "s-060_exc-1",
+        "level": 2
+       },
+       {
+        "num": "6.2",
+        "title": "Stator current and current density",
+        "id": "s-060_exc-2",
+        "level": 2
+       },
+       {
+        "num": "6.2.1",
+        "title": "Current waveform of the single operating point",
+        "id": "sec-waveform",
+        "level": 3
+       },
+       {
+        "num": "6.3",
+        "title": "Field winding (EESM, HESM)",
+        "id": "s-060_exc-4",
+        "level": 2
+       },
+       {
+        "num": "6.4",
+        "title": "Materials",
+        "id": "s-060_exc-5",
+        "level": 2
+       },
+       {
+        "num": "6.4.1",
+        "title": "Lamination grades: B–H curve and loss data coupled",
+        "id": "sec-lam",
+        "level": 3
+       },
+       {
+        "num": "6.5",
+        "title": "Magnet temperature",
+        "id": "sec-magtemp",
+        "level": 2
+       },
+       {
+        "num": "6.6",
+        "title": "Loss models",
+        "id": "sec-lossmodels",
+        "level": 2
+       },
+       {
+        "num": "6.6.1",
+        "title": "Mechanical losses (friction, windage)",
+        "id": "sec-friction",
+        "level": 3
+       },
+       {
+        "num": "6.7",
+        "title": "Calibration",
+        "id": "sec-cal",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "070_femm",
+      "num": "7",
+      "title": "The FEMM model",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "7.1",
+        "title": "Symmetry",
+        "id": "sec-sym",
+        "level": 2
+       },
+       {
+        "num": "7.2",
+        "title": "Air-gap element",
+        "id": "s-070_femm-2",
+        "level": 2
+       },
+       {
+        "num": "7.3",
+        "title": "Sketch and topology check",
+        "id": "s-070_femm-3",
+        "level": 2
+       },
+       {
+        "num": "7.4",
+        "title": "Mesh sizes",
+        "id": "s-070_femm-4",
+        "level": 2
+       },
+       {
+        "num": "7.5",
+        "title": "Stator model",
+        "id": "s-070_femm-5",
+        "level": 2
+       },
+       {
+        "num": "7.6",
+        "title": "Rotor model",
+        "id": "s-070_femm-6",
+        "level": 2
+       },
+       {
+        "num": "7.7",
+        "title": "Element groups and boundary conditions",
+        "id": "s-070_femm-7",
+        "level": 2
+       },
+       {
+        "num": "7.8",
+        "title": "Materials in FEMM",
+        "id": "s-070_femm-8",
+        "level": 2
+       },
+       {
+        "num": "7.9",
+        "title": "Rotor step skew (multi-slice model)",
+        "id": "sec-skew",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "090_dq",
+      "num": "8",
+      "title": "dq coordinates and conventions",
+      "appendix": false,
+      "sections": []
+     }
+    ]
+   },
+   {
+    "title": "Part III – Analyses and methods",
+    "chapters": [
+     {
+      "file": "100_static",
+      "num": "9",
+      "title": "Single point, rotation and losses",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "9.1",
+        "title": "Single point (static solution)",
+        "id": "s-100_static-1",
+        "level": 2
+       },
+       {
+        "num": "9.2",
+        "title": "Rotation (multistatic)",
+        "id": "s-100_static-2",
+        "level": 2
+       },
+       {
+        "num": "9.3",
+        "title": "Open circuit",
+        "id": "sec-oc",
+        "level": 2
+       },
+       {
+        "num": "9.4",
+        "title": "Iron losses",
+        "id": "sec-iron",
+        "level": 2
+       },
+       {
+        "num": "9.4.1",
+        "title": "Loss model",
+        "id": "s-100_static-5",
+        "level": 3
+       },
+       {
+        "num": "9.4.2",
+        "title": "Time domain (transient Bertotti model)",
+        "id": "sec-iron-time",
+        "level": 3
+       },
+       {
+        "num": "9.4.3",
+        "title": "Evaluation",
+        "id": "s-100_static-7",
+        "level": 3
+       },
+       {
+        "num": "9.4.4",
+        "title": "Loss table",
+        "id": "sec-losstable",
+        "level": 3
+       },
+       {
+        "num": "9.4.5",
+        "title": "Eddy-current losses of the rotor wedges (EESM)",
+        "id": "sec-wedgeloss",
+        "level": 3
+       }
+      ]
+     },
+     {
+      "file": "110_fluxmap",
+      "num": "10",
+      "title": "Flux Maps",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "10.1",
+        "title": "Grid",
+        "id": "s-110_fluxmap-1",
+        "level": 2
+       },
+       {
+        "num": "10.1.1",
+        "title": "Adaptive levels",
+        "id": "sec-adaptive",
+        "level": 3
+       },
+       {
+        "num": "10.2",
+        "title": "Interpolation",
+        "id": "s-110_fluxmap-3",
+        "level": 2
+       },
+       {
+        "num": "10.3",
+        "title": "Derived quantities",
+        "id": "s-110_fluxmap-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "120_ts",
+      "num": "11",
+      "title": "Torque-Speed Curve",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "11.1",
+        "title": "Methods",
+        "id": "s-120_ts-1",
+        "level": 2
+       },
+       {
+        "num": "11.2",
+        "title": "Operating strategy",
+        "id": "s-120_ts-2",
+        "level": 2
+       },
+       {
+        "num": "11.3",
+        "title": "Exact speed search",
+        "id": "s-120_ts-3",
+        "level": 2
+       },
+       {
+        "num": "11.4",
+        "title": "Continuous refinement",
+        "id": "s-120_ts-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "130_cu",
+      "num": "12",
+      "title": "Copper Losses",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "12.1",
+        "title": "Phase resistance",
+        "id": "s-130_cu-1",
+        "level": 2
+       },
+       {
+        "num": "12.2",
+        "title": "Field winding",
+        "id": "s-130_cu-2",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "135_ac",
+      "num": "13",
+      "title": "AC Winding Losses",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "13.1",
+        "title": "Skin and proximity effect",
+        "id": "sec-ac-phys",
+        "level": 2
+       },
+       {
+        "num": "13.2",
+        "title": "The resolved conductors",
+        "id": "sec-ac-wdg",
+        "level": 2
+       },
+       {
+        "num": "13.3",
+        "title": "The field source",
+        "id": "sec-ac-field",
+        "level": 2
+       },
+       {
+        "num": "13.4",
+        "title": "The methods",
+        "id": "sec-ac-methods",
+        "level": 2
+       },
+       {
+        "num": "13.4.1",
+        "title": "A – Resistance-limited (hybrid)",
+        "id": "s-135_ac-5",
+        "level": 3
+       },
+       {
+        "num": "13.4.2",
+        "title": "B – Slot eddy-current model (submodel)",
+        "id": "s-135_ac-6",
+        "level": 3
+       },
+       {
+        "num": "13.4.3",
+        "title": "B+ – Coupled slot model (iterated)",
+        "id": "s-135_ac-7",
+        "level": 3
+       },
+       {
+        "num": "13.4.4",
+        "title": "C – Transient reference",
+        "id": "s-135_ac-8",
+        "level": 3
+       },
+       {
+        "num": "13.5",
+        "title": "Settings and availability",
+        "id": "sec-ac-avail",
+        "level": 2
+       },
+       {
+        "num": "13.6",
+        "title": "AC losses in the efficiency maps",
+        "id": "sec-ac-map",
+        "level": 2
+       },
+       {
+        "num": "13.7",
+        "title": "Where the results appear",
+        "id": "sec-ac-results",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "140_eff",
+      "num": "14",
+      "title": "Loss and Efficiency Maps",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "14.1",
+        "title": "Loss map (FEMM)",
+        "id": "s-140_eff-1",
+        "level": 2
+       },
+       {
+        "num": "14.1.1",
+        "title": "Presets of the loss maps",
+        "id": "sec-eff-presets",
+        "level": 3
+       },
+       {
+        "num": "14.2",
+        "title": "Fine interpolation",
+        "id": "s-140_eff-3",
+        "level": 2
+       },
+       {
+        "num": "14.3",
+        "title": "Sequence of the map computation",
+        "id": "s-140_eff-4",
+        "level": 2
+       },
+       {
+        "num": "14.4",
+        "title": "Operating strategies",
+        "id": "sec-strat",
+        "level": 2
+       },
+       {
+        "num": "14.5",
+        "title": "Generator operation",
+        "id": "sec-generator",
+        "level": 2
+       },
+       {
+        "num": "14.6",
+        "title": "Display",
+        "id": "s-140_eff-7",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "150_lp",
+      "num": "15",
+      "title": "Load Profile, Drive Cycles and Losses along the Profile",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "15.1",
+        "title": "Sources",
+        "id": "s-150_lp-1",
+        "level": 2
+       },
+       {
+        "num": "15.2",
+        "title": "Evaluation",
+        "id": "s-150_lp-2",
+        "level": 2
+       },
+       {
+        "num": "15.3",
+        "title": "Interpolation and energy balance",
+        "id": "sec-lp-energy",
+        "level": 2
+       },
+       {
+        "num": "15.4",
+        "title": "When the losses are computed",
+        "id": "sec-lp-run",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "155_demag",
+      "num": "16",
+      "title": "Demagnetisation, Short Circuit and Magnet Losses",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "16.1",
+        "title": "Demagnetisation check",
+        "id": "sec-demag",
+        "level": 2
+       },
+       {
+        "num": "16.1.1",
+        "title": "Criterion per magnet element",
+        "id": "s-155_demag-2",
+        "level": 3
+       },
+       {
+        "num": "16.1.2",
+        "title": "Load cases",
+        "id": "s-155_demag-3",
+        "level": 3
+       },
+       {
+        "num": "16.1.3",
+        "title": "HESM: the worse end of the field-current range",
+        "id": "s-155_demag-4",
+        "level": 3
+       },
+       {
+        "num": "16.2",
+        "title": "Three-phase short circuit",
+        "id": "sec-sc",
+        "level": 2
+       },
+       {
+        "num": "16.3",
+        "title": "Critical current",
+        "id": "sec-critcur",
+        "level": 2
+       },
+       {
+        "num": "16.3.1",
+        "title": "Example",
+        "id": "s-155_demag-7",
+        "level": 3
+       },
+       {
+        "num": "16.4",
+        "title": "Eddy-current losses of the magnets",
+        "id": "sec-magloss",
+        "level": 2
+       },
+       {
+        "num": "16.4.1",
+        "title": "Sleeve",
+        "id": "sec-sleeveloss",
+        "level": 3
+       },
+       {
+        "num": "16.5",
+        "title": "Results and scripts",
+        "id": "s-155_demag-10",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "160_mech",
+      "num": "17",
+      "title": "Rotor Mechanics: Centrifugal Force",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "17.1",
+        "title": "Overview",
+        "id": "s-160_mech-1",
+        "level": 2
+       },
+       {
+        "num": "17.2",
+        "title": "Model and meshing",
+        "id": "s-160_mech-2",
+        "level": 2
+       },
+       {
+        "num": "17.3",
+        "title": "Finite elements",
+        "id": "s-160_mech-3",
+        "level": 2
+       },
+       {
+        "num": "17.4",
+        "title": "Materials",
+        "id": "s-160_mech-4",
+        "level": 2
+       },
+       {
+        "num": "17.5",
+        "title": "Results",
+        "id": "s-160_mech-5",
+        "level": 2
+       },
+       {
+        "num": "17.6",
+        "title": "Verification and limits",
+        "id": "s-160_mech-6",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "165_sim",
+      "num": "18",
+      "title": "Simulation Model (Simulink)",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "18.1",
+        "title": "Workflow and files",
+        "id": "sec-sim-flow",
+        "level": 2
+       },
+       {
+        "num": "18.2",
+        "title": "Maps of the simulation model",
+        "id": "sec-sim-maps",
+        "level": 2
+       },
+       {
+        "num": "18.3",
+        "title": "The four models",
+        "id": "sec-sim-models",
+        "level": 2
+       },
+       {
+        "num": "18.3.1",
+        "title": "Common equations",
+        "id": "sec-sim-common",
+        "level": 3
+       },
+       {
+        "num": "18.3.2",
+        "title": "Differential inductances (diff L)",
+        "id": "sec-sim-dl",
+        "level": 3
+       },
+       {
+        "num": "18.3.3",
+        "title": "Inverse flux",
+        "id": "sec-sim-if",
+        "level": 3
+       },
+       {
+        "num": "18.4",
+        "title": "Inputs and outputs",
+        "id": "sec-sim-io",
+        "level": 2
+       },
+       {
+        "num": "18.4.1",
+        "title": "Leaving the maps",
+        "id": "sec-sim-outside",
+        "level": 3
+       },
+       {
+        "num": "18.5",
+        "title": "Computation of the tables",
+        "id": "sec-sim-tables",
+        "level": 2
+       },
+       {
+        "num": "18.5.1",
+        "title": "Mirroring to i_q < 0",
+        "id": "sec-sim-mirror",
+        "level": 3
+       },
+       {
+        "num": "18.5.2",
+        "title": "Table refinement",
+        "id": "sec-sim-refine",
+        "level": 3
+       },
+       {
+        "num": "18.5.3",
+        "title": "Inverse maps",
+        "id": "sec-sim-inverse",
+        "level": 3
+       },
+       {
+        "num": "18.6",
+        "title": "Settings",
+        "id": "sec-sim-options",
+        "level": 2
+       },
+       {
+        "num": "18.7",
+        "title": "Results tab and scripting",
+        "id": "sec-sim-results",
+        "level": 2
+       },
+       {
+        "num": "18.8",
+        "title": "Verification and accuracy",
+        "id": "sec-sim-valid",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Part IV – Results and interfaces",
+    "chapters": [
+     {
+      "file": "170_results",
+      "num": "19",
+      "title": "Results and Export",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "19.1",
+        "title": "Results table",
+        "id": "s-170_results-1",
+        "level": 2
+       },
+       {
+        "num": "19.2",
+        "title": "Plots",
+        "id": "s-170_results-2",
+        "level": 2
+       },
+       {
+        "num": "19.3",
+        "title": "Image export",
+        "id": "s-170_results-3",
+        "level": 2
+       },
+       {
+        "num": "19.4",
+        "title": "CSV and Excel export",
+        "id": "s-170_results-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "180_project",
+      "num": "20",
+      "title": "Project files",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "20.1",
+        "title": "File structure",
+        "id": "s-180_project-1",
+        "level": 2
+       },
+       {
+        "num": "20.2",
+        "title": "Content",
+        "id": "sec-project-content",
+        "level": 2
+       },
+       {
+        "num": "20.3",
+        "title": "Opening",
+        "id": "s-180_project-3",
+        "level": 2
+       },
+       {
+        "num": "20.4",
+        "title": "Saving",
+        "id": "s-180_project-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "190_api",
+      "num": "21",
+      "title": "Scripting interface (Python, MATLAB)",
+      "appendix": false,
+      "sections": []
+     }
+    ]
+   },
+   {
+    "title": "Part V – Computation and quality",
+    "chapters": [
+     {
+      "file": "200_plan",
+      "num": "22",
+      "title": "Analysis plan and solution counts",
+      "appendix": false,
+      "sections": []
+     },
+     {
+      "file": "080_solve",
+      "num": "23",
+      "title": "Solving and parallelisation",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "23.1",
+        "title": "Studies, jobs and batches",
+        "id": "s-080_solve-1",
+        "level": 2
+       },
+       {
+        "num": "23.2",
+        "title": "Parallel FEMM instances",
+        "id": "s-080_solve-2",
+        "level": 2
+       },
+       {
+        "num": "23.3",
+        "title": "Built-in field solver",
+        "id": "sec-ownsolver",
+        "level": 2
+       },
+       {
+        "num": "23.4",
+        "title": "Half-wave symmetry",
+        "id": "sec-halfwave",
+        "level": 2
+       },
+       {
+        "num": "23.5",
+        "title": "Extraction",
+        "id": "sec-extract",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "210_verif",
+      "num": "24",
+      "title": "Verification",
+      "appendix": false,
+      "sections": []
+     },
+     {
+      "file": "220_limits",
+      "num": "25",
+      "title": "Assumptions and limits",
+      "appendix": false,
+      "sections": []
+     },
+     {
+      "file": "230_3d",
+      "num": "26",
+      "title": "TorqueForge 3D",
+      "appendix": false,
+      "sections": []
+     }
+    ]
+   },
+   {
+    "title": "Appendix",
+    "chapters": [
+     {
+      "file": "900_parameter",
+      "num": "A",
+      "title": "Parameter reference",
+      "appendix": true,
+      "sections": [
+       {
+        "num": "A.1",
+        "title": "Geometry › Stator",
+        "id": "pt-geometry-stator",
+        "level": 2
+       },
+       {
+        "num": "A.2",
+        "title": "Geometry › Rotor",
+        "id": "pt-geometry-rotor",
+        "level": 2
+       },
+       {
+        "num": "A.3",
+        "title": "Windings",
+        "id": "pt-windings",
+        "level": 2
+       },
+       {
+        "num": "A.4",
+        "title": "Windings › AC Winding Losses",
+        "id": "pt-windings-ac-winding-losses",
+        "level": 2
+       },
+       {
+        "num": "A.5",
+        "title": "Operating Point",
+        "id": "pt-operating-point",
+        "level": 2
+       },
+       {
+        "num": "A.6",
+        "title": "Operating Point › Load Profile",
+        "id": "pt-operating-point-load-profile",
+        "level": 2
+       },
+       {
+        "num": "A.7",
+        "title": "Materials",
+        "id": "pt-materials",
+        "level": 2
+       },
+       {
+        "num": "A.8",
+        "title": "Analyses",
+        "id": "pt-analyses",
+        "level": 2
+       },
+       {
+        "num": "A.9",
+        "title": "Calibration",
+        "id": "pt-calibration",
+        "level": 2
+       },
+       {
+        "num": "A.10",
+        "title": "FEMM",
+        "id": "pt-femm",
+        "level": 2
+       },
+       {
+        "num": "A.11",
+        "title": "Further inputs",
+        "id": "pt-weitere",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "250_symbolverzeichnis",
+      "num": "B",
+      "title": "List of symbols",
+      "appendix": true,
+      "sections": []
+     },
+     {
+      "file": "020_arch",
+      "num": "C",
+      "title": "Software architecture",
+      "appendix": true,
+      "sections": [
+       {
+        "num": "C.1",
+        "title": "Modules",
+        "id": "s-020_arch-1",
+        "level": 2
+       },
+       {
+        "num": "C.2",
+        "title": "Data flow",
+        "id": "s-020_arch-2",
+        "level": 2
+       },
+       {
+        "num": "C.3",
+        "title": "Parameter definitions",
+        "id": "s-020_arch-3",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "api",
+  "title": "Scripting API (English)",
+  "lang": "en",
+  "parts": [
+   {
+    "title": "Scripting",
+    "chapters": [
+     {
+      "file": "010_scripting",
+      "num": "1",
+      "title": "TorqueForge scripting API",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "1.1",
+        "title": "Contents",
+        "id": "contents",
+        "level": 2
+       },
+       {
+        "num": "1.2",
+        "title": "Quick start",
+        "id": "quick-start",
+        "level": 2
+       },
+       {
+        "num": "1.3",
+        "title": "Running scripts",
+        "id": "running-scripts",
+        "level": 2
+       },
+       {
+        "num": "1.4",
+        "title": "Scripting from an installed TorqueForge",
+        "id": "scripting-from-an-installed-torqueforge",
+        "level": 2
+       },
+       {
+        "num": "1.5",
+        "title": "Concepts",
+        "id": "concepts",
+        "level": 2
+       },
+       {
+        "num": "1.6",
+        "title": "Naming convention",
+        "id": "naming-convention",
+        "level": 2
+       },
+       {
+        "num": "1.7",
+        "title": "Building a model",
+        "id": "building-a-model",
+        "level": 2
+       },
+       {
+        "num": "1.7.1",
+        "title": "Topology",
+        "id": "topology",
+        "level": 3
+       },
+       {
+        "num": "1.7.2",
+        "title": "Geometry",
+        "id": "geometry",
+        "level": 3
+       },
+       {
+        "num": "1.7.3",
+        "title": "Winding",
+        "id": "winding",
+        "level": 3
+       },
+       {
+        "num": "1.7.4",
+        "title": "Rotor or stator from a DXF drawing",
+        "id": "rotor-or-stator-from-a-dxf-drawing",
+        "level": 3
+       },
+       {
+        "num": "1.7.5",
+        "title": "Materials",
+        "id": "materials",
+        "level": 3
+       },
+       {
+        "num": "1.7.6",
+        "title": "Operating point",
+        "id": "operating-point",
+        "level": 3
+       },
+       {
+        "num": "1.7.7",
+        "title": "Loss models",
+        "id": "loss-models",
+        "level": 3
+       },
+       {
+        "num": "1.7.8",
+        "title": "Calibration and FEMM settings",
+        "id": "calibration-and-femm-settings",
+        "level": 3
+       },
+       {
+        "num": "1.7.9",
+        "title": "Inspecting inputs",
+        "id": "inspecting-inputs",
+        "level": 3
+       },
+       {
+        "num": "1.8",
+        "title": "Running analyses",
+        "id": "running-analyses",
+        "level": 2
+       },
+       {
+        "num": "1.9",
+        "title": "Reading results",
+        "id": "reading-results",
+        "level": 2
+       },
+       {
+        "num": "1.10",
+        "title": "Invisible and visible mode",
+        "id": "invisible-and-visible-mode",
+        "level": 2
+       },
+       {
+        "num": "1.11",
+        "title": "Projects as templates",
+        "id": "projects-as-templates",
+        "level": 2
+       },
+       {
+        "num": "1.11.1",
+        "title": "Changing single parameters",
+        "id": "changing-single-parameters",
+        "level": 3
+       },
+       {
+        "num": "1.12",
+        "title": "Files: projects and model scripts",
+        "id": "files-projects-and-model-scripts",
+        "level": 2
+       },
+       {
+        "num": "1.13",
+        "title": "MATLAB",
+        "id": "matlab",
+        "level": 2
+       },
+       {
+        "num": "1.14",
+        "title": "API reference",
+        "id": "api-reference",
+        "level": 2
+       },
+       {
+        "num": "1.14.1",
+        "title": "Module torqueforge.api",
+        "id": "module-torqueforge-api",
+        "level": 3
+       },
+       {
+        "num": "1.14.2",
+        "title": "Class Model",
+        "id": "class-model",
+        "level": 3
+       },
+       {
+        "num": "1.14.3",
+        "title": "Class Results",
+        "id": "class-results",
+        "level": 3
+       },
+       {
+        "num": "1.15",
+        "title": "Examples",
+        "id": "examples",
+        "level": 2
+       },
+       {
+        "num": "1.15.1",
+        "title": "Parameter sweep",
+        "id": "parameter-sweep",
+        "level": 3
+       },
+       {
+        "num": "1.15.2",
+        "title": "Efficiency map of an EESM",
+        "id": "efficiency-map-of-an-eesm",
+        "level": 3
+       },
+       {
+        "num": "1.15.3",
+        "title": "Back-EMF and cogging torque",
+        "id": "back-emf-and-cogging-torque",
+        "level": 3
+       },
+       {
+        "num": "1.15.4",
+        "title": "Drive-cycle losses, generator operation, rotor skew",
+        "id": "drive-cycle-losses-generator-operation-rotor-skew",
+        "level": 3
+       },
+       {
+        "num": "1.15.5",
+        "title": "Rotor stresses",
+        "id": "rotor-stresses",
+        "level": 3
+       },
+       {
+        "num": "1.15.6",
+        "title": "Demagnetisation check",
+        "id": "demagnetisation-check",
+        "level": 3
+       },
+       {
+        "num": "1.15.7",
+        "title": "Magnet and sleeve losses of a high-speed SPM",
+        "id": "magnet-and-sleeve-losses-of-a-high-speed-spm",
+        "level": 3
+       },
+       {
+        "num": "1.15.8",
+        "title": "Hand a model to the GUI and continue",
+        "id": "hand-a-model-to-the-gui-and-continue",
+        "level": 3
+       },
+       {
+        "num": "1.16",
+        "title": "Axial- and transverse-flux machines (3D)",
+        "id": "axial-and-transverse-flux-machines-3d",
+        "level": 2
+       },
+       {
+        "num": "1.17",
+        "title": "Errors and troubleshooting",
+        "id": "errors-and-troubleshooting",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "020_reference",
+      "num": "2",
+      "title": "TorqueForge scripting API – input reference",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "2.1",
+        "title": "Contents",
+        "id": "contents",
+        "level": 2
+       },
+       {
+        "num": "2.2",
+        "title": "Machine types",
+        "id": "machine-types",
+        "level": 2
+       },
+       {
+        "num": "2.3",
+        "title": "Stator",
+        "id": "stator",
+        "level": 2
+       },
+       {
+        "num": "2.3.1",
+        "title": "Inner runners",
+        "id": "inner-runners",
+        "level": 3
+       },
+       {
+        "num": "2.3.2",
+        "title": "Outer runners",
+        "id": "outer-runners",
+        "level": 3
+       },
+       {
+        "num": "2.3.3",
+        "title": "Double rotor",
+        "id": "double-rotor",
+        "level": 3
+       },
+       {
+        "num": "2.4",
+        "title": "Rotor",
+        "id": "rotor",
+        "level": 2
+       },
+       {
+        "num": "2.4.1",
+        "title": "EESM › Anisotropic",
+        "id": "eesm-anisotropic",
+        "level": 3
+       },
+       {
+        "num": "2.4.2",
+        "title": "EESM › Isotropic",
+        "id": "eesm-isotropic",
+        "level": 3
+       },
+       {
+        "num": "2.4.3",
+        "title": "SynRM › Fluid-shaped barriers",
+        "id": "synrm-fluid-shaped-barriers",
+        "level": 3
+       },
+       {
+        "num": "2.4.4",
+        "title": "PMSM › SPM › Arc magnets",
+        "id": "pmsm-spm-arc-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.5",
+        "title": "PMSM › IPM › Single V",
+        "id": "pmsm-ipm-single-v",
+        "level": 3
+       },
+       {
+        "num": "2.4.6",
+        "title": "PMSM › IPM › Double V",
+        "id": "pmsm-ipm-double-v",
+        "level": 3
+       },
+       {
+        "num": "2.4.7",
+        "title": "PMSM › IPM › Spoke",
+        "id": "pmsm-ipm-spoke",
+        "level": 3
+       },
+       {
+        "num": "2.4.8",
+        "title": "PMSM › SPM › Bread-loaf magnets",
+        "id": "pmsm-spm-bread-loaf-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.9",
+        "title": "PMSM › SPM › Bar magnets",
+        "id": "pmsm-spm-bar-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.10",
+        "title": "PMSM › SPM › Inset magnets",
+        "id": "pmsm-spm-inset-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.11",
+        "title": "PMSM › SPM › Consequent pole",
+        "id": "pmsm-spm-consequent-pole",
+        "level": 3
+       },
+       {
+        "num": "2.4.12",
+        "title": "PMSM › SPM › Halbach array",
+        "id": "pmsm-spm-halbach-array",
+        "level": 3
+       },
+       {
+        "num": "2.4.13",
+        "title": "PMSM › IPM › Single bar",
+        "id": "pmsm-ipm-single-bar",
+        "level": 3
+       },
+       {
+        "num": "2.4.14",
+        "title": "PMSM › IPM › V + bar",
+        "id": "pmsm-ipm-v-bar",
+        "level": 3
+       },
+       {
+        "num": "2.4.15",
+        "title": "SynRM › Circular-arc barriers",
+        "id": "synrm-circular-arc-barriers",
+        "level": 3
+       },
+       {
+        "num": "2.4.16",
+        "title": "SynRM › U-shaped barriers",
+        "id": "synrm-u-shaped-barriers",
+        "level": 3
+       },
+       {
+        "num": "2.4.17",
+        "title": "SynRM › Straight barriers",
+        "id": "synrm-straight-barriers",
+        "level": 3
+       },
+       {
+        "num": "2.4.18",
+        "title": "SynRM › Salient pole",
+        "id": "synrm-salient-pole",
+        "level": 3
+       },
+       {
+        "num": "2.4.19",
+        "title": "PMa-SynRM › Fluid barriers + magnets",
+        "id": "pma-synrm-fluid-barriers-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.20",
+        "title": "PMa-SynRM › U barriers + magnets",
+        "id": "pma-synrm-u-barriers-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.21",
+        "title": "HESM › Anisotropic (salient pole) › Spoke magnets",
+        "id": "hesm-anisotropic-salient-pole-spoke-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.22",
+        "title": "HESM › Isotropic (non-salient) › Spoke magnets",
+        "id": "hesm-isotropic-non-salient-spoke-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.23",
+        "title": "HESM › Anisotropic (salient pole) › Interior bar magnet",
+        "id": "hesm-anisotropic-salient-pole-interior-bar-magnet",
+        "level": 3
+       },
+       {
+        "num": "2.4.24",
+        "title": "HESM › Isotropic (non-salient) › Interior bar magnet",
+        "id": "hesm-isotropic-non-salient-interior-bar-magnet",
+        "level": 3
+       },
+       {
+        "num": "2.4.25",
+        "title": "HESM › Anisotropic (salient pole) › Interior V magnets",
+        "id": "hesm-anisotropic-salient-pole-interior-v-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.26",
+        "title": "HESM › Isotropic (non-salient) › Interior V magnets",
+        "id": "hesm-isotropic-non-salient-interior-v-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.27",
+        "title": "HESM › Anisotropic (salient pole) › Surface magnets",
+        "id": "hesm-anisotropic-salient-pole-surface-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.4.28",
+        "title": "HESM › Isotropic (non-salient) › Surface magnets",
+        "id": "hesm-isotropic-non-salient-surface-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.5",
+        "title": "Winding",
+        "id": "winding",
+        "level": 2
+       },
+       {
+        "num": "2.6",
+        "title": "Phase resistance",
+        "id": "phase-resistance",
+        "level": 2
+       },
+       {
+        "num": "2.7",
+        "title": "Stator currents",
+        "id": "stator-currents",
+        "level": 2
+       },
+       {
+        "num": "2.8",
+        "title": "Field winding (EESM)",
+        "id": "field-winding-eesm",
+        "level": 2
+       },
+       {
+        "num": "2.9",
+        "title": "Temperatures",
+        "id": "temperatures",
+        "level": 2
+       },
+       {
+        "num": "2.10",
+        "title": "Operating point",
+        "id": "operating-point",
+        "level": 2
+       },
+       {
+        "num": "2.11",
+        "title": "Load profile",
+        "id": "load-profile",
+        "level": 2
+       },
+       {
+        "num": "2.12",
+        "title": "Materials",
+        "id": "materials",
+        "level": 2
+       },
+       {
+        "num": "2.12.1",
+        "title": "Stator lamination – stator_lamination",
+        "id": "stator-lamination-stator_lamination",
+        "level": 3
+       },
+       {
+        "num": "2.12.2",
+        "title": "Stator winding – stator_winding",
+        "id": "stator-winding-stator_winding",
+        "level": 3
+       },
+       {
+        "num": "2.12.3",
+        "title": "Rotor lamination – rotor_lamination",
+        "id": "rotor-lamination-rotor_lamination",
+        "level": 3
+       },
+       {
+        "num": "2.12.4",
+        "title": "Permanent magnets – magnets",
+        "id": "permanent-magnets-magnets",
+        "level": 3
+       },
+       {
+        "num": "2.12.5",
+        "title": "Field winding – field_winding",
+        "id": "field-winding-field_winding",
+        "level": 3
+       },
+       {
+        "num": "2.12.6",
+        "title": "Rotor sleeve – rotor_sleeve",
+        "id": "rotor-sleeve-rotor_sleeve",
+        "level": 3
+       },
+       {
+        "num": "2.12.7",
+        "title": "Shaft – shaft",
+        "id": "shaft-shaft",
+        "level": 3
+       },
+       {
+        "num": "2.12.8",
+        "title": "Rotor wedges & pole separators – rotor_wedges",
+        "id": "rotor-wedges-pole-separators-rotor_wedges",
+        "level": 3
+       },
+       {
+        "num": "2.13",
+        "title": "Analyses",
+        "id": "analyses",
+        "level": 2
+       },
+       {
+        "num": "2.14",
+        "title": "Calibration",
+        "id": "calibration",
+        "level": 2
+       },
+       {
+        "num": "2.15",
+        "title": "FEMM settings",
+        "id": "femm-settings",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "030_results",
+      "num": "3",
+      "title": "TorqueForge scripting API – results reference",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "3.1",
+        "title": "Overview",
+        "id": "overview",
+        "level": 2
+       },
+       {
+        "num": "3.2",
+        "title": "static – single position",
+        "id": "static-single-position",
+        "level": 2
+       },
+       {
+        "num": "3.3",
+        "title": "rotation and open_circuit – rotor rotation",
+        "id": "rotation-and-open_circuit-rotor-rotation",
+        "level": 2
+       },
+       {
+        "num": "3.4",
+        "title": "flux_map – flux maps",
+        "id": "flux_map-flux-maps",
+        "level": 2
+       },
+       {
+        "num": "3.5",
+        "title": "current_angle_sweep",
+        "id": "current_angle_sweep",
+        "level": 2
+       },
+       {
+        "num": "3.6",
+        "title": "torque_speed",
+        "id": "torque_speed",
+        "level": 2
+       },
+       {
+        "num": "3.7",
+        "title": "loss_map",
+        "id": "loss_map",
+        "level": 2
+       },
+       {
+        "num": "3.8",
+        "title": "efficiency_maps",
+        "id": "efficiency_maps",
+        "level": 2
+       },
+       {
+        "num": "3.9",
+        "title": "load_profile, profile_losses – the load profile and the losses along it",
+        "id": "load_profile-profile_losses-the-load-profile-and-the-losses-along-it",
+        "level": 2
+       },
+       {
+        "num": "3.10",
+        "title": "ac_losses, ac_losses_open_circuit, ac_losses_map",
+        "id": "ac_losses-ac_losses_open_circuit-ac_losses_map",
+        "level": 2
+       },
+       {
+        "num": "3.11",
+        "title": "iron_losses",
+        "id": "iron_losses",
+        "level": 2
+       },
+       {
+        "num": "3.12",
+        "title": "magnet_losses",
+        "id": "magnet_losses",
+        "level": 2
+       },
+       {
+        "num": "3.13",
+        "title": "sleeve_losses",
+        "id": "sleeve_losses",
+        "level": 2
+       },
+       {
+        "num": "3.14",
+        "title": "wedge_losses",
+        "id": "wedge_losses",
+        "level": 2
+       },
+       {
+        "num": "3.15",
+        "title": "mechanics_result – centrifugal solution",
+        "id": "mechanics_result-centrifugal-solution",
+        "level": 2
+       },
+       {
+        "num": "3.16",
+        "title": "mechanics – key figures",
+        "id": "mechanics-key-figures",
+        "level": 2
+       },
+       {
+        "num": "3.17",
+        "title": "demagnetization_result – FEMM solutions of the demagnetisation check",
+        "id": "demagnetization_result-femm-solutions-of-the-demagnetisation-check",
+        "level": 2
+       },
+       {
+        "num": "3.18",
+        "title": "demagnetization_map, short_circuit_map – demagnetisation maps",
+        "id": "demagnetization_map-short_circuit_map-demagnetisation-maps",
+        "level": 2
+       },
+       {
+        "num": "3.19",
+        "title": "demagnetization – evaluation",
+        "id": "demagnetization-evaluation",
+        "level": 2
+       },
+       {
+        "num": "3.20",
+        "title": "copper",
+        "id": "copper",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3d",
+  "title": "TorqueForge 3D (English)",
+  "lang": "en",
+  "parts": [
+   {
+    "title": "Chapters",
+    "chapters": [
+     {
+      "file": "10_overview",
+      "num": "1",
+      "title": "Overview and motivation",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "1.1",
+        "title": "Why 3D",
+        "id": "s-10_overview-1",
+        "level": 2
+       },
+       {
+        "num": "1.2",
+        "title": "Approach",
+        "id": "s-10_overview-2",
+        "level": 2
+       },
+       {
+        "num": "1.3",
+        "title": "What exists today",
+        "id": "s-10_overview-3",
+        "level": 2
+       },
+       {
+        "num": "1.4",
+        "title": "Structure of this document",
+        "id": "s-10_overview-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "20_architecture",
+      "num": "2",
+      "title": "Software architecture",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "2.1",
+        "title": "Packages and entry points",
+        "id": "s-20_architecture-1",
+        "level": 2
+       },
+       {
+        "num": "2.2",
+        "title": "Dependencies and licences",
+        "id": "s-20_architecture-2",
+        "level": 2
+       },
+       {
+        "num": "2.3",
+        "title": "Interfaces to the 2D package",
+        "id": "s-20_architecture-3",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "30_model3d",
+      "num": "3",
+      "title": "The 3D model from the 2D cross-section",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "3.1",
+        "title": "Regions of the cross-section",
+        "id": "s-30_model3d-1",
+        "level": 2
+       },
+       {
+        "num": "3.2",
+        "title": "Axial layout",
+        "id": "s-30_model3d-2",
+        "level": 2
+       },
+       {
+        "num": "3.3",
+        "title": "Rotor position",
+        "id": "s-30_model3d-3",
+        "level": 2
+       },
+       {
+        "num": "3.4",
+        "title": "CAD model and STEP export",
+        "id": "s-30_model3d-4",
+        "level": 2
+       },
+       {
+        "num": "3.5",
+        "title": "Machine topologies",
+        "id": "s-30_model3d-5",
+        "level": 2
+       },
+       {
+        "num": "3.6",
+        "title": "Scripting",
+        "id": "s-30_model3d-6",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "40_gui",
+      "num": "4",
+      "title": "The GUI: machine classes and 3D views",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "4.1",
+        "title": "Radial-flux machines: the view \"3D Model\"",
+        "id": "s-40_gui-1",
+        "level": 2
+       },
+       {
+        "num": "4.2",
+        "title": "Opacity, exploded view and magnet segments",
+        "id": "s-40_gui-2",
+        "level": 2
+       },
+       {
+        "num": "4.3",
+        "title": "STEP export",
+        "id": "s-40_gui-3",
+        "level": 2
+       },
+       {
+        "num": "4.4",
+        "title": "Axial- and transverse-flux machines",
+        "id": "s-40_gui-4",
+        "level": 2
+       },
+       {
+        "num": "4.5",
+        "title": "Project file",
+        "id": "s-40_gui-5",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "50_fem",
+      "num": "5",
+      "title": "3D finite-element magnetostatics",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "5.1",
+        "title": "Prism mesh",
+        "id": "s-50_fem-1",
+        "level": 2
+       },
+       {
+        "num": "5.2",
+        "title": "Formulation",
+        "id": "s-50_fem-2",
+        "level": 2
+       },
+       {
+        "num": "5.2.1",
+        "title": "Boundary conditions and symmetry",
+        "id": "s-50_fem-3",
+        "level": 3
+       },
+       {
+        "num": "5.3",
+        "title": "Materials",
+        "id": "s-50_fem-4",
+        "level": 2
+       },
+       {
+        "num": "5.4",
+        "title": "Evaluation",
+        "id": "s-50_fem-5",
+        "level": 2
+       },
+       {
+        "num": "5.4.1",
+        "title": "Gauge-invariant flux linkage",
+        "id": "s-50_fem-6",
+        "level": 3
+       },
+       {
+        "num": "5.5",
+        "title": "Rotor motion",
+        "id": "s-50_fem-7",
+        "level": 2
+       },
+       {
+        "num": "5.6",
+        "title": "A first look at the 3D field",
+        "id": "s-50_fem-8",
+        "level": 2
+       },
+       {
+        "num": "5.7",
+        "title": "NGSolve 2D reference",
+        "id": "s-50_fem-9",
+        "level": 2
+       },
+       {
+        "num": "5.8",
+        "title": "Effort",
+        "id": "s-50_fem-10",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "60_axial_flux",
+      "num": "6",
+      "title": "Axial-flux machines",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "6.1",
+        "title": "Topologies",
+        "id": "s-60_axial_flux-1",
+        "level": 2
+       },
+       {
+        "num": "6.2",
+        "title": "Layered geometry",
+        "id": "s-60_axial_flux-2",
+        "level": 2
+       },
+       {
+        "num": "6.2.1",
+        "title": "Shape options",
+        "id": "s-60_axial_flux-3",
+        "level": 3
+       },
+       {
+        "num": "6.2.2",
+        "title": "CAD model and STEP export",
+        "id": "s-60_axial_flux-4",
+        "level": 3
+       },
+       {
+        "num": "6.3",
+        "title": "2.5D model: FEMM slices",
+        "id": "s-60_axial_flux-5",
+        "level": 2
+       },
+       {
+        "num": "6.4",
+        "title": "3D model: NGSolve",
+        "id": "s-60_axial_flux-6",
+        "level": 2
+       },
+       {
+        "num": "6.4.1",
+        "title": "Speed of the 3D model",
+        "id": "s-60_axial_flux-7",
+        "level": 3
+       },
+       {
+        "num": "6.5",
+        "title": "Analyses and GUI",
+        "id": "s-60_axial_flux-8",
+        "level": 2
+       },
+       {
+        "num": "6.6",
+        "title": "2.5D or 3D",
+        "id": "s-60_axial_flux-9",
+        "level": 2
+       },
+       {
+        "num": "6.7",
+        "title": "Not included yet",
+        "id": "s-60_axial_flux-10",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "65_transverse_flux",
+      "num": "7",
+      "title": "Transverse-flux machines",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "7.1",
+        "title": "One phase, one pole pair",
+        "id": "s-65_transverse_flux-1",
+        "level": 2
+       },
+       {
+        "num": "7.2",
+        "title": "Cores and rotors",
+        "id": "s-65_transverse_flux-2",
+        "level": 2
+       },
+       {
+        "num": "7.3",
+        "title": "3D model",
+        "id": "s-65_transverse_flux-3",
+        "level": 2
+       },
+       {
+        "num": "7.4",
+        "title": "Checks",
+        "id": "s-65_transverse_flux-4",
+        "level": 2
+       },
+       {
+        "num": "7.5",
+        "title": "Reference machines",
+        "id": "s-65_transverse_flux-5",
+        "level": 2
+       },
+       {
+        "num": "7.6",
+        "title": "GUI",
+        "id": "s-65_transverse_flux-6",
+        "level": 2
+       },
+       {
+        "num": "7.7",
+        "title": "Flux maps, torque–speed and demagnetisation",
+        "id": "s-65_transverse_flux-7",
+        "level": 2
+       },
+       {
+        "num": "7.8",
+        "title": "Scripting and command line",
+        "id": "s-65_transverse_flux-8",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "70_limitations",
+      "num": "8",
+      "title": "Limitations of the current state",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "8.1",
+        "title": "Physics not modelled",
+        "id": "s-70_limitations-1",
+        "level": 2
+       },
+       {
+        "num": "8.2",
+        "title": "Numerics and workflow",
+        "id": "s-70_limitations-2",
+        "level": 2
+       },
+       {
+        "num": "8.3",
+        "title": "Accuracy",
+        "id": "s-70_limitations-3",
+        "level": 2
+       },
+       {
+        "num": "8.4",
+        "title": "Distribution",
+        "id": "s-70_limitations-4",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "80_future",
+      "num": "9",
+      "title": "Future work",
+      "appendix": false,
+      "sections": [
+       {
+        "num": "9.1",
+        "title": "End windings (P7)",
+        "id": "s-80_future-1",
+        "level": 2
+       },
+       {
+        "num": "9.2",
+        "title": "Skew and axial segmentation of the radial-flux 3D model (P9)",
+        "id": "s-80_future-2",
+        "level": 2
+       },
+       {
+        "num": "9.3",
+        "title": "Eddy currents in magnets and sleeve (P9)",
+        "id": "s-80_future-3",
+        "level": 2
+       },
+       {
+        "num": "9.4",
+        "title": "Forces and losses",
+        "id": "s-80_future-4",
+        "level": 2
+       },
+       {
+        "num": "9.5",
+        "title": "Sliding band and studies (P4, P5)",
+        "id": "s-80_future-5",
+        "level": 2
+       },
+       {
+        "num": "9.6",
+        "title": "Product integration and packaging (P8)",
+        "id": "s-80_future-6",
+        "level": 2
+       },
+       {
+        "num": "9.7",
+        "title": "Axial-flux machines",
+        "id": "s-80_future-7",
+        "level": 2
+       },
+       {
+        "num": "9.8",
+        "title": "Transverse-flux machines",
+        "id": "s-80_future-8",
+        "level": 2
+       },
+       {
+        "num": "9.9",
+        "title": "Risks",
+        "id": "s-80_future-9",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Appendix",
+    "chapters": [
+     {
+      "file": "90_appendix_running",
+      "num": "A",
+      "title": "How to run",
+      "appendix": true,
+      "sections": [
+       {
+        "num": "A.1",
+        "title": "Setup",
+        "id": "s-90_appendix_running-1",
+        "level": 2
+       },
+       {
+        "num": "A.2",
+        "title": "GUI",
+        "id": "s-90_appendix_running-2",
+        "level": 2
+       },
+       {
+        "num": "A.3",
+        "title": "Command line",
+        "id": "s-90_appendix_running-3",
+        "level": 2
+       },
+       {
+        "num": "A.4",
+        "title": "Scripting",
+        "id": "s-90_appendix_running-4",
+        "level": 2
+       },
+       {
+        "num": "A.5",
+        "title": "Further scripts",
+        "id": "s-90_appendix_running-5",
+        "level": 2
+       },
+       {
+        "num": "A.6",
+        "title": "Tests",
+        "id": "s-90_appendix_running-6",
+        "level": 2
+       }
+      ]
+     },
+     {
+      "file": "95_appendix_document",
+      "num": "B",
+      "title": "Building and extending this document",
+      "appendix": true,
+      "sections": [
+       {
+        "num": "B.1",
+        "title": "Build",
+        "id": "s-95_appendix_document-1",
+        "level": 2
+       },
+       {
+        "num": "B.2",
+        "title": "Files",
+        "id": "s-95_appendix_document-2",
+        "level": 2
+       },
+       {
+        "num": "B.3",
+        "title": "Adding or replacing a chapter (e.g. axial-flux machines)",
+        "id": "s-95_appendix_document-3",
+        "level": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

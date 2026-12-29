@@ -1,0 +1,83 @@
+<h1>Overview and motivation</h1>
+
+<p class="lead">TorqueForge designs radial-flux machines (PMSM with surface, interior and Halbach magnets, SynRM,
+PMa-SynRM, wound-field and hybrid-excited synchronous machines; inner, outer and double rotors; 68 machine types in the
+type catalogue) and analyses them with 2D finite elements in FEMM 5. The 3D extension keeps
+that 2D model as the single source of truth and builds a 3D model and a 3D magnetostatic FE solution from it.</p>
+
+<h2>Why 3D</h2>
+<p>A 2D cross-section assumes a machine that is infinitely long and z-invariant: the flux lies in the plane, the coil
+sides carry the current along z and close "at infinity". This is an excellent model for the active part of most radial
+machines, and it is the basis of every TorqueForge analysis (flux linkage, torque, back-EMF, flux maps, losses,
+demagnetisation). What it cannot describe are the effects of the axial ends:</p>
+<ul>
+<li><b>End leakage and fringing</b> – the flux that leaves the stack ends axially, i.e. the difference between the
+physical and the effective length of the stack.</li>
+<li><b>Rotor overhang</b> – a rotor (magnets, core) longer than the stator feeds additional flux axially into the
+stator ends; common in PM machines to compensate end leakage or to tune the back-EMF.</li>
+<li><b>Axial rotor offset</b> – manufacturing tolerance or a deliberate shift; together with overhang it determines the
+axial reluctance force.</li>
+<li><b>Lamination anisotropy</b> – laminated iron conducts flux well in the plane of the sheets and badly across them;
+irrelevant in 2D, decisive wherever flux enters the stack axially.</li>
+<li><b>End windings, skew of the 3D model, eddy currents in magnets and sleeves</b> – planned (chapter {ch:80_future}).</li>
+</ul>
+
+<h2>Approach</h2>
+<p>The design principles of the extension:</p>
+<ol>
+<li><b>The 3D part is a package of its own.</b> It lives in
+<code>torqueforge3d/</code>; it reads the same 2D FEMM model (<code>FemmModel</code>: regions, materials, B–H curves,
+magnet data, current densities, symmetry) and returns results in the quantities of the 2D post-processing
+(ψ<sub>abc</sub>, torque, air-gap field).</li>
+<li><b>One open-source stack:</b> Netgen/NGSolve (LGPL-2.1) from CAD and mesh to the solve; no GPL parts in the shipped
+program.</li>
+<li><b>Same symmetry as in 2D:</b> the smallest (anti-)periodic sector, optionally the axial symmetry plane z = 0. A
+full 3D model is the exception (memory and time).</li>
+</ol>
+
+<div class="figure" id="fig-hero"><img src="figures/model_ipmsm_v_overhang.png" width="100%">
+<p class="caption">3D model of the default IPMSM (single V) with a 120 mm rotor in a 100 mm stator (10 mm overhang per
+side), drawn by <code>Model3D.preview()</code>. Left: the full machine assembled from the 45° anti-periodic sector;
+right: the exact meridional (r–z) section through a magnet with the stator (dashed) and rotor (dotted) end faces.</p></div>
+
+<h2>What exists today</h2>
+<p>The status of the radial-flux 3D extension ({tab:status}):</p>
+<p class="tcaption" id="tab-status">Parts of the extension and their status.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="24%">Phase</th><th>Status</th></tr>
+<tr><td>P1 geometry for FEM</td><td>done – prism mesher (<code>fem/mesh.py</code>), face names, periodic identification,
+conformal cross-section (all faces on one +z reference plane)</td></tr>
+<tr><td>P2 linear core</td><td>done – H(curl) A-formulation, magnets, coils, boundary conditions, (anti-)periodicity,
+direct solver / CG + BDDC</td></tr>
+<tr><td>P3 2.5D + nonlinear</td><td>done – Newton with the FEMM B–H curves, for 8 machine types</td></tr>
+<tr><td>P4 studies</td><td>done – static and rotor rotation (rotor turned and wrapped into the sector, remesh per
+position); results as numbers, not yet as <code>SweepResult</code> objects</td></tr>
+<tr><td>P5 sliding band</td><td>not done – not needed for accuracy, only for speed</td></tr>
+<tr><td>P6 end effects</td><td>done – end region, overhang, offset, anisotropic lamination</td></tr>
+<tr><td>P7 end windings</td><td>excluded for now (coils continue straight through the end region)</td></tr>
+<tr><td>P8 integration</td><td>GUI: 3D view with segments/opacity/explode and hidden components, settings in the
+project file, STEP export; the radial-flux 3D FEM runs from Python and the CLI (<code>--solve</code>), not from the GUI;
+the Windows installer contains the 2D and the 3D part</td></tr>
+<tr><td>P9 extensions</td><td>skew excluded for now; eddy currents open</td></tr>
+</table>
+
+<p>In short, a user can today look at an interactive 3D model of the current radial-flux machine in the normal
+TorqueForge window (view <i>3D Model</i>), inspect the parts translucent, hidden or exploded and export a STEP model.
+From Python and the command line the 3D model takes a rotor overhang and an axial offset, and a 3D magnetostatic
+solution is compared with its 2.5D reference.</p>
+
+<p>In addition, the Topology step has a <i>Radial Flux | Axial Flux | Transverse Flux</i> switch: axial-flux machines with surface magnets and
+tooth coils (single stator/single rotor, double rotor with a yokeless or yoked stator, double stator with a
+coreless or iron rotor, multistack with several discs) are built from a handful of parameters and solved either with
+a 2.5D model (FEMM on unrolled rings at several radii, seconds per rotor position) or with the 3D NGSolve model
+(seconds to minutes per position) or with a hybrid of both, static, over a rotation or at no load (chapter
+{ch:60_axial_flux}); transverse-flux machines with six core types are solved in 3D (chapter {ch:65_transverse_flux}).
+Both classes also run flux maps, the torque–speed envelope and the demagnetisation check in the GUI.</p>
+
+<h2>Structure of this document</h2>
+<p>Chapter {ch:20_architecture} describes the software architecture, chapter {ch:30_model3d} how the 3D model is built
+from the 2D cross-section, chapter {ch:40_gui} the GUI, and chapter {ch:50_fem} the 3D finite-element solver. Chapter {ch:60_axial_flux} describes the axial-flux module
+(topologies, 2.5D and 3D models, GUI), chapter {ch:65_transverse_flux} the transverse-flux module.
+Chapters {ch:70_limitations} and {ch:80_future} list the limitations and the
+planned work. Appendix {ch:90_appendix_running} shows how to install and run everything, appendix
+{ch:95_appendix_document} how this document is built and extended.</p>

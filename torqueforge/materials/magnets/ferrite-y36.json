@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "ferrite-y36",
+ "name": "Y36",
+ "manufacturer": "Standard grade (SJ/T 10410)",
+ "material": "Ferrite",
+ "family": "Sintered hard ferrite (anisotropic)",
+ "temperature_class": "std",
+ "variant": "",
+ "br_t": 0.44,
+ "br_min_t": 0.43,
+ "br_max_t": 0.45,
+ "hcb_ka_m": 247.0,
+ "hcj_ka_m": 250.0,
+ "bhmax_kj_m3": 36.7,
+ "alpha_br": -0.2,
+ "alpha_hcj": 0.27,
+ "tw_max_c": 250.0,
+ "mu_r": 1.0495,
+ "density": 5000.0,
+ "resistivity_perp_uohm_m": 100000000.0,
+ "resistivity_par_uohm_m": 100000000.0,
+ "conductivity_ms_m": 0.0,
+ "curie_c": 450.0,
+ "flexural_strength_mpa": 62.0,
+ "tensile_strength_mpa": 34.0,
+ "compressive_strength_mpa": 895.0,
+ "hardness_hv": null,
+ "source": {
+  "document": "SJ/T 10410",
+  "kind": "standard grade table (ranges), typical physical properties",
+  "notes": [
+   "SJ/T 10410 grade table (ranges); the tool uses the middle of the B_r and (BH)max ranges and the minimum H_cB and H_cJ.",
+   "Reversible temperature coefficients α(B_r) = -0.2 %/K, α(H_cJ) = +0.27 %/K (typical for hard ferrite): H_cJ rises with the temperature – the magnets are most at risk when cold.",
+   "Recoil permeability from the linear demagnetisation line: μr = B_r²/(4·μ0·(BH)max).",
+   "Physical properties: typical values of sintered hard ferrite; electrically an insulator – no eddy-current losses."
+  ]
+ }
+}

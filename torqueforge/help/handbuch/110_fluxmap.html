@@ -1,0 +1,118 @@
+<html><head><meta charset="utf-8"><title>Flusskennfelder</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="100_static.html">‹ zurück: 9&nbsp;&nbsp;Einzelpunkt, Rotation und Verluste</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="120_ts.html">weiter ›: 11&nbsp;&nbsp;Drehmoment-Drehzahl-Kennlinie</a></td></tr></table><a name="ch-fluxmap"></a><h1 id="ch-fluxmap">10&nbsp;&nbsp;Flusskennfelder</h1>
+<a name="s-110_fluxmap-1"></a><h2 id="s-110_fluxmap-1">10.1&nbsp;&nbsp;Gitter</h2>
+<p>Jeder Gitterpunkt eines Flusskennfelds ist ein Stromvektor (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>). Beide Gittertypen decken Feldschwächung (<i>i</i><sub><i>d</i></sub> &lt; 0) und
+Feldstärkung (<i>i</i><sub><i>d</i></sub> &gt; 0) ab:</p>
+<ul><li><b>Polar</b> (<code>PolarFluxMap</code>, Standard): <i>I</i> ∈ [0,<i>k</i><i>Î</i><sub><i>max</i></sub>]×<i>γ</i> ∈ [−90°,90°]. Das Gitter folgt dem Stromkreis
+        (keine Punkte außerhalb); der Leerlaufpunkt <i>I</i> = 0 wird nur einmal gelöst.</li><li><b>Kartesisch</b> (<code>FluxMapResult</code>): <i>i</i><sub><i>d</i></sub> ∈ [−<i>k</i><i>Î</i><sub><i>max</i></sub>,<i>k</i><i>Î</i><sub><i>max</i></sub>]×<i>i</i><sub><i>q</i></sub> ∈ [0,<i>k</i><i>Î</i><sub><i>max</i></sub>]; <i>i</i><sub><i>d</i></sub> = 0 liegt immer auf dem Gitter
+        (Leerlaufpunkt (0,0)), die Eckpunkte liegen außerhalb des Stromkreises (Überlast).</li></ul>
+<p>Der Strombereich folgt der Antriebsgrenze <i>Î</i><sub><i>max</i></sub> (Operating Point › <b class="ui">Drive Limits</b>), nicht dem Strom <i>Î</i> des
+Einzelbetriebspunkts: Wer die Kennfelder erweitern will, erhöht <i>Î</i><sub><i>max</i></sub> oder <i>k</i>. Der Bereichsfaktor <i>k</i> &gt; 1 ergänzt Überlastdaten
+(die Drehmoment-Drehzahl-Kennlinie nutzt <i>Î</i><sub><i>max</i></sub> als Stromgrenze).
+Job je Punkt: Phasenwinkel <i>φ</i> = <i>θ</i> + 90° + <i>γ</i>, Skalierung <i>I</i>/<i>Î</i><sub><i>max</i></sub>.
+Aus <i>ψ</i><sub><i>abc</i></sub> folgen <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> (Park mit <i>θ</i> der jeweiligen Lage).</p>
+<p><b>Rotorlage</b> (<code>map_rotor</code>):</p>
+<ul><li><i>Fixed rotor position</i> (Standard): eine Lösung je Gitterpunkt bei der Rotorlage des Solver-Tabs,</li><li><i>1/6 rotation</i> bzw. <i>Full rotation</i>: Jeder Gitterpunkt wird über 60° bzw. 360° el. gedreht, der Stromvektor bleibt im
+        Rotorsystem fest (<i>φ</i><sub><i>k</i></sub> = <i>θ</i>(<i>ϑ</i><sub><i>m</i>,<i>k</i></sub>) + 90° + <i>γ</i>); <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> und das Drehmoment sind die Mittelwerte über die Lagen
+        und damit frei von der Nutungswelligkeit einer einzelnen Lage. Lagen je 60° el. sind eine Eingabe (Standard 6); die Lösungszahl
+        vervielfacht sich mit der Lagenzahl, bei voller Periode einer halbwellensymmetrischen Maschine mit der Hälfte (Abschnitt&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>).</li></ul>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Gitter</th><th>kartesisch (<i>n</i><sub><i>d</i></sub>×<i>n</i><sub><i>q</i></sub>)</th><th>Lösungen</th><th>polar (<i>n</i><sub><i>I</i></sub>×<i>n</i><sub><i>γ</i></sub>)</th><th>Lösungen</th></tr>
+<tr><td>Coarse</td><td>9×5</td><td>45</td><td>5×13</td><td>(5−1)·13 + 1 = 53</td></tr>
+<tr><td>Fine</td><td>17×9</td><td>153</td><td>9×19</td><td>(9−1)·19 + 1 = 153</td></tr>
+<tr><td>Custom</td><td><i>n</i><sub><i>d</i></sub>×<i>n</i><sub><i>q</i></sub> (+&#8239;<i>i</i><sub><i>d</i></sub> = 0)</td><td></td><td><i>n</i><sub><i>I</i></sub>×<i>n</i><sub><i>γ</i></sub></td><td>(<i>n</i><sub><i>I</i></sub>−1)<i>n</i><sub><i>γ</i></sub> + 1</td></tr>
+</table>
+<p>Die Lösungszahlen gelten für feste Rotorlage und je Erregerstufe. <i>Coarse</i> genügt für Drehmoment-Drehzahl und MTPA (typisch wenige Prozent
+Abweichung, wo sich die Sättigung schnell ändert), <i>Fine</i> liefert glatte Kennfelder, verlässliche <i>L</i><sub><i>d</i></sub>/<i>L</i><sub><i>q</i></sub> und den MTPV-Bereich.</p>
+<p><b>EESM, HESM</b>: Der Erregerstrom ist die dritte Koordinate. Für jede Stufe <i>i</i><sub><i>f</i></sub> = 0…<i>I</i><sub><i>f</i>,<i>max</i></sub> (5 Stufen bei Coarse und Fine, sonst frei) entsteht ein 2D-Kennfeld
+(<code>FieldFluxMaps</code>); die Lösungszahl vervielfacht sich entsprechend. Zwischen den Stufen wird mit Splines (Ordnung ≤ 3) entlang <i>i</i><sub><i>f</i></sub> interpoliert.
+Mit <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 spannen die Stufen <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> mit derselben Stufenweite (<code>field_fractions</code>;
+negative Werte bis −<i>I</i><sub><i>f</i>,<i>max</i></sub> sind bei jeder Maschine mit Erregerwicklung möglich, Kapitel&nbsp;<a href="060_exc.html#ch-exc">6</a>): −<i>I</i><sub><i>f</i>,<i>max</i></sub> 9 Stufen
+(Coarse polar: 9×53 = 477 Lösungen statt 265), <img src="../math/1e8b3a87e82740de.png" width="53" height="17" style="vertical-align: middle"> 7, 0,3&#8239;<i>I</i><sub><i>f</i>,<i>max</i></sub> 4; eine eigene Stufenzahl spannt den
+Bereich (mit <i>i</i><sub><i>f</i></sub> = 0 darin dieselbe Weite auf beiden Seiten).</p>
+<p><b>Andere Kennfelder.</b> Die Flusskennfelder dieses Kapitels (<b class="ui">Flux Maps</b>) sind von zwei weiteren getrennt: Das
+Simulationsmodell löst eigene <i>i</i><sub><i>d</i></sub>×<i>i</i><sub><i>q</i></sub>-Kennfelder mit eigenem Bereich <i>k</i>, eigenem Erregerbereich <i>k</i><sub><i>f</i></sub> und
+Rotorlagen über eine Periode (Kapitel&nbsp;<a href="165_sim.html#ch-sim">18</a>); das Preset <b class="ui">Ultra fast</b> des Wirkungsgradkennfelds löst Moment und Flussverkettungen
+auf dem polaren Gitter des Verlustkennfelds (Abschnitt&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>). Keines davon nutzt die Kennfelder dieses Kapitels.</p>
+<a name="sec-adaptive"></a><h3 id="sec-adaptive">10.1.1&nbsp;&nbsp;Adaptive Stufen</h3>
+<p>Wo der Sättigungsknick liegt, hängt von der Geometrie ab: Eine Erregerwicklung kann schon im ersten Zehntel ihres Strombereichs
+sättigen, der Stator viel später. Fest vorgegebene ungleiche Stufen passen deshalb nur zu einer Maschine. Mit <b class="ui">Level placement</b> =
+<i>Adaptive</i> (Fluss- und Verlustkennfelder, alle Auflösungen einschließlich Custom) bleiben die gleichmäßigen Stufen der Auflösung,
+und einige Zusatzstufen kommen dorthin, wo diese Maschine sie braucht. Vor dem Kennfeld laufen billige Proben (je eine magnetostatische
+Lösung bei fester Rotorlage, zusammen etwa 35–70 Lösungen):</p>
+<ul><li>Statorstrom: <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> über <i>Î</i> = 0…<i>k</i><i>Î</i><sub><i>max</i></sub> bei <i>γ</i> = 0° und 45° (kartesisch: entlang <i>i</i><sub><i>d</i></sub> bei <i>i</i><sub><i>q</i></sub> = 0
+und entlang <i>i</i><sub><i>q</i></sub> bei <i>i</i><sub><i>d</i></sub> = 0), mit Erregerwicklung bei der stärksten Erregung;</li><li>Erregerstrom (EESM, HESM): <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> über <i>i</i><sub><i>f</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> im Leerlauf und bei <img src="../math/3cdc6db557bf5b9b.png" width="34" height="20" style="vertical-align: middle">, <i>γ</i> = 45°.</li></ul>
+<p>Jede Zusatzstufe kommt nacheinander in das Intervall mit dem größten Fehler <i>e</i> = max&#8239;|<i>ψ</i>−<i>ψ</i><sub><i>Sehne</i></sub>|/Δ<i>ψ</i><sub><i>max</i></sub> + (Δ<i>x</i>)<sup>2</sup>:
+die größte Abweichung der (formerhaltend interpolierten) Probenkennlinien von der Geraden zwischen den Stufen des Intervalls, alle
+Flussverkettungen mit einem gemeinsamen Maßstab Δ<i>ψ</i><sub><i>max</i></sub> (ihrem größten Wertebereich), plus das Quadrat der auf den Bereich
+normierten Intervallbreite für Größen, die ohnehin gekrümmt sind (Moment, Verluste). Die Stufe liegt an der Stelle der größten
+Abweichung bzw. in der Mitte, wenn die Breite entscheidet. Eine sättigende Kennlinie bekommt die Zusatzstufe so an ihrem Knick,
+eine gerade in das breiteste Intervall. Presets: + 1 Statorstromstufe (kartesisch je + 1 entlang <i>i</i><sub><i>d</i></sub> und <i>i</i><sub><i>q</i></sub>) und + 2
+Erregerstufen (Verlustkennfeld: + 1 und + 1, die Teillaststufen decken den unteren Erregerbereich schon ab);
+Custom: eigene Eingaben. Jeder Kennfeldpunkt wird genau wie im gleichmäßigen Gitter gelöst, nur die Lage der Stufen
+kommt aus der Maschine. Die Fortschrittsanzeige nennt die gewählten Stufen; sie stehen auch im Ergebnis (<code>currents</code>, <code>i_f</code>
+bzw. <code>i_d</code>, <code>i_q</code>). Gleichmäßige und adaptive Kennfelder sind verschiedene Einstellungen: Ein Wechsel macht die Ergebnisse
+veraltet.</p>
+<p>Am Beispiel einer EESM, deren Erregung bei etwa 10&#8239;% von <i>I</i><sub><i>f</i>,<i>max</i></sub> sättigt (Referenz: 13 Strom-, 17 Erregerstufen), sinkt die
+mittlere Wirkungsgradabweichung mit dem früheren <i>Fast</i> (Erregerstufen <img src="../math/90f4d93d762cce4d.png" width="48" height="17" style="vertical-align: middle">, + 1/ + 2 adaptiv) von 0,73 auf 0,26 Prozentpunkte, bei <i>T</i> &lt; 0,2&#8239;<i>T</i><sub><i>max</i></sub> von 1,07 auf 0,50; mit
+<i>Medium</i> von 0,13 auf 0,14 bzw. von 0,12 auf 0,09 (die Teillaststufen von Medium decken den Knick schon weitgehend ab). Mit gleichmäßigem Fast wählte der Optimierer bei kleinem Moment in 153 Zellen
+fälschlich <i>γ</i> &lt; 0 (Referenz: 16).</p>
+<a name="s-110_fluxmap-3"></a><h2 id="s-110_fluxmap-3">10.2&nbsp;&nbsp;Interpolation</h2>
+<p>Zwischen den Gitterpunkten werden <i>ψ</i><sub><i>d</i></sub> und <i>ψ</i><sub><i>q</i></sub> mit bikubischen Splines (<code>RectBivariateSpline</code>, geringere Ordnung bei weniger als vier Punkten je Achse) interpoliert.
+Beim polaren Gitter wird der Spline in (|<i>i</i>|,<i>γ</i>) ausgewertet, <i>γ</i> auf den Gitterbereich begrenzt.</p>
+<a name="s-110_fluxmap-4"></a><h2 id="s-110_fluxmap-4">10.3&nbsp;&nbsp;Abgeleitete Größen</h2>
+<ul><li><b>Drehmoment aus den Flüssen</b> <img src="../math/d08bec15ed699fde.png" width="126" height="17" style="vertical-align: middle"> (neben dem FEMM-Drehmoment bei dieser Lage).</li><li><b>Scheininduktivitäten</b> <i>L</i><sub><i>d</i></sub> = (<i>ψ</i><sub><i>d</i></sub>−<i>ψ</i><sub><i>d</i>0</sub>)/<i>i</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub> = (<i>ψ</i><sub><i>q</i></sub>−<i>ψ</i><sub><i>q</i>0</sub>)/<i>i</i><sub><i>q</i></sub> an den Gitterpunkten (undefiniert bei <i>i</i><sub><i>d</i></sub> = 0 bzw. <i>i</i><sub><i>q</i></sub> = 0).
+        Sie werden aus den Gitterpunkten selbst interpoliert, da die Division interpolierter Flüsse durch kleine Ströme die Spline-Welligkeit verstärken würde.</li><li><b>MTPA</b>: Für 41 Ströme 0…<i>Î</i><sub><i>max</i></sub> wird auf einem feinen Gitter (0,05°, über den Winkelbereich des Kennfelds) das maximale Drehmoment über <i>γ</i> gesucht;
+        <code>mtpa_at</code> liefert Drehmoment, <i>γ</i>, <i>k</i><sub><i>T</i></sub> = <i>T</i>/<i>I</i>, <i>L</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub> und den Leistungsfaktor bei <i>R</i> = 0:
+        <img src="../math/477b88f07a2002d2.png" width="264" height="14" style="vertical-align: middle">. <i>L</i><sub><i>d</i></sub> im MTPA-Punkt ist auf
+        <i>ψ</i><sub><i>d</i></sub>(0,<i>i</i><sub><i>q</i></sub>) bezogen, <i>L</i><sub><i>d</i></sub> = (<i>ψ</i><sub><i>d</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>)−<i>ψ</i><sub><i>d</i></sub>(0,<i>i</i><sub><i>q</i></sub>))/<i>i</i><sub><i>d</i></sub> (auch bei <i>i</i><sub><i>d</i></sub> → 0 definiert).</li><li><b>Charakteristischer Strom</b> <i>I</i><sub><i>ch</i></sub> = <i>ψ</i><sub><i>d</i>0</sub>/<i>L</i><sub><i>d</i></sub> mit <i>L</i><sub><i>d</i></sub> bei stärkster Feldschwächung (<i>i</i><sub><i>d</i></sub> = −<i>I</i><sub><i>max</i></sub>, <i>i</i><sub><i>q</i></sub> = 0).</li><li>Leerlauffluss <i>ψ</i><sub><i>d</i>0</sub> (Magnete bzw. Erregung) und Rastmoment bei dieser Lage (bzw. gemittelt).</li><li>3D-Flächen jedes Kennfelds (Spline-interpoliert, FEMM-Punkte markiert; nach dem ersten Zeichnen fest angeordnet, damit sie beim Drehen nicht springen)
+        und eine Betriebsebene mit Drehmomentlinien, Stromkreis und MTPA-Kurve.</li><li>EESM: <i>ψ</i><sub><i>d</i>0</sub>, MTPA-Drehmoment, -Winkel und -Leistungsfaktor über <i>i</i><sub><i>f</i></sub>; Auswahl der <i>i</i><sub><i>f</i></sub>-Stufe für die 2D/3D-Diagramme.</li></ul>
+<a name="fig-auto10"></a><div class="figure" id="fig-auto10"><img src="figures/fluxmap_psi_d.png" width="48%"><img src="figures/fluxmap_psi_q.png" width="48%"><p class="caption"><b>Abbildung 12:</b> Flusskennfelder <i>ψ</i><sub><i>d</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>) und <i>ψ</i><sub><i>q</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>) der IPMSM (polar, feines Gitter 9×19, <i>γ</i> = −90…90°,
+feste Rotorlage; Punkte = FEMM-Lösungen).</p></div>
+<a name="fig-auto11"></a><div class="figure" id="fig-auto11"><img src="figures/operating_plane.png" width="60%"><img src="figures/mtpa.png" width="85%"><p class="caption"><b>Abbildung 13:</b> Betriebsebene mit Drehmomentlinien, Stromkreis und MTPA-Kurve; MTPA-Drehmoment und -Winkel über dem Strom.</p></div>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="100_static.html">‹ zurück: 9&nbsp;&nbsp;Einzelpunkt, Rotation und Verluste</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="120_ts.html">weiter ›: 11&nbsp;&nbsp;Drehmoment-Drehzahl-Kennlinie</a></td></tr></table></body></html>

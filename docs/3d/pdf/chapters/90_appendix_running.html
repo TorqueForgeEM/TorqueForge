@@ -1,0 +1,96 @@
+<h1>How to run</h1>
+
+<h2>Setup</h2>
+<p>The project uses <code>uv</code>. The 3D extension needs the optional dependency group <code>3d</code>:</p>
+<pre class="code">uv sync --group 3d
+uv run pytest tests/test_3d_model.py tests/test_3d_cad.py tests/test_3d_view.py tests/test_3d_fem.py
+uv run pytest tests/test_afm.py tests/test_afm_gui.py tests/test_tfm.py tests/test_tfm_gui.py tests/test_analyses3d.py</pre>
+<p>The layout alone (<code>torqueforge3d.layout</code>) needs only shapely; the CAD model, the meshes and the FEM need
+NGSolve/Netgen; the interactive view needs pyqtgraph and PyOpenGL. FEMM 5 is needed only to regenerate the 2D reference
+data.</p>
+
+<h2>GUI</h2>
+<pre class="code">TorqueForge.bat                                     (double click, Windows)
+uv run --group 3d python -m torqueforge3d.gui      (any shell)</pre>
+<p>Radial-flux machines: the view <i>3D Model</i> next to the Cross-Section (sector / full machine, components,
+opacity and explode above the view; no 3D simulation in the GUI). Topology step › <i>Axial Flux</i> or <i>Transverse
+Flux</i>: the classes with their 3D models and analyses (chapter {ch:40_gui}). <code>uv run torqueforge</code> still starts
+the unchanged 2D program.</p>
+
+<h2>Command line</h2>
+<pre class="code">uv run python -m torqueforge3d ipmsm_v --rotor-length 110 --png ipmsm_v.png --step ipmsm_v.step
+uv run python -m torqueforge3d --project my_machine.tqf --rotor-length 110 --offset 5 --png out.png
+uv run python -m torqueforge3d ipmsm_v --rotor-length 120 --half --solve --compare-2d</pre>
+<p class="tcaption" id="tab-cli">Options of <code>python -m torqueforge3d</code>.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="30%">Option</th><th>Meaning</th></tr>
+<tr><td><code>type_id</code></td><td>machine type with default values (default <code>ipmsm_v</code>)</td></tr>
+<tr><td><code>--project FILE</code></td><td>TorqueForge project (.tqf) instead of a machine type</td></tr>
+<tr><td><code>--full</code></td><td>full machine instead of the smallest symmetric sector</td></tr>
+<tr><td><code>--stator-length</code>, <code>--rotor-length</code></td><td>lengths in mm (default: the stack length)</td></tr>
+<tr><td><code>--offset</code></td><td>axial shift of the rotor centre in mm</td></tr>
+<tr><td><code>--end-space</code></td><td>air beyond the longest part in mm (default 20 % of R<sub>out</sub>)</td></tr>
+<tr><td><code>--half</code></td><td>axially half model (z ≥ 0)</td></tr>
+<tr><td><code>--png FILE</code>, <code>--sectors N|all</code></td><td>picture (3D view and axial section)</td></tr>
+<tr><td><code>--step FILE</code></td><td>CAD model as STEP</td></tr>
+<tr><td><code>--mesh MAXH</code></td><td>tetrahedral mesh of the CAD model (max. element size in mm)</td></tr>
+<tr><td><code>--solve</code></td><td>3D magnetostatic FEM (prism mesh, NGSolve)</td></tr>
+<tr><td><code>--compare-2d</code></td><td>with <code>--solve</code>: also the 2.5D model on the same mesh and the ratio 3D / 2D</td></tr>
+<tr><td><code>--mesh-scale</code>, <code>--dz-end</code></td><td>FEM: cross-section size factor (default 1.5), layer
+thickness at the stack ends (default 1.5 mm)</td></tr>
+<tr><td><code>--anisotropic</code></td><td>FEM: laminated iron anisotropic along the stack</td></tr>
+</table>
+
+<h2>Scripting</h2>
+<pre class="code">import numpy as np
+from torqueforge.api import Model
+from torqueforge3d import build_model3d
+from torqueforge3d.fem.mesh import build_prism_mesh
+from torqueforge3d.fem.solver import solve
+
+fm = Model("spmsm").femm_model()
+results = {}
+for overhang in (0.0, 5.0, 10.0):
+    m3 = build_model3d(fm, rotor_length=fm.depth_mm + 2 * overhang, end_space=25.0, half=True)
+    pm = build_prism_mesh(m3, mesh_scale=1.5, dz_max=10.0, dz_end=1.5)
+    sol = solve(m3, pm, nonlinear=True)
+    psi = sol.flux_linkage()                       # closed-loop, whole machine [Wb]
+    results[overhang] = (sol.torque(), float(np.sqrt(2 / 3 * np.sum(psi**2))))
+print(results)</pre>
+<p>Further entry points: <code>torqueforge3d.from_project("machine.tqf", rotor_length=…)</code>,
+<code>Model3D.preview()</code>, <code>Model3D.write_step()</code>, <code>Solution.gap_field(z_mm=…)</code>,
+<code>Solution.field_flux_linkage()</code>, <code>torqueforge3d.fem.solve2d.solve2d()</code> (NGSolve 2D reference).</p>
+
+<h2>Further scripts</h2>
+<p>Axial-flux machines (chapter {ch:60_axial_flux}):</p>
+<pre class="code">.venv/Scripts/python.exe -m torqueforge3d.afm sssr --solver both --png sssr.png   # 2.5D and 3D, one position
+.venv/Scripts/python.exe -m torqueforge3d.afm double_rotor --set stator_yoke=yokeless --study rotation</pre>
+<p>Transverse-flux machines (chapter {ch:65_transverse_flux}):</p>
+<pre class="code">.venv/Scripts/python.exe -m torqueforge3d.tfm is_ui --overview tfm.png --rotation --positions 12
+.venv/Scripts/python.exe -m torqueforge3d.tfm.reference_machines [--fit]             # reference machines vs. paper</pre>
+<p>These scripts list their options with <code>--help</code>.</p>
+
+<h2>Tests</h2>
+<p class="tcaption" id="tab-tests">Test files of the 3D extension.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="34%">File</th><th>Content</th></tr>
+<tr><td><code>tests/test_3d_model.py</code></td><td>axial layout (overhang, offset, half model, invalid input), regions cover the cross-section, volumes follow the part lengths, overhang slices turn the stator into air, defaults</td></tr>
+<tr><td><code>tests/test_3d_cad.py</code></td><td>edge pieces (lines, arcs, splines), shared edges, CAD volumes and names, curved barriers and holes, full model, tetrahedral mesh</td></tr>
+<tr><td><code>tests/test_3d_view.py</code></td><td>surface mesh (end faces, full machine, anti-periodic copies), magnet strips and segments, explosion (incl. double rotor), GUI: the view 3D Model next to the Cross-Section, full machine and hidden components, opacity, explode slider, segments from the Materials step (and the skew steps), project round trip</td></tr>
+<tr><td><code>tests/test_3d_fem.py</code></td><td>conformal cross-section mesh, prism domains and volume, 2.5D model vs FEMM,
+half = full model, rotated rotor vs FEMM rotation, periodic nodes of the wrapped rotor, conductors through the end
+region, end region and overhang</td></tr>
+<tr><td><code>tests/test_afm.py</code></td><td>AFM layer stacks of all topologies, phase axes and currents, invalid
+parameters, sections, surface mesh, views, sliver-free overlay mesh, corner snapping; with FEMM: 2.5D torque vs. dq
+formula and sign, sector = full machine; coil potential; 3D vs. 2.5D (coarse)</td></tr>
+<tr><td><code>tests/test_afm_gui.py</code></td><td>Radial | Axial switch with the shared TorqueForge steps, AFM pages and
+views, the shared tabs (materials, operating point, winding, FEMM, analyses) as AFM inputs, dimension overlays, matrix of
+the tooth coils, project files (incl. the earlier format), several analyses with both models (stubbed runs), done marks,
+Stop, error display</td></tr>
+<tr><td><code>tests/test_tfm.py</code>, <code>tests/test_tfm_gui.py</code></td><td>TFM model, checks, 3D-view
+surfaces, field cuts, dimensions, exact radial profiles, stepped fallback, cut-outs, glide and E-core half models,
+all cores and rotors; the machine class in the window, reference machines, a coarse 3D run, project file</td></tr>
+<tr><td><code>tests/test_analyses3d.py</code></td><td>flux maps, current angle sweep, torque–speed and demagnetisation
+check of the axial- and transverse-flux machines</td></tr>
+<tr><td><code>tests/test_3d_reference_data.py</code></td><td>one file per case, schema, internal consistency, the stored inputs rebuild the same 2D model</td></tr>
+</table>

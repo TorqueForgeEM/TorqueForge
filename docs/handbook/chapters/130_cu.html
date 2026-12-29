@@ -1,0 +1,20 @@
+<h1 id="ch-cu">Kupferverluste</h1>
+<h2>Strangwiderstand</h2>
+<p>Geschätzt aus der Wicklungsgeometrie (oder manuell vorgegeben). Mittlere Windungslänge</p>
+<div class="eq">l_w = 2L + 2k_{ew}\,w,\qquad w = y\,\frac{2\pi r_{mid}}{Q},\qquad r_{mid} = R_{in}+H_{s0}+H_{s1}+\tfrac12H_{s2},</div>
+<p>mit Wickelkopffaktor <span class="m">k_{ew}</span> (Standard 1,6 <span class="m">\approx\pi/2</span> für halbkreisförmige Wickelköpfe). Leiterquerschnitt je Windung
+<span class="m">A_w = k_{Cu}A_{side}/(N_{slot}/2)</span>. Mit allen <span class="m">N_{tot} = n_{c,Ph}N_c</span> Windungen eines Strangs, aufgeteilt in <span class="m">a</span> Zweige:</p>
+<div class="eq">R_s = \rho(T)\,\frac{N_{tot}\,l_w}{A_w\,a^2},\qquad \rho(T) = \rho_{20}\big(1+\alpha_T(T-20^\circ\mathrm C)\big).</div>
+<p>Kupfer: <span class="m">\rho_{20} = 1{,}72\cdot10^{-8}\,\Omega</span>m, <span class="m">\alpha_T = 0{,}00393</span>/K; Aluminium: <span class="m">2{,}82\cdot10^{-8}\,\Omega</span>m, <span class="m">0{,}00403</span>/K.
+Wicklungstemperatur Standard 100&#8239;°C (Operating Point, je Wicklung getrennt). Der geschätzte Wert wird mit dem Kalibrierfaktor <span class="m">k_R</span> multipliziert
+(Abschnitt&nbsp;{ref:sec-cal}); ein manuell vorgegebener <span class="m">R_s</span> (Windings › <b class="ui">Phase resistance R_s</b>) gilt unverändert. Strangkupferverluste (amplitudeninvariante dq-Größen):</p>
+<div class="eq">P_{Cu} = \tfrac32 R_s\hat I^2 = 3R_sI_{rms}^2 .</div>
+<h2>Erregerwicklung</h2>
+<p>Alle <span class="m">2p</span> Pole in Reihe, <span class="m">N_f</span> Windungen je Pol, Füllfaktor <span class="m">k_{Cu,f}</span>, Spulenfläche einer Polseite <span class="m">A_f</span>:</p>
+<div class="eq">R_f = \rho(T)\,\frac{2p\,N_f^2\,l_f}{k_{Cu,f}A_f},\qquad P_f = R_f\,i_f^2 .</div>
+<p>Windungslänge: Schenkelpol (rechteckig um den Schaft, Spulenmitte) <span class="m">l_f = 2L + k_{ew,f}\cdot 2(b_p+2c)</span> mit Spulenbreite <span class="m">c</span> und Schaftbreite <span class="m">b_p</span>;
+Zylinderrotor (konzentrische Spulen um den Polkopf, mittlere Weite in halber Nuttiefe) <span class="m">l_f = 2L + k_{ew,f}\cdot 2k_{ew}r_{mid}\frac{\tau_p+\alpha_{head}}{2}</span>.
+Der Wickelkopffaktor der Erregerwicklung <span class="m">k_{ew,f}</span> (Standard 1, die geometrische Windung) skaliert den Anteil jenseits von <span class="m">2L</span>,
+z.&#8239;B. um einen gemessenen <span class="m">R_f</span> oder die Ausladung einer realen Spule nachzubilden.
+Bei Stromdichte-Vorgabe: <span class="m">P_f = c\,J_f^2</span> mit <span class="m">c = \rho\,A_f\,l_f\,2p/k_{Cu,f}</span>. <span class="m">\rho(T)</span> gilt bei der Temperatur der Erregerwicklung,
+<span class="m">R_f</span> wird mit <span class="m">k_{Rf}</span> kalibriert.</p>

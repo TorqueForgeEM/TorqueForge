@@ -1,0 +1,10 @@
+import{start,d}from'../tests/env.mjs';const{py,call:run,fs}=await start();
+const seen=new Set;globalThis.runProgress=(t,a,b)=>seen.add(b>0?t+' /'+b:t.slice(0,30));
+const call=(n,a={})=>{let r;try{r=run(n,a)}catch(e){console.log(n,"ERROR",e.message);return}console.log(n,call.ms=run.ms.toFixed(0)+' ms');return r};
+let s=call('set_type',{type_id:'ipmsm_v'});console.log(JSON.stringify(s.types).slice(0,700));console.log(JSON.stringify(s.status).slice(0,900));fs.writeFileSync(d+'ui_start.json',JSON.stringify(s));
+const tick=(n,v)=>call('edit',{section:'analyses',name:n,value:v});tick('run_rotation',false);tick('run_static',true);console.log(JSON.stringify(call('sync').status).slice(0,400));
+const r=call('run',{inputs:call('inputs'),processes:1});console.log(r,[...seen]);
+call('edit',{section:'stator',name:'slot_depth',value:23});let y=call('sync');console.log(y.changed.map(x=>x.name),JSON.stringify(y.status.differences),y.status.outdated,y.status.stale);
+py.FS.writeFile('/tmp/in.tqf',py.FS.readFile('/tmp/out.tqf'));let t=call('take_results');console.log(t.results.stored,t.results.current,t.status.differences.length,t.status.done);
+s=call('undo');console.log(s.status.outdated,s.status.undo,s.status.redo);console.log(JSON.stringify(call('results').figures));
+call('edit',{section:'stator',name:'slot_depth',value:-5});call('edit',{section:'stator',name:'slot_depth',value:60});console.log(call('sync').status.check);

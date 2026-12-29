@@ -1,0 +1,194 @@
+<h1 id="ch-ac">AC Winding Losses</h1>
+<p>The copper losses of Chapter&nbsp;{ref:ch-cu} assume a uniform current density in the conductor (DC loss
+<span class="m">3R_sI_{rms}^2</span>). At high frequency, the eddy currents in the conductor displace the current – the losses rise above this value.
+With the option <b class="ui">AC winding losses</b> (Windings tab, group <b class="ui">AC Winding Losses</b>), TorqueForge splits every slot into its
+individual conductors and computes the excess loss of the active part with one of four methods A, B, B+, C. The computation lives in the package
+<code class="file">torqueforge_transient</code> (<code class="file">ac_winding.py</code>, <code class="file">ac_losses.py</code>,
+<code class="file">ac_femm.py</code>, <code class="file">ac_multistatic.py</code>, <code class="file">study.py</code>/<code class="file">solver.py</code>);
+by default the machine field comes from the FEMM solutions of the respective analysis (multistatic, 2D), inside the slot an own
+2D FE solver solves (linear triangles in <span class="m">A_z</span>, Netgen mesh).</p>
+
+<h2 id="sec-ac-phys">Skin and proximity effect</h2>
+<p>An alternating field in the conductor induces eddy currents that superpose on the impressed current. The conductor's own field pushes the current towards its
+edge (<b>skin effect</b>), the slot leakage field of the neighbouring conductors and the air-gap field entering the slot opening create additional eddy currents
+(<b>proximity effect</b>); the conductors at the slot opening are hit hardest. The measure is the skin depth
+(<code class="file">ac_winding.skin_depth</code>)</p>
+<div class="eq" id="eq-ac-delta">\delta = \sqrt{\frac{2}{\omega\mu_0\sigma}},\qquad \omega = 2\pi f .</div>
+<p>If the conductor is thin compared with <span class="m">\delta</span>, the eddy-current losses grow with <span class="m">f^2</span>; once its height reaches the skin depth,
+the field of the eddy currents limits itself and the rise becomes flatter. The DC loss knows no frequency and therefore underestimates at high
+speed, with hairpins (tall, solid conductors) and with parallel strands or paths between which circulating currents flow. The results give
+(<code class="file">ac_losses.AcResult</code>)</p>
+<div class="eq align" id="eq-ac-kac">P_{AC} &amp;= \frac{1}{T}\int_T\int_{\mathrm{cond}}\frac{J^2}{\sigma}\,dA\,dt\cdot L\,N_{sek},\\
+P_{DC} &amp;= \sum_j L\,N_{sek}\,\frac{\overline{i_j^2}}{\sigma A_j},\qquad k_{AC} = \frac{P_{AC}}{P_{DC}},\qquad \Delta P_{AC} = P_{AC}-P_{DC}</div>
+<p>with stack length <span class="m">L</span>, number of sectors <span class="m">N_{sek}</span> (whole machine), conductor area <span class="m">A_j</span> and the current
+<span class="m">i_j</span> that conductor <span class="m">j</span> carries with uniform sharing. Both apply to the <b>active part</b> (2D). Only the excess loss
+<span class="m">\Delta P_{AC}</span> enters the loss balance: the stator copper losses become the DC value of the resistance estimate (end windings included,
+Chapter&nbsp;{ref:ch-cu}) plus <span class="m">\Delta P_{AC}</span> (<code class="file">core.add_ac_losses</code>). The end windings still carry DC only.</p>
+
+<h2 id="sec-ac-wdg">The resolved conductors</h2>
+<p><code class="file">ac_winding.py</code> replaces the homogenised coil sides of the FEMM model by the conductors as the slot-fill view of the
+Windings tab draws them (<code class="file">torqueforge.slot_fill</code>): <b>hairpins</b> (one radial column of rectangles, only in parallel-sided
+slots) or <b>round wire</b> (circles on a hexagonal lattice). Conductor area <span class="m">A_{Cu} = k_{Cu}A_{Nut}/N_{Nut}</span>, for each sub-conductor divided by the
+number of parallel strands; <span class="m">\sigma</span> at the winding temperature (<code class="file">conductor_sigma</code>, default 100&#8239;°C). Every conductor
+carries <span class="m">f_j\,i_p</span> with the current <span class="m">i_p</span> of its parallel path and <span class="m">f_j = \pm1/n_{Draht}</span>. Two settings define the
+connection:</p>
+<ul>
+<li><b class="ui">Parallel path currents</b> (only for <span class="m">a&gt;1</span>): <b class="ui">Equal path currents</b> – every path carries <span class="m">I/a</span>
+(lower bound); <b class="ui">Paths by radial position</b> – path <span class="m">p</span> takes the layers <span class="m">pN/a\ldots</span> of every coil side, the
+path currents follow from the mesh equation with the end-winding resistance of the <span class="m">R_s</span> estimate: circulating currents of an asymmetric connection.</li>
+<li><b class="ui">Strand currents (strands in hand)</b> (round wire): <b class="ui">Transposed</b> – equal strand currents (ideal transposition, lower bound);
+<b class="ui">Bundled</b> – the strands of one turn lie together as a compact bundle and are connected in parallel at the ends without transposition: the different
+voltages at their locations drive circulating currents in the bundle (upper bound).</li>
+</ul>
+<p>The mesh resolves the skin depth in the conductors at <b class="ui">Mesh: skin depth at harmonic order</b> times (default 13) the fundamental frequency of the highest
+computed speed with <b class="ui">Mesh: elements per skin depth</b> (default 2) elements, at least 3 elements across the conductor
+(<code class="file">ac_winding.resolve_slots</code>).</p>
+
+<h2 id="sec-ac-field">The field source</h2>
+<p>A and B need the field of the machine <i>without</i> conductor eddy currents over one electrical period. With the current vector fixed in the rotor, this is a sequence of
+magnetostatic solutions that does not depend on the speed – the speed only sets the time scale <span class="m">t = \theta_{el}/\omega_1</span>
+(<code class="file">ac_multistatic.WindingField.at</code>). Two sources (<b class="ui">Field of A and B</b>):</p>
+<ul>
+<li><b class="ui">From this analysis' FEMM solutions</b> (default, <code class="file">ac_femm.py</code>): FEMM's <span class="m">A_z</span> on the <b>boundary</b> of every
+slot submodel (slot with opening and wedge: iron walls, bore, sector edges) at every rotor position of the rotation, of the open circuit or of every loss-map point,
+from FEMM's element values (exact on its linear triangles); the slot interior is solved anew with the drawn conductors (linear, <span class="m">\nu_0</span>,
+one Poisson problem per slot, one LU factorisation for all positions). No further FEMM steps. Requirement: a full electrical period; with fewer
+than 4 positions per slot pitch the program warns (<code class="file">_resolution_note</code>), because higher harmonics alias onto lower ones. If the rotation
+is shorter than one period, TorqueForge computes an own field run (<code class="file">core.ac_from_femm</code>).</li>
+<li><b class="ui">Own field run with the conductors drawn (Netgen)</b> (<code class="file">ac_multistatic.field_run</code>): an own 2D FE solution of the whole
+machine with the conductors, <b class="ui">Rotor positions per period (own runs)</b> positions (default 96, harmonics up to the 47th), with half-wave symmetry
+half the period; in the map one run per point. Independent of FEMM's mesh and positions.</li>
+</ul>
+<p>B, B+ and C then solve the slots as a <b>submodel with free iron walls</b>: the field change <span class="m">\delta A</span> due to the
+eddy currents has the natural boundary condition <span class="m">H_t = 0</span> on the iron walls (<span class="m">\mu_{Fe}\to\infty</span>, the slot leakage flux closes
+through the iron) and is zero at the bore (<code class="file">ac_losses.py</code>, module documentation).</p>
+
+<h2 id="sec-ac-methods">The methods</h2>
+<h3>A – Resistance-limited (hybrid)</h3>
+<p>Every conductor carries its current uniformly; from the field of this run follows, per conductor, the eddy-current density limited only by the resistance
+<span class="m">J = -\sigma(\partial A/\partial t - \overline{\partial A/\partial t}_j)</span> (mean over the conductor or over the bundle). With the harmonics
+<span class="m">A_k</span> over the electrical angle (<code class="file">ac_multistatic._evaluate</code>):</p>
+<div class="eq" id="eq-ac-a">\Delta P_{AC,A} = L\,N_{sek}\sum_{k}\tfrac12\,\sigma\,(k\omega_1)^2\sum_j\int_j \left|A_k-\bar A_{k,j}\right|^2 dA \;=\; s_A\,f_1^2 .</div>
+<p>Exact in the limit of thin conductors, without reaction of the eddy currents on the field: too high when the conductors approach the order of <span class="m">\delta</span>
+(upper bound), no circulating currents between parallel paths. <span class="m">s_A</span> does not depend on the speed: one field solution applies to every speed,
+<span class="m">\Delta P_{AC}\propto n^2</span>.</p>
+<h3>B – Slot eddy-current model (submodel)</h3>
+<p>The same field, then every slot with its opening on its own in the frequency domain, per harmonic <span class="m">k</span> exactly with the mesh equation of the parallel paths
+(<code class="file">ac_losses.submodel</code>, <code class="file">SlotSolver</code>). <span class="m">A = A_g + \delta A</span>, <span class="m">A_g</span> the field of the run
+(sources <span class="m">F_g</span>), unknowns <span class="m">\delta A</span> and per conductor <span class="m">w_j</span> (voltage per metre <span class="m">j\omega w_j</span>),
+<span class="m">J = -j\omega\sigma(A-w_j)</span>:</p>
+<div class="eq align" id="eq-ac-b">(K + j\omega\sigma M)\,\delta A - j\omega\, m\, w &amp;= -F_g - j\omega\sigma M A_g,\\
+-j\omega\, m^T\delta A + j\omega\,\mathrm{diag}(\sigma A_j)\, w &amp;= I + j\omega\, m^T A_g,\qquad m_j = \sigma\int_j\lambda\,dA</div>
+<p>(<span class="m">K</span> air stiffness of the slot, <span class="m">M</span> mass matrix of the conductors, <span class="m">\lambda</span> shape functions). Complex symmetric,
+one sparse LU per slot and frequency <span class="m">k f_1</span> (a few thousand unknowns, milliseconds). Loss per harmonic
+<span class="m">\tfrac12\sigma(k\omega_1)^2\int|A-w_j|^2dA</span>. B captures the reaction of the conductor and circulating currents within the slot; the field outside remains that of the
+run (<span class="m">\delta A</span> does not reach the iron and the air gap). From one field solution, B follows for every speed by re-solving the slots.</p>
+<h3>B+ – Coupled slot model (iterated)</h3>
+<p>B, then the machine run is repeated with the conductor current densities of the submodels as sources until the loss changes by less than 0.1&#8239;%
+(<code class="file">ac_losses.iterated</code>, Aitken/Irons–Tuck relaxation, Newton warm start, at most 8 iterations). At the fixed point the run already carries the
+eddy currents, <span class="m">\delta A\to0</span>: the coupled solution, exact in time. Needs own runs (<code class="file">study.run_rotation</code>,
+rotor eddy currents off) and applies at one speed only.</p>
+<h3>C – Transient reference</h3>
+<p>Time-stepping computation (BDF2) with eddy currents in every conductor; one constraint per conductor enforces its current, the mesh equation of the parallel paths is eliminated
+exactly (Woodbury, <code class="file">solver.py</code>, <code class="file">circuit.py</code>). At least 240 steps per period
+(<code class="file">study.COPPER_STEPS_PER_PERIOD</code>), run up to the steady state. No assumption except 2D; the error is the time step
+(converges with <span class="m">\Delta t^2</span> towards B+). At one speed only; intended as a reference.</p>
+
+<p class="tcaption" id="tab-ac-methods">The four methods compared (<code class="file">settings.AC_METHOD_CHOICES</code>, <code class="file">ac_losses.py</code>; costs from the help texts)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Method (GUI)</th><th>Model</th><th>Field source</th><th>Frequency dependence</th><th>Cost</th><th>Use</th></tr>
+<tr><td>A – Resistance-limited</td><td>resistance-limited eddy currents, no reaction, no circulating currents between parallel paths</td><td>FEMM or own field run</td><td>exactly <span class="m">\propto f_1^2</span> from one field solution</td><td>fastest (fractions of a second per evaluation)</td><td>thin conductors, upper bound</td></tr>
+<tr><td>B – Slot eddy-current model</td><td>slot submodel in the frequency domain, reaction and mesh equation within the slot</td><td>FEMM or own field run</td><td>re-solved per frequency, from one field solution</td><td>almost like A (ms per slot and harmonic)</td><td>recommended, also for maps</td></tr>
+<tr><td>B+ – Coupled slot model</td><td>B with feedback into the machine field up to the fixed point</td><td>own runs</td><td>run speed only</td><td>about 4 × B</td><td>check, calibration</td></tr>
+<tr><td>C – Transient reference</td><td>time stepping with conductor eddy currents</td><td>own runs</td><td>run speed only</td><td>about 8 × B</td><td>reference, calibration</td></tr>
+</table>
+
+<div class="figure" id="fig-ac-speed"><img src="figures/ac_methods_speed.png" width="85%"><p class="caption">Excess loss <span class="m">\Delta P_{AC}</span> of the active part over the speed, hairpin SPMSM
+(48 slots, 8 poles, 10 hairpins per slot). Left at 50&#8239;A: A and B from <i>one</i> FEMM field solution (48 positions, <code class="file">Model.run</code>), B+ and C with an own run per
+speed. Right open circuit (only the magnet field in the slot openings): A follows <span class="m">n^2</span> exactly, B, B+ and C
+lie 42&#8239;% below it at 30&#8239;000&#8239;rpm.</p></div>
+
+<h2 id="sec-ac-avail">Settings and availability</h2>
+<p>One setting applies to all analyses (<code class="file">settings.ac_settings_of</code>): the rotation of the card <b class="ui">Single OP</b> (operating point,
+Chapter&nbsp;{ref:ch-static}), <b class="ui">Open Circuit</b> and the <b class="ui">Efficiency Map</b> with torque-speed losses and
+load-profile losses (Chapter&nbsp;{ref:ch-lp}). Rotation and open circuit use the chosen method; the maps solve A or B – with B+ and C they take B,
+because B+/C compute at one speed only. A and B follow a later speed change of the operating point without a new run
+(<code class="file">AcOperatingPoint.excess_at</code>: A <span class="m">\propto n^2</span>, B linear in <span class="m">P/n^2</span> between the 16 speeds up to
+<span class="m">\max(n, n_{max})</span>); B+ and C apply only at the computed speed, otherwise the program omits the excess loss with a note.
+A skewed rotor is computed per slice and averaged.</p>
+<p class="tcaption" id="tab-ac-settings">Settings of the group AC Winding Losses (<code class="file">torqueforge/femm/settings.py</code>, <code class="file">AC_PARAMS</code>)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>GUI</th><th>Default</th><th>Effect</th></tr>
+<tr><td><b class="ui">AC winding losses</b></td><td>Off</td><td>method A, B, B+, C</td></tr>
+<tr><td><b class="ui">Loss maps: frequencies of B (up to n_max)</b></td><td class="num">16</td><td>frequency grid of B in the map</td></tr>
+<tr><td><b class="ui">Loss maps: calibration</b></td><td>Off</td><td>correction of the maps with B+ or C (Section&nbsp;{ref:sec-ac-map})</td></tr>
+<tr><td><b class="ui">Field of A and B</b></td><td>From this analysis</td><td>field source (Section&nbsp;{ref:sec-ac-field})</td></tr>
+<tr><td><b class="ui">Parallel path currents</b>, <b class="ui">Strand currents (strands in hand)</b></td><td>equal / transposed</td><td>connection (Section&nbsp;{ref:sec-ac-wdg})</td></tr>
+<tr><td><b class="ui">Rotor positions per period (own runs)</b></td><td class="num">96</td><td>positions of own runs (and B+/C)</td></tr>
+<tr><td><b class="ui">Mesh: elements per skin depth</b>, <b class="ui">Mesh: skin depth at harmonic order</b></td><td>2 / 13</td><td>conductor mesh</td></tr>
+</table>
+
+<h2 id="sec-ac-map">AC losses in the efficiency maps</h2>
+<p>For every point <span class="m">(\hat I,\gamma[,i_f])</span> of the loss map (Chapter&nbsp;{ref:ch-eff}), TorqueForge stores the excess loss as
+<span class="m">s = \Delta P_{AC}/f_1^2</span> [W/Hz²] (<code class="file">ac_multistatic.AcMapData</code>). With FEMM as the source, the loss map keeps
+<span class="m">A_z</span> on the slot boundaries per point and position for this (<code class="file">LossMapResult.slot_edge</code>, float32), <code class="file">femm_map_table</code>
+fills the slots from it; with the own source, <code class="file">map_table</code> computes one field run per point.</p>
+<ul>
+<li><b>A</b>: one column per point, <span class="m">s_A</span> from Eq.&nbsp;({ref:eq-ac-a}) – exact at every frequency.</li>
+<li><b>B</b>: <span class="m">M</span> columns on the grid <span class="m">f_{max}/M,\ldots,f_{max}</span> (<span class="m">f_{max}</span> from <span class="m">n_{max}</span>,
+<span class="m">M</span> = <b class="ui">Loss maps: frequencies of B</b>); interpolated linearly in <span class="m">f_1</span> in between, below the first column its
+<span class="m">s</span> (<code class="file">AcMapData.weights</code>). The slot matrices depend only on <span class="m">k f_1</span>: the points of a block share one LU factorisation per slot and
+frequency (several right-hand sides, <code class="file">SlotSolver.solve_many</code>), as do equal values <span class="m">k f_1</span> of different columns.
+A block is as large as the field spectra fit into 2.5&#8239;GB (<code class="file">SPECTRA_BYTES</code>, <code class="file">_block_points</code>);
+the slots run in threads (<code class="file">_evaluate</code>).</li>
+</ul>
+<p>Over the current grid, <span class="m">s</span> is splined like the iron losses; in the map (<code class="file">efficiency.py</code>)</p>
+<div class="eq" id="eq-ac-map">p_{cu,ac} = f_1^2\sum_m w_m(f_1)\,s_m\cdot k(f_1,\hat I),\qquad p_{cu} = \tfrac32 R_s\hat I^2 + p_{cu,ac} .</div>
+<p><b>Calibration</b> (<b class="ui">Loss maps: calibration</b>, <code class="file">ac_multistatic.calibrate</code>): B+ or C and the map method compute
+at <span class="m">\tfrac13,\tfrac23,1\cdot n_{max}</span> at open circuit and with the current of the Operating Point <span class="m">\hat I_{OP}</span> (own runs, 6 + 6). The
+ratios <span class="m">k_0</span> (open circuit) and <span class="m">k_1</span> (load) are interpolated linearly in <span class="m">f_1</span> between the sample points and
+<span class="m">k=1</span> at <span class="m">f_1\to0</span> (where all methods agree) (<code class="file">AcMapData.factor</code>):</p>
+<div class="eq" id="eq-ac-cal">k(f_1,\hat I) = k_{AC,cal}\left[k_0(f_1) + \left(k_1(f_1)-k_0(f_1)\right)\min\!\left(\hat I/\hat I_{OP},\,1\right)\right].</div>
+<p><span class="m">k_{AC,cal}</span> is the factor <b class="ui">AC losses: factor k_AC,cal</b> in the Calibration tab (Windings, default 1, live,
+Section&nbsp;{ref:sec-cal}; <code class="file">core.ac_factor</code>): it multiplies the excess loss at the operating point, in the maps and along the load profile;
+the DC part stays with <span class="m">k_R</span>. It is not the ratio <span class="m">k_{AC} = P_{AC}/P_{DC}</span> of the results. For the hairpin SPMSM,
+B+/B is 1.002–1.003 and C/B 1.004.</p>
+<p>The preset <b class="ui">Ultra fast</b> computes only flux linkages and torque at one position, without loss integrals – and therefore no AC map either
+(<code class="file">analysis_plan</code>: <code class="file">ac_map</code> only if <code class="file">em_res not in EFFMAP_FLUX_ONLY</code>).</p>
+<p class="tcaption" id="tab-ac-time">Computing time, EESM, map Fast, 276 points, 1 PC (AC evaluation from the FEMM loss map)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Method</th><th>before the block evaluation [s]</th><th>with block evaluation [s]</th><th>Results</th></tr>
+<tr><td>B</td><td class="num">1478</td><td class="num">266</td><td>equal to <span class="m">6\cdot10^{-14}</span> relative</td></tr>
+<tr><td>A</td><td class="num">82</td><td class="num">77</td><td>equal to <span class="m">6\cdot10^{-14}</span> relative</td></tr>
+</table>
+
+<h2 id="sec-ac-results">Where the results appear</h2>
+<ul>
+<li><b>Results tab</b>: table section <b class="ui">AC winding losses</b> (operating point, open circuit, map: method, field source, <span class="m">P</span>,
+<span class="m">P_{DC}</span>, <span class="m">\Delta P_{AC}</span>, <span class="m">k_{AC}</span>, loss per radial layer, circulating current, largest harmonic, computing time;
+<code class="file">report._ac_rows</code>); in the loss table <b class="ui">Stator copper loss (DC + AC)</b> with DC part, AC excess loss and its
+split into eddy current and circulating current. Plots <b class="ui">AC winding losses: over the speed</b> (excess loss and <span class="m">k_{AC}</span> over the speed) and
+<b class="ui">AC winding losses: per conductor position</b> (<code class="file">ac_plots.py</code>).</li>
+<li><b>Maps</b>: quantity <b class="ui">Stator copper losses – AC excess (skin, proximity)</b> (<code class="file">p_cu_ac</code>, included in <code class="file">p_cu</code>),
+likewise along the load profile (Chapter&nbsp;{ref:ch-lp}).</li>
+<li><b>API</b> (<code class="file">docs/scripting/results.md</code>): <code>res.ac_losses</code> (operating point) and <code>res.ac_losses_open_circuit</code>
+(<code>AcOperatingPoint</code>: <code>.result.p_active</code>, <code>.result.p_dc_active</code>, <code>.result.k_ac</code>, <code>.excess_at(n)</code>),
+<code>res.ac_losses_map</code> (<code>AcMapData</code>: <code>.s</code>, <code>.freqs</code>, <code>.excess(f1)</code>, <code>.calibration</code>),
+<code>res.iron_losses.copper_ac</code> (excess loss at the current speed, included in <code>copper_stator</code>), <code>copper_ac_method</code>,
+<code>copper_ac_circulating</code> and <code>res.efficiency_maps["me"].data["p_cu_ac"]</code>. Input: <code>set_winding(ac_winding_losses="submodel")</code>.</li>
+</ul>
+
+<div class="assume"><p class="boxtitle">Assumptions and limits</p>
+<ul>
+<li>2D: only the active part; the end windings carry DC (<span class="m">R_{end}</span> of the estimate), eddy currents return at infinity.</li>
+<li>A and B: the machine field without conductor eddy currents (multistatic, rotor eddy currents off); B closes <span class="m">\delta A</span> at the iron walls with
+<span class="m">\mu_{Fe}\to\infty</span>, the reaction on iron and air gap is missing (B+ checks this, typically 1–4&#8239;%). A is an upper bound and knows no circulating currents
+between parallel paths.</li>
+<li>From FEMM: full period, ≥ 4 positions per slot pitch (otherwise a warning, errors down to −11&#8239;% at open circuit). The preset Fast keeps 24 positions fixed – for a 48/8 machine
+that is 2 per slot pitch.</li>
+<li>The harmonics reach up to half the number of positions; mesh resolution up to the 13th harmonic of the highest speed.</li>
+<li>Map B: linear interpolation between the frequency columns, only up to <span class="m">n_{max}</span>. The calibration is a labelled correction,
+linear in <span class="m">f_1</span> and <span class="m">\hat I</span>, not part of A or B.</li>
+<li>Transposed and bundled are limiting cases; a real random-wound winding lies in between and depends strongly on the actual wire positions.</li>
+<li>Hairpins only in parallel-sided slots; voltage feed only with C; field current (EESM, HESM) constant; field winding without AC losses.</li>
+</ul></div>

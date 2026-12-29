@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "epgc-202",
+ "name": "EP GC 202",
+ "trade_name": "Glass-cloth epoxy laminate EP GC 202 (HGW 2372.1, FR4)",
+ "manufacturer": "Typical values",
+ "category": "insulating",
+ "family": "Glass-epoxy laminate",
+ "density": 1900.0,
+ "youngs_modulus_gpa": 22.0,
+ "poisson": 0.2,
+ "strength_mpa": 300.0,
+ "strength_kind": "tensile",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.3,
+ "max_temperature_c": 130.0,
+ "source": {
+  "document": "EN 60893-3-2 EP GC 202",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Flame-retardant glass-epoxy laminate, thermal class B (130 °C).",
+   "Typical values of EN 60893-3-2 grades: tensile strength ≈ 300 MPa, flexural strength ≈ 400 MPa, flexural modulus ≈ 22 GPa."
+  ]
+ }
+}

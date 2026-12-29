@@ -1,0 +1,230 @@
+<html><head><meta charset="utf-8"><title>Verlust- und Wirkungsgradkennfelder</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="135_ac.html">‹ zurück: 13&nbsp;&nbsp;AC-Wicklungsverluste</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="150_lp.html">weiter ›: 15&nbsp;&nbsp;Lastprofil, Fahrzyklen und Verluste entlang des Profils</a></td></tr></table><a name="ch-eff"></a><h1 id="ch-eff">14&nbsp;&nbsp;Verlust- und Wirkungsgradkennfelder</h1>
+<a name="s-140_eff-1"></a><h2 id="s-140_eff-1">14.1&nbsp;&nbsp;Verlustkennfeld (FEMM)</h2>
+<p>Auf einem polaren Gitter <i>I</i> = 0…<i>Î</i><sub><i>max</i></sub> (inkl. 0) ×&#8197;<i>γ</i> = <i>γ</i><sub><i>min</i></sub>…90° (Standard <i>γ</i><sub><i>min</i></sub> = −30°, damit auch Feldstärkung abgedeckt ist),
+bei EESM und HESM zusätzlich ×&#8197;<i>i</i><sub><i>f</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> (Fast/Medium/Accurate über 0…<i>I</i><sub><i>f</i>,<i>max</i></sub>: 4/5/9 gleichmäßige Stufen,
+dieselbe Weite über den Bereich – −<i>I</i><sub><i>f</i>,<i>max</i></sub>: 7/9/17; dazu die Teillaststufen; die Stufen aller Presets in Tabelle&nbsp;<a href="140_eff.html#tab-eff-presets">5</a>), wird <i>jeder Strompunkt über eine volle elektrische Periode gedreht</i>,
+mit im Rotor festem Stromvektor (multistatisch). Für die Lage <i>k</i> von <i>N</i><sub><i>pos</i></sub>:</p>
+<p class="eq" align="center"><img src="../math/e924521028adc6ad.png" width="328" height="22"></p>
+<p>Sobald die letzte Lage eines Punkts gelöst ist, wird er reduziert auf: mittleres Drehmoment, Welligkeit (Spitze-Spitze), mittleres <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> und die
+<b>materialunabhängigen Verlustintegrale</b> je Bereich <i>r</i> ∈ {Zähne, Joch, Rotor} für eine Grundfrequenz von 1&#8239;Hz:</p>
+<p class="eq" align="center"><img src="../math/c99e5a5b9627fcb9.png" width="533" height="33"></p>
+<p>(<i>V</i><sub><i>e</i></sub> Elementvolumen der ganzen Maschine). Die Verluste bei Grundfrequenz <i>f</i><sub>1</sub> = <i>np</i>/60 folgen dann ohne neuen FEMM-Lauf:</p>
+<p class="eq" align="center"><img src="../math/4e6b03c5b9b9ed22.png" width="450" height="21"></p>
+<p>(<i>B</i> in den Integralen ist wie in Abschnitt&nbsp;<a href="100_static.html#sec-iron">9.4</a> die Induktion im Stahl <i>B</i>/<i>k</i><sub><i>s</i></sub>).
+Das ist exakt für das Bertotti-Modell je Harmonischer, weil das magnetostatische Feld nicht von der Drehzahl abhängt
+(Rückwirkung von Wirbelströmen auf das Feld vernachlässigt). Die Verlustdaten (<i>k</i><sub><i>h</i></sub>, <i>σ</i>, <i>d</i>, <i>k</i><sub><i>e</i></sub>, <i>ρ</i>) und <i>k</i><sub><i>Fe</i></sub> sind live änderbar;
+nur der Hystereseexponent <i>α</i> ist durch den Lauf festgelegt, bei Koeffizienten über <i>B</i> auch deren Verlauf
+<i>φ</i><sub><i>x</i></sub>(<i>B</i>) = <i>k</i><sub><i>x</i></sub>(<i>B</i>)/<i>k</i><sub><i>x</i></sub>(1,5&#8239;T), der in die Integrale eingeht (<img src="../math/a6258d05e96a599a.png" width="160" height="30" style="vertical-align: middle"> usw.;
+<i>k</i><sub><i>h</i></sub>, <i>k</i><sub><i>c</i></sub>, <i>k</i><sub><i>e</i></sub> in <i>P</i><sub><i>h</i></sub>, <i>P</i><sub><i>c</i></sub>, <i>P</i><sub><i>e</i></sub> sind dann die Werte bei 1,5&#8239;T). Zusätzlich speichert jeder Punkt die materialunabhängigen
+Integrale der Wirbelstromverluste von Magneten, Bandage und Keilen (∝ <i>σ</i><i>f</i><sub>1</sub><sup>2</sup>). Bei halbwellensymmetrischen Maschinen wird nur
+die erste Hälfte jeder Periode gelöst (Abschnitt&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>): im Beispiel mit 54 Nuten und 6 Polen Fast 444, Accurate 4608 Lösungen (Tabelle&nbsp;<a href="140_eff.html#tab-eff-presets">5</a>).</p>
+<a name="sec-eff-presets"></a><h3 id="sec-eff-presets">14.1.1&nbsp;&nbsp;Presets der Verlustkennfelder</h3>
+<p><b class="ui">Loss map resolution</b> (<code>em_resolution</code>, Skript <code>efficiency_map_resolution</code>) wählt eines von fünf Gittern
+(<code class="file">femm/settings.py</code>: <code>EFFMAP_RESOLUTION</code>, <code>EFFMAP_LOW_PARTS</code>, <code>EFFMAP_PER_SLOT_PITCH</code>,
+<code>EFFMAP_FLUX_ONLY</code>; aufgelöst in <code>analysis_plan</code>). Jedes Preset hat gleichmäßige Stromstufen 0…<i>Î</i><sub><i>max</i></sub>
+und dazu Teillaststufen bei Teilen der ersten Stufe (<code>with_low_level</code>), 9 Winkel in 15°-Schritten von
+<i>γ</i><sub><i>min</i></sub> = −30° bis 90° (der Schritt 90°/6 bleibt, wenn <i>γ</i><sub><i>min</i></sub> geändert wird) und
+mit Erregerwicklung gleichmäßige Erregerstufen plus Teillaststufen neben <i>i</i><sub><i>f</i></sub> = 0. Vorgabe ist <b class="ui">Medium</b> (Schlüssel
+<code>standard</code>).</p>
+<a name="tab-eff-presets"></a><p class="tcaption" id="tab-eff-presets"><b>Tabelle 5:</b> Gitter der Verlustkennfeld-Presets (<code>analysis_plan</code>, gleichmäßige Stufen, <i>I</i><sub><i>f</i>,<i>min</i></sub> = 0).
+Lösungen: Beispiel mit 54 Nuten, 6 Polen, halbwellensymmetrisch (<i>Q</i>/<i>p</i> = 18), PM-Maschine / EESM, nachgerechnet mit
+<code>analysis_plan</code>.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Preset</th><th>Stromstufen <i>Î</i>/<i>Î</i><sub><i>max</i></sub></th><th>Erregerstufen <i>i</i><sub><i>f</i></sub>/<i>I</i><sub><i>f</i>,<i>max</i></sub></th><th>Lagen je Periode</th><th>Punkte (PM / EESM)</th><th>Verluste im Kennfeld</th><th>Lösungen (PM / EESM)</th></tr>
+<tr><td>Ultra fast (flux only, MTPA)</td><td>0, <img src="../math/cf6f5f60d276bfd2.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/c16d1e664096c9d6.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/517520b6e67fc23d.png" width="6" height="17" style="vertical-align: middle">, 1</td><td>0, <img src="../math/cf6f5f60d276bfd2.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/c16d1e664096c9d6.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/517520b6e67fc23d.png" width="6" height="17" style="vertical-align: middle">, 1</td><td>1 … 24 (Vorgabe 1) über 60° el., nicht halbiert</td><td class="num">37 / 185</td><td>keine (nur <i>T</i>, <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>)</td><td class="num">37 / 185</td></tr>
+<tr><td>Fast (estimate)</td><td>wie Ultra fast</td><td>wie Ultra fast</td><td>24 (unabhängig von <i>Q</i>/<i>p</i>)</td><td class="num">37 / 185</td><td>Eisen, Magnete, Bandage, Keile, ggf. AC</td><td class="num">444 / 2220</td></tr>
+<tr><td>Medium (Vorgabe)</td><td>0, <img src="../math/7fea21103f9b5fac.png" width="12" height="17" style="vertical-align: middle">, <img src="../math/cf6f5f60d276bfd2.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/c16d1e664096c9d6.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/517520b6e67fc23d.png" width="6" height="17" style="vertical-align: middle">, 1</td><td>0, <img src="../math/ce7887bb95278365.png" width="12" height="17" style="vertical-align: middle">, <img src="../math/1b98048751861702.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/1b7c76ffb8fda070.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/6afa98e04870d3eb.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/cfebac435d20362e.png" width="6" height="17" style="vertical-align: middle">, 1</td><td>max&#8239;(24,&#8239;4<i>Q</i>/<i>p</i>): 72</td><td class="num">46 / 322</td><td>wie Fast</td><td class="num">1656 / 11592</td></tr>
+<tr><td>Accurate</td><td>0, <img src="../math/7fea21103f9b5fac.png" width="12" height="17" style="vertical-align: middle">, <img src="../math/cf6f5f60d276bfd2.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/c16d1e664096c9d6.png" width="6" height="17" style="vertical-align: middle">, <img src="../math/6afa98e04870d3eb.png" width="6" height="17" style="vertical-align: middle"> … 1 in Sechsteln</td><td>0, <img src="../math/ce7887bb95278365.png" width="12" height="17" style="vertical-align: middle">, <img src="../math/1b98048751861702.png" width="6" height="17" style="vertical-align: middle"> … 1 in Achteln</td><td>max&#8239;(36,&#8239;8<i>Q</i>/<i>p</i>): 144</td><td class="num">64 / 640</td><td>wie Fast</td><td class="num">4608 / 46080</td></tr>
+<tr><td>Custom</td><td><i>n</i><sub><i>I</i></sub> gleichmäßige Stufen (Vorgabe 5), keine Teillaststufen</td><td><i>n</i><sub><i>f</i></sub> Stufen (Vorgabe 3)</td><td>frei (Vorgabe 24; Hinweis unter 4 je Nutteilung)</td><td class="num">((<i>n</i><sub><i>I</i></sub>−1)<i>n</i><sub><i>γ</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i></sub></td><td>wie Fast</td><td></td></tr>
+</table>
+<p>Ergänzungen zu Tabelle&nbsp;<a href="140_eff.html#tab-eff-presets">5</a>: <b class="ui">Level placement</b> = <i>Adaptive</i> fügt bei jedem Preset eine Stator- und
+eine Erregerstufe hinzu (<code>EFFMAP_ADAPTIVE_EXTRA</code>, Abschnitt&nbsp;<a href="110_fluxmap.html#sec-adaptive">10.1.1</a>; Custom: <code>em_add_i</code>, <code>em_add_f</code>, Vorgabe 1 / 2),
+dazu die Proben: im Beispiel 79 / 343 (Ultra fast), 585 / 3379 (Fast), 2013 / 15&#8239;907 (Medium) und 5289 / 57&#8239;883 (Accurate) Lösungen.
+<b class="ui">Motor and generator</b> verlängert die Winkel bis 180°−<i>γ</i><sub><i>min</i></sub> (17 statt 9 Winkel; PM: 69 / 86 / 120 Punkte).
+Mit <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 behalten die Erregerstufen ihre Weite über <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>, die Teillaststufen liegen auf beiden Seiten
+von <i>i</i><sub><i>f</i></sub> = 0 (<i>I</i><sub><i>f</i>,<i>min</i></sub> = −<i>I</i><sub><i>f</i>,<i>max</i></sub>: 9 / 13 / 19 Erregerstufen bei Fast / Medium / Accurate). Die Lagen von Medium und Accurate werden
+auf 4<i>Q</i>/<i>p</i> bzw. 8<i>Q</i>/<i>p</i> angehoben und auf eine gerade Zahl aufgerundet (<code>positions_for_slots</code>); halbwellensymmetrische
+Maschinen lösen davon die Hälfte (Abschnitt&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>), Ultra fast nicht.</p>
+<p><b>Welches Modell hinter dem Kennfeld steht</b> (je Preset):</p>
+<ul><li><b>Ultra fast</b> – FEMM 2D magnetostatisch, je Punkt nur Drehmoment und Flussverkettungen (<code>loss_map_jobs(flux_only=True)</code>:
+        kein Auslesen der Induktion, alle Verlustintegrale null, keine Feldbilder). Die Lagen (<b class="ui">Rotor positions (Ultra fast)</b>,
+        <code>em_flux_positions</code>) liegen über 60° el., über die sich die d-q-Größen einer Drehstrommaschine wiederholen (ohne diese
+        Symmetrie über 360°): Mit 1 Lage gelten Moment und Flüsse dieser einen Lage (Hilfetext: Moment etwa ±5&#8239;%,
+        Grenzmoment bis ±9&#8239;% bei einer EESM mit 48 Nuten und 8 Polen), mit 4 Lagen genau das Periodenmittel der anderen Presets
+        (dieselben Lagen 0°,15°,30°,45° jedes 60°-Abschnitts). Das Kennfeld ist nur MTPA
+        (<code>efficiency_strategies</code> gibt nur <code>mtpa</code> zurück, die anderen Strategien sind ausgeblendet), seine Verluste sind nur die
+        Kupferverluste <img src="../math/3335f8a22c21e05f.png" width="76" height="18" style="vertical-align: middle"> (DC) und <i>P</i><sub><i>f</i></sub> = <i>c</i><sub><i>f</i></sub><i>i</i><sub><i>f</i></sub><sup>2</sup>: <i>η</i> ist zu hoch, am meisten bei hoher Drehzahl und
+        Teillast; der erste Hinweis des Kennfelds sagt das. Keine AC-Wicklungsverluste (Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>); die Verluste entlang des
+        Lastprofils werden dann mit diesem MTPA-Kennfeld ausgewertet.</li>
+<li><b>Fast (estimate)</b> – FEMM 2D multistatisch über die volle Periode, 24 Lagen gleich welcher Nutzahl. Bei 24 &lt; 4<i>Q</i>/<i>p</i>
+        (mehr als 6 Nuten je Polpaar) falten die Nutharmonischen; Magnet- und Rotoreisenverluste werden weit zu klein (Hilfetext, 54 Nuten /
+        6 Pole: Magnetverluste −80…−90&#8239;%, Rotoreisen −55…−80&#8239;%, <i>η</i> bis etwa 0,7 Prozentpunkte zu hoch,
+        auch im Fahrzyklus). Der Analyseplan und die Hinweise des Kennfelds warnen (<code>resolution_for_slots</code>).</li>
+<li><b>Medium</b> – dasselbe Modell, mindestens 4 Lagen je Nutteilung: die erste Nutharmonische ist aufgelöst (Hilfetext: Magnetverluste
+        etwa −10&#8239;%, Rotoreisen etwa −20&#8239;%).</li>
+<li><b>Accurate</b> – mindestens 8 Lagen je Nutteilung, auch die zweite Nutharmonische; die Rotorverluste sind konvergiert.</li></ul>
+<p>In allen Presets außer Ultra fast sind die Eisenverluste die Bertotti-Verluste aus den Integralen <i>S</i> (oben), die Wirbelstromverluste
+von Magneten, Bandage und Keilen sind widerstandsbegrenzt (Rückwirkung auf das Feld vernachlässigt), und mit einer AC-Methode im Windings-Schritt
+kommt zu <i>P</i><sub><i>Cu</i></sub> der AC-Anteil <i>P</i><sub><i>AC</i></sub>−<i>P</i><sub><i>DC</i></sub> der Leiter hinzu (Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>).</p>
+<p>Die Winkel laufen bei allen Presets in Schritten von 15° von <i>γ</i><sub><i>min</i></sub> = −30° bis 90° (30° ist für
+Reluktanzmaschinen zu grob, ungleichmäßige Winkelsätze sind maschinenabhängig).
+<b>Stromstufen</b>: gleichmäßige Stufen plus Teillaststufen bei Teilen der ersten Stufe (Fast, Accurate: <img src="../math/6afa98e04870d3eb.png" width="6" height="17" style="vertical-align: middle">; Medium: <img src="../math/6afa98e04870d3eb.png" width="6" height="17" style="vertical-align: middle"> und
+<img src="../math/1b7c76ffb8fda070.png" width="6" height="17" style="vertical-align: middle">), beim Statorstrom <img src="../math/d199d1ecb5dbba6b.png" width="61" height="17" style="vertical-align: middle"> (Fast), <img src="../math/567a697ff1bd19fc.png" width="80" height="17" style="vertical-align: middle"> (Medium) bzw. <img src="../math/a29997d650a315cb.png" width="122" height="20" style="vertical-align: middle"> in Sechsteln (Accurate),
+beim Erregerstrom <img src="../math/d199d1ecb5dbba6b.png" width="61" height="17" style="vertical-align: middle"> (Fast, dieselbe Regel wie beim Statorstrom), <img src="../math/f422b27e8b983012.png" width="93" height="17" style="vertical-align: middle"> (Medium) bzw. <img src="../math/c61cbe88b20f0658.png" width="105" height="17" style="vertical-align: middle"> in Achteln (Accurate) (mit <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0 auch auf der negativen Seite von <i>i</i><sub><i>f</i></sub> = 0). Die Teillastpunkte liegen bei kleinem Strom zwischen 0 und der ersten Stufe, wo die Interpolation
+über grobe Stufen am ungenauesten ist (<i>i</i><sub><i>f</i></sub> = 0 ist eine reine Reluktanzmaschine: ohne Zwischenstufe wählt der Optimierer dort leicht
+<i>γ</i> &lt; 0). Die Regel folgt aus der Last, nicht aus der Sättigung, und gilt daher maschinenunabhängig; nur beide Stufen zusammen
+bringen die Genauigkeit bei kleinem Moment (am Beispiel einer EESM: |Δ<i>η</i>| bei <i>T</i> &lt; 0,2&#8239;<i>T</i><sub><i>max</i></sub> von 1,8 auf 0,3 Prozentpunkte).</p>
+<p><b>Stufung der Presets</b> (Gitterstudie an EESM, IPMSM und SynRM gegen ein feines Referenzkennfeld): Bei PM- und
+Reluktanzmaschinen entscheidet fast nur die Lagenzahl (Gitterfehler unter 0,04 Prozentpunkte), bei der EESM die Erregerstufen.
+Mit <i>Even</i>/<i>Adaptive</i> ergeben sich fünf Stufen mit steigendem Aufwand: Even Fast, Adaptive Fast, Even Medium,
+Adaptive Medium, Even Accurate (Adaptive: je + 1 Statorstrom- und + 1 Erregerstufe). EESM mit Feldsättigung bei etwa
+10&#8239;% von <i>I</i><sub><i>f</i>,<i>max</i></sub>, mittleres |Δ<i>η</i>| gegen die Referenz bei gleichen Lagen: 0,30 / 0,28 / 0,13 / 0,14 / 0,05 Prozentpunkte
+(bei kleinem Moment 0,47 / 0,55 / 0,12 / 0,09 / 0,09; die zusätzliche Statorstufe von Adaptive trifft vor allem das Grenzmoment
+genauer, bei einer zweiten EESM 7 statt 3&#8239;% Fehler); Lösungen der Default-EESM (54 Nuten, 6 Pole, halbwellensymmetrisch):
+2220 / 3379 / 11&#8239;592 / 15&#8239;907 / 46&#8239;080. Die untere Grenze: weniger als fünf Statorstufen oder gröber als 15° verfälscht
+das Grenzmoment um 1,5–4&#8239;%, vier Erregerstufen lassen bei der EESM einen Fehler von 0,5–0,7 Prozentpunkten (Fast mit
+<img src="../math/90f4d93d762cce4d.png" width="48" height="17" style="vertical-align: middle">: 0,73). Die Lagen allein (EESM, Medium-Gitter): 24 Lagen 0,10, 48 Lagen 0,03 Prozentpunkte.
+<b>Nutharmonische</b>: Medium (Vorgabe) und Accurate heben die Lagen je Periode auf mindestens 4 bzw. 8 je Nutteilung an, 4<i>Q</i>/<i>p</i> bzw. 8<i>Q</i>/<i>p</i> (54 Nuten, 6 Pole: 72 bzw. 144 Lagen; die Standard-IPMSM löst damit 1656 bzw. 4608 Lösungen mit Halbwellensymmetrie), mit Hinweis.
+Mit weniger Lagen falten die Nutharmonischen (Ordnungen <i>kQ</i>/<i>p</i> im Rotorsystem) auf niedrigere Ordnungen, und Magnet- und Rotoreisenverluste
+werden weit zu klein. <b>Fast (estimate)</b> behält seine 24 Lagen für eine erste Abschätzung der dominanten
+Verluste (Kupfer, Statoreisen): Bei <i>Q</i>/<i>p</i> &gt; 6 werden Magnet- und Rotoreisenverluste unterschätzt und <i>η</i> zu hoch angegeben;
+Hilfe und ein Hinweis in den Ergebnissen sagen das. Ein Test prüft, dass die dokumentierten Lösungszahlen dem Analyseplan entsprechen.
+<b>Ultra fast</b> liegt unter diesen Stufen: dasselbe Gitter wie Fast, aber ohne Verluste und ohne Mittelung über die Periode – ein erster
+Blick auf Grenzkennlinie und MTPA-Betrieb eines Entwurfs mit einem Zwölftel der Lösungen von Fast (eine Lage, halbwellensymmetrisch).</p>
+<a name="s-140_eff-3"></a><h2 id="s-140_eff-3">14.2&nbsp;&nbsp;Feine Interpolation</h2>
+<p>Für die Optimierung werden <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>, <i>T</i> und die sechs Integrale <i>S</i><sub><i>Stator</i></sub> (Zähne + Joch) und <i>S</i><sub><i>Rotor</i></sub> je Komponente
+auf ein feines Gitter interpoliert: 161 Ströme 0…<i>Î</i><sub><i>max</i></sub>, <i>γ</i> in 0,2°-Schritten über den Kennfeldbereich (bikubische Splines je Erregerstufe).
+Bei EESM folgt ein Spline entlang <i>i</i><sub><i>f</i></sub> (Ordnung ≤ 3) mit 81 Stufen zwischen kleinstem und größtem <i>i</i><sub><i>f</i></sub> (über <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> dieselbe Schrittweite, −<i>I</i><sub><i>f</i>,<i>max</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>: 161
+Stufen); <i>γ</i> dann in 1°-Schritten
+(die Kreuzungen mit der Spannungsgrenze werden exakt interpoliert, der gröbere Winkelschritt kostet daher nichts). Negative interpolierte
+Integrale werden auf 0 begrenzt.
+Zusätzlich werden dieselben Größen auf ein <b>kartesisches</b> Gitter interpoliert: <i>i</i><sub><i>q</i></sub> = 0…<i>Î</i><sub><i>max</i></sub> in 161 Schritten, <i>i</i><sub><i>d</i></sub> über den Winkelbereich
+des Kennfelds in derselben Schrittweite <i>Î</i><sub><i>max</i></sub>/160, <i>i</i><sub><i>d</i></sub> = 0 genau auf dem Gitter; Punkte außerhalb des Stromkreises oder des Winkelbereichs entfallen.</p>
+<a name="s-140_eff-4"></a><h2 id="s-140_eff-4">14.3&nbsp;&nbsp;Ablauf der Kennfeldberechnung</h2>
+<p>Abbildung&nbsp;<a href="140_eff.html#fig-upd-effmap-flow">16</a> zeigt die Reihenfolge im Code: Nur das Verlustkennfeld braucht FEMM-Lösungen; alles Weitere
+(<code>efficiency_maps</code> in <code class="file">femm/efficiency.py</code>, aufgerufen über <code>core.efficiency_maps_of</code>) rechnet aus dem
+gespeicherten <code>LossMapResult</code>. <code>efficiency_maps</code> hält die Kennfelder der letzten Aufrufe vor: Derselbe Verlustkennfeld-Inhalt mit denselben
+Eingaben liefert eine Kopie, ohne neu zu rechnen.</p>
+<a name="fig-upd-effmap-flow"></a><div class="figure" id="fig-upd-effmap-flow"><img src="figures/upd_effmap_flow.png" width="70%"><p class="caption"><b>Abbildung 16:</b> Ablauf der
+Wirkungsgradkennfeld-Berechnung in der Reihenfolge des Codes (<code class="file">femm/runner.py</code>, <code class="file">femm/efficiency.py</code>,
+<code class="file">loadprofile/__init__.py</code>). Blau: FEMM-Lösungen (2D magnetostatisch, multistatisch); hell orange: ohne FEMM. Rechts die
+Abweichungen des Presets Ultra fast. Methodenskizze, keine Daten (<code class="file">docs/handbook/make_figures_upd.py</code>).</p></div>
+<ol><li><b>Grenzkennlinie</b>: Für alle feinen Punkte aller Stufen wird <i>ω</i><sub><i>max</i></sub> (wie in Kapitel&nbsp;<a href="120_ts.html#ch-ts">11</a>, Spannungsgrenze mit Faktor 1 + 10<sup>−9</sup>) einmal berechnet.
+        <i>T</i><sub><i>env</i></sub>(<i>ω</i>) ist das größte Drehmoment unter allen Punkten mit <i>ω</i><sub><i>max</i></sub> ≥ <i>ω</i>, über ein laufendes Maximum ausgewertet.
+        Strom- und Spannungsgrenze sind damit eingehalten.</li><li><b>Drehmomentraster</b>: <i>n</i><sub><i>T</i></sub> = 80 Drehmomente 0…max&#8239;<i>T</i><sub><i>env</i></sub> und <i>n</i><sub><i>n</i></sub> = 80 Drehzahlen <i>n</i><sub><i>max</i></sub>/80…<i>n</i><sub><i>max</i></sub>.</li><li><b>Iso-Drehmoment-Kandidaten</b>: Für jeden feinen Winkel <i>γ</i> (und jede Erregerstufe) werden die Ströme gesucht, bei denen <i>T</i>(<i>I</i>,<i>γ</i>)
+        ein Rasterdrehmoment kreuzt (Vorzeichenwechsel von <i>T</i>−<i>T</i><sub><i>j</i></sub> entlang <i>I</i>). Alle Größen werden zwischen den beiden Nachbarströmen linear auf den Kreuzungspunkt
+        interpoliert; das Drehmoment trifft den Rasterwert also exakt. Für <i>T</i> = 0 kommen der Leerlaufpunkt und die reinen −<i>i</i><sub><i>d</i></sub>-Punkte
+        (Leerlauf-Feldschwächung) hinzu, so dass oberhalb der Eckdrehzahl keine leere Zeile bleibt.
+        Die Parametrisierung über <i>γ</i> löst den Berührpunkt der Iso-Drehmoment-Linie mit dem Stromkreis (MTPA) auf 0,1° auf.
+        Bei einer Suche entlang fester Ströme würde der gefundene <i>γ</i> dort zwischen Stromreihen springen und Streifen in <i>γ</i>, cos&#8239;<i>φ</i> und <i>v</i> erzeugen.
+        Die gleichen Kandidaten werden auch entlang <i>i</i><sub><i>q</i></sub> auf dem kartesischen Gitter gesucht: Bei Teillast in der Feldschwächung verläuft die
+        Iso-Drehmoment-Linie nahe <i>γ</i> = 90° fast entlang <i>i</i><sub><i>d</i></sub>; dort wäre ein <i>γ</i>-Schritt ein großer Stromschritt (<i>I</i> = <i>i</i><sub><i>q</i></sub>/cos&#8239;<i>γ</i>), und der
+        Arbeitspunkt läge deutlich innerhalb der Spannungsgrenze. Mit Schritten in <i>i</i><sub><i>d</i></sub> bleibt die Teillast-Feldschwächung auf der Spannungsgrenze.</li><li><b>Je Drehzahl</b>: Zulässig sind Kandidaten mit <i>ω</i><sub><i>max</i></sub> ≥ <i>ω</i>. Verluste je Kandidat:
+<p class="eq" align="center"><img src="../math/dbca486f0facdc6b.png" width="465" height="22"></p>
+<p>mit <b><i>A</i></b> = <i>ρ</i><i>k</i><sub><i>s</i></sub>(<i>k</i><sub><i>h</i></sub>,<i>k</i><sub><i>c</i></sub>,<i>k</i><sub><i>e</i></sub>)⊙<b><i>S</i></b> und <b><i>f</i></b> = (<i>f</i><sub>1</sub>,<i>f</i><sub>1</sub><sup>2</sup>,<i>f</i><sub>1</sub><sup>1,5</sup>) (Matrix-Vektor-Produkt), dazu die Wirbelstromverluste
+  <i>P</i><sub><i>PM</i></sub> = <i>k</i><sub><i>PM</i></sub>&#8239;<i>c</i><sub><i>PM</i></sub>&#8239;<i>f</i><sub>1</sub><sup>2</sup>&#8239;<i>S</i><sub><i>PM</i></sub> der Magnete, <i>P</i><sub><i>SL</i></sub> der Bandage und <i>P</i><sub><i>WD</i></sub> der Keile (ebenso ∝ <i>f</i><sub>1</sub><sup>2</sup>, mit <i>k</i><sub><i>SL</i></sub>, <i>k</i><sub><i>WD</i></sub>). <i>P</i><sub><i>AC</i></sub> ist der AC-Anteil
+  <i>P</i><sub><i>AC</i></sub>−<i>P</i><sub><i>DC</i></sub> der Statorleiter bei <i>f</i><sub>1</sub>, wenn im Windings-Schritt eine AC-Methode gewählt ist (Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>), sonst 0;
+  er geht in jede Zielfunktion und jede Größe ein.</p></li><li><b>Zielfunktion</b> der gewählten Strategie (Abschnitt&nbsp;<a href="140_eff.html#sec-strat">14.4</a>) minimieren, zunächst für jede Kombination (Drehmoment, Erregerstufe).
+        Bei gleichen Zielwerten (z.&#8239;B. MTPA mit <i>R</i><sub><i>s</i></sub> = 0) gewinnt der kleinere Strom.</li><li><b>Kontinuierliches <i>i</i><sub><i>f</i></sub></b> (EESM): Durch das beste Stufenminimum <i>M</i><sub>0</sub> und die Nachbarn <i>M</i><sub>±</sub> wird eine Parabel gelegt,
+<p class="eq" align="center"><img src="../math/6ad41405794154d0.png" width="194" height="25"></p>
+<p>und die Arbeitspunkte der besten und der Nachbarstufe werden mit Gewicht |<i>δ</i>| linear überblendet (<i>i</i><sub><i>d</i></sub>, <i>i</i><sub><i>q</i></sub>, <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>, <i>S</i>, <i>i</i><sub><i>f</i></sub>).
+  Der überblendete Punkt wird verworfen (diskretes Optimum behalten), wenn er Spannungs- oder Stromgrenze verletzt oder die Zielfunktion verschlechtert.
+  An den Rändern oder wenn ein Nachbar unzulässig ist, bleibt der diskrete Wert.</p></li><li><b>Auswertung immer mit allen Verlusten</b>:
+<p class="eq" align="center"><img src="../math/710cf8259ea9cf8f.png" width="630" height="21"></p></li></ol>
+<p>Die Spannungsgrenze ist <img src="../math/6001784fb4ff41c2.png" width="49" height="18" style="vertical-align: middle"> im Stern und <i>U</i><sub><i>dc</i></sub> im Dreieck. Mit einem Verlustkennfeld
+<b class="ui">Ultra fast</b> entfallen die Eisen-, Magnet-, Bandagen- und Keilverluste und die Strategien außer MTPA
+(<code>efficiency_strategies</code>, <code>_efficiency_maps</code>); die Kennfeldhinweise sagen das.</p>
+<p><b>Wann die Kennfelder gerechnet werden</b> (<code class="file">gui/app.py</code>): Nach einem FEMM-Lauf mit Verlustkennfeld rechnet das Fenster
+die Wirkungsgradkennfelder in einem eigenen Thread; der Lauf gilt erst danach als fertig (Statuszeile „FEMM done … – computing the efficiency
+maps …“, <b class="ui">Run Analyses</b> bis dahin gesperrt), und mit ihnen werden die Verluste entlang des Lastprofils ausgewertet
+(Kapitel&nbsp;<a href="150_lp.html#ch-lp">15</a>). Die Neuberechnung braucht kein FEMM, dauert aber Sekunden bis etwa eine halbe Minute; sie läuft deshalb nicht bei jeder
+Eingabe. Ändern sich Verlustdaten, Kalibrierung, <i>R</i><sub><i>s</i></sub>, Temperaturen, <i>U</i><sub><i>dc</i></sub>, Schaltung, <i>n</i><sub><i>max</i></sub>, <i>k</i><sub><i>R</i></sub>
+oder die Strategien, werden die Kennfelder der früheren Eingaben nicht mehr gezeigt und im Hinweis <b class="ui">Stale – re-run: …</b> genannt;
+<b class="ui">Run Analyses</b> rechnet sie dann aus dem gespeicherten Verlustkennfeld neu (ohne FEMM-Lauf, wenn alle FEMM-Analysen erledigt sind:
+„All selected FEMM analyses are already done …“). Kehren die Eingaben zurück, erscheinen die früheren Kennfelder sofort wieder (Zwischenspeicher).
+Die gezeigten Kennfelder werden mit dem Projekt gespeichert, zusammen mit den Eingaben, aus denen sie berechnet wurden; ein geöffnetes Projekt zeigt sie
+ohne Neuberechnung, wenn diese Eingaben übereinstimmen, sonst rechnet es sie im Hintergrund neu (Kapitel&nbsp;<a href="180_project.html#ch-project">20</a>).</p>
+<a name="sec-strat"></a><h2 id="sec-strat">14.4&nbsp;&nbsp;Betriebsstrategien</h2>
+<p>Wählbar per Checkbox, mehrere gleichzeitig; jede erhält ein eigenes Kennfeld:</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Strategie</b></th><th><b>minimierte Größe je (Drehzahl, Drehmoment)</b></th></tr>
+<tr><td>MTPA – minimale Kupferverluste</td><td><i>J</i> = <i>P</i><sub><i>Cu</i></sub> + <i>P</i><sub><i>f</i></sub> (PMSM: minimaler Strom; EESM: Stator- und Erregerkupfer)</td></tr>
+<tr><td>Gewichtete Verluste (Verlustverschiebung; nur Maschinen mit Erregerwicklung)</td><td><i>J</i> = (<i>P</i><sub><i>Cu</i></sub> + <i>P</i><sub><i>Fe</i>,<i>St</i></sub>) + <i>k</i><sub><i>R</i></sub>&#8239;(<i>P</i><sub><i>f</i></sub> + <i>P</i><sub><i>Fe</i>,<i>Rot</i></sub> + <i>P</i><sub><i>PM</i></sub> + <i>P</i><sub><i>SL</i></sub> + <i>P</i><sub><i>WD</i></sub>); <i>k</i><sub><i>R</i></sub> &gt; 1 verschiebt Verluste vom Rotor in den Stator, <i>k</i><sub><i>R</i></sub> &lt; 1 umgekehrt (Standard <i>k</i><sub><i>R</i></sub> = 2)</td></tr>
+<tr><td>Maximaler Wirkungsgrad</td><td><i>J</i> = <i>P</i><sub><i>loss</i></sub> (alle Verluste)</td></tr>
+<tr><td>Konstanter Fluss (CF) – <i>i</i><sub><i>d</i></sub> = 0</td><td><i>J</i> = <i>P</i><sub><i>Cu</i></sub> + <i>P</i><sub><i>f</i></sub> nur unter Punkten mit <i>i</i><sub><i>d</i></sub> = 0 (EESM: Erregerstrom für minimale Kupferverluste); ohne Feldschwächung hat
+dieses Kennfeld eine eigene, kleinere Grenzkennlinie</td></tr>
+</table>
+<a name="sec-generator"></a><h2 id="sec-generator">14.5&nbsp;&nbsp;Generatorbetrieb</h2>
+<p><b class="ui">Operation</b> (<code>em_operation</code>): Mit <b class="ui">Motor and generator (both solved)</b> löst das Verlustkennfeld auch die Generatorhälfte der
+Stromebene (<i>γ</i> = 90°…180°−<i>γ</i><sub><i>min</i></sub>, <i>i</i><sub><i>q</i></sub> &lt; 0; etwa doppelt so viele Lösungen). Das Kennfeld erhält einen Generatorteil
+unter der Drehmomentachse (Bremsmoment, <i>P</i><sub><i>mech</i></sub> &lt; 0) mit</p>
+<p class="eq" align="center"><img src="../math/1097bc63f4e36cc4.png" width="220" height="26"></p>
+<p>im Generatorbetrieb senkt der Widerstand die Klemmenspannung, die Grenzkennlinie unterscheidet sich daher von der des Motors.
+Mit <b class="ui">Motor only (braking mirrored)</b> (Standard) nimmt das Lastprofil die Bremspunkte aus dem an der d-Achse gespiegelten Motorbetrieb
+(exakt für zur d-Achse symmetrische Rotoren). Export: <code class="file">efficiency_map_&lt;s&gt;_generator.csv</code> und <code class="file">…_generator_limit.csv</code>.</p>
+<a name="s-140_eff-7"></a><h2 id="s-140_eff-7">14.6&nbsp;&nbsp;Darstellung</h2>
+<p>Der Results-Tab <b class="ui">Efficiency</b> hat einen Unter-Tab je Strategie, bei mindestens zwei Strategien <b class="ui">Comparison</b> und
+das Verlustkennfeld <b class="ui">Loss map</b> (<code>ResultsPanel._fill_efficiency</code>); <b class="ui">Show load profile</b> oben rechts zeichnet die
+Betriebspunkte des Lastprofils ein (über der Grenzkennlinie mit × markiert):</p>
+<ul><li><b>Ordinate</b>: Drehmoment oder mechanische Leistung <i>P</i> = <i>T</i><i>ω</i><sub><i>m</i></sub> über der Drehzahl (Auswahl <b class="ui">over speed</b>, gilt für alle Kennfeld-Tabs).</li><li><b>Kennfeld je Strategie</b>: Konturdiagramm einer wählbaren Größe über Drehzahl und Drehmoment (bzw. Leistung) mit Grenzkennlinie und <i>η</i><sub><i>max</i></sub>-Marke.
+        Größen: <i>η</i>; Gesamt-, Kupfer-, Erreger- und Eisenverluste (auch je Komponente); Stator- und Rotorverluste; mechanische und elektrische Leistung;
+        <i>Î</i>, <i>I</i><sub><i>rms</i></sub>, <i>i</i><sub><i>d</i></sub>, <i>i</i><sub><i>q</i></sub>, <i>γ</i>, <i>i</i><sub><i>f</i></sub>; Strangspannung (Scheitel), verkettete Spannung (effektiv, <img src="../math/9541c2b2625ab8ed.png" width="58" height="18" style="vertical-align: middle">); cos&#8239;<i>φ</i>; |<i>ψ</i>|.
+        Alle Einträge sind ohne Scrollen sichtbar; die Auswahl wird je Tab gemerkt.</li><li><b>Bis zur Grenzkennlinie</b>: Für jede Drehzahl wird zusätzlich der Arbeitspunkt <i>auf</i> der Grenzkennlinie
+        (der Punkt, der bei der Hüllkurvensuche das maximale Drehmoment liefert) mit allen Größen ausgewertet. Im Konturdiagramm
+        werden die Zellen oberhalb des höchsten gültigen Rasterdrehmoments auf die Grenzkennlinie gelegt und erhalten dessen Werte
+        (<code>EfficiencyMap.contour_grid</code>); so bleibt zwischen Raster und Kennlinie kein treppenförmiger Leerraum.</li><li><b>Vergleich</b>: Differenz A&nbsp;−&nbsp;B einer beliebigen Größe zwischen zwei Strategien (divergierende Farbskala, symmetrisch).</li><li><b>Verlustkennfeld</b>: Eisenverluste je Komponente über der Stromebene bei wählbarer Drehzahl (500 … 20000&#8239;min<sup>−1</sup>).</li></ul>
+<a name="fig-auto13"></a><div class="figure" id="fig-auto13"><img src="figures/eff_pmsm_eta.png" width="75%"><p class="caption"><b>Abbildung 17:</b> Wirkungsgradkennfeld der Beispiel-IPMSM (Maximum Efficiency, Verlustkennfeld Fast, <i>R</i><sub><i>s</i></sub> = 30&#8239;mΩ):
+<i>η</i><sub><i>max</i></sub> = 98,2&#8239;% bei 2500&#8239;min<sup>−1</sup> und 45,8&#8239;Nm.</p></div>
+<a name="fig-auto14"></a><div class="figure" id="fig-auto14"><img src="figures/lossmap_pmsm.png" width="85%"><p class="caption"><b>Abbildung 18:</b> Verlustkennfeld: Eisenverluste je Komponente über der Stromebene bei 6000&#8239;min<sup>−1</sup>.</p></div>
+<a name="fig-auto15"></a><div class="figure" id="fig-auto15"><img src="figures/eff_eesm_mtpa_eta.png" width="49%"><img src="figures/eff_eesm_me_eta.png" width="49%"><img src="figures/eff_eesm_mtpa_i_f.png" width="49%"><img src="figures/eff_eesm_mtpa_power_factor.png" width="49%"><p class="caption"><b>Abbildung 19:</b> EESM mit Schenkelpolen (<i>Î</i><sub><i>max</i></sub> = 100&#8239;A, <i>I</i><sub><i>f</i>,<i>max</i></sub> = 10&#8239;A, Verlustkennfeld Fast): Wirkungsgrad mit MTPA und mit maximalem Wirkungsgrad; Erregerstrom und Leistungsfaktor bei MTPA.</p></div>
+<a name="fig-auto16"></a><div class="figure" id="fig-auto16"><img src="figures/eff_eesm_diff.png" width="49%"><img src="figures/eff_eesm_diff_rotor.png" width="49%"><p class="caption"><b>Abbildung 20:</b> Vergleich: <i>η</i><sub><i>ME</i></sub>−<i>η</i><sub><i>MTPA</i></sub> (links; der Gewinn liegt bei Teillast und hoher Drehzahl, wo weniger Erregung und mehr Feldschwächung die Eisenverluste senken);
+Rotorverluste gewichtet (<i>k</i><sub><i>R</i></sub> = 3) minus ME (rechts).</p></div>
+<table class="assume" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Annahme</p><p>Die Wirkungsgradkennfelder verwenden das Luftspaltdrehmoment; mechanische Verluste (Reibung, Lüftung) sind nur enthalten, wenn sie im Tab Loss Models eingeschaltet sind (Abschnitt&nbsp;<a href="060_exc.html#sec-friction">6.6.1</a>).
+Die Wirbelstromverluste von Magneten, Bandage und Keilen sind enthalten (widerstandsbegrenzt, siehe Kapitel&nbsp;<a href="220_limits.html#ch-limits">25</a>); Die Stromverdrängung in der Statorwicklung ist nur mit einer AC-Methode enthalten (Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>); PWM-Oberschwingungen werden nicht modelliert.</p></td></tr></table>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="135_ac.html">‹ zurück: 13&nbsp;&nbsp;AC-Wicklungsverluste</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="150_lp.html">weiter ›: 15&nbsp;&nbsp;Lastprofil, Fahrzyklen und Verluste entlang des Profils</a></td></tr></table></body></html>

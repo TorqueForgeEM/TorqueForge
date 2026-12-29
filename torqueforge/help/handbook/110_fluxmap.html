@@ -1,0 +1,118 @@
+<html><head><meta charset="utf-8"><title>Flux Maps</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="100_static.html">‹ previous: 9&nbsp;&nbsp;Single point, rotation and losses</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="120_ts.html">next ›: 11&nbsp;&nbsp;Torque-Speed Curve</a></td></tr></table><a name="ch-fluxmap"></a><h1 id="ch-fluxmap">10&nbsp;&nbsp;Flux Maps</h1>
+<a name="s-110_fluxmap-1"></a><h2 id="s-110_fluxmap-1">10.1&nbsp;&nbsp;Grid</h2>
+<p>Every grid point of a flux map is a current vector (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>). Both grid types cover field weakening (<i>i</i><sub><i>d</i></sub> &lt; 0) and
+field strengthening (<i>i</i><sub><i>d</i></sub> &gt; 0):</p>
+<ul><li><b>Polar</b> (<code>PolarFluxMap</code>, default): <i>I</i> ∈ [0,<i>k</i><i>Î</i><sub><i>max</i></sub>]×<i>γ</i> ∈ [−90°,90°]. The grid follows the current circle
+        (no points outside it); the open-circuit point <i>I</i> = 0 is solved only once.</li><li><b>Cartesian</b> (<code>FluxMapResult</code>): <i>i</i><sub><i>d</i></sub> ∈ [−<i>k</i><i>Î</i><sub><i>max</i></sub>,<i>k</i><i>Î</i><sub><i>max</i></sub>]×<i>i</i><sub><i>q</i></sub> ∈ [0,<i>k</i><i>Î</i><sub><i>max</i></sub>]; <i>i</i><sub><i>d</i></sub> = 0 always lies on the grid
+        (open-circuit point (0,0)), the corner points lie outside the current circle (overload).</li></ul>
+<p>The current range follows the drive limit <i>Î</i><sub><i>max</i></sub> (Operating Point › <b class="ui">Drive Limits</b>), not the current <i>Î</i> of the
+single operating point: to extend the maps, increase <i>Î</i><sub><i>max</i></sub> or <i>k</i>. The range factor <i>k</i> &gt; 1 adds overload data
+(the torque-speed curve uses <i>Î</i><sub><i>max</i></sub> as the current limit).
+Job per point: phase angle <i>φ</i> = <i>θ</i> + 90° + <i>γ</i>, scaling <i>I</i>/<i>Î</i><sub><i>max</i></sub>.
+<i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> follow from <i>ψ</i><sub><i>abc</i></sub> (Park with the <i>θ</i> of the respective position).</p>
+<p><b>Rotor position</b> (<code>map_rotor</code>):</p>
+<ul><li><i>Fixed rotor position</i> (default): one solution per grid point at the rotor position of the Solver tab,</li><li><i>1/6 rotation</i> or <i>Full rotation</i>: every grid point is rotated over 60° or 360° el., the current vector stays fixed in the
+        rotor frame (<i>φ</i><sub><i>k</i></sub> = <i>θ</i>(<i>ϑ</i><sub><i>m</i>,<i>k</i></sub>) + 90° + <i>γ</i>); <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> and the torque are the mean values over the positions
+        and therefore free of the slotting ripple of a single position. The positions per 60° el. are an input (default 6); the number of solutions
+        multiplies with the number of positions, for a full period of a half-wave symmetric machine with half of it (Section&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>).</li></ul>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Grid</th><th>Cartesian (<i>n</i><sub><i>d</i></sub>×<i>n</i><sub><i>q</i></sub>)</th><th>Solutions</th><th>polar (<i>n</i><sub><i>I</i></sub>×<i>n</i><sub><i>γ</i></sub>)</th><th>Solutions</th></tr>
+<tr><td>Coarse</td><td>9×5</td><td>45</td><td>5×13</td><td>(5−1)·13 + 1 = 53</td></tr>
+<tr><td>Fine</td><td>17×9</td><td>153</td><td>9×19</td><td>(9−1)·19 + 1 = 153</td></tr>
+<tr><td>Custom</td><td><i>n</i><sub><i>d</i></sub>×<i>n</i><sub><i>q</i></sub> (+&#8239;<i>i</i><sub><i>d</i></sub> = 0)</td><td></td><td><i>n</i><sub><i>I</i></sub>×<i>n</i><sub><i>γ</i></sub></td><td>(<i>n</i><sub><i>I</i></sub>−1)<i>n</i><sub><i>γ</i></sub> + 1</td></tr>
+</table>
+<p>The numbers of solutions apply to a fixed rotor position and per field level. <i>Coarse</i> is sufficient for torque-speed and MTPA (typically a few percent
+deviation where the saturation changes quickly), <i>Fine</i> gives smooth maps, reliable <i>L</i><sub><i>d</i></sub>/<i>L</i><sub><i>q</i></sub> and the MTPV region.</p>
+<p><b>EESM, HESM</b>: the field current is the third coordinate. For every level <i>i</i><sub><i>f</i></sub> = 0…<i>I</i><sub><i>f</i>,<i>max</i></sub> (5 levels for Coarse and Fine, otherwise free) a 2D map
+is created (<code>FieldFluxMaps</code>); the number of solutions multiplies accordingly. Between the levels, splines (order ≤ 3) interpolate along <i>i</i><sub><i>f</i></sub>.
+With <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 the levels span <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> with the same level spacing (<code>field_fractions</code>;
+negative values down to −<i>I</i><sub><i>f</i>,<i>max</i></sub> are possible for every machine with a field winding, Chapter&nbsp;<a href="060_exc.html#ch-exc">6</a>): −<i>I</i><sub><i>f</i>,<i>max</i></sub> 9 levels
+(Coarse polar: 9×53 = 477 solutions instead of 265), <img src="../math/1e8b3a87e82740de.png" width="53" height="17" style="vertical-align: middle"> 7, 0.3&#8239;<i>I</i><sub><i>f</i>,<i>max</i></sub> 4; a custom number of levels spans the
+range (with <i>i</i><sub><i>f</i></sub> = 0 inside it, the same spacing on both sides).</p>
+<p><b>Other maps.</b> The flux maps of this chapter (<b class="ui">Flux Maps</b>) are separate from two others: the
+simulation model solves its own <i>i</i><sub><i>d</i></sub>×<i>i</i><sub><i>q</i></sub> maps with its own range <i>k</i>, its own field range <i>k</i><sub><i>f</i></sub> and
+rotor positions over one period (Chapter&nbsp;<a href="165_sim.html#ch-sim">18</a>); the preset <b class="ui">Ultra fast</b> of the efficiency map solves torque and flux linkages
+on the polar grid of the loss map (Section&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>). None of them uses the maps of this chapter.</p>
+<a name="sec-adaptive"></a><h3 id="sec-adaptive">10.1.1&nbsp;&nbsp;Adaptive levels</h3>
+<p>Where the saturation knee lies depends on the geometry: a field winding can saturate within the first tenth of its current range,
+the stator much later. Fixed non-uniform levels therefore fit only one machine. With <b class="ui">Level placement</b> =
+<i>Adaptive</i> (flux and loss maps, all resolutions including Custom), the uniform levels of the resolution remain,
+and a few extra levels are placed where this machine needs them. Before the map, cheap probes run (one magnetostatic
+solution each at a fixed rotor position, together about 35–70 solutions):</p>
+<ul><li>Stator current: <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> over <i>Î</i> = 0…<i>k</i><i>Î</i><sub><i>max</i></sub> at <i>γ</i> = 0° and 45° (Cartesian: along <i>i</i><sub><i>d</i></sub> at <i>i</i><sub><i>q</i></sub> = 0
+and along <i>i</i><sub><i>q</i></sub> at <i>i</i><sub><i>d</i></sub> = 0), with a field winding at the strongest excitation;</li><li>Field current (EESM, HESM): <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> over <i>i</i><sub><i>f</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> at open circuit and at <img src="../math/3cdc6db557bf5b9b.png" width="34" height="20" style="vertical-align: middle">, <i>γ</i> = 45°.</li></ul>
+<p>Each extra level goes, one after the other, into the interval with the largest error <i>e</i> = max&#8239;|<i>ψ</i>−<i>ψ</i><sub><i>chord</i></sub>|/Δ<i>ψ</i><sub><i>max</i></sub> + (Δ<i>x</i>)<sup>2</sup>:
+the largest deviation of the (shape-preserving interpolated) probe curves from the straight line between the levels of the interval, all
+flux linkages on a common scale Δ<i>ψ</i><sub><i>max</i></sub> (their largest range of values), plus the square of the interval width normalised
+to the range, for quantities that are curved anyway (torque, losses). The level is placed at the point of the largest
+deviation, or in the middle when the width decides. A saturating curve thus gets the extra level at its knee,
+a straight one in the widest interval. Presets: + 1 stator current level (Cartesian + 1 each along <i>i</i><sub><i>d</i></sub> and <i>i</i><sub><i>q</i></sub>) and + 2
+field levels (loss map: + 1 and + 1, the partial-load levels already cover the lower field range);
+Custom: own inputs. Every map point is solved exactly as in the uniform grid, only the position of the levels
+comes from the machine. The progress display names the chosen levels; they are also in the result (<code>currents</code>, <code>i_f</code>
+or <code>i_d</code>, <code>i_q</code>). Uniform and adaptive maps are different settings: a change makes the results
+stale.</p>
+<p>For the example of an EESM whose excitation saturates at about 10&#8239;% of <i>I</i><sub><i>f</i>,<i>max</i></sub> (reference: 13 current and 17 field levels), the
+mean efficiency deviation with the former <i>Fast</i> (field levels <img src="../math/90f4d93d762cce4d.png" width="48" height="17" style="vertical-align: middle">, + 1/ + 2 adaptive) drops from 0.73 to 0.26 percentage points, at <i>T</i> &lt; 0.2&#8239;<i>T</i><sub><i>max</i></sub> from 1.07 to 0.50; with
+<i>Medium</i> from 0.13 to 0.14 and from 0.12 to 0.09 respectively (the partial-load levels of Medium already largely cover the knee). With uniform Fast, the optimiser wrongly chose
+<i>γ</i> &lt; 0 at low torque in 153 cells (reference: 16).</p>
+<a name="s-110_fluxmap-3"></a><h2 id="s-110_fluxmap-3">10.2&nbsp;&nbsp;Interpolation</h2>
+<p>Between the grid points, <i>ψ</i><sub><i>d</i></sub> and <i>ψ</i><sub><i>q</i></sub> are interpolated with bicubic splines (<code>RectBivariateSpline</code>, lower order with fewer than four points per axis).
+For the polar grid, the spline is evaluated in (|<i>i</i>|,<i>γ</i>), with <i>γ</i> clipped to the grid range.</p>
+<a name="s-110_fluxmap-4"></a><h2 id="s-110_fluxmap-4">10.3&nbsp;&nbsp;Derived quantities</h2>
+<ul><li><b>Torque from the fluxes</b> <img src="../math/d08bec15ed699fde.png" width="126" height="17" style="vertical-align: middle"> (alongside the FEMM torque at this position).</li><li><b>Apparent inductances</b> <i>L</i><sub><i>d</i></sub> = (<i>ψ</i><sub><i>d</i></sub>−<i>ψ</i><sub><i>d</i>0</sub>)/<i>i</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub> = (<i>ψ</i><sub><i>q</i></sub>−<i>ψ</i><sub><i>q</i>0</sub>)/<i>i</i><sub><i>q</i></sub> at the grid points (undefined at <i>i</i><sub><i>d</i></sub> = 0 or <i>i</i><sub><i>q</i></sub> = 0).
+        They are interpolated from the grid points themselves, because dividing interpolated fluxes by small currents would amplify the spline ripple.</li><li><b>MTPA</b>: for 41 currents 0…<i>Î</i><sub><i>max</i></sub>, the maximum torque over <i>γ</i> is searched on a fine grid (0.05°, over the angle range of the map);
+        <code>mtpa_at</code> returns torque, <i>γ</i>, <i>k</i><sub><i>T</i></sub> = <i>T</i>/<i>I</i>, <i>L</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub> and the power factor at <i>R</i> = 0:
+        <img src="../math/477b88f07a2002d2.png" width="264" height="14" style="vertical-align: middle">. <i>L</i><sub><i>d</i></sub> at the MTPA point is referred to
+        <i>ψ</i><sub><i>d</i></sub>(0,<i>i</i><sub><i>q</i></sub>), <i>L</i><sub><i>d</i></sub> = (<i>ψ</i><sub><i>d</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>)−<i>ψ</i><sub><i>d</i></sub>(0,<i>i</i><sub><i>q</i></sub>))/<i>i</i><sub><i>d</i></sub> (defined also for <i>i</i><sub><i>d</i></sub> → 0).</li><li><b>Characteristic current</b> <i>I</i><sub><i>ch</i></sub> = <i>ψ</i><sub><i>d</i>0</sub>/<i>L</i><sub><i>d</i></sub> with <i>L</i><sub><i>d</i></sub> at the strongest field weakening (<i>i</i><sub><i>d</i></sub> = −<i>I</i><sub><i>max</i></sub>, <i>i</i><sub><i>q</i></sub> = 0).</li><li>Open-circuit flux <i>ψ</i><sub><i>d</i>0</sub> (magnets or excitation) and cogging torque at this position (or averaged).</li><li>3D surfaces of every map (spline-interpolated, FEMM points marked; arranged fixed after the first drawing so that they do not jump when rotated)
+        and an operating plane with torque lines, current circle and MTPA curve.</li><li>EESM: <i>ψ</i><sub><i>d</i>0</sub>, MTPA torque, angle and power factor over <i>i</i><sub><i>f</i></sub>; selection of the <i>i</i><sub><i>f</i></sub> level for the 2D/3D plots.</li></ul>
+<a name="fig-auto10"></a><div class="figure" id="fig-auto10"><img src="figures/fluxmap_psi_d.png" width="48%"><img src="figures/fluxmap_psi_q.png" width="48%"><p class="caption"><b>Figure 12:</b> Flux maps <i>ψ</i><sub><i>d</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>) and <i>ψ</i><sub><i>q</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>) of the IPMSM (polar, fine grid 9×19, <i>γ</i> = −90…90°,
+fixed rotor position; points = FEMM solutions).</p></div>
+<a name="fig-auto11"></a><div class="figure" id="fig-auto11"><img src="figures/operating_plane.png" width="60%"><img src="figures/mtpa.png" width="85%"><p class="caption"><b>Figure 13:</b> Operating plane with torque lines, current circle and MTPA curve; MTPA torque and angle over the current.</p></div>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="100_static.html">‹ previous: 9&nbsp;&nbsp;Single point, rotation and losses</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="120_ts.html">next ›: 11&nbsp;&nbsp;Torque-Speed Curve</a></td></tr></table></body></html>

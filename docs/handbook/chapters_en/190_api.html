@@ -1,0 +1,27 @@
+<h1 id="ch-api">Scripting interface (Python, MATLAB)</h1>
+<p><code>torqueforge.api</code> makes everything the user interface can do available by script: build a model, compute every analysis, read every result.
+Scripts run invisibly by default (no window, FEMM hidden); <code>Model(..., visible=True)</code> shows the TorqueForge window,
+<code>model.show()</code> hands the model over to the window. Input names follow a convention (English, <code>snake_case</code>, part first,
+no units in the name, e.g. <code>pole_pairs</code>, <code>stator_steel_grade</code>, <code>run_flux_map</code>); the short keys of the
+project files are accepted as well. Checks and couplings are the same as in the user interface (<code class="file">core.py</code>),
+<code class="file">.tqf</code> projects serve as templates. <b class="ui">Save as…</b> with file type <code class="file">.py</code> or <code class="file">.m</code> writes a model as a Python or MATLAB script (MATLAB via
+its Python interface), <b class="ui">Open</b> loads a <code class="file">.py</code> script. Run it with <code>python modell.py</code>, <code>uv run torqueforge modell.py</code>
+or <code>TorqueForge3DScript.exe modell.py</code>.</p>
+<p><code>model.run()</code> computes the ticked analyses; <code>model.run("rotation", "effmap", …)</code> ticks the named ones and unticks all others
+(<code>api.ANALYSES</code>: <code>static</code>, <code>rotation</code>, <code>open_circuit</code>, <code>flux_map</code>, <code>torque_speed</code>,
+<code>efficiency_map</code>/<code>effmap</code>, <code>drive_cycle_losses</code>, <code>mechanics</code>, <code>demagnetization</code>,
+<code>critical_current</code>, <code>simulation_model</code>). As in the user interface, <code>drive_cycle_losses</code> also ticks the efficiency map;
+conversely, <code>run("rotation")</code> also unticks ticked load-profile losses, which would otherwise pull in the whole loss map. As in the
+user interface, analyses whose results for the inputs are present are not solved again (<code>force=True</code>: everything anew).
+The preset of the loss maps is called <code>efficiency_map_resolution</code> (<code>"ultra"</code>, <code>"fast"</code>, <code>"standard"</code> = Medium,
+<code>"accurate"</code>, <code>"custom"</code>; Section&nbsp;{ref:sec-eff-presets}), the positions of Ultra fast <code>efficiency_map_flux_positions</code>;
+the smallest field current <code>min_field_current</code> (<span class="m">-I_{f,max}\le I_{f,min} &lt; I_{f,max}</span> for every machine with a field winding),
+the end-winding factor of the field winding <code>field_end_winding_factor</code>, the current densities of the drive limits <code>max_current_density</code>
+and <code>max_field_current_density</code>.
+<code>results.export_csv(folder, analyses=…, load_profile_quantities=…)</code> and <code>results.export_xlsx(…)</code> select, like the export dialog,
+the analyses (<code>results.export_analyses()</code>) and the columns of <code class="file">load_profile.csv</code>
+(<code>results.load_profile_quantities()</code>); <code>model.save("x.tqf")</code> writes a project with inputs and results
+(Chapter&nbsp;{ref:ch-project}).</p>
+<p>Detailed documentation: <code class="file">docs/scripting/README.md</code> (concepts, methods, MATLAB, examples),
+<code class="file">docs/scripting/reference.md</code> (all inputs, generated with <code class="file">tools/make_scripting_reference.py</code>) and
+<code class="file">docs/scripting/results.md</code> (all result paths).</p>

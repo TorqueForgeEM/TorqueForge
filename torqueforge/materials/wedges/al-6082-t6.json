@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "al-6082-t6",
+ "name": "EN AW-6082 T6",
+ "trade_name": "Aluminium alloy EN AW-6082 (AlSi1MgMn), T6",
+ "manufacturer": "Typical values",
+ "category": "metal",
+ "family": "Aluminium alloy",
+ "density": 2700.0,
+ "youngs_modulus_gpa": 70.0,
+ "poisson": 0.33,
+ "strength_mpa": 260.0,
+ "strength_kind": "yield",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": 0.04,
+ "conductivity_ms_m": 25.0,
+ "thermal_conductivity": 170.0,
+ "max_temperature_c": 150.0,
+ "source": {
+  "document": "EN 755-2 (extruded bars, minimum R_p0.2); EN 573 / alloy data sheets (physical properties)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "R_p0.2 ≥ 260 MPa (extruded bar T6, EN 755-2); conductivity ≈ 25 MS/m (≈ 43 % IACS).",
+   "Above about 150 °C the T6 temper loses strength over time."
+  ]
+ }
+}

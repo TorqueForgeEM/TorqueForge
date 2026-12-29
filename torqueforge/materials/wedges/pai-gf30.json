@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "id": "pai-gf30",
+ "name": "PAI GF30",
+ "trade_name": "Polyamide-imide, 30 % glass fibre",
+ "manufacturer": "Typical values",
+ "category": "insulating",
+ "family": "High-performance thermoplastic",
+ "density": 1610.0,
+ "youngs_modulus_gpa": 14.6,
+ "poisson": 0.4,
+ "strength_mpa": 205.0,
+ "strength_kind": "tensile",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.37,
+ "max_temperature_c": 260.0,
+ "source": {
+  "document": "Typical data sheet values of PAI GF30 (ASTM D638)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Highest strength of the moulded wedge plastics; continuous use temperature about 250 … 260 °C."
+  ]
+ }
+}

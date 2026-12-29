@@ -1,0 +1,223 @@
+<h1 id="ch-geo">Geometrie</h1>
+<h2>Konventionen</h2>
+<p>Alle Längen sind in Millimetern, Winkel intern in Radiant (Parameter mit <code>_deg</code> in Grad). Die Polygone werden mit
+shapely aufgebaut. Ein Sektor beginnt bei <span class="m">0^\circ</span> und verläuft gegen den Uhrzeigersinn. Nut&nbsp;1 belegt den Winkelbereich
+<span class="m">[0, 2\alpha_{STA}]</span>, Pol&nbsp;1 den Bereich <span class="m">[0, \tau_p]</span> mit der Polteilung <span class="m">\tau_p = \pi/p</span>.
+Die Sektoransicht zeichnet eine wählbare Anzahl Pole (Nutenzahl dazu passend), die Vollansicht die ganze Maschine.</p>
+<p><b>Polygonwerkzeuge</b> (<code class="file">shapes.py</code>): <code>polygon</code> repariert Selbstüberschneidungen (<code>make_valid</code>) und behält nur Flächenanteile.
+<code>union</code> vereinigt mit optionalem Fanggitter (<code>GRID</code> <span class="m">=10^{-6}</span>&#8239;mm), damit rotierte Kopien ohne Nähte verschmelzen.
+<code>subtract</code> und <code>union</code> verwerfen haarfeine Reststücke (schmaler als 0,01&#8239;mm): Werden Magnete oder Taschen entlang eines anders
+diskretisierten Bogens ausgeschnitten, blieben sonst Dutzende Eisensplitter ohne Fläche übrig (Folgepol-, Oberflächen-, Inset- und Schenkelpolrotoren).
+<code>has_overlap</code> meldet Überlappungen über <span class="m">10^{-6}</span>&#8239;mm<span class="m">^2</span>.
+<code>interior_point</code> liefert den Saatpunkt eines Gebiets als <i>Pole of Inaccessibility</i> (<code>polylabel</code>), also den Punkt mit
+größtem Randabstand; er wird später zum FEMM-Blocklabel.</p>
+<h2 id="sec-stator">Stator</h2>
+<h3>Nutbemessung</h3>
+<p>Eingaben: Außenradius <span class="m">R_{out}</span>, Bohrungsradius <span class="m">R_{in}</span>, Polpaarzahl <span class="m">p</span>, Nutenzahl <span class="m">Q</span>, Nutöffnung <span class="m">B_{s0}</span>, Öffnungstiefe <span class="m">H_{s0}</span>,
+Zahnkopfhöhe <span class="m">H_{s1}</span>, Nuttiefe <span class="m">H_{s2}</span>, Nutbreite <span class="m">B_{s2}</span>, Zahnbreitenverhältnis, Eckenradius <span class="m">R</span> und Form
+(<i>Parallel Tooth</i> = konstante Zahnbreite, <i>Parallel Slot</i> = konstante Nutbreite).</p>
+<p>Halbe Nutteilung und Nutteilung am Bohrungsrand:</p>
+<div class="eq">\alpha_{STA} = \frac{\pi}{Q}, \qquad \tau_u = \frac{2\pi R_{in}}{Q}.</div>
+<p>Zahnbreite (falls nicht direkt gegeben) aus dem Verhältnis <span class="m">k_t</span> (Standard <span class="m">0{,}5</span>):</p>
+<div class="eq">b_z = 2 R_{in}\sin(k_t\,\alpha_{STA}).</div>
+<p>Nutbreite am Ende der Zahnkopfschräge:</p>
+<div class="eq">a_{s1} = R_{in}+H_{s0}+H_{s1}-\tfrac{b_z}{2}\sin\alpha_{STA},\quad
+b_{s1} = a_{s1}\tan\alpha_{STA},\quad
+B_{s1} = 2\Big(b_{s1}-\tfrac{b_z}{2}\cos\alpha_{STA}\Big).</div>
+<p>Bei parallelem Zahn wächst die Nut nach außen:</p>
+<div class="eq">B_{s2} = B_{s1} + 2H_{s2}\tan\alpha_{STA},\qquad A_{cal} = \tfrac{1}{2}(B_{s1}+B_{s2})H_{s2}.</div>
+<p>Bei paralleler Nut gilt <span class="m">B_{s2}=B_{s1}</span> und <span class="m">A_{cal}=B_{s1}H_{s2}</span>. Ist <span class="m">H_{s2}</span> nicht gegeben, folgt es aus der Kupferfläche
+<span class="m">A_{cal} = \frac{\pi d_{cu}^2}{4}\,N_s\,n_{strands}/k_{cu}</span>. Für den parallelen Zahn mit Eckenradius ist das eine quadratische Gleichung
+<span class="m">a H_{s2}^2 + b H_{s2} + c = 0</span> mit</p>
+<div class="eq align">a &amp;= \tan\alpha_{STA},\qquad b = B_{s1} + 2\tan\alpha_{STA}\,(R+R\sin\alpha_{STA}),\\
+c &amp;= R^2\big(\tfrac{\pi}{2}+\alpha_{STA}+\sin\alpha_{STA}\cos\alpha_{STA}\big)+(R+R\sin\alpha_{STA})(B_{s1}-2R\cos\alpha_{STA})\\
+  &amp;\quad+\tfrac{1}{2}(B_{s1}+B_{s0})H_{s1}-A_{cal}.</div>
+<p>Nuttiefe gesamt <span class="m">h_s = H_{s0}+H_{s1}+H_{s2}</span>, Jochhöhe <span class="m">h_y = R_{out}-(R_{in}+h_s)</span>.</p>
+<h3>Nutkontur und Aufbau</h3>
+<p>Die Nut wird zunächst symmetrisch zur <span class="m">+y</span>-Achse konstruiert (<code>slot_profile</code>) mit den Punkten
+<span class="m">a_1</span> (Bohrungsecke der Öffnung), <span class="m">a_2</span> (Oberkante Öffnung), <span class="m">w_2</span> (Ende Zahnkopfschräge), <span class="m">c_2</span> (obere Spulenecke).
+Mit Eckenradius wird die Ecke <span class="m">c_2</span> durch einen Kreisbogen um den Mittelpunkt
+<span class="m">(x_{c2}+R\cos\alpha_{STA},\; y_{c2}+R\sin\alpha_{STA})</span> über <span class="m">90^\circ+\alpha_{STA}</span> ersetzt.
+Daraus entstehen die Polygone <code>slot_air</code> (Öffnung), <code>wedge</code> (Keil, Zahnkopfschräge), <code>coil_left</code> und <code>coil_right</code>
+(zwei Spulenseiten links/rechts der Nutmitte) sowie das Blech als Ringsektor minus Ausschnitt. Anschließend wird um
+<span class="m">-(90^\circ - \alpha_{STA})</span> in den Bereich <span class="m">[0,2\alpha_{STA}]</span> gedreht und für jede gezeichnete Nut um die Nutteilung <span class="m">360^\circ/Q</span> kopiert.
+Bei der Vollmaschine wird der Kern in einem Stück erzeugt, damit zwischen den Nutteilungen keine künstlichen Nähte entstehen.</p>
+<p><b>Spulenseiten:</b> Jede Nut liefert zwei Spulenseiten (<code>left</code> = gegen den Uhrzeigersinn liegende Hälfte, <code>right</code>) mit Geometrie und Saatpunkt.
+Sie werden später der Wicklung zugeordnet und zu FEMM-Spulenblöcken.</p>
+<h2>Rotortopologien</h2>
+<div class="figure" id="fig-topo"><img src="figures/topologies.png"><p class="caption">Rotortopologien der Innenläufer mit Standardparametern (ohne SPM-Flachmagnete und HESM; Sektor mit zwei Polen; Statorspulen nach Phase eingefärbt;
+Magnete rot = Nord, grün = Süd).</p></div>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Familie</b></th><th><b>Typ (ID)</b></th><th><b>Konstruktion</b></th></tr>
+<tr><td>EESM</td><td><code>eesm_non_salient</code></td><td>Zylinderrotor mit <span class="m">N_r</span> Erregernuten je Pol beidseits eines ungenuteten Polkopfs</td></tr>
+<tr><td>EESM</td><td><code>eesm</code></td><td>Schenkelpol mit Polschaft, Polschuh (exzentrisch, sinusförmiger Luftspalt oder konzentrisch), Erregerspule und Polseparatoren</td></tr>
+<tr><td>SPM</td><td><code>spmsm</code></td><td>Schalenmagnete auf Rückschlusseisen, radial oder parallel magnetisiert</td></tr>
+<tr><td>SPM</td><td><code>spmsm_loaf</code></td><td>Brotlaibmagnete: ebene Innenfläche, Außenbogen kleineren Radius</td></tr>
+<tr><td>SPM</td><td><code>spmsm_bar</code></td><td>rechteckige Flachmagnete auf ebenen Sitzflächen im Rückschlusseisen</td></tr>
+<tr><td>SPM</td><td><code>spmsm_inset</code></td><td>in den Rotor eingelassene Magnete, Eisenzähne dazwischen</td></tr>
+<tr><td>SPM</td><td><code>spmsm_cp</code></td><td>Folgepol: Magnete (alle Nord) auf jedem zweiten Pol, Eisenpole dazwischen</td></tr>
+<tr><td>SPM</td><td><code>spmsm_halbach</code></td><td>Halbach-Anordnung mit 2–8 Segmenten je Pol</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_i</code></td><td>ein Flachmagnet je Pol, optional Mittelsteg, Endtaschen bis zur Brücke</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_v</code></td><td>V-förmiges Magnetpaar mit Flussbarrieren</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_double_v</code></td><td>zwei verschachtelte V-Lagen</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_delta</code></td><td>V-Lage plus darüberliegender Flachmagnet (<span class="m">\Delta</span>)</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_spoke</code></td><td>radiale, tangential magnetisierte Speichenmagnete</td></tr>
+<tr><td>SynRM</td><td><code>synrm</code></td><td>fluidförmige Barrieren (Joukowski-Linien), 1–4 Lagen</td></tr>
+<tr><td>SynRM</td><td><code>synrm_arc</code></td><td>Kreisbogenbarrieren</td></tr>
+<tr><td>SynRM</td><td><code>synrm_u</code></td><td>U-förmige Barrieren</td></tr>
+<tr><td>SynRM</td><td><code>synrm_flat</code></td><td>gerade Barrieren</td></tr>
+<tr><td>SynRM</td><td><code>synrm_salient</code></td><td>Schenkelpol-Reluktanzrotor mit tiefen Aussparungen</td></tr>
+<tr><td>PMa-SynRM</td><td><code>pmasynrm</code></td><td>Fluidbarrieren mit Magneten in Barrierenmitte</td></tr>
+<tr><td>PMa-SynRM</td><td><code>pmasynrm_u</code></td><td>U-Barrieren mit Magneten im Boden</td></tr>
+</table>
+<p>Gemeinsame Bausteine (<code class="file">common.py</code>): <code>shaft_shape</code> (Wellenscheibe bzw. Wellensektor), <code>rotor_core</code>
+(Blechring bzw. Ringsektor vor allen Ausschnitten) und <code>build_v_layer</code> (eine V-Lage); <code class="file">shaft.py</code>: <code>with_shaft_bore</code> schneidet die Bohrung <span class="m">r_{bore}</span> einer Hohlwelle aus der Welle (Polygon <code>bore</code>, Luft). Bei allen Typen werden Pole
+mit wechselnder Polarität repliziert (ungerade Pole Nord). Magnete sind in eine <i>polzugewandte</i> und eine
+<i>kernzugewandte</i> Hälfte geteilt, die als <code>magnets_north</code> bzw. <code>magnets_south</code> eingefärbt werden.</p>
+<h3>EESM mit Schenkelpolen</h3>
+<p>Der Pol wird symmetrisch zur <span class="m">+y</span>-Achse aufgebaut. Mit Polbedeckung <span class="m">\alpha_{pu}</span> gilt für den halben Polbogen
+<span class="m">\vartheta_h = \alpha_{pu}\,\tau_p/2</span> und die nominelle Spitzenbreite <span class="m">x_{tip} = r_{out}\sin\vartheta_h</span>.</p>
+<ul><li><b>Exzentrischer Kreisbogen</b> (Standard): Kreis durch Polscheitel und beide Spitzen mit Abfall <span class="m">h_{ps,c}</span>,
+<div class="eq">R_{shoe} = \frac{x_{tip}^2 + h_{ps,c}^2}{2h_{ps,c}},\qquad d_{ecc} = R_{shoe}-r_{out},</div>
+<p>Kontur <span class="m">x=R_{shoe}\sin\beta</span>, <span class="m">y=-d_{ecc}+R_{shoe}\cos\beta</span> für <span class="m">|\beta|\le\arcsin(x_{tip}/R_{shoe})</span>.</p></li><li><b>Sinusförmiger Luftspalt</b>: <span class="m">g(\vartheta) = g_0/\cos(p\vartheta)</span>, Kontur <span class="m">r(\vartheta) = \max(r_{in}+1,\;r_{out}+g_0-g(\vartheta))</span>.</li><li><b>Konzentrisch</b>: Polschuh auf dem Kreis <span class="m">r_{out}</span> mit Spitzenbreite und -tiefe.</li></ul>
+<p>Unter dem Polschuh folgen die gerade Spitze <span class="m">h_{ps,s}</span>, der Polschaft (Breite, Tiefe, optionaler Neigungswinkel) und der Rotorjochkreis.
+Die beiden Kerbecken des Pols haben eigene Radien: <span class="m">r_{pt}</span> zwischen Polschaft und Polschuh-Unterseite und <span class="m">r_{pr}</span> zwischen Polschaft
+und Jochkreis, jeweils als tangentialer Bogen (am Joch tangential zum Kreis). Das Eisen gewinnt die Ecke; liegt die Spule darin, verliert
+sie die Fläche, und der Leiterquerschnitt <span class="m">k_{Cu,f}A_f/N_f</span> folgt der gezeichneten Spulenfläche. Passen die Radien nicht auf die Flanke, meldet
+die Geometrie einen Fehler. Der allgemeine Eckenradius <span class="m">r_c</span> entfällt bei diesen Rotoren; bei den HESM-Rotoren rundet er nur noch die
+Magnettaschen. Beim Außenläufer endet die Spule am Jochkreis und schneidet
+keine Kerbe ins Joch; die Spulenfläche ist deshalb etwas kleiner als das Rechteck aus Spulenbreite und -tiefe.
+Die Erregerspule liegt beidseits des Schafts (Breite, Tiefe, Isolationsdicken zu Schaft und Spitze). Sie wird an der Polteilungsgrenze
+entweder als <i>Trapez</i> (äußere Ecken entlang der Spulenkanten auf die Grenzlinie gezogen) oder exakt mit dem Polsektor beschnitten.
+Zwischen den Spulen benachbarter Pole entstehen Separatoren, begrenzt durch die Verhältnisse <code>seperator_low</code>/<code>seperator_up</code>.</p>
+<h3>EESM ohne Schenkel (Zylinderrotor)</h3>
+<p><span class="m">N_r</span> Nuten je Pol (gerade Zahl) liegen symmetrisch beidseits des Polkopfs mit Bogen <span class="m">\alpha_{head}</span>
+(in Grad, falls <span class="m">&gt;1</span>, sonst als Anteil der Polteilung; begrenzt auf <span class="m">0{,}1\ldots0{,}7\,\tau_p</span>). Nutwinkel:</p>
+<div class="eq">\vartheta_{s} = \vartheta_c \pm\Big(\frac{\alpha_{head}}{2} + (s-\tfrac{1}{2})\,\Delta\Big),\qquad \Delta = \frac{\tau_p-\alpha_{head}}{2\,N_r/2},\quad s=1\ldots N_r/2.</div>
+<p>Jede Nut hat Öffnung (<span class="m">B_{r0}</span>, <span class="m">H_{r0}</span>), Keil (<span class="m">H_{r1}</span>), Spulenraum (<span class="m">H_{r2}</span>, <span class="m">B_{r2}</span>) und Nutisolation.</p>
+<h3>Oberflächenmagnete</h3>
+<ul><li><b>Schalenmagnete</b>: Ringsektoren <span class="m">r_{Fe}\ldots r_{Fe}+h_m</span> über <span class="m">\alpha_m\tau_p</span>, Luft dazwischen.
+  Außenradius <span class="m">r_{out} = r_{Fe}+h_m</span> (Parameter des Luftspalts werden konsistent gehalten).</li><li><b>Brotlaib</b>: Außenbogen mit Radius <span class="m">R_l = k_l\,r_{out}</span> und Mittelpunkt <span class="m">c = r_{out}-R_l</span> auf der Polachse,
+<div class="eq">r_{edge}(\vartheta) = c\cos\vartheta + \sqrt{R_l^2 - c^2\sin^2\vartheta},</div>
+<p>dünnere Magnetränder und sinusförmigeres Luftspaltfeld. Parallele Magnetisierung entlang der Polachse.</p></li><li><b>Eingelassen (Inset)</b>: Magnete in Taschen <span class="m">r_{out}-h_m\ldots r_{out}</span>, Eisenzähne bis an die Oberfläche (q-Achsen-Schenkligkeit).</li><li><b>Folgepol</b>: Magnete (alle Nord) auf ungeraden Polen, Eisenpole mit Bogen <span class="m">\alpha_{Fe}</span> dazwischen. Nachbarpole sind keine Spiegelbilder mit umgekehrtem Vorzeichen; das Modell nutzt deshalb nur periodische Polpaarsektoren (<code>antiperiodic = False</code>).</li><li><b>Halbach</b>: <span class="m">m</span> Segmente je Pol; das Segment mit Mittelwinkel <span class="m">t</span> wird in Richtung
+<div class="eq">\varphi_M = t + s_H\,p\,(t - \vartheta_c),\qquad s_H = -1</div>
+<p>magnetisiert (<span class="m">\vartheta_c</span> Mitte des ersten Pols). Das bündelt das Feld zum Luftspalt; der Drehsinn <span class="m">s_H=-1</span> wurde in FEMM geprüft.</p></li></ul>
+<h3>Vergrabene Magnete</h3>
+<p><b>V-Lage</b> (<code>build_v_layer</code>): Mit dem halben V-Winkel <span class="m">\gamma_V = \alpha_V/2</span>, der Magnetrichtung <span class="m">\bm u = (\cos\gamma_V,\sin\gamma_V)</span>
+und der Normalen <span class="m">\bm n = (-\sin\gamma_V,\cos\gamma_V)</span> entstehen ab dem Mittelsteg <span class="m">\bm p_{web} = (r_{apex}, w_{web}/2)</span> die Punkte</p>
+<div class="eq">\bm p_1 = \bm p_{web} + l_{in}\bm u,\quad \bm p_2 = \bm p_1 + h_m\bm n,\quad \bm p_3 = \bm p_2 + w_m\bm u,\quad \bm p_4 = \bm p_1+w_m\bm u .</div>
+<p>Ragt der Magnet über <span class="m">r_{out}-w_{bridge}</span> hinaus, wird <span class="m">w_m</span> verkürzt (bis zum Mindestfaktor). Die äußere Barrierenspitze liegt
+in Verlängerung <span class="m">\frac{1}{2}(\bm p_3+\bm p_4) + l_{barrier}\bm u</span>, begrenzt auf den Brückenkreis <span class="m">r_{out}-w_{bridge}</span>.
+Die Standardwerte sind so gewählt, dass die Barrieren die Außenbrücke erreichen; sonst schließt das Eisen neben der Spitze den Magnetfluss kurz.</p>
+<p><b>Weitere IPM-Typen</b>: Flachmagnet (I) mit Innenfläche bei <span class="m">r_m</span> und Endtaschen; <span class="m">\Delta</span>-Typ aus V-Lage plus Flachmagnet;
+Speichenmagnete radial zwischen <span class="m">r_{in}+w_{bridge,in}</span> und <span class="m">r_{out}-w_{bridge,out}-d_{notch}</span> mit äußerer Kerbe, abwechselnd magnetisiert.</p>
+<h3>Synchronreluktanz</h3>
+<p><b>Fluidbarrieren</b> nach der Strömungsanalogie: Die Barrierenlinie im Abstand <span class="m">d</span> unter der Oberfläche hat die Konstante</p>
+<div class="eq">C = \sin(p\vartheta)\,\frac{q^{2p}-1}{q^{p}},\qquad q = \frac{r_{out}-d}{r_{sh}},</div>
+<p>ausgewertet an der Polmitte <span class="m">\vartheta = \pi/(2p)</span>, und den Verlauf</p>
+<div class="eq">r(\vartheta) = r_{sh}\left(\frac{C + \sqrt{C^2+4\sin^2(p\vartheta)}}{2\sin(p\vartheta)}\right)^{1/p}.</div>
+<p>Der Brückenwinkel folgt aus <span class="m">\sin(p\vartheta_b) = C\,q_b^{p}/(q_b^{2p}-1)</span> mit <span class="m">q_b = (r_{out}-b)/r_{sh}</span>.
+Jede Lage <span class="m">i</span> ist durch Abstand <code>Distance_i</code> (zur Oberfläche bzw. zur vorigen Barriere), Dicke <code>Dicke_i</code> und Brücke <code>Bridge_i</code> bestimmt.</p>
+<p><b>Kreisbogenbarrieren</b>: Bögen um den Punkt <span class="m">x_c = r_{out}/\cos(\tau_p/2)</span> auf der Polachse (Schnitt der Tangenten an den Polgrenzen),
+Radien <span class="m">R_o = x_c-(r_{out}-d)</span> und <span class="m">R_i = R_o + t</span>, Enden auf dem Brückenkreis.
+<b>U-Barrieren</b>: Boden quer zur Polachse (halbe Länge <span class="m">k_U\cdot x_{mid}\tan(\tau_p/2)</span>), Schenkel parallel zu den Polgrenzen.
+<b>Gerade Barrieren</b>: Streifen senkrecht zur Polachse. Alle werden in den Pol mit Rippe der Brückenbreite eingepasst.
+<b>Schenkelpol-Reluktanzrotor</b>: Aussparungen auf den Polachsen, Eisenpole (Bogen <span class="m">\alpha_p</span>) auf den Polgrenzen.</p>
+<p>Bei allen Reluktanzrotoren ist die <i>Polachse die Richtung niedriger Permeanz</i> (d-Achse), damit <span class="m">\gamma = 0\ldots90^\circ</span>
+motorisches Drehmoment liefert (Kapitel&nbsp;{ref:ch-dq}).</p>
+<p><b>PMa-SynRM</b>: In jeder Barriere <span class="m">i</span> sitzt ein Magnet der Breite <code>Magnet_i</code> in Barrierenmitte (füllt die Dicke), magnetisiert entlang der Polachse; 0 bedeutet kein Magnet.
+Bei U-Barrieren sind alle Magnete Rechtecke: Der Mittelmagnet liegt auf dem geraden Boden und ist höchstens so breit wie dieser.
+Die Seitenmagnete <code>MagnetSide_i</code> (je einer pro Schenkel) füllen die Schenkeldicke, stehen mit ihren Enden senkrecht zur Barriere und sitzen mittig auf dem geraden Schenkelstück, höchstens so lang wie dieses.
+Sie sind quer zum Schenkel zur Polachse hin magnetisiert.
+Fluidbarrieren sind gekrümmt und haben deshalb keine Seitenmagnete.
+In der Schnittansicht sind alle Magnete eines Pols in der Farbe dieses Pols gezeichnet: rot für einen Nordpol am Luftspalt, grün für einen Südpol.</p>
+<h3>Magnetisierungsrichtungen</h3>
+<p>Rotorbauer, deren Magnetisierung nicht aus der Form folgt (Bogensegmente, Halbach, Magnete in gekrümmten Barrieren),
+liefern sie explizit in <code>para[&quot;magnet_dirs&quot;]</code> als Liste (Punkt, Winkel). Für alle anderen vergrabenen Magnete gilt:
+Magnetisierung senkrecht zur längsten Magnetkante, bei Nordpolen in den Pol hinein, bei Südpolen heraus (<code>_magnet_direction</code>).
+Schalenmagnete (<code>spmsm</code>) sind wählbar parallel (Richtung der Polachse) oder radial.</p>
+<h3>Zusammenbau und Gültigkeit</h3>
+<p><code>generate_machine</code> berechnet den Rotoraußenradius über die typabhängige Funktion <code>outer_radius</code>
+(Oberflächenmagnete: <span class="m">r_{Fe}+h_m</span>) und den Luftspalt <span class="m">\delta = R_{in}-r_{out}</span>. Ist <span class="m">\delta\le 0</span>, wird ein Fehler gemeldet.
+Stator, Rotor und Luftspaltring bzw. -sektor bilden zusammen den Querschnitt (<code>Machine</code>). <code>valid</code> ist nur wahr, wenn die
+Geometrie die Prüfungen besteht, die ein FEMM-Modell braucht: Rotorteile innerhalb des Rotorrings, keine Überlappung benachbarter Pole oder
+Nuten, Nuten innerhalb des Statorrings. Unmögliche Eingaben (Nutöffnung breiter als die Nutteilung, <span class="m">r_{in}\ge r_{out}</span>, überlappende
+Rotornuten, …) werden mit Eingabe und Grenze gemeldet; ein ungültiger Querschnitt wird nicht gezeichnet.
+Der JSON-Export enthält alle Polygone (GeoJSON), Parameter, Saatpunkte und die Zuordnung der Spulenseiten.</p>
+<h3 id="sec-dxf">DXF-Import und -Export</h3>
+<p><b>Import</b> (<code class="file">dxf_import.py</code>; <b class="ui">Topology › Import DXF…</b>, Skripte <code>Model.import_dxf</code>): Rotor, Stator oder beide kommen aus
+einer DXF-Zeichnung. Linien, Bögen, Kreise, Polylinien mit Ausbuchtung, Ellipsen, Splines und Blöcke werden exakt gelesen
+(<span class="m">\le 2\,\mu</span>m von der Kurve) und zu geschlossenen Flächen verbunden; eine Kontur, die auf sich selbst endet, wird geschlossen, eine echte
+Lücke abgewiesen. Ein in eine Fläche geklickter Punkt gibt ihr die Rolle (Rotor: Eisen, Magnet, Erregerspule, Welle, Keil; Stator: Eisen,
+Spule, Keil), alles andere ist Luft. Pol- bzw. Nutzahl (Symmetrie), Polachse (d-Achse) und Nutachse werden erkannt und in das System der
+parametrischen Maschinen gedreht, sodass Wicklung, Rotorlage und Stromwinkel dasselbe bedeuten; der parametrische Teil wird auf den
+Luftspalt skaliert. Magnetisierung parallel, senkrecht zur langen Seite jedes Magneten (je Magnet auch vorgebbar). Importierte Maschinen
+rechnen alle Analysen der parametrischen (geprüft: die importierte Zeichnung einer parametrischen Maschine gibt ihr Drehmoment innerhalb
+0,5&#8239;%). Polpaarzahl, Nutenzahl und Typwechsel, die ein Import festlegt, werden abgewiesen, bis der Import entfernt ist.</p>
+<p><b>Export</b> (<code class="file">dxf_export.py</code>; <b class="ui">Export Geometry…</b> › DXF, Skripte <code>model.export_geometry(&quot;m.dxf&quot;)</code>): der Querschnitt (Sektor
+oder Vollmaschine) mit einer geschlossenen Kontur je Gebiet, einer Ebene je Teil und Gebiet (z.&#8239;B. <code>STATOR_COIL</code>,
+<code>ROTOR_SEPARATOR</code>), Kreise um die Achse als exakte Bögen, Einheit mm. Ein exportierter Querschnitt importiert sich wieder zur selben
+Maschine (Luftspalt und ganze Magnete erhalten).</p>
+<p>Abb.&nbsp;{ref:fig-full} zeigt eine vollständige IPMSM mit Wicklung.</p>
+<div class="figure" id="fig-full"><img src="figures/ipmsm_full.png" width="62%"><p class="caption">IPMSM (einfache V-Form), 54 Nuten, 6 Pole, Vollansicht mit Phasenbelegung der Spulenseiten.</p></div>
+<h3 id="sec-arrangements">Außenläufer und Doppelrotor</h3>
+<p>Jede der 20 Rotortopologien der Tabelle gibt es in drei Bauformen (<code>MachineType.arrangement</code>): <i>Innenläufer</i>
+(<code>inner</code>), <i>Außenläufer</i> (<code>outer</code>, Typ-ID <code>outer_...</code>) und <i>Doppelrotor</i> (<code>double</code>,
+Typ-ID <code>double_...</code>); der Topologiebaum gliedert sich zuerst nach diesen Bauformen. Dazu kommen 8 hybriderregte
+Rotoren (HESM: Zylinder- oder Schenkelpolrotor mit Speichen-, Flach-, V- oder Oberflächenmagneten, <code>hesm_*</code>),
+nur als Innenläufer – zusammen 68 Maschinentypen (<code>torqueforge.api.types()</code>).</p>
+<p><b>Stator.</b>  <code>calculate_stator_slot_parameters(geom, side)</code> bemaßt die Nuten an der Bohrung
+(<code>side=&quot;inner&quot;</code>) oder am Außenradius (<code>side=&quot;outer&quot;</code>). Bei außen liegenden Nuten zeigt die Nuttiefe nach
+innen; die halbe Nutbreite der parallelen Zahnflanken ist <span class="m">w(y) = y\tan\alpha - b_z/(2\cos\alpha)</span> (gilt für beide
+Richtungen, außen verengt sich die Nut mit der Tiefe). Daraus <span class="m">B_{s1} = 2\,w(R_{out}-H_{s0}-H_{s1})</span> und
+<span class="m">B_{s2} = B_{s1} - 2H_{s2}\tan\alpha</span>; schließt sich die Nut, wird ein Fehler gemeldet. <code>slot_profile</code> arbeitet mit
+dem Vorzeichen <span class="m">\mathrm{sgn}=-1</span> und dem Luftspaltradius <span class="m">R_{gap}=R_{out}</span>. Der Doppelrotor-Stator
+(<code>generate_stator(geom, &quot;double&quot;)</code>) trägt Nuten auf beiden Seiten (gleiche Nutzahl und Wicklung, Maße der
+Außennuten <code>so_*</code>); überlappen sich die Nuten, ist der Ring zu dünn.</p>
+<p><b>Außenrotoren.</b>  Der Rotor ist ein Ring um den Stator: <code>r_in</code> ist sein Radius am Luftspalt,
+<code>r_out</code> sein Außenradius. Gerade Konstruktionen (Oberflächen- und Inset-Magnete, Balken, V-Lagen, Speichen,
+Schenkelpole mit Spulen, Rotornuten) werden nativ am Luftspalt gespiegelt aufgebaut: die Tiefe zählt vom Luftspalt
+nach außen, V-Lagen öffnen sich zum Luftspalt, Schenkelpole ragen nach innen. Die Flussbarrieren der
+Reluktanzrotoren entstehen durch Inversion am Luftspaltkreis,</p>
+<div class="eq">z \;\mapsto\; \frac{r_{gap}^2}{\bar z}, \qquad d_{innen} = \frac{r_{gap}\, d}{r_{gap}+d},</div>
+<p>aus den Barrieren eines gleichwertigen Innenrotors (Tiefe <span class="m">d</span> außen <span class="m">\leftrightarrow</span> <span class="m">d_{innen}</span> innen, Wellenradius
+<span class="m">r_{gap}^2/r_{out}</span>). Die Abbildung ist konform: Feldlinien des Innenrotors werden zu Feldlinien des Außenrotors, Kreise
+bleiben Kreise. Konvention: der erste Pol jedes Rotors treibt den Fluss radial <i>nach außen</i> über seinen
+Luftspalt (beim Außenrotor zeigt also die Südseite der Magnete des ersten Pols zum Luftspalt).</p>
+<p><b>Doppelrotor.</b>  Innen- und Außenrotor haben dieselbe Topologie; die Parameter des Außenrotors tragen das
+Präfix <code>o_</code>. Vorgaben: der Innenrotor ist auf die Statorbohrung skaliert (alle Längen mit dem Verhältnis der
+Luftspaltradien), der Außenrotor ist der des Außenläufers gleicher Topologie, an den äußeren Luftspalt verschoben und
+nur leicht (Faktor 1,1) verdickt.
+Mit gleicher Polarität am selben Winkel geht der Fluss radial durch den Stator (dünnes Joch), und die in Reihe
+geschalteten Wicklungen beider Seiten addieren sich.</p>
+<p><b>Magnetische Verschaltung und Versatz der Außenseite (Stator mit Joch).</b>  Zwei Statorparameter, nur beim
+Stator mit Joch (<code>catalog.outer_side_shift</code>):</p>
+<ul><li><code>flux_path</code>: <i>Serie</i> (Standard, N–S) – dem Nordpol innen steht außen ein Südpol gegenüber, der Fluss geht
+        radial durch Zähne und Joch, im Joch heben sich beide Seiten in Umfangsrichtung weitgehend auf (dünnes Joch reicht;
+        die Anordnung des jochlosen Stators). <i>Parallel</i> (N–N) – gleiche Pole stehen sich gegenüber, jede Seite schließt
+        ihren Fluss über das Joch (Seiten entkoppelt, das Joch führt beide Flüsse). Parallel kehrt die Magnete (bzw. die
+        Erregerwicklung) des Außenrotors <i>und</i> die Außenwicklung um, damit sich die Spannungen weiter addieren.</li><li><code>outer_shift</code> <span class="m">k</span> [Nuten]: Außenwicklung und Außenrotor werden gemeinsam um <span class="m">k</span> Nutteilungen gedreht. Die
+        Außenseite bleibt eine starre Maschine (ihre Spannung bleibt phasengleich), nur die Lage ihrer Pole zu den inneren
+        ändert sich. <span class="m">k</span> = ungerade Anzahl Polteilungen (<span class="m">k = m\,Q/2p</span>, <span class="m">m</span> ungerade) entspricht Parallel, gerade Anzahl
+        Serie; dazwischen sind die Seiten versetzt (z.&#8239;B. eine halbe Polteilung: Rastmomente teilweise kompensiert).
+        Möglich ist N–N über den Versatz genau dann, wenn <span class="m">2p/\mathrm{ggT}(Q,2p)</span> ungerade ist.</li></ul>
+<p>Umsetzung: Die Außenwicklung belegt Nut <span class="m">s</span> mit dem Leiter von Nut <span class="m">s-k</span> (Vorzeichen <span class="m">-1</span> bei Parallel); der Außenrotor
+wird gedreht gezeichnet (<code>catalog.turned_rotor</code>: zwei Pole mehr ab zwei Polteilungen zurück, auf das Fenster des
+Sektors geschnitten, jeder Pol behält seine Identität – Polarität von Magneten und Erregerspulen ab dem verschobenen
+Polanfang). Sektor- und Halbperiodensymmetrie bleiben erhalten, da die Außenseite starr gedreht ist.
+Mit dem Standardstator (Joch 9&#8239;mm) sättigt bei Parallel das Joch: Doppelrotor-SPMSM 198&#8239;Nm (Serie) gegenüber 116&#8239;Nm;
+mit 23&#8239;mm Joch 201 gegenüber 194&#8239;Nm.</p>
+<p><b>Jochloser, segmentierter Stator.</b>  Mit <code>stator_type = &quot;yokeless&quot;</code> besteht der Doppelrotor-Stator aus
+getrennten, parallelflankigen Zahnsegmenten der Breite <span class="m">b_t</span> (<code>tooth_width</code>), die vom
+inneren bis zum äußeren Luftspalt reichen, mit Zahnköpfen auf beiden Seiten (innen <span class="m">B_{s0}, H_{s0}, H_{s1}</span>, außen
+<code>so_B_s0</code>, <code>so_H_s0</code>, <code>so_H_s1</code>). Die Nuten laufen durch und tragen <i>eine</i> Wicklung; jede Spulenseite
+füllt eine Nuthälfte zwischen den Zahnköpfen, die halbe Nutbreite ist <span class="m">w(y) = y\tan\alpha - b_t/(2\cos\alpha)</span>
+(<span class="m">B_{s1} = 2w(y_{w,i})</span>, <span class="m">B_{s2} = 2w(y_{w,a})</span>, <span class="m">H_{s2} = y_{w,a}-y_{w,i}</span>). Der Fluss geht radial von Rotor zu Rotor
+durch die Zähne, ein Joch gibt es nicht (kein Jochband für die Eisenverluste). Im FEMM-Modell ist jedes Zahnsegment ein
+eigener Eisenbereich mit eigenem Label (<code>_draw_yokeless_stator</code>); am besten passen Zahnspulenwicklungen (Spulenweite 1).</p>
+<h2>Bemaßungs-Overlay</h2>
+<p><code>dimensions(machine, key)</code> beschreibt das Maß eines Parameters als Liste von <code>Dim</code>-Objekten der Arten
+<code>linear</code> (Pfeil <span class="m">p_1\leftrightarrow p_2</span>), <code>radius</code> (vom Mittelpunkt), <code>angle</code> (Bogen), <code>outline</code> (Polylinie),
+<code>region</code> (hervorgehobene Fläche, „Spotlight“) und <code>callout</code> (Text mit Pfeil). Die Positionen stammen aus den
+Konstruktionspunkten, die die Rotorbauer in <code>para[&quot;frame&quot;]</code> hinterlegen. Ein Test stellt sicher, dass jeder sichtbare Parameter
+aller Typen ein Maß besitzt und die gezeichneten Längen den Parametern entsprechen.</p>

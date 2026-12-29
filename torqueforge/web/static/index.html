@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorqueForge</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/charts.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="/icon.svg" alt="" width="30" height="30">
+  <h1>TorqueForge</h1>
+  <label class="type">Machine <select id="class" disabled></select></label>
+  <label class="type">Type <select id="type" disabled></select></label>
+  <div class="actions">
+    <button type="button" id="open" disabled>Open Project…</button>
+    <input type="file" id="file" accept=".tqf" hidden>
+    <button type="button" id="save" disabled>Save Project</button>
+  </div>
+</header>
+<div id="message" role="status" aria-live="polite" hidden><span></span><button type="button" aria-label="Close message">×</button></div>
+<p id="reasons" hidden></p>
+<main>
+  <section id="inputs" aria-label="Inputs">
+    <nav id="steps" aria-label="Input steps"></nav>
+    <div id="form"></div>
+  </section>
+  <div id="work">
+    <section class="card" aria-labelledby="h-drawing">
+      <div class="head">
+        <h2 id="h-drawing">Drawing</h2>
+        <div class="switch" id="views" role="group" aria-label="View"></div>
+      </div>
+      <div id="check" role="status"></div>
+      <div id="advice" role="status"></div>
+      <svg id="drawing" role="img" aria-label="Drawing of the machine"></svg>
+      <p id="caption"></p>
+      <ul id="legend"></ul>
+    </section>
+    <section class="card" aria-labelledby="h-results">
+      <div class="head">
+        <h2 id="h-results">Results</h2>
+        <label class="force"><input type="checkbox" id="force"> Solve stored results again</label>
+        <button type="button" id="run" class="primary" disabled>Run</button>
+        <button type="button" id="stop" disabled>Stop</button>
+      </div>
+      <p id="selected"></p>
+      <div id="progress" hidden>
+        <p id="run-text" role="status"></p>
+        <div id="parts"></div>
+      </div>
+      <p id="results-note" hidden></p>
+      <div id="figures"></div>
+      <div id="charts"></div>
+      <div id="results"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

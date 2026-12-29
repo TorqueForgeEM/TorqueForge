@@ -1,0 +1,112 @@
+<html><head><meta charset="utf-8"><title>Torque-Speed Curve</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="110_fluxmap.html">‹ previous: 10&nbsp;&nbsp;Flux Maps</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="130_cu.html">next ›: 12&nbsp;&nbsp;Copper Losses</a></td></tr></table><a name="ch-ts"></a><h1 id="ch-ts">11&nbsp;&nbsp;Torque-Speed Curve</h1>
+<a name="s-120_ts-1"></a><h2 id="s-120_ts-1">11.1&nbsp;&nbsp;Methods</h2>
+<dl>
+<dt><b>Fast (default)</b></dt><dd>Only the current angle is swept at <i>Î</i><sub><i>max</i></sub> = const., <i>γ</i><sub><i>min</i></sub>…<i>γ</i><sub><i>max</i></sub> (default 0…90°, 10 angles
+  including the ends) plus an open-circuit point, i.e. 11 solutions (<code>CurrentAngleSweep</code>). A narrower range saves solutions, but the estimate
+  then uses only angles within it: an MTPA angle below <i>γ</i><sub><i>min</i></sub> is not found, the field weakening ends at <i>γ</i><sub><i>max</i></sub> (the notes of the
+  results say so). The fluxes at partial current are interpolated linearly towards open circuit and cubically over <i>γ</i> (<code>CubicSpline</code>, from 4 angles):
+<p class="eq" align="center"><img src="../math/e966ebcdd7052b4d.png" width="240" height="26"></p>
+<p>Exact up to the corner speed and in field weakening at full current. The partial-load saturation (MTPV region) is approximated, typically with less than 2&#8239;% torque error.
+  EESM with <i>I</i><sub><i>f</i>,<i>min</i></sub> = 0: field current fixed at <i>I</i><sub><i>f</i>,<i>max</i></sub>. HESM and EESM with <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 (<code>analysis_plan</code>, <code>ts_field_fractions</code>): the same sweep at field levels
+  spaced <img src="../math/fbe46e5613c127c9.png" width="42" height="17" style="vertical-align: middle"> over <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>, both ends included – <img src="../math/94c4f17ffce60e49.png" width="80" height="17" style="vertical-align: middle"> (3×11 = 33
+  solutions), −<i>I</i><sub><i>f</i>,<i>max</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> (5×11 = 55); as with the map methods, the fluxes are interpolated with splines along <i>i</i><sub><i>f</i></sub>
+  and <i>i</i><sub><i>f</i></sub> is optimised as well at every speed. For an HESM with <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0, the curve continues into field weakening with negative field current (weakening of the magnets);
+  for an EESM a negative field current reverses the rotor field, and the search chooses <i>i</i><sub><i>f</i></sub> over the whole range.</p></dd>
+<dt><b>Medium – flux maps at fixed rotor position</b></dt><dd>Own flux maps on the coarse polar grid (<i>γ</i> = −90…90°, <i>k</i> = 1) at a fixed
+  rotor position: 53 solutions (per field level).</dd>
+<dt><b>Accurate – flux maps with rotor rotation</b></dt><dd>The same grid, every point averaged over 1/6 rotation with 6 positions: 318 solutions, free of
+  the slotting ripple of a single position.</dd>
+</dl>
+<p>With the map methods, <i>ψ</i><sub><i>d</i></sub> and <i>ψ</i><sub><i>q</i></sub> are interpolated with bicubic splines over (<i>I</i>,<i>γ</i>); the partial-load saturation is correct.
+If <b class="ui">Flux map generation</b> is ticked, the estimate <i>always</i> uses these flux maps with their settings (grid, rotor position, range);
+the method selection is then hidden. EESM: with the map methods, <i>i</i><sub><i>f</i></sub> = 0…<i>I</i><sub><i>f</i>,<i>max</i></sub> is optimised at every speed together with <i>I</i> and <i>γ</i>
+(field copper losses are not taken into account here; first on 41 levels, then continuously), in general over
+<i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> with the same step (−<i>I</i><sub><i>f</i>,<i>max</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>: 81 levels), so that the curve of an HESM with
+<i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0 does not end at <i>i</i><sub><i>f</i></sub> = 0.</p>
+<a name="s-120_ts-2"></a><h2 id="s-120_ts-2">11.2&nbsp;&nbsp;Operating strategy</h2>
+<dl>
+<dt><b>MTPA + field weakening (MTPV)</b></dt><dd>(Default) At every speed the largest torque within the current and voltage limits:
+  MTPA below, field weakening (<i>i</i><sub><i>d</i></sub> &lt; 0) and MTPV above the corner speed (search below).</dd>
+<dt><b>Constant flux (CF) – <i>i</i><sub><i>d</i></sub> = 0</b></dt><dd>Only <i>γ</i> = 0 (the column <i>γ</i> = 0 of the fine grid, <i>i</i><sub><i>d</i></sub> = 0 exactly): the torque comes from <i>i</i><sub><i>q</i></sub> alone.
+  Above the corner speed the current decreases so that the voltage stays at the limit (no field weakening); the curve ends where the
+  open-circuit voltage <i>ω</i><i>ψ</i><sub><i>d</i>0</sub> reaches the limit. The basis must contain <i>γ</i> = 0. EESM: the field current is still optimised.</dd>
+</dl>
+<p>The switch takes effect live, without a new FEMM run.</p>
+<a name="s-120_ts-3"></a><h2 id="s-120_ts-3">11.3&nbsp;&nbsp;Exact speed search</h2>
+<p>The map is evaluated on a fine polar grid within the current circle (121 currents 0…<i>Î</i><sub><i>max</i></sub>, <i>γ</i> in 0.05° steps
+over the angle range of the basis; EESM: 41 interpolated field levels 0…<i>I</i><sub><i>f</i>,<i>max</i></sub>).
+For every point with <i>T</i> &gt; 0, the voltage rises monotonically with <i>ω</i>:</p>
+<p class="eq" align="center"><img src="../math/13e4a58179c8470d.png" width="474" height="22"></p>
+<p>Every point therefore has a highest admissible speed</p>
+<p class="eq" align="center"><img src="../math/6e43406c8266cd33.png" width="514" height="25"></p>
+<p>The best point at speed <i>ω</i> is the one with the largest torque among all points with <i>ω</i><sub><i>max</i></sub> ≥ <i>ω</i>.
+Sorted by descending <i>ω</i><sub><i>max</i></sub>, this is a running maximum, read off for all speeds at once by binary search
+(<code>_best_per_speed</code>). The result is exact on the grid and independent of the number of speed points (301 points up to <i>n</i><sub><i>max</i></sub>).
+No operating region is prescribed: MTPA, field weakening and approximately MTPV result from the search.
+The voltage limit is <img src="../math/2e8ff198771d5f7a.png" width="93" height="18" style="vertical-align: middle"> in star and <i>U</i><sub><i>dc</i></sub> in delta.</p>
+<a name="s-120_ts-4"></a><h2 id="s-120_ts-4">11.4&nbsp;&nbsp;Continuous refinement</h2>
+<p>A pure grid would hold the current on its levels (<i>Î</i><sub><i>max</i></sub>/120) while <i>γ</i> rises to hold the voltage, and would then jump to the
+next level: a sawtooth in <i>γ</i>, steps in <i>I</i> (and for the EESM in <i>i</i><sub><i>f</i></sub>). The grid optimum is therefore refined continuously at every speed
+(<code>_continuous_current</code>), directly on the splines of the respective basis (Cartesian, polar, angle sweep, EESM maps):</p>
+<ul><li><b>Current</b>: at every angle the highest current within <i>Î</i><sub><i>max</i></sub> and the voltage limit. Along <i>I</i>, <i>v</i><sup>2</sup> is convex, the admissible currents
+        form an interval; its upper end lies above the highest admissible of 11 levels and is bracketed with regula falsi (Illinois).
+        If no level is admissible (strong excitation at high speed: a narrow window around the voltage minimum), the minimum is first searched by
+        golden-section search.</li><li><b>Angle</b> <i>γ</i>: golden-section search in the range ±0.5° around the best of a 0.5° raster over the whole angle range.</li><li><b>Field current</b> (EESM): golden-section search within two coarse levels around the grid optimum, every candidate with its own best <i>γ</i>
+        and current; only where the voltage limits. At full (or smallest) field current, the search runs only if a step inwards gains torque.</li></ul>
+<p>A grid point is kept where it is better. Thus <i>I</i>, <i>γ</i> and <i>i</i><sub><i>f</i></sub> jump neither between levels nor between neighbouring speeds.</p>
+<p><b>Characteristic values</b>: corner speed (the speed at which the standstill optimum reaches the voltage limit, from the same quadratic equation),
+torque below the corner speed, power at the corner speed, maximum power and its speed, highest speed with <i>T</i> &gt; 0.
+Along the curve: <i>I</i>, <i>γ</i>, <i>v</i>, cos&#8239;<i>φ</i> and for the EESM <i>i</i><sub><i>f</i></sub>.</p>
+<a name="fig-auto12"></a><div class="figure" id="fig-auto12"><img src="figures/torque_speed.png" width="75%"><img src="figures/torque_speed_op.png" width="75%"><p class="caption"><b>Figure 14:</b> Torque-speed curve of the IPMSM (<i>U</i><sub><i>dc</i></sub> = 400&#8239;V, star, <i>Î</i><sub><i>max</i></sub> = 100&#8239;A, <i>R</i><sub><i>s</i></sub> = 30&#8239;mΩ, from the flux maps with the fine polar grid):
+corner speed 1957&#8239;min<sup>−1</sup>, 118.6&#8239;Nm, <i>P</i><sub><i>max</i></sub> = 26.8&#8239;kW; below it voltage, current, angle and power factor.</p></div>
+<table class="assume" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Assumption</p><p>Fluxes from a single rotor position (except for maps averaged over the rotation), 2D model without end-winding leakage, voltage as fundamental only, losses neglected.
+The curve is an air-gap torque limit curve. The limit curve of the efficiency map (from the loss maps, averaged over
+the period; for the preset Ultra fast from 1 … 24 positions over 60° el., Section&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>) is the basis of the
+load-profile evaluation; if the estimate deviates from it by more than 2&#8239;%, a note explains the difference (<code>limit_comparison_note</code>).</p></td></tr></table>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="110_fluxmap.html">‹ previous: 10&nbsp;&nbsp;Flux Maps</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="130_cu.html">next ›: 12&nbsp;&nbsp;Copper Losses</a></td></tr></table></body></html>

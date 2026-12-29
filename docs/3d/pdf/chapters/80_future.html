@@ -1,0 +1,90 @@
+<h1>Future work</h1>
+
+<h2>End windings (P7)</h2>
+<ul>
+<li><b>Geometry:</b> per coil an end-winding bundle – a straight extension and an arc around the stack end, derived
+from the coil span and the slot positions of the winding layout (<code>WindingLayout</code>); tetrahedral mesh in the
+end region (prisms remain in the active part).</li>
+<li><b>Sources:</b> a closed coil needs a divergence-free current density. Plan: a current-flow problem
+∇ · σ∇φ = 0 per coil gives J, and the <b>T-source method</b> (curl T = J, T in H(curl)) gives the consistent right-hand
+side ∫ T · curl v.</li>
+<li><b>Results:</b> flux linkage along the conductor path, end-winding leakage inductance.</li>
+</ul>
+
+<h2>Skew and axial segmentation of the radial-flux 3D model (P9)</h2>
+<p>The 2D analyses of the radial-flux machines already have a rotor step skew (multi-slice FEMM), and the axial-flux
+machines have tooth and magnet skew (chapter {ch:60_axial_flux}); the radial-flux 3D model and its 3D FEM do not.</p>
+<ul>
+<li><b>Step skew</b> follows directly from the axial layout: per axial slice a rotor angle offset (the rotor-position
+code <code>rotor_motion</code> already turns and wraps the rotor regions of a cross-section, which could then be done
+per slice).</li>
+<li>Continuous skew needs a twisted mesh or many slices; axial magnet segmentation in the FEM model (today display only)
+becomes relevant together with eddy currents.</li>
+</ul>
+
+<h2>Eddy currents in magnets and sleeve (P9)</h2>
+<p>Time-harmonic A–φ formulation or a transient solution, with the magnet segmentation (width and axial) as real
+geometry. This would give 3D magnet losses, including the end effects that 2D magnet-loss models cannot capture.</p>
+
+<h2>Forces and losses</h2>
+<ul>
+<li><b>Axial force</b> on an offset rotor from the Maxwell stress over a surface around the rotor (P6 study
+"offset → axial force"); the offset models are already available.</li>
+<li><b>3D iron losses</b> from B per element with the existing loss models of TorqueForge.</li>
+<li>Torque checks by Maxwell stress tensor and virtual work in addition to Arkkio.</li>
+</ul>
+
+<h2>Sliding band and studies (P4, P5)</h2>
+<ul>
+<li><b>Sliding band:</b> the AGE band as a structured θ–z prism mesh; rotating by k · Δθ reconnects its elements
+(no remesh); arbitrary angles via a finer band or Nitsche/mortar coupling. Target: torque-ripple noise below the 2D level
+and a time per position ≤ 3 × a static solve.</li>
+<li><b>Study objects (radial flux):</b> static, rotation and flux-map studies returning <code>FemmResult</code>/<code>SweepResult</code>-like
+objects, so that the dq transform, back-EMF, harmonics, flux maps and torque–speed curves come from the existing
+<code>torqueforge.femm.analysis</code> and <code>fluxmap</code> code. API: <code>Model3D.solve(...)</code>,
+<code>torqueforge3d.Study</code>. The axial- and transverse-flux classes already do this for flux maps, the
+current angle sweep and the demagnetisation check (<code>torqueforge3d/analyses3d.py</code>).</li>
+</ul>
+
+<h2>Product integration and packaging (P8)</h2>
+<ul>
+<li>An analysis option "3D FEM" for the radial-flux machines in the Analyses step, with results in the Results view
+(3D field plots of |B| on surfaces and cuts) – as the axial- and transverse-flux classes already run their 3D models
+in a separate process; the rotor overhang and axial offset would then return to the GUI.</li>
+<li>Performance targets: a static sector solve ≤ 1 min, a rotation over 1/6 period ≤ 15 min on a workstation; threads,
+optionally MPI.</li>
+</ul>
+
+<h2>Axial-flux machines</h2>
+<ul>
+<li><b>Rotors, windings and shapes:</b> interior and consequent-pole magnets, Halbach arrays, distributed windings
+(end windings then need the general T-source of P7), magnet shapes along the axis (bread-loaf magnets, chamfers).</li>
+<li><b>Losses and forces:</b> eddy currents in magnets and solid back irons (the main loss mechanism of many AFM),
+iron losses from the 3D field, the axial attraction of the rotor discs.</li>
+<li><b>Performance:</b> a sliding interface in the air-gap plane (the gap is flat, so a structured θ mesh across the
+gap would allow rotation without remeshing); anisotropic tape-wound cores in 3D.</li>
+<li>Comparison with measurements.</li>
+</ul>
+
+<h2>Transverse-flux machines</h2>
+<ul>
+<li><b>Coupling of the phases:</b> a three-ring model to quantify the leakage across the phase gap and a shared rotor
+back iron (today one phase, the machine by superposition).</li>
+<li>The STEP export of the transverse-flux model is still to be written; the original parameter sets of the reference machines
+for an exact comparison with the paper.</li>
+<li><b>Losses:</b> iron losses from the 3D field (SMC and laminated cores) and eddy currents in solid back irons.</li>
+</ul>
+
+<h2>Risks</h2>
+<p class="tcaption" id="tab-risks">Risks of the remaining work.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="27%">Risk</th><th width="25%">Effect</th><th>Mitigation</th></tr>
+<tr><td>number of unknowns (thin gap, long stack)</td><td>memory, time</td><td>prisms with graded z-layers, sector + half
+model, higher order only where needed</td></tr>
+<tr><td>H(curl) system singular / badly conditioned</td><td>no convergence</td><td><code>nograds</code>, regularisation,
+BDDC; consistent (divergence-free) sources</td></tr>
+<tr><td>torque noise from remeshing</td><td>ripple wrong</td><td>Arkkio torque, sliding band (P5)</td></tr>
+<tr><td>lamination anisotropy material data</td><td>end effects uncertain</td><td>parameter study, measurement later</td></tr>
+<tr><td>end-winding geometry too simple</td><td>end leakage off</td><td>simple bundle geometry first, compare with
+formulas, refine only if needed</td></tr>
+</table>

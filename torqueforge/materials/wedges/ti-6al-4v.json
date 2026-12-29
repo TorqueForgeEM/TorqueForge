@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "ti-6al-4v",
+ "name": "Ti-6Al-4V",
+ "trade_name": "Titanium alloy Ti-6Al-4V (grade 5), annealed",
+ "manufacturer": "Typical values",
+ "category": "metal",
+ "family": "Titanium alloy",
+ "density": 4430.0,
+ "youngs_modulus_gpa": 114.0,
+ "poisson": 0.34,
+ "strength_mpa": 828.0,
+ "strength_kind": "yield",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": 1.71,
+ "conductivity_ms_m": 0.585,
+ "thermal_conductivity": 6.7,
+ "max_temperature_c": 350.0,
+ "source": {
+  "document": "ASTM B348 grade 5 (bars, minimum yield strength); alloy data sheets (physical properties)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "High strength at low density and low conductivity (≈ 0.58 MS/m).",
+   "Yield strength ≥ 828 MPa (ASTM B348 grade 5)."
+  ]
+ }
+}

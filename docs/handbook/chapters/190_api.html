@@ -1,0 +1,27 @@
+<h1 id="ch-api">Skript-Schnittstelle (Python, MATLAB)</h1>
+<p><code>torqueforge.api</code> macht alles, was die Oberfläche kann, per Skript: Modell aufbauen, jede Analyse rechnen, jedes Ergebnis lesen.
+Skripte laufen standardmäßig unsichtbar (kein Fenster, FEMM verborgen); <code>Model(..., visible=True)</code> zeigt das TorqueForge-Fenster,
+<code>model.show()</code> übergibt das Modell an das Fenster. Eingabenamen folgen einer Konvention (englisch, <code>snake_case</code>, Bauteil zuerst,
+keine Einheiten im Namen, z.&#8239;B. <code>pole_pairs</code>, <code>stator_steel_grade</code>, <code>run_flux_map</code>); die kurzen Schlüssel der
+Projektdateien werden ebenfalls angenommen. Prüfungen und Kopplungen sind dieselben wie in der Oberfläche (<code class="file">core.py</code>),
+<code class="file">.tqf</code>-Projekte dienen als Vorlagen. <b class="ui">Save as…</b> mit Dateityp <code class="file">.py</code> bzw. <code class="file">.m</code> schreibt ein Modell als Python- oder MATLAB-Skript (MATLAB über
+dessen Python-Schnittstelle), <b class="ui">Open</b> lädt ein <code class="file">.py</code>-Skript. Ausführen mit <code>python modell.py</code>, <code>uv run torqueforge modell.py</code>
+oder <code>TorqueForge3DScript.exe modell.py</code>.</p>
+<p><code>model.run()</code> rechnet die angehakten Analysen; <code>model.run("rotation", "effmap", …)</code> hakt die genannten an und alle anderen ab
+(<code>api.ANALYSES</code>: <code>static</code>, <code>rotation</code>, <code>open_circuit</code>, <code>flux_map</code>, <code>torque_speed</code>,
+<code>efficiency_map</code>/<code>effmap</code>, <code>drive_cycle_losses</code>, <code>mechanics</code>, <code>demagnetization</code>,
+<code>critical_current</code>, <code>simulation_model</code>). <code>drive_cycle_losses</code> hakt wie in der Oberfläche das Wirkungsgradkennfeld mit an;
+umgekehrt hakt <code>run("rotation")</code> auch angehakte Lastprofilverluste ab, die sonst das ganze Verlustkennfeld nach sich zögen. Wie in der
+Oberfläche werden Analysen, deren Ergebnisse zu den Eingaben vorliegen, nicht erneut gelöst (<code>force=True</code>: alles neu).
+Das Preset der Verlustkennfelder heißt <code>efficiency_map_resolution</code> (<code>"ultra"</code>, <code>"fast"</code>, <code>"standard"</code> = Medium,
+<code>"accurate"</code>, <code>"custom"</code>; Abschnitt&nbsp;{ref:sec-eff-presets}), die Lagen von Ultra fast <code>efficiency_map_flux_positions</code>;
+der kleinste Erregerstrom <code>min_field_current</code> (<span class="m">-I_{f,max}\le I_{f,min} &lt; I_{f,max}</span> für jede Maschine mit Erregerwicklung),
+der Wickelkopffaktor der Erregerwicklung <code>field_end_winding_factor</code>, die Stromdichten der Antriebsgrenzen <code>max_current_density</code>
+und <code>max_field_current_density</code>.
+<code>results.export_csv(folder, analyses=…, load_profile_quantities=…)</code> und <code>results.export_xlsx(…)</code> wählen wie der Exportdialog
+die Analysen (<code>results.export_analyses()</code>) und die Spalten von <code class="file">load_profile.csv</code>
+(<code>results.load_profile_quantities()</code>); <code>model.save("x.tqf")</code> schreibt ein Projekt mit Eingaben und Ergebnissen
+(Kapitel&nbsp;{ref:ch-project}).</p>
+<p>Ausführliche Dokumentation: <code class="file">docs/scripting/README.md</code> (Konzepte, Methoden, MATLAB, Beispiele),
+<code class="file">docs/scripting/reference.md</code> (alle Eingaben, generiert mit <code class="file">tools/make_scripting_reference.py</code>) und
+<code class="file">docs/scripting/results.md</code> (alle Ergebnispfade).</p>

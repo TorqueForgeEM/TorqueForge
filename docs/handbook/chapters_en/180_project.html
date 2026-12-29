@@ -1,0 +1,65 @@
+<h1 id="ch-project">Project files</h1>
+<p><b class="ui">Open</b>/<b class="ui">Save</b>/<b class="ui">Save as…</b> store the whole session in a project file <code class="file">*.tqf</code>: all inputs,
+display options and – as far as they belong to the current inputs – all results, including the efficiency maps and the losses along
+the load profile. A reopened project shows them at once, without solving again. Saving and opening run in a separate thread while
+a window with a spinning arc shows the operation (<code>run_busy</code> in <code class="file">gui/widgets.py</code>); nothing is saved during a
+FEMM run.</p>
+<h2>File structure</h2>
+<p>Binary, little endian (<code class="file">project.py</code>, <code>save</code>/<code>load</code>):</p>
+<ol><li>12-byte signature <code>TORQUEFORGE</code> and the control character <code>0x1A</code>;</li>
+<li>format version (u16, currently 2) and length of the manifest (u32);</li>
+<li>manifest: zlib-compressed JSON with format version, program version, time stamp and the inputs (plain data only: numbers,
+        strings, lists, dictionaries – readable by every later version);</li>
+<li>length of the result block (u32, 0: no results) and the result block: a zlib-compressed JSON that describes the object tree,
+        and a NumPy <code>.npz</code> archive with all arrays (read with <code>allow_pickle=False</code>); an array shared by several results
+        is stored only once;</li>
+<li>CRC32 checksum over everything before it.</li></ol>
+<p>Results are built only from a fixed list of TorqueForge classes (<code>RESULT_CLASSES</code>) by setting their attributes –
+no constructor and no function named in the file is called, so a foreign file cannot execute code. Format&nbsp;1
+(results as a pickle) is read with an unpickler that accepts only these classes and the reconstruction functions of NumPy. Saving
+is atomic: the file is written under a temporary name and renamed only at the end; if writing fails (e.g. write-protected),
+the old file remains unchanged.</p>
+<h2 id="sec-project-content">Content</h2>
+<p class="tcaption" id="tab-project-content">What a project file stores (<code>MainWindow._collect_inputs</code> in <code class="file">gui/app.py</code>,
+<code>StudyResult</code> in <code class="file">femm/runner.py</code>).</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Section</th><th>Content</th></tr>
+<tr><td><code>type_id</code></td><td>machine type (topology and rotor type)</td></tr>
+<tr><td><code>stator</code>, <code>rotor</code>, <code>coil_span</code></td><td>geometry of stator (with active length) and rotor, coil span</td></tr>
+<tr><td><code>winding</code>, <code>resistance</code></td><td>winding (turns, parallel paths, connection, fill factors, conductors); phase resistance (estimated or fixed), end-winding factors <span class="m">k_{ew}</span>, <span class="m">k_{ew,f}</span></td></tr>
+<tr><td><code>excitation</code>, <code>field</code></td><td>currents of the single operating point and the drive limits <span class="m">\hat I_{max}</span>, <span class="m">I_{f,min}</span>, <span class="m">I_{f,max}</span> with their current densities and which quantity is the driving one</td></tr>
+<tr><td><code>temperature</code>, <code>operating</code></td><td>winding and magnet temperatures; speed, <span class="m">U_{dc}</span>, <span class="m">n_{max}</span></td></tr>
+<tr><td><code>materials</code>, <code>calibration</code></td><td>materials of all parts with loss and mechanical data; calibration factors</td></tr>
+<tr><td><code>femm</code>, <code>analyses</code></td><td>Solver settings (extent, mesh, solver, instances); every analysis card with its settings (presets, strategies, …)</td></tr>
+<tr><td><code>load_profile</code>, <code>load_data</code></td><td>settings of the load profile; imported drive cycle or imported load profile with its path (the data themselves)</td></tr>
+<tr><td><code>dxf</code></td><td>imported DXF contour of rotor or stator (Section&nbsp;{ref:sec-dxf})</td></tr>
+<tr><td><code>display</code></td><td>view (sector/360°), colours, display options, selected diagrams and load-profile plots of the results</td></tr>
+<tr><td><code>done</code></td><td>fingerprint of every stored analysis (empty if the results do not belong to the inputs)</td></tr>
+<tr><td>further sections</td><td>sections that TorqueForge does not read itself (e.g. <code>afm</code>, <code>tfm</code>, <code>view3d</code> of TorqueForge 3D), unchanged</td></tr>
+<tr><td>result block: FEMM results</td><td>model, single position, rotation, open circuit, flux and angle-sweep maps, loss map (<code>LossMapResult</code>),
+demagnetisation check, critical current and their maps (Chapter&nbsp;{ref:ch-demag}), mechanics, maps of the simulation model (Chapter&nbsp;{ref:ch-sim}),
+AC losses of rotation, open circuit and loss map (Chapter&nbsp;{ref:ch-ac}), run time and number of instances</td></tr>
+<tr><td>result block: <code>derived</code></td><td>the displayed efficiency maps (<code>EfficiencyMap</code> per strategy with its notes) and the losses along the
+load profile (<code>ProfileResult</code>), each with the inputs from which they were calculated</td></tr>
+</table>
+<p>Not stored are the quantities that follow live from the FEMM data (iron and magnet losses, torque-speed characteristic, mechanics and
+demagnetisation evaluation): they are evaluated anew from the stored FEMM results on opening. The efficiency maps are taken over from
+<code>derived</code> on opening if their stored inputs (<span class="m">U_{dc}</span>, <span class="m">R_s</span>, field copper, materials, <span class="m">n_{max}</span>,
+strategies, <span class="m">k_R</span>, connection, whether AC losses are present) agree with the current ones, otherwise they are recalculated in the
+background from the stored loss map; the same holds for the load-profile losses if they were calculated with the maps taken over
+(<code>_stored_derived</code>, <code>_derived_snapshot</code>). If a derived result cannot be saved, it is left out and recalculated on
+opening. As a Python or MATLAB script (<b class="ui">Save as…</b>, Chapter&nbsp;{ref:ch-api}) only the inputs are written;
+<code>Model.save</code> of the scripting interface writes inputs and FEMM results, but no <code>derived</code> – the user interface computes the
+maps of such a project in the background on opening.</p>
+<h2>Opening</h2>
+<p>Files of another format are rejected; unknown inputs are skipped, new ones receive their
+default values. The results are <i>not</i> taken over, with a warning, if</p>
+<ul><li>the checksum does not match: the inputs are rescued from their (separately zlib-checked) block, the results are discarded;</li>
+<li>the results cannot be restored (e.g. changed classes of another version) – the inputs are loaded nevertheless.</li></ul>
+<p>Grades that are not in the material database are replaced by the default grades and listed. An axial- or transverse-flux project is rejected
+by the 2D window with the note to open it in TorqueForge 3D; the file remains unchanged.</p>
+<h2>Saving</h2>
+<p>Unsaved changes are marked by a “*” in the window title; Close, Open and New then ask (Save / Discard / Cancel). If the file has been
+changed by another program or window since it was opened or saved, or if the model after a change of topology is a different
+machine type than the stored one, <b class="ui">Save</b> asks first (Save As… / Overwrite / Cancel). A project given on the command line or by
+double-click (file association) is opened at start-up.</p>

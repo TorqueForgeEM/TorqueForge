@@ -1,0 +1,387 @@
+<html><head><meta charset="utf-8"><title>Simulation Model (Simulink)</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="160_mech.html">‹ previous: 17&nbsp;&nbsp;Rotor Mechanics: Centrifugal Force</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="170_results.html">next ›: 19&nbsp;&nbsp;Results and Export</a></td></tr></table><a name="ch-sim"></a><h1 id="ch-sim">18&nbsp;&nbsp;Simulation Model (Simulink)</h1>
+<p>The analysis <b class="ui">Simulation model (Simulink)</b> (Analyses tab) generates Simulink models for system simulation from FEMM
+solutions of the machine: drive, control, inverter and fault cases with the machine's
+<i>own non-linear flux maps</i> instead of constant parameters <i>L</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub>,
+<i>ψ</i><sub><i>PM</i></sub>. Saturation, cross-coupling and – in the harmonic models – the dependence on the rotor position
+(slotting, cogging torque, torque ripple) are contained in lookup tables that Simulink interpolates linearly during the simulation.</p>
+<p>The analysis computes <i>its own</i> flux maps on an <i>i</i><sub><i>d</i></sub>×<i>i</i><sub><i>q</i></sub> grid (independent of the flux maps
+of Chapter&nbsp;<a href="110_fluxmap.html#ch-fluxmap">10</a>, but with the same FEMM jobs), writes tables and a MATLAB script from them and – if
+MATLAB is found – lets the script build the <code class="file">.slx</code> file in the background
+(<code class="file">simmodel.py</code>, <code class="file">inverse_flux.py</code>, GUI: <code class="file">gui/app.py</code>,
+<code>export_simulation_model</code>). The basis of all tables is the FEMM 2D magnetostatic model (multistatic: one
+solution per current grid point and rotor position); the voltage equations in the Simulink model are the dq equations of
+Chapter&nbsp;<a href="090_dq.html#ch-dq">8</a> with the table values.</p>
+
+<a name="sec-sim-flow"></a><h2 id="sec-sim-flow">18.1&nbsp;&nbsp;Workflow and files</h2>
+<ol>
+<li>Tick the card <b class="ui">Simulation model (Simulink)</b>, choose models and grid (Section&nbsp;<a href="165_sim.html#sec-sim-options">18.6</a>),
+    below it the <b class="ui">Output folder</b> (empty: the folder of the project file; a project not yet saved asks
+    for a folder when writing, <b class="ui">Browse…</b>).</li>
+<li><b class="ui">Run Analyses</b>: FEMM solves the maps of the simulation model (part <code>simmodel</code> of the computation plan,
+    Chapter&nbsp;<a href="200_plan.html#ch-plan">22</a>). They are saved with the project.</li>
+<li>After the run TorqueForge writes the files in the background (progress line:
+    <i>preparing the tables</i>, <i>refining the tables</i>, <i>inverting the flux maps</i>, <i>writing the files</i>); the
+    window remains usable.</li>
+<li>If <b class="ui">Build the .slx with MATLAB (background)</b> is ticked and MATLAB is found (<code>matlab</code> in the PATH, otherwise
+    the newest version in the usual installation folders, <code>find_matlab</code>), the build script runs with
+    <code>matlab -batch</code> without a window; the status line reports the result. Otherwise one runs the script oneself in MATLAB.</li>
+</ol>
+<p>If afterwards only the ticked models, the mirroring or the table options are changed, a new
+<b class="ui">Run Analyses</b> rewrites the files from the saved maps without a FEMM solution (the signature of the
+maps depends only on the grid, the field levels and the rotor position). The model name is <code>TF_&lt;project name&gt;</code>,
+made into a valid MATLAB identifier (at most 63 characters, <code>model_name</code>).</p>
+<a name="tab-sim-files"></a><p class="tcaption" id="tab-sim-files"><b>Table 8:</b> Files in the output folder (<code>write_simulation_model</code>)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>File</th><th>Content</th></tr>
+<tr><td><code class="file">&lt;name&gt;_tables.mat</code></td><td>All tables and axes (compressed), loaded in MATLAB as struct <code>tf_lut</code> (numbers) and
+    <code>tf_info</code> (texts) into the model workspace (Table&nbsp;<a href="165_sim.html#tab-sim-lut">12</a>).</td></tr>
+<tr><td><code class="file">build_&lt;name&gt;.m</code></td><td>MATLAB script that creates <code class="file">&lt;name&gt;.slx</code> anew in the same folder: one masked subsystem per ticked
+    model, in the header the model equations, the table axes and notes on the mirroring and the rotor position.</td></tr>
+<tr><td><code class="file">&lt;name&gt;_cross_section.svg</code> / <code class="file">.png</code></td><td>Complete cross-section of the machine as the mask image of the subsystems (SVG from MATLAB R2023a, otherwise the PNG with
+    1200&nbsp;×&nbsp;1200 pixels).</td></tr>
+<tr><td><code class="file">&lt;name&gt;.slx</code></td><td>The Simulink model (created by the build script).</td></tr>
+</table>
+<p>If the phase resistance is missing (copper calculation, Chapter&nbsp;<a href="130_cu.html#ch-cu">12</a>, with an error), the build script sets
+<i>R</i><sub><i>s</i></sub> = 0 with a warning; likewise <i>R</i><sub><i>f</i></sub> = 0 for the field winding. The resistances apply at the winding temperature
+set at export and can be changed in <code>tf_lut.Rs</code>, <code>tf_lut.Rf</code>.</p>
+
+<a name="sec-sim-maps"></a><h2 id="sec-sim-maps">18.2&nbsp;&nbsp;Maps of the simulation model</h2>
+<p><b>Current grid</b> (<code>analysis_plan</code>, <code class="file">femm/settings.py</code>): Cartesian, referred to the
+drive limit <i>Î</i><sub><i>max</i></sub> (Operating Point › <b class="ui">Drive Limits</b>) with its own range factor <i>k</i>
+(<b class="ui">Map range k</b>, default 1.5):</p>
+<a name="eq-sim-grid"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/0e4882d6de648aea.png" width="466" height="21"></td><td width="10%" align="right">(18)</td></tr></table>
+<p>with <i>n</i><sub><i>d</i></sub> = 15, <i>n</i><sub><i>q</i></sub> = 8 as default. Only <i>i</i><sub><i>q</i></sub> ≥ 0 is solved; <i>i</i><sub><i>q</i></sub> &lt; 0 is created at export
+by mirroring (Section&nbsp;<a href="165_sim.html#sec-sim-mirror">18.5.1</a>). A range <i>k</i> &gt; 1 covers overload and fault cases (active
+short circuit, voltage steps). Only the dq grid is offered: the derivatives come directly from the bicubic
+spline, without the chain rule of the polar grid with its singularity at <i>I</i> = 0.</p>
+<p><b>Rotor position</b>: all positions start at <i>θ</i><sub><i>el</i></sub> = 0, i.&nbsp;e. the d-axis lies on the phase A axis
+(<code>start_el = 0</code>, convention of Chapter&nbsp;<a href="090_dq.html#ch-dq">8</a>). Thus −<i>θ</i> also lies on the position grid, and the
+mirroring over the rotor angle is possible without interpolation.</p>
+<ul>
+<li><b class="ui">Fundamental maps</b> = <i>Averaged over one period</i> (default): each grid point is rotated over one period, the
+    current vector stays fixed in the rotor frame; the fundamental tables are the mean over the positions and thus free of the
+    slotting ripple of a single position. Period: 60° el. if winding and rotor have the 1/6-period symmetry
+    (Section&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>), otherwise 360° el. (with a half-wave-symmetric field the first half of it is solved).</li>
+<li><i>One rotor position (θ_el = 0)</i>: one solution per grid point.</li>
+<li>If a harmonic model is ticked, the maps are always solved over one period; the values of every position are
+    kept (<code>psi_d_pos</code>, <code>psi_q_pos</code>, <code>torque_pos</code>). <b class="ui">Positions per 60° el.</b> (default 6) is at the same time
+    the step size of the θ tables.</li>
+</ul>
+<p><b>Field-wound machines</b> (EESM, HESM): in addition <i>n</i><sub><i>f</i></sub> field levels (<b class="ui">Field current levels</b>, default 5, up to 30)
+from <i>k</i><sub><i>f</i></sub><i>I</i><sub><i>f</i>,<i>min</i></sub> to <i>k</i><sub><i>f</i></sub><i>I</i><sub><i>f</i>,<i>max</i></sub> with its own field range <i>k</i><sub><i>f</i></sub> (<b class="ui">Field range k_f</b>, default 1).
+If the range changes sign (negative field currents), <i>i</i><sub><i>f</i></sub> = 0 is a level with the same step size on both
+sides (<code>field_fractions</code>). The flux linkage of the whole field winding <i>ψ</i><sub><i>f</i></sub> is read as well; without it
+(or with fewer than two field levels, or a field excitation not in A) the export refuses the model.</p>
+<p><b>Number of solutions</b>: <i>n</i><sub><i>d</i></sub>&#8239;<i>n</i><sub><i>q</i></sub>&#8239;<i>n</i><sub><i>f</i></sub>&#8239;<i>n</i><sub><i>θ</i></sub>, for a skewed rotor times the number of slices (multi-slice model, each solution per
+slice). Default (PMSM): 15·8 = 120 solutions at a fixed position, 120·6 = 720 over 60° el.</p>
+
+<a name="sec-sim-models"></a><h2 id="sec-sim-models">18.3&nbsp;&nbsp;The four models</h2>
+<p>The ticks of the card (<code>SIM_MODELS</code>) choose which subsystems the build script creates; all have the same inputs and
+outputs (Section&nbsp;<a href="165_sim.html#sec-sim-io">18.4</a>) and can sit side by side in one model.</p>
+<a name="tab-sim-models"></a><p class="tcaption" id="tab-sim-models"><b>Table 9:</b> Models of the simulation model</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Tick (card)</th><th>Subsystem</th><th>State</th><th>Tables over</th><th>Torque</th></tr>
+<tr><td><b class="ui">Fundamental – differential inductances</b> (default on)</td><td>Fundamental diff L</td><td><i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>&#8239;[,<i>i</i><sub><i>f</i></sub>]</td>
+    <td>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>[,<i>i</i><sub><i>f</i></sub>])</td><td><img src="../math/5574843c25699461.png" width="92" height="17" style="vertical-align: middle"></td></tr>
+<tr><td><b class="ui">Fundamental – inverse flux</b></td><td>Fundamental inverse flux</td><td><i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>&#8239;[,<i>ψ</i><sub><i>f</i></sub>]</td>
+    <td>(<i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>[,<i>ψ</i><sub><i>f</i></sub>])</td><td><img src="../math/5574843c25699461.png" width="92" height="17" style="vertical-align: middle"></td></tr>
+<tr><td><b class="ui">Spatial harmonics – differential inductances</b></td><td>Spatial harmonics diff L</td><td><i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>&#8239;[,<i>i</i><sub><i>f</i></sub>]</td>
+    <td>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>,<i>θ</i>[,<i>i</i><sub><i>f</i></sub>])</td><td>FEMM torque <i>T</i>(<i>i</i>,<i>θ</i>)</td></tr>
+<tr><td><b class="ui">Spatial harmonics – inverse flux</b></td><td>Spatial harmonics inverse flux</td><td><i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>&#8239;[,<i>ψ</i><sub><i>f</i></sub>]</td>
+    <td>(<i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>,<i>θ</i>[,<i>ψ</i><sub><i>f</i></sub>])</td><td>FEMM torque <i>T</i>(<i>ψ</i>,<i>θ</i>)</td></tr>
+</table>
+
+<a name="sec-sim-common"></a><h3 id="sec-sim-common">18.3.1&nbsp;&nbsp;Common equations</h3>
+<p>The input is the mechanical speed <i>ω</i><sub><i>m</i></sub>; the rotor angle is integrated in the subsystem and starts at
+<i>θ</i><sub><i>m</i>0</sub> = 0, TorqueForge's rotor position 0:</p>
+<a name="eq-sim-angle"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/c979e252f0f31c2e.png" width="224" height="34"><br><img src="../math/9728eec11e39fe9c.png" width="280" height="17"></td><td width="10%" align="right">(19)</td></tr></table>
+<p><i>θ</i><sub><i>offset</i></sub> (<code>tf_lut.theta_offset_el</code>) is the position of the d-axis relative to the phase A axis at rotor angle
+0 (<code>dq_angle(model, 0)</code>, Chapter&nbsp;<a href="090_dq.html#ch-dq">8</a>). The phase voltages are transformed amplitude-invariantly, the
+currents back:</p>
+<p class="eq" align="center"><img src="../math/48e0271f7fdfa598.png" width="340" height="18"><br><img src="../math/3e11030cfcf03323.png" width="345" height="18"><br><img src="../math/9561808c14d295da.png" width="416" height="18"></p>
+<p>With <i>J</i><i>ψ</i> = (−<i>ψ</i><sub><i>q</i></sub>, <i>ψ</i><sub><i>d</i></sub>) the stator voltage equations in the rotor-fixed frame are</p>
+<a name="eq-sim-volt"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/ec47c258df59c6bb.png" width="182" height="21"></td><td width="10%" align="right">(20)</td></tr></table>
+<p>The two kinds of model differ in which quantity they integrate. All tables are looked up with <code>interpn</code>
+(linear); the lookup arguments are limited to the table range (Section&nbsp;<a href="165_sim.html#sec-sim-outside">18.4.1</a>).
+The model has no sample time of its own: the states lie in continuous integrator blocks, the MATLAB Function block
+is evaluated in every solver step. The build script sets neither solver nor step size – they are left to the
+surrounding model.</p>
+
+<a name="sec-sim-dl"></a><h3 id="sec-sim-dl">18.3.2&nbsp;&nbsp;Differential inductances (diff L)</h3>
+<p>The states are the currents <i>x</i> = (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>). With <i>ψ</i> = <i>ψ</i>(<i>i</i>,<i>θ</i>),
+<i>d</i><i>ψ</i>/<i>dt</i> = <i>L</i>&#8239;<i>di</i>/<i>dt</i> + <i>ω</i>&#8239;∂<i>ψ</i>/∂<i>θ</i>, hence (<code>dl_function_code</code>)</p>
+<a name="eq-sim-dl"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/941ac4aee4bc8d0b.png" width="273" height="21"></td><td width="10%" align="right">(21)</td></tr></table>
+<p><i>L</i> = ∂<i>ψ</i><sub><i>dq</i></sub>/∂<i>i</i><sub><i>dq</i></sub> is the 2×2 matrix with the rows (<i>L</i><sub><i>dd</i></sub>,<i>L</i><sub><i>dq</i></sub>) and
+(<i>L</i><sub><i>qd</i></sub>,<i>L</i><sub><i>qq</i></sub>). The system of equations is solved in every step (<code>dx = L \ [...]</code>). <i>L</i> is the full
+differential inductance matrix including cross-coupling; its entries are the derivatives of the splines of the maps
+(Section&nbsp;<a href="165_sim.html#sec-sim-tables">18.5</a>). The fundamental model has ∂<i>ψ</i>/∂<i>θ</i> = 0 and
+<img src="../math/64bd8c85477b1774.png" width="116" height="17" style="vertical-align: middle">; the harmonic model looks up <i>ψ</i>, <i>L</i>, ∂<i>ψ</i>/∂<i>θ</i>
+and the FEMM torque (with cogging torque and ripple) over <i>θ</i><sub><i>el</i></sub>, modulo the period.</p>
+<p><b>Field-wound</b>: the field winding is always modelled with its voltage equation (input <i>u</i><sub><i>f</i></sub>, output
+<i>i</i><sub><i>f</i></sub>), state <i>x</i> = (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>,<i>i</i><sub><i>f</i></sub>) with the full 3×3 system</p>
+<a name="eq-sim-dl3"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/850aae2929ead06d.png" width="348" height="20"><br><img src="../math/09b31211363f7914.png" width="344" height="20"><br><img src="../math/eea31da032c9fa49.png" width="301" height="20"></td><td width="10%" align="right">(22)</td></tr></table>
+<p>The initial value is <i>x</i>(0) = 0 (also <i>i</i><sub><i>f</i></sub> = 0). <i>i</i><sub><i>f</i></sub> is the current of the field winding in A, <i>ψ</i><sub><i>f</i></sub> the
+flux linkage of the whole winding (with its number of turns).</p>
+
+<a name="sec-sim-if"></a><h3 id="sec-sim-if">18.3.3&nbsp;&nbsp;Inverse flux</h3>
+<p>The states are the flux linkages <i>x</i> = (<i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>[,<i>ψ</i><sub><i>f</i></sub>]), the currents come from inverse maps
+<i>i</i>(<i>ψ</i>[,<i>θ</i>]) (<code>if_function_code</code>):</p>
+<a name="eq-sim-if"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/8d4c1ba23331e926.png" width="192" height="21"><br><img src="../math/7b3b7395e97420bd.png" width="190" height="21"><br><img src="../math/042f8ea2ede911d4.png" width="264" height="21"></td><td width="10%" align="right">(23)</td></tr></table>
+<p>No term ∂<i>ψ</i>/∂<i>θ</i> and no matrix inversion: in the harmonic model the dependence on the rotor position lies
+in <i>i</i>(<i>ψ</i>,<i>θ</i>). Torque: fundamental <img src="../math/5574843c25699461.png" width="92" height="17" style="vertical-align: middle">, harmonics the FEMM torque at the
+inverted currents, <i>T</i>(<i>ψ</i>,<i>θ</i>) (<code>inv_Te_th</code>). The initial value is the flux at zero stator current
+(<code>tf_lut.psi0</code>; field-wound at the smallest non-negative field current of the range; harmonics <code>psi0_th</code> at
+<i>θ</i><sub><i>el</i></sub> = <i>θ</i><sub><i>offset</i></sub>, linear between the positions), so that the model starts in the currentless state.</p>
+<p>Optionally the flux grid of the EESM lies in principal axes (Section&nbsp;<a href="165_sim.html#sec-sim-inverse">18.5.3</a>); the model then transforms
+its state before the lookup, <i>z</i> = <i>V</i><sup><i>T</i></sup>(<i>ψ</i>−<i>c</i>) (<code>tf_lut.inv_V</code>, <code>tf_lut.inv_c</code>).</p>
+
+<a name="fig-sim-subsystem"></a><div class="figure" id="fig-sim-subsystem"><img src="figures/sim_subsystem_en.png" width="95%"><p class="caption"><b>Figure 27:</b> Structure of a
+model subsystem as the build script creates it (<code>simmodel._subsystem</code>, <code>_ports_and_mask</code>): inports
+<i>u</i><sub><i>abc</i></sub>, <i>ω</i><sub><i>m</i></sub> (field-wound <i>u</i><sub><i>f</i></sub>, dashed), integrator of the rotor angle, MATLAB Function block
+<code>dq_model</code> with the parameter <code>tf_lut</code>, state integrator <i>x</i> in the feedback, outports
+<i>i</i><sub><i>abc</i></sub>, <i>T</i><sub><i>e</i></sub> (<i>i</i><sub><i>f</i></sub>) and the bus <code>info</code>; the triggered subsystem <code>map_warning</code> reports
+leaving the maps. Schematic, no simulation data.</p></div>
+<a name="fig-sim-dqmodel"></a><div class="figure" id="fig-sim-dqmodel"><img src="figures/sim_dqmodel_en.png" width="95%"><p class="caption"><b>Figure 28:</b> Computation sequence in the
+MATLAB Function block <code>dq_model</code> for the two kinds of model (<code>dl_function_code</code>, <code>if_function_code</code>);
+the time derivative <i>dx</i>/<i>dt</i> goes to the integrator <i>x</i> of Figure&nbsp;<a href="165_sim.html#fig-sim-subsystem">27</a>.</p></div>
+
+<a name="sec-sim-io"></a><h2 id="sec-sim-io">18.4&nbsp;&nbsp;Inputs and outputs</h2>
+<a name="tab-sim-io"></a><p class="tcaption" id="tab-sim-io"><b>Table 10:</b> Ports of each model subsystem</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Port</th><th>Name</th><th>Unit</th><th>Meaning</th></tr>
+<tr><td>Input 1</td><td><code>u_abc</code></td><td>V</td><td>phase voltages of the three phases (vector of length 3)</td></tr>
+<tr><td>Input 2</td><td><code>omega_m</code></td><td>rad/s</td><td>mechanical speed of the rotor (prescribed; no equation of motion in the model)</td></tr>
+<tr><td>Input 3</td><td><code>u_f</code></td><td>V</td><td>field voltage (field-wound machines only)</td></tr>
+<tr><td>Output 1</td><td><code>i_abc</code></td><td>A</td><td>phase currents</td></tr>
+<tr><td>Output 2</td><td><code>T_e</code></td><td>Nm</td><td>air-gap torque</td></tr>
+<tr><td>Output 3</td><td><code>i_f</code></td><td>A</td><td>field current (field-wound machines only)</td></tr>
+<tr><td>Output 3 or 4</td><td><code>info</code></td><td>–</td><td>bus with all model quantities (Table&nbsp;<a href="165_sim.html#tab-sim-info">11</a>)</td></tr>
+</table>
+<a name="tab-sim-info"></a><p class="tcaption" id="tab-sim-info"><b>Table 11:</b> Signals of the bus <code>info</code> (<code>info_names</code>, in this order)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Signals</th><th>Meaning</th></tr>
+<tr><td><code>u_a</code>, <code>u_b</code>, <code>u_c</code>, <code>u_d</code>, <code>u_q</code> (<code>u_f</code>)</td><td>voltages</td></tr>
+<tr><td><code>i_a</code>, <code>i_b</code>, <code>i_c</code>, <code>i_d</code>, <code>i_q</code> (<code>i_f</code>)</td><td>currents (inverse flux: from the table)</td></tr>
+<tr><td><code>psi_d</code>, <code>psi_q</code> (<code>psi_f</code>)</td><td>flux linkages</td></tr>
+<tr><td><code>theta_el</code>, <code>omega_el</code>, <code>theta_m</code>, <code>omega_m</code></td><td>angles (modulo 2<i>π</i>) and speeds</td></tr>
+<tr><td><code>T_e</code>, <code>P_el</code>, <code>P_mech</code></td><td>torque, <img src="../math/6a58b0a5f7ce9fe7.png" width="161" height="17" style="vertical-align: middle">, <i>P</i><sub><i>mech</i></sub> = <i>T</i>&#8239;<i>ω</i><sub><i>m</i></sub></td></tr>
+<tr><td><code>L_dd</code>, <code>L_dq</code>, <code>L_qd</code>, <code>L_qq</code> (<code>L_df</code>, <code>L_qf</code>, <code>L_fd</code>, <code>L_fq</code>, <code>L_ff</code>)</td><td>diff L models only: the current differential inductances</td></tr>
+<tr><td><code>outside_maps</code></td><td>1 as long as the operating point lies outside the maps</td></tr>
+</table>
+
+<a name="sec-sim-outside"></a><h3 id="sec-sim-outside">18.4.1&nbsp;&nbsp;Leaving the maps</h3>
+<p>Outside the table range the lookup arguments are limited to the boundary – the tables are held at the boundary,
+the model is not valid there. <code>outside_maps</code> is set when, in the diff L models, a current
+(<i>i</i><sub><i>d</i></sub>, <i>i</i><sub><i>q</i></sub>, <i>i</i><sub><i>f</i></sub>) was limited, and in the inverse flux models when a flux leaves the flux grid or a
+looked-up current leaves the current range of the maps. Every rising edge triggers in the subsystem
+<code>map_warning</code> a MATLAB warning <code>TorqueForge:outsideMaps</code> with time, currents and map range. The remedy is
+a larger range <i>k</i> or <i>k</i><sub><i>f</i></sub>.</p>
+
+<a name="sec-sim-tables"></a><h2 id="sec-sim-tables">18.5&nbsp;&nbsp;Computation of the tables</h2>
+<p><b>Forward tables</b> (<code>sim_tables</code>): <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> and the FEMM torque on the current grid (with
+averaging over the period the mean value, otherwise the one position), plus <img src="../math/64bd8c85477b1774.png" width="116" height="17" style="vertical-align: middle">. The
+differential inductances are the derivatives of the bicubic spline (<code>RectBivariateSpline</code>, degree 3) of the
+maps at the grid points (<code>grid_derivatives</code>) – the same interpolation that TorqueForge uses everywhere for the
+flux maps (Chapter&nbsp;<a href="110_fluxmap.html#ch-fluxmap">10</a>):</p>
+<p class="eq" align="center"><img src="../math/fac2515ac7766b27.png" width="308" height="24"></p>
+<p>For field-wound machines every table has the field level as its last axis; <i>L</i><sub><i>fd</i></sub>, <i>L</i><sub><i>fq</i></sub> come from the spline of <i>ψ</i><sub><i>f</i></sub>
+over (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>), the derivatives with respect to <i>i</i><sub><i>f</i></sub> (<i>L</i><sub><i>df</i></sub>, <i>L</i><sub><i>qf</i></sub>, <i>L</i><sub><i>ff</i></sub>) from the monotone cubic
+interpolation (PCHIP) through the levels (<code>_field_derivatives</code>). A cubic spline overshoots between strongly
+saturating levels; for an EESM with five levels it gave <i>L</i><sub><i>ff</i></sub> &lt; 0 at the top level, i.e. a matrix that is not positive
+definite and an unstable model. PCHIP keeps <i>ψ</i><sub><i>f</i></sub>(<i>i</i><sub><i>f</i></sub>) monotone and thus <i>L</i><sub><i>ff</i></sub> ≥ 0.</p>
+<p><b>Rotor position</b> (harmonic models): tables over (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>,<i>θ</i>) with the angle in degrees el. from <i>θ</i><sub><i>el</i></sub> = 0; the
+last point is the first plus one period (same values), so that the periodic lookup axis is closed.
+∂<i>ψ</i>/∂<i>θ</i> [Wb/rad el.] is the derivative of the periodic cubic spline through the positions
+(<code>theta_derivative</code>).</p>
+
+<a name="sec-sim-mirror"></a><h3 id="sec-sim-mirror">18.5.1&nbsp;&nbsp;Mirroring to i_q &lt; 0</h3>
+<p>With <b class="ui">Mirror to i_q &lt; 0</b> (default on) the tables are completed down to <i>i</i><sub><i>q</i></sub> = −<i>k</i><i>Î</i><sub><i>max</i></sub> by symmetry instead of
+being solved (<code>_mirror</code>):</p>
+<a name="eq-sim-mirror"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/dcde2c7796fd183d.png" width="445" height="17"><br><img src="../math/fa9b03b86d299f74.png" width="453" height="17"></td><td width="10%" align="right">(24)</td></tr></table>
+<p>This is exact if rotor and stator are symmetric about the d-axis (<i>θ</i> measured from the phase A axis), otherwise an
+approximation. Because the positions start at <i>θ</i><sub><i>el</i></sub> = 0, −<i>θ</i><sub><i>j</i></sub> = <i>θ</i><sub><i>n</i>−<i>j</i></sub> is a grid point; positions that do not start at 0
+are rejected by the mirroring. Without mirroring the tables cover only <i>i</i><sub><i>q</i></sub> ≥ 0 (motoring without braking).</p>
+
+<a name="sec-sim-refine"></a><h3 id="sec-sim-refine">18.5.2&nbsp;&nbsp;Table refinement</h3>
+<p>The diff L models look up <i>ψ</i> and <i>L</i> linearly between the table points – but a linearly interpolated <i>L</i>
+is not the derivative of the linearly interpolated <i>ψ</i>. With <b class="ui">Table refinement: subdivisions per current
+interval</b> <i>n</i> (default 4) every interval of <i>i</i><sub><i>d</i></sub>, <i>i</i><sub><i>q</i></sub> and of the field levels is divided into <i>n</i> equal parts
+(<code>refine_tables</code>, <code>subdivide</code>). The new values come from the interpolation of the maps themselves
+(bicubic spline over <i>i</i><sub><i>d</i></sub>×<i>i</i><sub><i>q</i></sub>, PCHIP along <i>i</i><sub><i>f</i></sub>), <i>L</i> is its exact derivative at the new
+points; <i>ψ</i> and <i>L</i> thus belong to one smooth surface, and the error of the linear interpolation falls with
+1/<i>n</i><sup>2</sup>. At the original points the values stay unchanged; there are no new FEMM solutions.
+<b class="ui">… per rotor-position interval</b> <i>n</i><sub><i>θ</i></sub> (default 4, Spatial harmonics diff L only) likewise refines the
+position axis with the periodic cubic spline (∂<i>ψ</i>/∂<i>θ</i> its derivative). The tables grow roughly
+with <i>n</i><sup>2</sup> (field-wound <i>n</i><sup>3</sup>) times <i>n</i><sub><i>θ</i></sub>; the export notes give the number of points and the memory size and warn above
+200&nbsp;MB. The inverse maps always come from the unrefined maps (own position axis
+<code>inv_theta_el</code>).</p>
+
+<a name="sec-sim-inverse"></a><h3 id="sec-sim-inverse">18.5.3&nbsp;&nbsp;Inverse maps</h3>
+<p>The inverse flux models need <i>i</i>(<i>ψ</i>) on a regular flux grid (<code>inverse_tables</code>,
+<code class="file">inverse_flux.py</code>): <b class="ui">Inverse maps: points per flux axis</b> <i>n</i><sub><i>ψ</i></sub> points (default 40) per axis from the
+smallest to the largest flux of the maps (over all positions). Every grid point <i>ψ</i><sup>*</sup> is inverted with a damped
+Newton method on the splines of the maps; the Jacobian is the differential inductance:</p>
+<a name="eq-sim-newton"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/8fa04337cbd02b1a.png" width="524" height="18"></td><td width="10%" align="right">(25)</td></tr></table>
+<p>Termination at |<i>ψ</i>−<i>ψ</i><sup>*</sup>| &lt; 10<sup>−9</sup> of the span per axis; the start value is the grid node with the nearest flux, for
+points that did not converge a second attempt from the nearest already inverted point. Flux points that the current range
+does not reach (the corners of the rectangular flux grid beyond the saturated edges) are inverted on the map continued beyond
+the boundary,</p>
+<a name="eq-sim-extend"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/9ba13a60f5bf1d40.png" width="452" height="16"></td><td width="10%" align="right">(26)</td></tr></table>
+<p>continuous and – where <i>L</i> is positive definite – monotone: beyond the maps the machine behaves as at their boundary.
+Within the range this is the map itself; points that are reached stay exact. Where Newton nevertheless fails, the
+solution of minimum second differences along all flux axes fills the gaps (the known values fixed). The table is
+not smoothed. The export notes give the share of the flux grid that lies within the current range
+(<code>inv_reached</code>). In the harmonic model every position is inverted separately and the FEMM torque is evaluated at the inverted currents.
+Large inversions run in parallel in worker processes (cores minus one, at most 16; from 20&nbsp;000 flux points);
+the result is that of a single process up to the Newton tolerance.</p>
+<p><b>Field-wound</b>, the grid is three-dimensional (<i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>,<i>ψ</i><sub><i>f</i></sub>), with PCHIP along <i>i</i><sub><i>f</i></sub> in the forward computation. Because
+<i>ψ</i><sub><i>d</i></sub> and <i>ψ</i><sub><i>f</i></sub> are strongly coupled via the mutual inductance, most of the rectangular grid lies outside
+the maps. <b class="ui">Inverse maps: flux grid in the principal axes (PCA)</b> then places the grid in the principal axes of the
+(<i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>f</i></sub>) values of the maps (<i>ψ</i><sub><i>q</i></sub> unchanged): <i>z</i> = <i>V</i><sup><i>T</i></sup>(<i>ψ</i>−<i>c</i>) with orthogonal <i>V</i> – an exact
+change of coordinates that the model likewise performs before the lookup (<code>principal_axes</code>).</p>
+
+<a name="tab-sim-lut"></a><p class="tcaption" id="tab-sim-lut"><b>Table 12:</b> Content of <code>tf_lut</code> (selection; <code>sim_tables</code>, <code>refine_tables</code>, <code>inverse_tables</code>)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Field</th><th>Unit</th><th>Content</th></tr>
+<tr><td><code>id</code>, <code>iq</code> (<code>i_f</code>)</td><td>A</td><td>current axes (refined; <code>iq</code> from −<i>k</i><i>Î</i><sub><i>max</i></sub> with mirroring)</td></tr>
+<tr><td><code>psid</code>, <code>psiq</code> (<code>psif</code>)</td><td>Wb</td><td>flux linkages over (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>[,<i>i</i><sub><i>f</i></sub>])</td></tr>
+<tr><td><code>Ldd</code>, <code>Ldq</code>, <code>Lqd</code>, <code>Lqq</code> (<code>Ldf</code>, <code>Lqf</code>, <code>Lfd</code>, <code>Lfq</code>, <code>Lff</code>)</td><td>H</td><td>differential inductances</td></tr>
+<tr><td><code>Te</code>, <code>Te_femm</code></td><td>Nm</td><td>torque from the dq formula or from FEMM</td></tr>
+<tr><td><code>theta_el</code>, <code>theta_period_el</code></td><td>° el.</td><td>position axis with end point, period (harmonics)</td></tr>
+<tr><td><code>psid_th</code> …, <code>Ldd_th</code> …, <code>dpsid_dth</code> …, <code>Te_th</code></td><td>Wb, H, Wb/rad, Nm</td><td>the same quantities over (<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>,<i>θ</i>[,<i>i</i><sub><i>f</i></sub>])</td></tr>
+<tr><td><code>psid_ax</code>, <code>psiq_ax</code> (<code>psif_ax</code>) or <code>z1_ax</code> … with <code>inv_V</code>, <code>inv_c</code></td><td>Wb</td><td>axes of the flux grid</td></tr>
+<tr><td><code>inv_id</code>, <code>inv_iq</code> (<code>inv_if</code>), <code>inv_*_th</code>, <code>inv_Te_th</code>, <code>inv_theta_el</code></td><td>A, Nm, °</td><td>inverse maps</td></tr>
+<tr><td><code>psi0</code>, <code>psi0_th</code></td><td>Wb</td><td>initial flux of the inverse flux models</td></tr>
+<tr><td><code>p</code>, <code>Rs</code>, <code>Rf</code>, <code>theta_offset_el</code>, <code>theta_m0</code>, <code>mirror</code>, <code>refine</code></td><td>–, Ω, °, rad</td><td>number of pole pairs, resistances, angle reference, options</td></tr>
+</table>
+
+<a name="sec-sim-options"></a><h2 id="sec-sim-options">18.6&nbsp;&nbsp;Settings</h2>
+<a name="tab-sim-options"></a><p class="tcaption" id="tab-sim-options"><b>Table 13:</b> Options of the card <b class="ui">Simulation model (Simulink)</b> (<code>ANALYSIS_PARAMS</code>; scripting names in Chapter&nbsp;<a href="190_api.html#ch-api">21</a>)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>GUI label</th><th>Default</th><th>Effect</th></tr>
+<tr><td><b class="ui">Fundamental – differential inductances</b> … <b class="ui">Spatial harmonics – inverse flux</b></td><td>only the first on</td><td>models (Table&nbsp;<a href="165_sim.html#tab-sim-models">9</a>)</td></tr>
+<tr><td><b class="ui">Fundamental maps</b></td><td>Averaged over one period</td><td>averaging over one period or one position <i>θ</i><sub><i>el</i></sub> = 0 (hidden for harmonic models)</td></tr>
+<tr><td><b class="ui">Positions per 60° el.</b></td><td class="num">6</td><td>positions of the period, at the same time the θ steps</td></tr>
+<tr><td><b class="ui">Points along i_d</b> / <b class="ui">Points along i_q</b></td><td class="num">15 / 8</td><td>current grid, Eq.&nbsp;(<a href="165_sim.html#eq-sim-grid">18</a>)</td></tr>
+<tr><td><b class="ui">Map range k</b></td><td class="num">1.5</td><td>current up to <i>k</i><i>Î</i><sub><i>max</i></sub></td></tr>
+<tr><td><b class="ui">Mirror to i_q &lt; 0</b></td><td>on</td><td>Section&nbsp;<a href="165_sim.html#sec-sim-mirror">18.5.1</a></td></tr>
+<tr><td><b class="ui">Field current levels</b> / <b class="ui">Field range k_f</b></td><td class="num">5 / 1.0</td><td>field levels (field-wound)</td></tr>
+<tr><td><b class="ui">Table refinement: subdivisions per current interval</b> / <b class="ui">… per rotor-position interval</b></td><td class="num">4 / 4</td><td>Section&nbsp;<a href="165_sim.html#sec-sim-refine">18.5.2</a> (diff L only)</td></tr>
+<tr><td><b class="ui">Inverse maps: points per flux axis</b></td><td class="num">40</td><td>flux grid (inverse flux only)</td></tr>
+<tr><td><b class="ui">Inverse maps: flux grid in the principal axes (PCA)</b></td><td>off</td><td>principal-axes grid (field-wound, inverse flux only)</td></tr>
+<tr><td><b class="ui">Build the .slx with MATLAB (background)</b></td><td>on</td><td><code>matlab -batch</code> after writing</td></tr>
+</table>
+
+<a name="sec-sim-results"></a><h2 id="sec-sim-results">18.7&nbsp;&nbsp;Results tab and scripting</h2>
+<p>The results tab <b class="ui">Simulation Model</b> (Chapter&nbsp;<a href="170_results.html#ch-results">19</a>, <code class="file">simmodel_plots.py</code>) shows the tables
+from which the models are built, selectable by field level, rotor position (or mean value) and flux level: the flux maps
+<i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> (<i>ψ</i><sub><i>f</i></sub>) and the differential inductances as 3D surfaces (with mirroring and refinement as
+exported), the torque of the dq formula against FEMM and – after an inverse flux model has been written – the inverse
+maps <i>i</i>(<i>ψ</i>) with the share of the grid reached, the round trip <i>ψ</i>(<i>i</i>(<i>ψ</i>))−<i>ψ</i> and the flux grid over the
+map values. The inverse maps are not saved in the project; a new <b class="ui">Run Analyses</b> recomputes them from
+the saved maps.</p>
+<p>In scripting (Chapter&nbsp;<a href="190_api.html#ch-api">21</a>) <code>run("simulation_model")</code> solves the maps (switch
+<code>run_simulation_model</code>, options <code>simulation_model_*</code>); they are in <code>results.simulation_model_maps</code>. The
+files are written by the function <code>torqueforge.simmodel.write_simulation_model</code>:</p>
+<table class="code" width="100%" cellspacing="0" cellpadding="6"><tr><td><pre>from torqueforge.api import Model
+from torqueforge import simmodel
+
+m = Model("spmsm")
+m.set_analyses(run_simulation_model=True, simulation_model_harmonics_differential=True)
+m.run("simulation_model")
+out = simmodel.write_simulation_model(
+    "C:/sim", "TF_spmsm", m.machine(full=True), m.results.simulation_model_maps,
+    (("fundamental", "dl"), ("harmonics", "dl")),   # (kind, method): "dl" diff L, "if" inverse flux
+    r_phase=0.05, refine=4, refine_th=4)            # r_phase: phase resistance R_s [Ohm]
+print(out["paths"]["script"], out["notes"])</pre></td></tr></table>
+<p>The <code>.slx</code> is then created by running <code class="file">build_TF_spmsm.m</code> in MATLAB.</p>
+
+<a name="sec-sim-valid"></a><h2 id="sec-sim-valid">18.8&nbsp;&nbsp;Verification and accuracy</h2>
+<p>The tests (<code class="file">tests/test_simmodel.py</code>) check, among other things, mirroring and periodicity of the tables, the
+derivative over <i>θ</i>, the preservation of the map points and the 1/<i>n</i><sup>2</sup> convergence of the refinement, the exact
+inversion of a linear machine, the reciprocity <i>L</i><sub><i>df</i></sub>/<i>L</i><sub><i>fd</i></sub> on FEMM maps of an EESM and – with MATLAB – the
+steady-state terminal short circuit of all four models against the analytical solution of the linear machine
+(<i>i</i><sub><i>d</i></sub> = −<i>ω</i><sup>2</sup><i>L</i><sub><i>q</i></sub><i>ψ</i>/(<i>R</i><sup>2</sup> + <i>ω</i><sup>2</sup><i>L</i><sub><i>d</i></sub><i>L</i><sub><i>q</i></sub>), <i>i</i><sub><i>q</i></sub> = <i>R</i>&#8239;<i>i</i><sub><i>d</i></sub>/(<i>ω</i><i>L</i><sub><i>q</i></sub>), tolerance 0.2&nbsp;%).</p>
+<p>A study of the refinement compared the models with dense
+FEMM maps of the same machines (IPMSM, EESM; grid A = 15×8(×5 field levels) like the default, B = 9×5(×3)) at
+1500&nbsp;1/min. Python re-implementations of the MATLAB Function blocks agreed with Simulink R2024b to ≤ 1.2·10<sup>−5</sup>&nbsp;A
+(fundamental). Largest current error over time in % of <i>Î</i>:</p>
+<a name="tab-sim-refine"></a><p class="tcaption" id="tab-sim-refine"><b>Table 14:</b> Fundamental diff L model against the FEMM reference, largest current error [% of <i>Î</i>]
+(from the study of the table refinement)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Case</th><th>Scenario</th><th>n = 1</th><th>n = 4</th><th>Spline limit</th><th>inverse flux (40 points)</th></tr>
+<tr><td>IPMSM, grid A</td><td>load step</td><td class="num">3.59</td><td class="num">0.41</td><td class="num">0.37</td><td class="num">0.68</td></tr>
+<tr><td>IPMSM, grid B</td><td>load step</td><td class="num">8.02</td><td class="num">0.95</td><td class="num">0.79</td><td class="num">0.92</td></tr>
+<tr><td>EESM, grid A</td><td>field step <i>i</i><sub><i>f</i></sub> 2.5 → 5 A</td><td class="num">6.82</td><td class="num">1.22</td><td class="num">1.07</td><td class="num">0.70</td></tr>
+<tr><td>EESM, grid B</td><td>field step <i>i</i><sub><i>f</i></sub> 2.5 → 5 A</td><td class="num">10.5</td><td class="num">3.22</td><td class="num">2.89</td><td class="num">2.61</td></tr>
+</table>
+<p>The refinement <i>n</i> = 4 practically reaches the accuracy of the spline itself; the default value 4 follows from this. The
+remaining error sits at the sharp saturation knees that the FEMM grid does not resolve; only more FEMM points
+help there. For the harmonic models the report found that 6 positions per 60° el. do not capture the torque ripple of the machines
+studied (for the IPMSM the dominant 18th order lies exactly at the Nyquist limit); recommended are
+12 positions per 60° el. with <i>n</i><sub><i>θ</i></sub> = 4. For an EESM with harmonics the tables grow with <i>n</i><sup>3</sup><i>n</i><sub><i>θ</i></sub> (default grid,
+<i>n</i> = <i>n</i><sub><i>θ</i></sub> = 4: about 180&nbsp;MB); <i>n</i> = 2 keeps them small.</p>
+
+<table class="assume" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Assumptions and limits</p>
+<ul>
+<li>Tables from FEMM 2D magnetostatic (multistatic): no eddy currents in rotor, magnets or sleeve (no damping),
+    no iron losses, no end-winding leakage inductance in the model.</li>
+<li><i>R</i><sub><i>s</i></sub>, <i>R</i><sub><i>f</i></sub> constant, at the temperature at the time of export; no thermal coupling, no current displacement.</li>
+<li>Speed is an input – the mechanics (inertia, load) are modelled by the surrounding Simulink model.</li>
+<li>Linear interpolation between the table points (<code>interpn</code>); outside the maps held at the boundary and
+    invalid (warning <code>TorqueForge:outsideMaps</code>). Step and fault cases need a sufficiently large range
+    <i>k</i> (and <i>k</i><sub><i>f</i></sub>: via the coupling, stator steps also drive <i>i</i><sub><i>f</i></sub> above <i>I</i><sub><i>f</i>,<i>max</i></sub>).</li>
+<li>Mirroring to <i>i</i><sub><i>q</i></sub> &lt; 0 exact only for machines symmetric about the d-axis.</li>
+<li>Harmonic models represent only the orders contained in the solved positions; the fundamental model has no
+    dependence on the rotor position (∂<i>ψ</i>/∂<i>θ</i> = 0).</li>
+<li>Inverse maps beyond the current range: continuation with the boundary inductance, Eq.&nbsp;(<a href="165_sim.html#eq-sim-extend">26</a>) –
+    no FEMM data.</li>
+<li>The field winding is always voltage-fed (input <i>u</i><sub><i>f</i></sub>); an impressed field current is not provided.</li>
+</ul></td></tr></table>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="160_mech.html">‹ previous: 17&nbsp;&nbsp;Rotor Mechanics: Centrifugal Force</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="170_results.html">next ›: 19&nbsp;&nbsp;Results and Export</a></td></tr></table></body></html>

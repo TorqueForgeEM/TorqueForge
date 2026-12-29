@@ -1,0 +1,215 @@
+<html><head><meta charset="utf-8"><title>Transverse-flux machines</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="60_axial_flux.html">‹ previous: 6&nbsp;&nbsp;Axial-flux machines</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="70_limitations.html">next ›: 8&nbsp;&nbsp;Limitations of the current state</a></td></tr></table><a name="s-65_transverse_flux-0"></a><h1 id="s-65_transverse_flux-0">7&nbsp;&nbsp;Transverse-flux machines</h1>
+
+<p>The package <code>torqueforge3d/tfm/</code> models permanent-magnet transverse-flux machines (TFM) with one hoop coil
+per phase (E-core: two). It is independent of the radial- and axial-flux code and reuses only the solver pieces of
+<code>torqueforge3d.fem</code> and <code>torqueforge3d.afm.fem3d</code>. Six stator cores – <b>UI</b>, <b>U</b>,
+<b>claw pole (CP)</b>, <b>Z-core</b>, <b>E-core</b> and <b>toothed discs (TD)</b> – are combined with surface-magnet
+(SM) or flux-concentrating (FC) rotors and an inner or outer stator. Model, checks and the reference machines follow
+Kaiser, Schmid and Parspour (IEMDC 2023); the further topologies come from the review of Kaiser and Parspour (IEEE
+Access 2022). The source of this chapter is <code>docs/3d/TFM.md</code>.</p>
+
+<a name="fig-tfm-isui"></a><div class="figure" id="fig-tfm-isui"><img src="figures/tfm_is_ui.png" width="100%">
+<p class="caption"><b>Figure 25:</b> Reference machine IS-UI of Kaiser et al. (2023), estimated inner dimensions
+(<code>torqueforge3d.tfm.views.overview</code>): one phase and one pole pair in 3D, r–z sections through the U-core and
+the I-core with the chamfered I-core, the stator surface at the air gap and the two magnet rows of opposite polarity
+(unrolled).</p></div>
+
+<a name="s-65_transverse_flux-1"></a><h2 id="s-65_transverse_flux-1">7.1&nbsp;&nbsp;One phase, one pole pair</h2>
+<p>A TFM phase is a ring: the hoop coil (current along θ) inside p core elements, facing 2p magnets per row. Three phases
+are three rings along the axis, shifted by 120° el. and separated by an axial distance (<code>phase_gap</code>). Only one
+phase and one pole pair (2τ, periodic) are modelled.</p>
+<ul>
+<li><b>Rotation along the current trajectory</b> (<code>study.run_rotation</code>): the phase current follows the rotor,
+i(θ) = −Î sin(θ + γ) (θ = 0 the d-axis, maximum no-load flux linkage). n positions over half a period are solved; the
+other half is exact by symmetry (rotor turned by τ: every magnet and the current reversed): T₁(θ + 180°) = T₁(θ),
+ψ₁(θ + 180°) = −ψ₁(θ).</li>
+<li><b>Three phases by superposition:</b> phase k is phase 0 at θ − k·120°, so T(θ) = Σ T₁(θ − k·120°) and
+ψ<sub>k</sub>(θ) = ψ₁(θ − k·120°) – exact for magnetically independent phases, no interpolation (n a multiple of 3).
+The coupling between the phases (leakage across the phase gap, a shared rotor back iron) is not modelled.</li>
+</ul>
+
+<a name="s-65_transverse_flux-2"></a><h2 id="s-65_transverse_flux-2">7.2&nbsp;&nbsp;Cores and rotors</h2>
+<a name="tab-tfm-cores"></a><p class="tcaption" id="tab-tfm-cores"><b>Table 8:</b> Stator cores of the transverse-flux module (<code>params.CORES</code>).</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="16%">Core</th><th>Stator</th><th width="27%">Rotor (SM)</th></tr>
+<tr><td>UI</td><td>U-cores every 2τ (legs at both axial ends, the coil in the window); I-cores offset by τ above the
+coil; chamfered I-core, tapered pole tips</td><td>two magnet rows of opposite polarity</td></tr>
+<tr><td>U</td><td>U-cores only</td><td>two rows; the flux returns axially through the back iron</td></tr>
+<tr><td>Claw pole (CP)</td><td>two halves: side walls with interleaved trapezoidal claws at the air gap, yoke between
+them; optional side-wall cut-out between the claws (rectangle, trapezoid, arch)</td><td>one magnet row</td></tr>
+<tr><td>Z-core</td><td>the leg at −z over one pole, the leg at +z over the next, joined in the back by a diagonal
+band</td><td>one magnet row</td></tr>
+<tr><td>E-core</td><td>three legs and two hoop coils with opposite currents in series (twice the resistance)</td><td>three
+rows: the outer ones of one polarity, the middle one reversed</td></tr>
+<tr><td>Toothed discs (TD)</td><td>two discs like gear wheels with p teeth each at the air gap, the coil between them,
+the yoke below; slot bottoms rectangle, trapezoid or round</td><td>one magnet row</td></tr>
+</table>
+<p><b>Rotors</b> (<code>rotor_type</code>): <code>sm</code> – radially magnetised surface magnets on a back iron;
+<code>fc</code> – flux concentrating: tangentially magnetised magnets between soft-magnetic pole pieces on a
+non-magnetic hub. U- and I-cores are parallel-sided by default (stacked laminations of constant width) or wedges.</p>
+
+<a name="s-65_transverse_flux-3"></a><h2 id="s-65_transverse_flux-3">7.3&nbsp;&nbsp;3D model</h2>
+<p>The model is the axial-flux model with the axes exchanged: coordinates u = r<sub>g</sub>θ, z, r. The machine is a
+stack of <b>radial layers</b> (yoke, coil window, pole layer, air gap, magnets, rotor back iron, air), each with faces on
+the cylinder surface (u, z). The overlay of all faces is meshed once in 2D (sector sides periodic) and extruded along r
+into prisms. H(curl) vector potential, tree gauge, Newton with the B–H curves, MKL Pardiso with the linear part
+assembled once; n × A = 0 on the inner and outer cylinder and the axial ends.</p>
+<ul>
+<li><b>Hoop coils as T-sources</b> (E-core: two, with the sign of each coil): J = N i/Δz · curl(T χ e<sub>z</sub>), with
+T(r) = 1 inside the coil, linear across it, 0 outside, and χ(z) the axial band of the coil – exactly divergence-free;
+the flux linkage ψ = N/Δz ∫ T χ B<sub>z</sub> dV is gauge-invariant.</li>
+<li><b>Magnets</b> radially magnetised (H<sub>c</sub> along ±e<sub>r</sub>); <b>torque</b> from the Maxwell stress
+averaged over the air-gap shell.</li>
+<li><b>Exact radial profiles</b> (<code>morph.py</code>): edges that move with r – pole-tip flanks, I-core ends, back
+chamfers, claw-pole cut-outs, the sides of parallel-sided cores – are tracks of a piecewise-linear map of every radial
+level, so chamfers, tapers and cut-outs are exact in the prism mesh without extra elements. An edge that would shear the
+air between two cores into slivers falls back to radial steps that keep the volume exact (noted in the model info).</li>
+<li><b>Axial symmetry</b> (only z ≥ 0 meshed, exact): UI and U – a mirror; CP and TD – a glide (the half at −z is the
+mirrored half at +z turned by one pole pitch); E-core – odd under the mirror (n × A = 0 on the mid-plane). The Z-core
+has no symmetry for all positions and is solved whole.</li>
+<li><b>Rotor position:</b> the magnets are shifted in u (wrapped into the sector), one 2D mesh per position. The open
+circuit of UI, U, CP and E cores solves only 0 … 90° (T₀(180° − θ) = −T₀(θ), ψ₀(180° − θ) = −ψ₀(θ)); the positions of a
+rotation and the three phases of a single position run in parallel processes.</li>
+<li><b>Mesh settings</b> <code>mesh3d_quality</code>: coarse, normal, fine, very fine, or custom values (element size on
+the cylinder surface, prism layers across the gap, largest radial prism height). Normal: about 40 000–60 000 prisms
+per pole pair, 2–3 s per rotor position.</li>
+</ul>
+
+<a name="s-65_transverse_flux-4"></a><h2 id="s-65_transverse_flux-4">7.4&nbsp;&nbsp;Checks</h2>
+<a name="tab-tfm-checks"></a><p class="tcaption" id="tab-tfm-checks"><b>Table 9:</b> Checks of the transverse-flux model (<code>tests/test_tfm.py</code>,
+<code>docs/3d/TFM.md</code>).</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="40%">Check</th><th>Result</th></tr>
+<tr><td>θ-invariant machine (pot core, magnet rings) vs. axisymmetric 2D NGSolve (<code>axisym.py</code>)</td><td>ψ
+within 0.10–0.19 %, linear and nonlinear, with and without current; torque ≈ 0</td></tr>
+<tr><td>half model (mirror) vs. whole model</td><td>ψ and torque equal to the mesh difference</td></tr>
+<tr><td>claw-pole half model (glide) vs. whole model</td><td>ψ within 0.01 %; torque −1.4 / −0.3 / −0.5 % at
+h = 1.0 / 0.7 / 0.5 mm (two different meshes)</td></tr>
+<tr><td>exact radial profiles</td><td>mesh points of the flanks on the profiles on every level; iron volume of the mesh =
+exact face volume (0.2 %, arc chords)</td></tr>
+<tr><td>no-load ψ₀(θ)</td><td>maximal and positive at θ = 0, zero at 90°, ψ₀(θ + 180°) = −ψ₀(θ) – all four reference
+machines; also Z-core, E-core and FC rotors</td></tr>
+<tr><td>energy balance ∮ i dψ = ∮ T₁ dθ over a period</td><td>within the trapezoidal error of 12 positions</td></tr>
+</table>
+<p>Mesh convergence at one loaded position (torque / ψ against <i>very fine</i>): IS-UI normal −1.9 % / −2.3 %, fine
+−0.6 % / −0.8 %; OS-CP normal −0.5 % / −0.4 %, fine +0.1 % / −0.1 %.</p>
+
+<a name="s-65_transverse_flux-5"></a><h2 id="s-65_transverse_flux-5">7.5&nbsp;&nbsp;Reference machines</h2>
+<p><code>params.template(key)</code> with <code>is_ui</code>, <code>os_ui</code>, <code>is_cp</code>, <code>os_cp</code>:
+the four single-stator designs of Kaiser et al. (2023). Exact from the paper: pole pairs, air-gap and outer diameter,
+the radial heights, materials, current density and speed; derived from Table II: the air gap and the phase length;
+estimated: the inner dimensions (coil areas from the copper losses, magnet volumes from T/m<sub>PM</sub>, core shapes
+from the figures). <code>python -m torqueforge3d.tfm.reference_machines --fit</code> adjusts the uncertain inner
+dimensions to torque and power factor – a reconstruction consistent with the paper, not the original geometry.</p>
+<a name="tab-tfm-paper"></a><p class="tcaption" id="tab-tfm-paper"><b>Table 10:</b> Fitted reference machines against Table II of the paper (normal mesh,
+12 positions).</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th>Machine</th><th>Torque model / paper</th><th>Power factor</th><th>Copper loss</th><th>Ripple model / paper</th></tr>
+<tr><td>IS-UI</td><td class="num">62.0 / 83.3 Nm (−26 %)</td><td class="num">0.707 / 0.71</td><td class="num">−1 %</td><td class="num">3.7 / 8.3 %</td></tr>
+<tr><td>OS-UI</td><td class="num">33.4 / 47.6 Nm (−30 %)</td><td class="num">0.787 / 0.79</td><td class="num">−1 %</td><td class="num">4.8 / 5.4 %</td></tr>
+<tr><td>IS-CP</td><td class="num">57.0 / 66.2 Nm (−14 %)</td><td class="num">0.704 / 0.70</td><td class="num">−1 %</td><td class="num">6.5 / 6.6 %</td></tr>
+<tr><td>OS-CP</td><td class="num">49.6 / 59.2 Nm (−16 %)</td><td class="num">0.801 / 0.80</td><td class="num">+2 %</td><td class="num">6.6 / 9.3 %</td></tr>
+</table>
+<p>The power factor can be matched, the torque not: the magnet flux linkage of the model is too low by about the torque
+deficit. Likely causes, in this order: the air gap derived from the shear stress is too large; magnet thickness and arc
+(only the volume is known); the core shapes of the figures that the model approximates. An exact comparison needs the
+original parameter sets of the paper. While rebuilding, the torque turned out to depend strongly on the leakage between
+U- and I-cores: chamfered I-cores and narrower cores give +60 % against wide cores without chamfer.</p>
+
+<a name="fig-tfm-oscp"></a><div class="figure" id="fig-tfm-oscp"><img src="figures/tfm_os_cp.png" width="100%">
+<p class="caption"><b>Figure 26:</b> Reference machine OS-CP (estimated inner dimensions): claw-pole stator outside, inner rotor with one
+magnet row; r–z sections through a claw of each half and the trapezoidal claws at the air gap (unrolled).</p></div>
+
+<a name="s-65_transverse_flux-6"></a><h2 id="s-65_transverse_flux-6">7.6&nbsp;&nbsp;GUI</h2>
+<p>Machine class <b>Transverse Flux</b> in the Topology step (<code>gui_tfm.py</code>, <code>TfmWorkspace</code>), with
+the same workflow as the axial-flux machines:</p>
+<ul>
+<li><b>Topology</b> in stages: stator / rotor arrangement, core topology (the six cores, schematic r–z sections), rotor
+(surface magnets / flux concentrating). <i>Reference machines</i> loads one of the four designs of Kaiser et al. with
+all inputs, including the TorqueForge tabs.</li>
+<li><b>Geometry</b>: Stator and Rotor forms; hovering or editing an input shows its dimension in the Cross-Section
+view. Windings, Materials, Operating Point and Calibration are the TorqueForge tabs; the B–H lists also offer the SMC
+and solid steels of the claw-pole stators and the solid rotor back irons.</li>
+<li><b>Analyses</b>: the <i>Transverse-flux model</i> card (3D mesh presets or custom values, axial symmetry, positions
+at once), <i>Single position</i> (three 1-phase solutions at θ, θ − 120°, θ − 240°), <i>Rotor rotation</i> and
+<i>Open circuit</i> (positions per 180° el., a multiple of 3), and the cards <i>Flux map generation</i>,
+<i>Torque–speed envelope</i> and <i>Demagnetisation check of the magnets</i>. The runs are in a separate process
+(<i>Stop</i> ends it with its parallel positions); results of other inputs are marked stale.</li>
+<li><b>Views</b>: Cross-Section (r–z sections through both core positions, the θ–r section through a side wall, the
+stator surface at the gap and the magnets, with the dimension overlay), 3D Model (one pole pair, one phase ring or the
+three-phase machine; opacity, exploded view and the <i>Components</i> menu) and Results (tables, graphs, the 3D field of
+every rotor position on the body surfaces and on cuts, and the demagnetisation of the magnets).</li>
+<li>Project file: key <code>tfm</code>. The transverse-flux machines have no STEP export yet.</li>
+</ul>
+
+<a name="s-65_transverse_flux-7"></a><h2 id="s-65_transverse_flux-7">7.7&nbsp;&nbsp;Flux maps, torque–speed and demagnetisation</h2>
+<p>The radial-flux analyses that need no iron losses run on the TFM model (<code>torqueforge3d/analyses3d.py</code>,
+backend <code>tfm/points.py</code>, <code>docs/3d/ANALYSES3D.md</code>): flux maps on a polar (Î × γ) or Cartesian
+(i<sub>d</sub> × i<sub>q</sub>) grid up to the drive limit Î<sub>max</sub>, the current angle sweep at Î<sub>max</sub>,
+the torque–speed envelope evaluated live from the maps or the sweep, and the demagnetisation check (no load,
+overcurrent −k<sub>OC</sub>·Î<sub>max</sub>, a q-axis solution and the short-circuit peak). At a fixed position the
+three-phase machine is three solutions of phase A (θ, θ − 120°, θ − 240°); over a rotation phase A is solved over half
+a period. The demagnetisation check evaluates H along the magnetisation at fixed sample points of the magnets in the
+rotor frame, since every rotor position has its own mesh. The data go into the radial-flux result classes, so MTPA,
+inductances, the torque–speed search and the short-circuit model are the radial-flux code. Iron losses, and hence the
+efficiency map, are not included; the table gives the copper losses only.</p>
+
+<a name="s-65_transverse_flux-8"></a><h2 id="s-65_transverse_flux-8">7.8&nbsp;&nbsp;Scripting and command line</h2>
+<table class="code" width="100%" cellspacing="0" cellpadding="6"><tr><td><pre>from torqueforge3d.tfm.params import template
+from torqueforge3d.tfm.fem3d import solve_position
+from torqueforge3d.tfm.study import run_rotation, compare_paper
+from torqueforge3d.tfm.views import overview
+
+p = template("is_ui")                      # or default_params("cp", "outer"), default_params("z") / ("e") / ("td")
+overview(p, "tfm.png")                     # 3D pole pair, r-z sections, surfaces at the gap
+s = solve_position(p, 90.0, -p["current"]) # one position: s.torque(), s.flux_linkage()
+r = run_rotation(p, positions=12)          # three-phase machine by superposition
+r.metrics(), compare_paper(r)</pre></td></tr></table>
+<p>Command line: <code>python -m torqueforge3d.tfm is_ui --overview tfm.png --rotation --positions 12</code>.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="60_axial_flux.html">‹ previous: 6&nbsp;&nbsp;Axial-flux machines</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="70_limitations.html">next ›: 8&nbsp;&nbsp;Limitations of the current state</a></td></tr></table></body></html>

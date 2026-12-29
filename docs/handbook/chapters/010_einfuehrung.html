@@ -1,0 +1,59 @@
+<h1 id="ch-intro">Einführung</h1>
+<h2>Zweck und Umfang</h2>
+<p>TorqueForge ist ein in Python geschriebenes Werkzeug zur elektromagnetischen Auslegung
+von Drehfeldmaschinen. Es verbindet</p>
+<ul><li>einen parametrischen <b>Querschnittseditor</b> für 68 Maschinentypen: 20 Rotortopologien (EESM, PMSM, SynRM, PMa-SynRM) in den drei Bauformen
+        Innenläufer, Außenläufer und Doppelrotor sowie 8 hybriderregte Rotoren (HESM) als Innenläufer, jeweils mit einem genuteten Stator,</li><li>einen <b>Wicklungsgenerator</b> (Nutenstern, Wicklungsfaktoren, Zonenplan, Parallel-schaltung, Stern/Dreieck, Wickelschema),</li><li>die automatische Erzeugung eines <b>FEMM-5-Modells</b> (magnetostatisch, 2D, kleinster Symmetriesektor, Luftspaltelement),</li><li><b>Analysen</b>: Einzellösung, multistatische Rotation (über eine volle Periode mit Kupfer-, Eisen- und
+        Wirbelstromverlusten in Magneten, Bandage und Keilen), Leerlauf (Rastmoment, induzierte Spannung),
+        Flusskennfelder <span class="m">\psi_d(i_d,i_q)</span> (feste Rotorlage oder über die Rotation gemittelt), Drehmoment-Drehzahl-Kennlinie
+        (MTPA/Feldschwächung oder konstanter Fluss), Verlust- und Wirkungsgradkennfelder mit verschiedenen Betriebsstrategien
+        für Motor- und Generatorbetrieb, Verluste entlang eines <b>Lastprofils</b> (Fahrzyklus mit Fahrzeugmodell, Lastspiel
+        S1/S2/S3/S6 oder importiert; Kapitel&nbsp;{ref:ch-lp}), Entmagnetisierungsprüfung der Magnete (Überstrom, dreiphasiger
+        Kurzschluss) sowie Fliehkraftspannungen im Rotor (eigener FE-Löser); eine <b>Rotor-Stufenschrägung</b> wird in allen
+        Analysen als Mehrschnittmodell gerechnet (Abschnitt&nbsp;{ref:sec-skew}),</li><li>den <b>DXF-Import</b> von Rotor und/oder Stator aus einer Zeichnung und den DXF-Export des Querschnitts
+        (Abschnitt&nbsp;{ref:sec-dxf}),</li><li>eine <b>Kalibrierung</b> der Materialdaten an Messungen (Sättigung, Eisenverluste, Remanenz, Magnet-, Bandagen- und Keilverluste, Widerstände),</li><li>eine grafische Oberfläche (PySide6) mit Schrittleiste, Live-Vorschau, Bemaßungsanzeige, Material-hervorhebung,
+        Ergebnisdiagrammen, Bild- und CSV-Export und Projektdateien (<code class="file">.tqf</code>),</li><li>eine <b>Skript-Schnittstelle</b> (<code>torqueforge.api</code>) für Python und MATLAB, die alles kann, was die Oberfläche kann (Kapitel&nbsp;{ref:ch-api}).</li></ul>
+<p>Der Feldlöser ist FEMM&nbsp;5 (<i>pyfemm-qt</i>), das über eine TCP-Sitzung ferngesteuert wird. FEMM&nbsp;5 bietet
+nur magnetostatische und zeitharmonische Analysen, keinen transienten Löser. Alle Rotationen werden deshalb
+<i>multistatisch</i> gerechnet: eine Folge magnetostatischer Lösungen mit synchron mitgeführten Strömen.</p>
+<p>Axialfluss- und Transversalflussmaschinen sowie eine 3D-Ansicht der Radialflussmaschinen bietet <b>TorqueForge 3D</b>
+(Paket <code class="file">torqueforge3d</code>, eigener 3D-FE-Löser auf Basis von NGSolve; Kapitel&nbsp;{ref:ch-3d}). Dieses Handbuch beschreibt
+den 2D-Teil; die 3D-Klassen sind in <code class="file">docs/3d/</code> dokumentiert.</p>
+<h2>Installation und Start</h2>
+<p><b>Windows-Installer.</b>  <code class="file">packaging/build.ps1</code> baut mit Nuitka ein Programmverzeichnis
+(<code class="file">TorqueForge3D.exe</code>, <code class="file">TorqueForge3DScript.exe</code>; 2D- und 3D-Teil) und mit Inno Setup den Installer (<code class="file">packaging/installer.iss</code>).
+Der Installer richtet TorqueForge ein (pro Rechner oder pro Benutzer, Startmenü, Deinstallation, Dateizuordnung <code class="file">.tqf</code>).
+Ein Lizenzschlüssel ist nicht nötig. FEMM&nbsp;5 ist optional und hat einen eigenen Installer (<a href="https://www.femm.info">femm.info</a>); ein Setup, das mit diesem gebaut wurde,
+bietet an, ihn vorher unverändert und mit seinen eigenen Lizenzseiten zu starten.
+FEMM wird nicht in den TorqueForge-Ordner kopiert und bei der Deinstallation von TorqueForge nicht entfernt.
+Der Quellcode steht unter der PolyForm Strict License 1.0.0 (<code class="file">LICENSE</code>).
+Das Programm darf nicht weitergegeben und nicht verändert werden.
+Unternehmen und Selbstständige brauchen für ihren Betrieb eine kommerzielle Lizenz, auch zum Testen. Eine solche gibt es noch nicht; bei Interesse bitte an licence@torqueforge.de schreiben.
+Der Installer zeigt diese Lizenz und die Hinweise zur Haftung zur Annahme; die Lizenzen von pyfemm-qt und allen
+Python-Paketen liegen im Unterordner <code class="file">licenses</code> des Programmordners, siehe <code class="file">packaging/THIRD_PARTY_NOTICES.txt</code>.</p>
+<p><b>3D-Löser NGSolve</b>: Das Windows-Setup enthält NGSolve als eigenen Bau aus dem unveränderten Quellcode (LGPL-2.1), ohne die Löser UMFPACK und CHOLMOD, die Teile unter der GNU GPL haben. TorqueForge löst mit MKL Pardiso und braucht beide nicht (<code class="file">packaging/ngsolve</code>).</p>
+<p><b>FEMM finden</b>  (<code class="file">femm/locate.py</code>): TorqueForge sucht das FEMM-Programmverzeichnis in dieser Reihenfolge:
+Umgebungsvariable <code>FEMM_DIR</code>, der vom FEMM-Installer in der Registry eingetragene Installationsordner
+(maschinenweit und je Benutzer), der Standardordner <code class="file">C:\femm-qt</code>; jeweils der Ordner selbst oder sein <code class="file">bin</code>.
+Das Ergebnis wird über <code>FEMM_DIR</code> an pyfemm und die Suche nach der Materialbibliothek übergeben. FEMM wird nur
+gebraucht, wenn es als Feldlöser gewählt ist (Abschnitt&nbsp;{ref:sec-ownsolver}); beim Start warnt das Programm nur, wenn weder FEMM noch der eingebaute Löser nutzbar ist.</p>
+<p><b>Entwicklungsumgebung.</b></p>
+<ol><li>FEMM&nbsp;5.0 installieren (z.&#8239;B. nach <code class="file">C:\femm-qt</code>, sonst <code>FEMM_DIR</code> setzen).</li><li><a href="https://docs.astral.sh/uv/">uv</a> installieren, dann im Projektordner:<br>
+  <code>uv sync</code> &emsp;·&emsp; <code>uv run python scripts/check_setup.py</code> &emsp;·&emsp; <code>uv run pytest</code></li><li>Start: <code>uv run torqueforge</code> oder Doppelklick auf <code class="file">TorqueForge.bat</code>; <code>uv run torqueforge projekt.tqf</code>
+        öffnet ein Projekt, <code>uv run torqueforge modell.py</code> führt ein Modellskript aus (Kapitel&nbsp;{ref:ch-api}).</li></ol>
+<p>Abhängigkeiten (<code class="file">pyproject.toml</code>): Python <span class="m">\ge 3.12</span>, <code>numpy</code>&nbsp;<span class="m">\ge 2.0</span>, <code>scipy</code>&nbsp;<span class="m">\ge 1.14</span>,
+<code>shapely</code>&nbsp;<span class="m">\ge 2.0</span>, <code>matplotlib</code>&nbsp;<span class="m">\ge 3.9</span>, <code>pyside6</code>&nbsp;<span class="m">\ge 6.7</span>, <code>ezdxf</code>&nbsp;<span class="m">\ge 1.3</span> (DXF-Import und -Export)
+und <code>pyfemm-qt</code> (aus dem FEMM-Verzeichnis). TorqueForge 3D braucht zusätzlich die Abhängigkeitsgruppe <code>3d</code>
+(<code>uv sync --group 3d</code>: NGSolve/Netgen, pyqtgraph, PyOpenGL); der Windows-Installer enthält sie.</p>
+<p><b>Haftungsausschluss.</b>  Beim Start zeigt das Programm einen Haftungsausschluss
+(<code class="file">gui/resources/DISCLAIMER.txt</code>, deutsch <code class="file">DISCLAIMER_DE.txt</code>, wird mit dem Installer ausgeliefert), der angenommen werden muss. <b class="ui">Accept</b> gilt für diesen Start;
+<b class="ui">Yes, don't show again</b> merkt die Annahme, bis sich der Text ändert; <b class="ui">Quit</b> beendet das Programm.
+TorqueForge beruht auf vereinfachten numerischen Modellen; die Ergebnisse sind Näherungen und vor Auslegungs-, Fertigungs-
+oder Sicherheitsentscheidungen unabhängig zu prüfen.</p>
+<h2>Aufbau dieser Dokumentation</h2>
+<p>Kapitel&nbsp;{ref:ch-arch} gibt einen Überblick über Module und Datenfluss, Kapitel&nbsp;{ref:ch-gui} über die Bedienoberfläche.
+Die Kapitel&nbsp;{ref:ch-geo} bis&nbsp;{ref:ch-femm} beschreiben die Modellbildung (Geometrie, Wicklung, Erregung, FEMM-Modell),
+Kapitel&nbsp;{ref:ch-solve} das Lösen und die Parallelisierung, Kapitel&nbsp;{ref:ch-dq} die Koordinatenkonventionen.
+Die Analysen und ihre Mathematik folgen in den Kapiteln&nbsp;{ref:ch-static} bis&nbsp;{ref:ch-lp} (Lastprofil) und&nbsp;{ref:ch-mech} (Mechanik).
+Den Abschluss bilden Ergebnisdarstellung und Export, Projektdateien, die Skript-Schnittstelle, die Analyseplanung,
+Verifikation, Grenzen, ein Überblick über TorqueForge 3D (Kapitel&nbsp;{ref:ch-3d}) und eine Parameterreferenz.</p>

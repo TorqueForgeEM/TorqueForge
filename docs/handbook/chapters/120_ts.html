@@ -1,0 +1,65 @@
+<h1 id="ch-ts">Drehmoment-Drehzahl-Kennlinie</h1>
+<h2>Methoden</h2>
+<dl>
+<dt><b>Fast (Standard)</b></dt><dd>Nur der Stromwinkel wird bei <span class="m">\hat I_{max}</span> = konst. gefahren, <span class="m">\gamma_{min}\ldots\gamma_{max}</span> (Standard <span class="m">0\ldots90^\circ</span>, 10 Winkel
+  einschließlich der Enden) plus ein Leerlaufpunkt, also 11 Lösungen (<code>CurrentAngleSweep</code>). Ein engerer Bereich spart Lösungen, die Schätzung
+  nutzt aber nur Winkel darin: Ein MTPA-Winkel unter <span class="m">\gamma_{min}</span> wird nicht gefunden, die Feldschwächung endet bei <span class="m">\gamma_{max}</span> (die Hinweise der
+  Ergebnisse sagen das). Die Flüsse bei Teilstrom werden linear zum Leerlauf interpoliert und über <span class="m">\gamma</span> kubisch (<code>CubicSpline</code>, ab 4 Winkeln):
+<div class="eq">\psi(I,\gamma) = \psi_0 + \frac{I}{\hat I_{max}}\big(\psi(\hat I_{max},\gamma)-\psi_0\big).</div>
+<p>Exakt bis zur Eckdrehzahl und in der Feldschwächung bei Vollstrom. Die Teillastsättigung (MTPV-Bereich) wird angenähert, typisch mit weniger als 2&#8239;% Drehmomentfehler.
+  EESM mit <span class="m">I_{f,min} = 0</span>: Erregerstrom fest auf <span class="m">I_{f,max}</span>. HESM und EESM mit <span class="m">I_{f,min} \ne 0</span> (<code>analysis_plan</code>, <code>ts_field_fractions</code>): derselbe Sweep bei Erregerstufen im
+  Abstand <span class="m">\tfrac12 I_{f,max}</span> über <span class="m">I_{f,min}\ldots I_{f,max}</span>, beide Enden eingeschlossen – <span class="m">0, \tfrac12, 1\cdot I_{f,max}</span> (<span class="m">3\times11 = 33</span>
+  Lösungen), <span class="m">-I_{f,max}\ldots I_{f,max}</span> (<span class="m">5\times11 = 55</span>); die Flüsse werden wie bei den Kennfeldmethoden mit Splines entlang <span class="m">i_f</span>
+  interpoliert und <span class="m">i_f</span> bei jeder Drehzahl mit optimiert. Bei einer HESM mit <span class="m">I_{f,min} &lt; 0</span> läuft die Kennlinie mit negativem Erregerstrom (Schwächung der Magnete)
+  in die Feldschwächung weiter; bei einer EESM kehrt ein negativer Erregerstrom das Rotorfeld um, die Suche wählt <span class="m">i_f</span> im ganzen Bereich.</p></dd>
+<dt><b>Medium – flux maps at fixed rotor position</b></dt><dd>Eigene Flusskennfelder auf dem groben polaren Gitter (<span class="m">\gamma = -90\ldots90^\circ</span>, <span class="m">k=1</span>) bei fester
+  Rotorlage: 53 Lösungen (je Erregerstufe).</dd>
+<dt><b>Accurate – flux maps with rotor rotation</b></dt><dd>Dasselbe Gitter, jeder Punkt über 1/6 Rotation mit 6 Lagen gemittelt: 318 Lösungen, frei von
+  der Nutungswelligkeit einer einzelnen Lage.</dd>
+</dl>
+<p>Bei den Kennfeldmethoden werden <span class="m">\psi_d</span> und <span class="m">\psi_q</span> mit bikubischen Splines über <span class="m">(I,\gamma)</span> interpoliert; die Teillastsättigung ist korrekt.
+Ist <b class="ui">Flux map generation</b> angehakt, nutzt die Schätzung <i>immer</i> diese Flusskennfelder mit ihren Einstellungen (Gitter, Rotorlage, Bereich);
+die Methodenauswahl ist dann ausgeblendet. EESM: Bei den Kennfeldmethoden wird <span class="m">i_f = 0\ldots I_{f,max}</span> bei jeder Drehzahl zusammen mit <span class="m">I</span> und <span class="m">\gamma</span>
+optimiert (Erregerkupferverluste werden hierbei nicht berücksichtigt; erst auf 41 Stufen, dann stetig), allgemein über
+<span class="m">I_{f,min}\ldots I_{f,max}</span> mit derselben Schrittweite (<span class="m">-I_{f,max}\ldots I_{f,max}</span>: 81 Stufen), sodass die Kennlinie einer HESM mit
+<span class="m">I_{f,min} &lt; 0</span> nicht bei <span class="m">i_f = 0</span> endet.</p>
+<h2>Betriebsstrategie</h2>
+<dl>
+<dt><b>MTPA + field weakening (MTPV)</b></dt><dd>(Standard) Bei jeder Drehzahl das größte Drehmoment innerhalb von Strom- und Spannungsgrenze:
+  MTPA unterhalb, Feldschwächung (<span class="m">i_d&lt;0</span>) und MTPV oberhalb der Eckdrehzahl (Suche unten).</dd>
+<dt><b>Constant flux (CF) – <span class="m">i_d = 0</span></b></dt><dd>Nur <span class="m">\gamma = 0</span> (die Spalte <span class="m">\gamma=0</span> des feinen Gitters, <span class="m">i_d=0</span> exakt): Das Drehmoment kommt allein aus <span class="m">i_q</span>.
+  Oberhalb der Eckdrehzahl sinkt der Strom so, dass die Spannung an der Grenze bleibt (keine Feldschwächung); die Kennlinie endet, wo die
+  Leerlaufspannung <span class="m">\omega\psi_{d0}</span> die Grenze erreicht. Die Grundlage muss <span class="m">\gamma = 0</span> enthalten. EESM: Der Erregerstrom wird weiterhin optimiert.</dd>
+</dl>
+<p>Der Wechsel wirkt live, ohne neuen FEMM-Lauf.</p>
+<h2>Exakte Drehzahlsuche</h2>
+<p>Das Kennfeld wird auf einem feinen polaren Gitter innerhalb des Stromkreises ausgewertet (<span class="m">121</span> Ströme <span class="m">0\ldots\hat I_{max}</span>, <span class="m">\gamma</span> in <span class="m">0{,}05^\circ</span>-Schritten
+über den Winkelbereich der Grundlage; EESM: 41 interpolierte Erregerstufen <span class="m">0\ldots I_{f,max}</span>).
+Für jeden Punkt mit <span class="m">T&gt;0</span> steigt die Spannung monoton mit <span class="m">\omega</span>:</p>
+<div class="eq">v^2(\omega) = \omega^2|\psi|^2 + 2\omega R_s\,(i_q\psi_d - i_d\psi_q) + R_s^2 I^2,\qquad i_q\psi_d-i_d\psi_q = \frac{T}{1{,}5p}&gt;0 .</div>
+<p>Jeder Punkt besitzt daher eine höchste zulässige Drehzahl</p>
+<div class="eq">\omega_{max} = \frac{-b+\sqrt{b^2-4ac}}{2a},\qquad a = |\psi|^2,\quad b = 2R_s(i_q\psi_d-i_d\psi_q),\quad c = R_s^2I^2 - v_{max}^2 .</div>
+<p>Der beste Punkt bei Drehzahl <span class="m">\omega</span> ist der mit dem größten Drehmoment unter allen Punkten mit <span class="m">\omega_{max}\ge\omega</span>.
+Nach <span class="m">\omega_{max}</span> absteigend sortiert, ist das ein laufendes Maximum, das per binärer Suche für alle Drehzahlen gleichzeitig abgelesen wird
+(<code>_best_per_speed</code>). Das Ergebnis ist exakt auf dem Gitter und unabhängig von der Zahl der Drehzahlpunkte (301 Punkte bis <span class="m">n_{max}</span>).
+Kein Betriebsbereich wird vorgeschrieben: MTPA, Feldschwächung und näherungsweise MTPV ergeben sich aus der Suche.
+Die Spannungsgrenze ist <span class="m">v_{max} = U_{dc}/\sqrt3</span> im Stern und <span class="m">U_{dc}</span> im Dreieck.</p>
+<h2>Stufenlose Verfeinerung</h2>
+<p>Ein reines Gitter hielte den Strom auf seinen Stufen (<span class="m">\hat I_{max}/120</span>), während <span class="m">\gamma</span> steigt, um die Spannung zu halten, und spränge dann zur
+nächsten Stufe: Sägezahn in <span class="m">\gamma</span>, Treppen in <span class="m">I</span> (und bei der EESM in <span class="m">i_f</span>). Deshalb wird das Gitteroptimum bei jeder Drehzahl
+stufenlos verfeinert (<code>_continuous_current</code>), direkt an den Splines der jeweiligen Grundlage (kartesisch, polar, Winkelsweep, EESM-Kennfelder):</p>
+<ul><li><b>Strom</b>: bei jedem Winkel der höchste Strom innerhalb <span class="m">\hat I_{max}</span> und der Spannungsgrenze. Entlang <span class="m">I</span> ist <span class="m">v^2</span> konvex, die zulässigen Ströme
+        bilden ein Intervall; dessen oberes Ende liegt über der höchsten zulässigen von 11 Stufen und wird mit Regula falsi (Illinois) eingegrenzt.
+        Ist keine Stufe zulässig (starke Erregung bei hoher Drehzahl: ein schmales Fenster um das Spannungsminimum), wird zuerst das Minimum per
+        Goldenem Schnitt gesucht.</li><li><b>Winkel</b> <span class="m">\gamma</span>: Goldener Schnitt im Bereich <span class="m">\pm0{,}5^\circ</span> um das Beste eines <span class="m">0{,}5^\circ</span>-Rasters über den ganzen Winkelbereich.</li><li><b>Erregerstrom</b> (EESM): Goldener Schnitt innerhalb von zwei groben Stufen um das Gitteroptimum, jeder Kandidat mit eigenem bestem <span class="m">\gamma</span>
+        und Strom; nur dort, wo die Spannung begrenzt. Bei vollem (bzw. kleinstem) Erregerstrom wird nur gesucht, wenn ein Schritt nach innen Drehmoment gewinnt.</li></ul>
+<p>Ein Gitterpunkt bleibt erhalten, wo er besser ist. So springen <span class="m">I</span>, <span class="m">\gamma</span> und <span class="m">i_f</span> weder zwischen Stufen noch zwischen benachbarten Drehzahlen.</p>
+<p><b>Kennwerte</b>: Eckdrehzahl (Drehzahl, bei der der Stillstandsoptimalpunkt die Spannungsgrenze erreicht, aus derselben quadratischen Gleichung),
+Drehmoment unterhalb der Eckdrehzahl, Leistung an der Eckdrehzahl, maximale Leistung und deren Drehzahl, höchste Drehzahl mit <span class="m">T&gt;0</span>.
+Entlang der Kennlinie: <span class="m">I</span>, <span class="m">\gamma</span>, <span class="m">v</span>, <span class="m">\cos\varphi</span> und bei EESM <span class="m">i_f</span>.</p>
+<div class="figure" id="fig-auto12"><img src="figures/torque_speed.png" width="75%"><img src="figures/torque_speed_op.png" width="75%"><p class="caption">Drehmoment-Drehzahl-Kennlinie der IPMSM (<span class="m">U_{dc}=400</span>&#8239;V, Stern, <span class="m">\hat I_{max}=100</span>&#8239;A, <span class="m">R_s=30</span>&#8239;m<span class="m">\Omega</span>, aus den Flusskennfeldern mit feinem polarem Gitter):
+Eckdrehzahl 1957&#8239;min<span class="m">^{-1}</span>, 118,6&#8239;Nm, <span class="m">P_{max}=26{,}8</span>&#8239;kW; darunter Spannung, Strom, Winkel und Leistungsfaktor.</p></div>
+<div class="assume"><p class="boxtitle">Annahme</p><p>Flüsse aus einer einzigen Rotorlage (außer bei über die Rotation gemittelten Kennfeldern), 2D-Modell ohne Wickelkopfstreuung, Spannung nur als Grundwelle, Verluste vernachlässigt.
+Die Kennlinie ist eine Luftspaltdrehmoment-Grenzkennlinie. Die Grenzkennlinie des Wirkungsgradkennfelds (aus den Verlustkennfeldern, über
+die Periode gemittelt; beim Preset Ultra fast aus 1 … 24 Lagen über <span class="m">60^\circ</span> el., Abschnitt&nbsp;{ref:sec-eff-presets}) ist die Grundlage der
+Lastprofilauswertung; weicht die Schätzung um mehr als 2&#8239;% davon ab, erklärt ein Hinweis den Unterschied (<code>limit_comparison_note</code>).</p></div>

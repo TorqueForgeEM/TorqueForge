@@ -1,0 +1,53 @@
+[project]
+name = "torqueforge"
+version = "0.1.4"
+description = "Design tool for radial-, axial- and transverse-flux electric machines"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
+license-files = ["LICENSE", "packaging/THIRD_PARTY_NOTICES.txt", "torqueforge/femm/own/LICENSE-tangle.txt", "packaging/licenses/LLVM-LICENSE.txt", "packaging/licenses/mingw-w64-COPYING.txt"]
+classifiers = ["Private :: Do Not Upload"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "shapely>=2.0",
+    "matplotlib>=3.9",
+    "pyside6>=6.7",
+    "cryptography>=50.0.2",
+    "ezdxf>=1.3",
+]
+
+[project.scripts]
+torqueforge = "torqueforge.gui.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+# Windows installer build (packaging/build.ps1)
+build = [
+    "nuitka>=4.3.5",
+]
+# the same with PyInstaller (packaging/build.ps1 -PyInstaller)
+build-py = [
+    "pyinstaller>=6.10",
+]
+3d = [
+    "ngsolve>=6.2.2608",
+    "mkl>=2025.0; sys_platform == 'win32' or sys_platform == 'linux'",  # MKL Pardiso: the direct solver of the 3D FEM (6x faster)
+    "pyopengl>=3.1.10",
+    "pyqtgraph>=0.14.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["femm: runs FEMM 5 (skipped if it is not installed)",
+           "reference: reference models against the baseline (tests/reference, only with --reference)"]
+
+[tool.ruff]
+line-length = 120

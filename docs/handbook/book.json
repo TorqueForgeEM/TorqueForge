@@ -1,0 +1,202 @@
+{
+ "books": [
+  {
+   "id": "handbuch",
+   "title": "TorqueForge – Handbuch",
+   "lang": "de",
+   "dir": "docs/handbook/chapters",
+   "figures": "../figures",
+   "intro": "Funktionen, Berechnungsverfahren und Programmabläufe von TorqueForge. Jede Formel und jeder Zahlenwert ist dem Quellcode entnommen; Kapitel 2 zeigt, welches Modell hinter welchem Ergebnis steht.",
+   "parts": [
+    {
+     "title": "Teil I – Einstieg",
+     "chapters": [
+      "010_einfuehrung",
+      "015_modelle",
+      "030_gui"
+     ]
+    },
+    {
+     "title": "Teil II – Das Maschinenmodell",
+     "chapters": [
+      "040_geo",
+      "050_wdg",
+      "060_exc",
+      "070_femm",
+      "090_dq"
+     ]
+    },
+    {
+     "title": "Teil III – Analysen und Berechnungsverfahren",
+     "chapters": [
+      "100_static",
+      "110_fluxmap",
+      "120_ts",
+      "130_cu",
+      "135_ac",
+      "140_eff",
+      "150_lp",
+      "155_demag",
+      "160_mech",
+      "165_sim"
+     ]
+    },
+    {
+     "title": "Teil IV – Ergebnisse und Schnittstellen",
+     "chapters": [
+      "170_results",
+      "180_project",
+      "190_api"
+     ]
+    },
+    {
+     "title": "Teil V – Rechenablauf und Qualität",
+     "chapters": [
+      "200_plan",
+      "080_solve",
+      "210_verif",
+      "220_limits",
+      "230_3d"
+     ]
+    },
+    {
+     "title": "Anhang",
+     "appendix": true,
+     "chapters": [
+      "900_parameter",
+      "250_symbolverzeichnis",
+      "020_arch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handbook",
+   "title": "TorqueForge – Handbook",
+   "lang": "en",
+   "dir": "docs/handbook/chapters_en",
+   "figures": "../figures",
+   "intro": "Functions, methods and workflows of TorqueForge. Every formula and number is taken from the source code; Chapter 2 shows which model is behind which result.",
+   "parts": [
+    {
+     "title": "Part I – Getting started",
+     "chapters": [
+      "010_einfuehrung",
+      "015_modelle",
+      "030_gui"
+     ]
+    },
+    {
+     "title": "Part II – The machine model",
+     "chapters": [
+      "040_geo",
+      "050_wdg",
+      "060_exc",
+      "070_femm",
+      "090_dq"
+     ]
+    },
+    {
+     "title": "Part III – Analyses and methods",
+     "chapters": [
+      "100_static",
+      "110_fluxmap",
+      "120_ts",
+      "130_cu",
+      "135_ac",
+      "140_eff",
+      "150_lp",
+      "155_demag",
+      "160_mech",
+      "165_sim"
+     ]
+    },
+    {
+     "title": "Part IV – Results and interfaces",
+     "chapters": [
+      "170_results",
+      "180_project",
+      "190_api"
+     ]
+    },
+    {
+     "title": "Part V – Computation and quality",
+     "chapters": [
+      "200_plan",
+      "080_solve",
+      "210_verif",
+      "220_limits",
+      "230_3d"
+     ]
+    },
+    {
+     "title": "Appendix",
+     "appendix": true,
+     "chapters": [
+      "900_parameter",
+      "250_symbolverzeichnis",
+      "020_arch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "Scripting API (English)",
+   "lang": "en",
+   "dir": "docs/scripting",
+   "intro": "Python and MATLAB scripting of TorqueForge: the model, its inputs and its results. The input and results references are generated from the program.",
+   "parts": [
+    {
+     "title": "Scripting",
+     "chapters": [
+      {
+       "file": "010_scripting",
+       "src": "README.md"
+      },
+      {
+       "file": "020_reference",
+       "src": "reference.md"
+      },
+      {
+       "file": "030_results",
+       "src": "results.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3d",
+   "title": "TorqueForge 3D (English)",
+   "lang": "en",
+   "dir": "docs/3d/pdf/chapters",
+   "figures": "../figures",
+   "intro": "The 3D extension: 3D model from the 2D model, 3D magnetostatic finite elements (NGSolve), axial- and transverse-flux machines.",
+   "parts": [
+    {
+     "title": "Chapters",
+     "chapters": [
+      "10_overview",
+      "20_architecture",
+      "30_model3d",
+      "40_gui",
+      "50_fem",
+      "60_axial_flux",
+      "65_transverse_flux",
+      "70_limitations",
+      "80_future"
+     ]
+    },
+    {
+     "title": "Appendix",
+     "appendix": true,
+     "chapters": [
+      "90_appendix_running",
+      "95_appendix_document"
+     ]
+    }
+   ]
+  }
+ ]
+}

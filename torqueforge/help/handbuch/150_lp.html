@@ -1,0 +1,122 @@
+<html><head><meta charset="utf-8"><title>Lastprofil, Fahrzyklen und Verluste entlang des Profils</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="140_eff.html">‹ zurück: 14&nbsp;&nbsp;Verlust- und Wirkungsgradkennfelder</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="155_demag.html">weiter ›: 16&nbsp;&nbsp;Entmagnetisierung, Kurzschluss und Magnetverluste</a></td></tr></table><a name="ch-lp"></a><h1 id="ch-lp">15&nbsp;&nbsp;Lastprofil, Fahrzyklen und Verluste entlang des Profils</h1>
+<p>Ein <b>Lastprofil</b> ist eine Zeitreihe von Drehzahl und Wellenmoment der Maschine (positives Moment: motorisch, negatives:
+Bremsen/Generieren; <code class="file">loadprofile/</code>). Es wird im Operating-Point-Schritt (<b class="ui">Load Profile</b>) festgelegt; die Analyse
+<b class="ui">Drive-cycle losses</b> (<code>run_cycle_losses</code>) wertet die Verluste entlang des Profils aus dem Wirkungsgradkennfeld aus – ohne eigenen
+FEMM-Lauf, sie hakt das Wirkungsgradkennfeld mit an (ausgegraut). Die Karte <b class="ui">Drive-Cycle Losses</b> (Symbol <img src="../math/7ec939e6afae5e82.png" width="8" height="33" style="vertical-align: middle">) im
+Analyses-Schritt hat nur die Einstellung <b class="ui">Evaluated with</b>; ihr <b class="ui">Run</b> rechnet das Wirkungsgradkennfeld (falls es noch
+fehlt) und danach die Verluste entlang des Profils.</p>
+<a name="s-150_lp-1"></a><h2 id="s-150_lp-1">15.1&nbsp;&nbsp;Quellen</h2>
+<dl>
+<dt><b>Fahrzyklus mit Fahrzeugmodell</b></dt><dd>Fahrzeuggeschwindigkeit <i>v</i>(<i>t</i>) eines Standardzyklus oder eines importierten Zyklus (CSV: Zeit [s],
+  Geschwindigkeit [km/h]; mph oder m/s nach der Kopfzeile). Längsdynamik:
+<p class="eq" align="center"><img src="../math/719509220dcd1031.png" width="457" height="25"></p>
+<p><i>λ</i> enthält den Maschinenrotor (Trägheit <i>J</i> aus der Geometrie, <i>n</i><sub><i>M</i></sub> Maschinen), auf die Räder bezogen, und einen eigenen Anteil
+  für Räder und Antriebsstrang. Maschinenmoment <i>T</i> = <i>F</i><i>r</i>/(<i>i</i>&#8239;<i>η</i><sub><i>G</i></sub>&#8239;<i>n</i><sub><i>M</i></sub>) beim Antreiben und <i>T</i> = <i>F</i><i>r</i>&#8239;<i>η</i><sub><i>G</i></sub>/(<i>i</i>&#8239;<i>n</i><sub><i>M</i></sub>) beim Bremsen
+  (Getriebewirkungsgrad <i>η</i><sub><i>G</i></sub>), Drehzahl <i>n</i> = <i>v</i>&#8239;<i>i</i>/<i>r</i> (Übersetzung <i>i</i>, dynamischer Radradius <i>r</i>). Abtastung mit dem Zeitschritt
+  (Standard 1&#8239;s; linear interpoliert, ein Schritt gröber als die Zyklusdaten tastet ohne Mittelung ab, Hinweis), Wiederholungen wählbar.
+  Standardwerte: typischer Pkw.</p></dd>
+<dt><b>Lastspiel nach IEC 60034-1</b></dt><dd>S1 Dauerbetrieb, S2 Kurzzeitbetrieb, S3 Aussetzbetrieb, S6 Durchlaufbetrieb mit Aussetzbelastung,
+  jeweils bei Drehzahl und Moment der Maschine; exakt ausgewertet (die Segmentgrenzen sind die Stützstellen).</dd>
+<dt><b>Importiertes Lastprofil</b></dt><dd>CSV mit Zeit [s], Drehzahl [min<sup>−1</sup>], Moment [Nm], ausgewertet an seinen eigenen Stützstellen;
+  nicht lesbare Zeilen werden mit Zeile und Grund gemeldet.</dd>
+</dl>
+<p><b>Fahrzyklen</b> (<code class="file">loadprofile/cycles/</code>, Quellen und Lizenzen in <code class="file">packaging/THIRD_PARTY_NOTICES.txt</code>): NEDC (ECE-15 × 4 +
+EUDC), WLTC Klasse 3b / 3a / 2 / 1 (WLTP, UN GTR Nr.&nbsp;15), Artemis CADC Urban, Rural Road, Motorway 130 / 150 sowie die
+Prüfstandszyklen der US EPA UDDS, FTP-75, HWFET, US06, SC03, LA92, NYCC.</p>
+<a name="s-150_lp-2"></a><h2 id="s-150_lp-2">15.2&nbsp;&nbsp;Auswertung</h2>
+<p>Jede Stützstelle wird im Wirkungsgradkennfeld interpoliert (Strategie <b class="ui">Evaluated with</b>, Standard maximaler Wirkungsgrad, sonst das erste
+Kennfeld; <code>core.profile_maps</code>; ein nicht angehakter Wunsch fällt auf maximalen Wirkungsgrad zurück, mit Hinweis; mit dem Preset
+<b class="ui">Ultra fast</b> gibt es nur das MTPA-Kennfeld mit den Kupferverlusten allein, Abschnitt&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>): motorische Punkte im Motorkennfeld, Bremspunkte im Generatorkennfeld (gelöste Generatorpunkte, sonst der gespiegelte
+Motorbetrieb, Abschnitt&nbsp;<a href="140_eff.html#sec-generator">14.5</a>). Bremsmoment über der Generatorgrenze übernimmt die mechanische Bremse; Motormoment über der
+Grenzkennlinie wird gemeldet und an der Grenze ausgewertet. <b>Stützstellen ohne Betriebspunkt</b> – über <i>n</i><sub><i>max</i></sub> oder jenseits der
+Drehzahl, die das Kennfeld innerhalb <i>Î</i><sub><i>max</i></sub> und <i>U</i><sub><i>dc</i></sub> erreicht – werden nicht ausgewertet und nie als 0&#8239;W gezählt: Der erste
+Hinweis nennt ihre Zeit, ihren Anteil, den Grund und die dort geforderte Wellenenergie; Energien, Zykluswirkungsgrad und Wh/km gelten für
+die übrigen Stützstellen und sagen das. Unterhalb der ersten Kennfelddrehzahl wird die erste Spalte exakt mit der Drehzahl skaliert
+(Hysterese ∝ <i>n</i>, Wirbelstrom ∝ <i>n</i><sup>2</sup>, Excess ∝ <i>n</i><sup>1,5</sup>; im Stillstand keine Eisenverluste), Stillstand mit Moment
+wird gesondert verbucht. Mit mehreren Antriebsmaschinen gelten die Energien je Maschine (Wh/km des Fahrzeugs im Hinweis).</p>
+<a name="sec-lp-energy"></a><h2 id="sec-lp-energy">15.3&nbsp;&nbsp;Interpolation und Energiebilanz</h2>
+<p>Die Interpolation (<code>loadprofile._MapInterp</code>) arbeitet spaltenweise: In jeder Drehzahlspalte des Kennfelds linear über dem Moment
+(die gültigen Rasterpunkte und der Punkt auf der Grenzkennlinie), dann linear zwischen den beiden benachbarten Spalten. Eine Spalte ohne
+Betriebspunkt bei diesem Moment liefert NaN – die Stützstelle gilt dann als ohne Betriebspunkt. Das Maschinenmoment wird auf die
+Grenzkennlinien begrenzt, <i>T</i><sub><i>M</i></sub> = min&#8239;(<i>T</i>,<i>T</i><sub><i>env</i>,<i>mot</i></sub>) motorisch und <i>T</i><sub><i>M</i></sub> = −min&#8239;(−<i>T</i>,<i>T</i><sub><i>env</i>,<i>gen</i></sub>) beim Bremsen; der Rest
+des Bremsmoments geht an die mechanische Bremse, <i>P</i><sub><i>brake</i></sub> = (<i>T</i><sub><i>M</i></sub>−<i>T</i>)&#8239;<i>ω</i>. Mit <i>P</i><sub><i>mech</i></sub> = <i>T</i><sub><i>M</i></sub>&#8239;<i>ω</i> und
+<i>P</i><sub><i>el</i></sub> = <i>P</i><sub><i>mech</i></sub> + <i>P</i><sub><i>loss</i></sub> integriert <code>loadprofile.evaluate</code> jede Leistung mit Trapezgewichten
+(<code>LoadProfile.dt</code>) über die ausgewerteten Stützstellen <i>k</i> ∈ <i>K</i>:</p>
+<p class="eq" align="center"><img src="../math/11de505140363878.png" width="428" height="18"><br><img src="../math/69bdf731bf6e429e.png" width="197" height="33"></p>
+<p>Daraus (Summen jeweils über die Stützstellen mit der genannten Bedingung):</p>
+<p class="eq" align="center"><img src="../math/732ced0112926c6c.png" width="669" height="34"><br><img src="../math/0be50d0107783bc0.png" width="464" height="26"></p>
+<p><i>E</i><sub><i>idle</i></sub> sind die Verluste bei <i>T</i> = 0 und <i>n</i> &gt; 0 (Leerlauf, Ausrollen, Pausen von S6), <i>E</i><sub><i>hold</i></sub> die bei
+<i>n</i> = 0 mit Moment (Halten, Anfahren; nur Kupferverluste), beide als verbraucht gezählt. Die Verlustenergie je Komponente ist
+<i>E</i><sub><i>x</i></sub> von <i>P</i><sub><i>Cu</i></sub> (darin ggf. der AC-Anteil, Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>), <i>P</i><sub><i>f</i></sub>, Eisen (Hysterese, Wirbelstrom, Excess),
+<i>P</i><sub><i>PM</i></sub>, <i>P</i><sub><i>SL</i></sub>, <i>P</i><sub><i>WD</i></sub>; die elektrische Nettoenergie <img src="../math/eb199398fa38622c.png" width="92" height="20" style="vertical-align: middle"> geteilt durch die Strecke der
+ausgewerteten Stützstellen gibt Wh/km. Stillstand ohne Moment hat keine Verluste. Für Stützstellen ohne Betriebspunkt nennt der erste Hinweis die
+dort geforderte Wellenenergie <img src="../math/cfd8587548bfeeaa.png" width="157" height="20" style="vertical-align: middle">, getrennt nach Motor- und Bremsbetrieb.</p>
+<a name="sec-lp-run"></a><h2 id="sec-lp-run">15.4&nbsp;&nbsp;Wann die Verluste berechnet werden</h2>
+<p>Die Auswertung selbst ist schnell: Die Spalten jeder Kennfeldgröße werden einmal vorbereitet, eine Neubewertung dauert etwa 0,02&#8239;s. Das
+Fenster (<code class="file">gui/app.py</code>, <code>_derived</code>) rechnet sie trotzdem nicht bei jeder Eingabe, weil sie die Wirkungsgradkennfelder
+braucht: Anhaken der Karte oder eine geänderte Eingabe von Profil oder Kennfeld nennt die Verluste im Hinweis <b class="ui">Stale – re-run: …</b>;
+<b class="ui">Run Analyses</b> (oder <b class="ui">Run</b> der Karte) wertet sie aus – nach dem FEMM-Lauf mit den Kennfeldern dieses Laufs, sobald diese im
+Hintergrund fertig sind, und ohne FEMM-Lauf, wenn alle FEMM-Analysen erledigt sind und nur die Kennfelder neu berechnet werden. Mit dem
+Projekt werden die gezeigten Verluste zusammen mit ihren Eingaben gespeichert und beim Öffnen wieder gezeigt, wenn diese Eingaben und die
+gespeicherten Kennfelder übereinstimmen (Kapitel&nbsp;<a href="180_project.html#ch-project">20</a>).</p>
+<p><b>Ergebnisse</b>: Zykluswirkungsgrad, motorischer und generatorischer Wirkungsgrad und Energien, Verlustenergie nach Komponenten
+(Statorkupfer, Erregerkupfer, Eisen, Magnete, Bandage, Keile), Leerlaufverluste, elektrische Nettoenergie (bei Fahrzyklen je km),
+mechanische Bremse, Zeit über den Grenzen. Diagramme (Results › <b class="ui">Load Profile</b>): Größen über der Zeit (gestapelt, frei wählbar über <b class="ui">Signals</b> über jedem Diagramm, <b class="ui">+ Plot</b> fügt ein leeres an,
+auch jede Größe des Wirkungsgradkennfelds entlang des Profils), Verluste und Verlustenergie über der Zeit, Verlustenergie nach Komponenten,
+Verlustenergie über Drehzahl und Moment; das Profil lässt sich in Drehmoment-Drehzahl-Kennlinie und Wirkungsgradkennfelder einzeichnen
+(Spannen ohne Betriebspunkt schattiert). Die Ansicht <b class="ui">Load Profile</b> rechts zeigt Zyklus und Betriebspunkte als Drehzahl-Moment-Karte mit
+<i>n</i><sub><i>max</i></sub>, der Drehmomentgrenze der letzten Ergebnisse und der elektrischen Grenze (Moment bei <i>Î</i><sub><i>max</i></sub>, dann <img src="../math/3c9317ed31ae6f31.png" width="69" height="20" style="vertical-align: middle">)
+und folgt jeder Eingabe live. Export (<b class="ui">Export CSV…</b> / <b class="ui">Export Excel…</b>, Auswahl <b class="ui">Drive-Cycle Losses</b>):
+<code class="file">load_profile.csv</code> mit jeder Größe, die die Diagramme zeigen (Fahrzeuggeschwindigkeit und -beschleunigung, Fahrwiderstände,
+Radkraft, -moment und -leistung, Drehzahl und Moment der Maschine, jede Größe des Wirkungsgradkennfelds entlang des Profils, Verluste,
+Verlustenergie, ob eine Stützstelle ausgewertet wurde; einzeln abwählbar) und <code class="file">load_profile_vehicle.csv</code> mit den Fahrzeug- und
+Zyklusdaten, mit denen das Profil erzeugt wurde (Kapitel&nbsp;<a href="170_results.html#ch-results">19</a>); <b class="ui">Export Load Profile…</b> schreibt das Profil der Maschine (Zeit, Drehzahl,
+Moment). Skripte: <code>model.set_load_profile(...)</code>, <code>import_drive_cycle</code>, <code>import_load_profile</code>, <code>load_profile()</code>,
+<code>results.profile_losses</code>.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="140_eff.html">‹ zurück: 14&nbsp;&nbsp;Verlust- und Wirkungsgradkennfelder</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="155_demag.html">weiter ›: 16&nbsp;&nbsp;Entmagnetisierung, Kurzschluss und Magnetverluste</a></td></tr></table></body></html>

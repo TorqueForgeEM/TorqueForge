@@ -1,0 +1,226 @@
+<h1 id="ch-demag">Demagnetisation, Short Circuit and Magnet Losses</h1>
+<p>This chapter describes how TorqueForge checks the permanent magnets: the <b>demagnetisation check</b> at individual load cases
+(card <b class="ui">Demagnetisation check (single current points)</b> in the Analyses tab), the <b>three-phase short circuit</b> as one of these load cases,
+the <b>critical current</b> (option <b class="ui">Critical current of the magnets (re-solved, over the temperature)</b> of the same card) with the
+maps over the d-q plane and over the efficiency map, and the <b>eddy-current losses of the magnets</b> (and of the sleeve), which follow from the
+rotation over a full period and from the loss map. All fields come from FEMM (2D, magnetostatic, linear magnets,
+Chapter&nbsp;{ref:ch-femm}); the short-circuit transient is a time integration of the d-q equations in the program, the magnet losses are a
+post-processing of the FEMM fields. The check exists only for rotors with magnets (SPMSM, IPMSM, HESM, …); the EESM has no magnets
+and no check. The short summary of the assumptions is in Chapter&nbsp;{ref:ch-limits}, the presentation of the results in
+Chapter&nbsp;{ref:ch-results}.</p>
+
+<h2 id="sec-demag">Demagnetisation check</h2>
+<h3>Criterion per magnet element</h3>
+<p>FEMM computes the magnets as a linear material (Section&nbsp;{ref:sec-magtemp}): <span class="m">\bm B = \mu_0\mu_r(\bm H + H_c\hat{\bm m})</span> with the
+magnetisation direction <span class="m">\hat{\bm m}</span> and <span class="m">H_c = B_r(T_M)/(\mu_0\mu_r)</span> at the magnet temperature <span class="m">T_M</span> (Operating Point).
+From the flux density of each magnet element therefore follows the field strength along the magnetisation
+(<code class="file">femm/demag.py</code>, <code>h_parallel</code>):</p>
+<div class="eq" id="eq-demag-hpar">H_\parallel = \frac{\bm B\cdot\hat{\bm m}}{\mu_0\mu_r} - H_c .</div>
+<p><span class="m">\hat{\bm m}</span> is the direction of the magnet label of the piece in which the element lies (outlines of the magnets in the model). Directions given as an expression in <span class="m">\theta</span> (pole angle, e.&#8239;g. <code>theta+180</code> or the Halbach law) are evaluated per element as in FEMM.
+An element is irreversibly demagnetised where the opposing field exceeds the knee of the intrinsic <span class="m">J(H)</span> curve:</p>
+<div class="eq align" id="eq-demag-knee">H_\parallel &amp;&lt; -H_k(T_M),\\ H_k(T) &amp;= k\,H_{cJ,20}\,\max\big(1+\alpha_{HcJ}\,(T-20^\circ\mathrm C),\,0\big),</div>
+<p>with the knee factor <span class="m">k</span> (<b class="ui">Knee field H_k / H_cJ</b>, default 0.9 – conservative for rectangular sintered NdFeB curves),
+<span class="m">H_{cJ,20}</span> and <span class="m">\alpha_{HcJ}</span> from the Materials tab (grades of the database: catalogue values; own magnets: default 955&#8239;kA/m and
+<span class="m">-0.6</span>&#8239;%/K; <code class="file">femm/settings.py</code>, <code>magnet_demag_data</code>). Each load case is solved at <span class="m">n_{pos}</span> rotor positions over one slot pitch
+(<b class="ui">Rotor positions over one slot pitch</b>, default 6; position <span class="m">k</span>: <span class="m">\vartheta_0 + k\cdot360^\circ/(Q\,n_{pos})</span>), with the current vector kept
+fixed in the rotor frame. With step skew, the positions of all slices are evaluated together (Section&nbsp;{ref:sec-skew}). For each element the worst position counts:</p>
+<div class="eq" id="eq-demag-margin">\Delta H_e = \min_{\text{positions}} H_{\parallel,e} + H_k ,\qquad s = \frac{\sum_{e:\,\Delta H_e&lt;0} A_e}{\sum_e A_e} .</div>
+<p><span class="m">\Delta H_e</span> is the <b>margin</b> (<code>margin</code>; negative: demagnetised), <span class="m">s</span> the <b>demagnetised volume share</b> (area share in the 2D model,
+also per magnet piece). A load case counts as safe as long as <span class="m">s \le s_{tol}</span> (<b class="ui">Tolerated demagnetised volume [%]</b>, default 1&#8239;%): single
+elements at sharp magnet corners carry a local field peak of the FE model; <span class="m">s_{tol}=0</span> judges by the worst element.
+<span class="m">H_{cJ}</span>, <span class="m">\alpha_{HcJ}</span>, <span class="m">k</span> and <span class="m">s_{tol}</span> are evaluated live in the check (no new run); the magnet temperature, by contrast, enters the
+FEMM solutions via <span class="m">B_r(T_M)</span>. Figure&nbsp;{ref:fig-demag-bh} shows the working points of all magnet elements of an example machine on the
+demagnetisation line.</p>
+<div class="figure" id="fig-demag-bh"><img src="figures/demag_bh.png" width="85%"><p class="caption">Working points of the magnet elements
+(<span class="m">H_\parallel</span> at the worst of 3 rotor positions, <span class="m">B_\parallel = \mu_0\mu_r(H_\parallel+H_c)</span>) at no load and in the overcurrent case
+<span class="m">-i_d = 2\hat I_{max}</span>, with the linear line of the FEMM model, the intrinsic polarisation <span class="m">J = B-\mu_0H</span> and the knee
+<span class="m">-H_k</span>. Standard IPMSM <code>ipmsm_v</code> (N42, 20&#8239;°C, <span class="m">\hat I_{max} = 200</span>&#8239;A), FEMM; script
+<code class="file">docs/handbook/make_figures_demag.py</code>. Elements left of the knee are demagnetised; the linear model keeps computing them on the line.</p></div>
+<p>The views <b class="ui">Demagnetisation – &lt;load case&gt;</b> in the tab <b class="ui">Demagnetisation</b> colour only the magnets: <b class="ui">H_d/H_k – Magnet Utilisation</b>
+with <span class="m">H_d = -\min H_\parallel</span> (1 = knee at the magnet temperature, red above) or <b class="ui">H_d – Field in the Magnets</b>; in addition the fields of the first
+position of each load case (Chapter&nbsp;{ref:ch-static}).</p>
+
+<h3>Load cases</h3>
+<p>All load cases are single current vectors <span class="m">(i_d, i_q)</span> (peak values, amplitude-invariant d-q transformation, Chapter&nbsp;{ref:ch-dq}),
+referred to the current limit <span class="m">\hat I_{max}</span> (Operating Point › Drive Limits, Chapter&nbsp;{ref:ch-exc}); without <span class="m">\hat I_{max}&gt;0</span> the check aborts
+(<code class="file">femm/runner.py</code>, <code>_run_demag</code>). Only overcurrent, short circuit and the user-defined operating point are checked (rated)
+(<code>CHECK_CASES</code>); no load and q-axis are auxiliary solutions.</p>
+<p class="tcaption" id="tab-demag-cases">Load cases of the demagnetisation check and their settings (default values in brackets)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Case</th><th>Current</th><th>Positions</th><th>Settings</th><th>Purpose</th></tr>
+<tr><td>No load <code>noload</code></td><td><span class="m">i_d = i_q = 0</span></td><td><span class="m">n_{pos}</span></td><td>–</td><td>Reference of the critical current, <span class="m">\psi_{PM}</span> of the linear short-circuit model</td></tr>
+<tr><td>Overcurrent <code>overcurrent</code></td><td><span class="m">i_d = -k_{OC}\hat I_{max}</span>, <span class="m">i_q = 0</span></td><td><span class="m">n_{pos}</span></td><td><b class="ui">Case: overcurrent −i_d = k_OC·Î_max</b> (on), <b class="ui">Overcurrent factor k_OC</b> (2)</td><td>deepest field weakening, overcurrent limit of the inverter; always solved (sample point of the short circuit), rated only when ticked</td></tr>
+<tr><td>q-axis <code>q_axis</code></td><td><span class="m">i_d = 0</span>, <span class="m">i_q = \hat I_{max}</span></td><td>1</td><td>–</td><td><span class="m">L_q</span> or <span class="m">\psi_q(i_q)</span> of the short-circuit model (not rated)</td></tr>
+<tr><td>Short circuit <code>short_circuit</code></td><td>peak <span class="m">\min i_d</span> of the transient (Section&nbsp;{ref:sec-sc})</td><td><span class="m">n_{pos}</span></td><td><b class="ui">Case: three-phase short circuit (peak)</b> (on), <b class="ui">Short-circuit current</b> (Automatic), pre-fault point, speed</td><td>active short circuit of the inverter; not with a field winding (HESM)</td></tr>
+<tr><td>Own point <code>own</code></td><td><span class="m">i_d = -\hat I\sin\gamma</span>, <span class="m">i_q = \hat I\cos\gamma</span></td><td><span class="m">n_{pos}</span></td><td><b class="ui">Case: custom operating point Î, γ</b> (off), <span class="m">\hat I</span> (100&#8239;A), <span class="m">\gamma</span> (90°)</td><td>e.&#8239;g. overload peak or known fault current</td></tr>
+<tr><td>d-q map</td><td>polar grid <span class="m">\hat I = 0\ldots k\hat I_{max}</span>, <span class="m">\gamma = -90\ldots90^\circ</span></td><td><span class="m">n_{pos}</span> per point</td><td><b class="ui">Map: demagnetisation over the d-q plane</b> (off), <span class="m">k</span> (3), 7 current steps, 13 angles</td><td>share over the current plane, critical current per angle</td></tr>
+<tr><td>Short-circuit map</td><td>short-circuit peak per operating point of the efficiency map</td><td><span class="m">n_{pos}</span> per point</td><td><b class="ui">Map: short circuit over the efficiency map</b> (off), strategy (Maximum efficiency), 12 speeds, 8 torques</td><td>share over speed and torque</td></tr>
+</table>
+<p>All solutions have the magnet temperature of the Operating Point; with the current-density drive of the scripts the currents are current densities (the
+short circuit is then computed with the manual factor). The number of solutions (<span class="m">N_{demag}</span>) is given by the analysis plan (Chapter&nbsp;{ref:ch-plan}).</p>
+
+<h3>HESM: the worse end of the field-current range</h3>
+<p>In the hybrid-excited machine the field winding acts on the magnets like a second, rotor-fixed d-current. Whether the weakening or
+the strengthening field current magnetises the magnets more strongly against their direction depends on the flux path (series or parallel path); the program assumes neither.
+Because <span class="m">H_\parallel</span> is linear in <span class="m">i_f</span> apart from saturation, the worst field current lies at one end of
+<span class="m">I_{f,min}\ldots I_{f,max}</span> (Drive Limits). No load and overcurrent (without the overcurrent case: no load) are solved at both ends; the decisive end is the one
+with the smaller field at the tolerated volume share (<code>_demag_field_level</code>, <code>field_at_share</code>):</p>
+<div class="eq">H_{s_{tol}}(i_f) = \min\Big\{h : \frac{\sum_{e:\,\min H_{\parallel,e} \le h} A_e}{\sum_e A_e} \ge s_{tol}\Big\},\qquad i_f^\ast = \arg\min_{i_f\in\{I_{f,min},\,I_{f,max}\}} H_{s_{tol}}(i_f).</div>
+<p>This comparison depends neither on <span class="m">H_k</span> nor on temperature and grade, but it does depend on the tolerance (a new tolerance makes the check stale).
+All load cases, the re-solving of the critical current and the d-q map run at <span class="m">i_f^\ast</span>; the results table gives <span class="m">i_f^\ast</span>, both values
+<span class="m">H_{s_{tol}}</span> and the no-load flux <span class="m">\psi_d</span> at both ends. Numerical examples of the standard HESM are in Chapter&nbsp;{ref:ch-limits}. The EESM has no
+magnets; its field range plays no role here.</p>
+
+<h2 id="sec-sc">Three-phase short circuit</h2>
+<p>The short-circuit case is the active short circuit of the inverter at constant speed (<code class="file">femm/short_circuit.py</code>). With all phase voltages zero,
+in the rotor frame (consumer reference arrows, amplitude-invariant)</p>
+<div class="eq" id="eq-sc-ode">\frac{d\psi_d}{dt} = -R_s\,i_d + \omega\,\psi_q,\qquad \frac{d\psi_q}{dt} = -R_s\,i_q - \omega\,\psi_d ,\qquad \omega = 2\pi p\,\frac{n}{60},</div>
+<p>from the operating point before the fault <span class="m">(i_{d0}, i_{q0})</span>. The integration runs over 3 electrical periods with 240 steps per period (4th-order Runge-Kutta
+on the fluxes); the currents follow from the fluxes by inverting the flux characteristics (damped Newton method, <code>simulate</code>). The point
+solved for demagnetisation is the instant of the most negative <span class="m">i_d</span> (<code>peak_id</code>, <code>peak_iq</code>); <span class="m">\max|i|</span> and the mean of the last
+quarter (sustained short-circuit current, only when decayed) are given in addition. The flux characteristics come from one of four models
+(<b class="ui">Short-circuit current</b>):</p>
+<ul><li><b>Automatic</b> (default): the flux maps (Chapter&nbsp;{ref:ch-fluxmap}) if the whole transient lies within them – saturation and cross-coupling exact
+        within the maps; otherwise <b>saturated FEMM characteristics</b> (<code>saturated_short_circuit</code>): <span class="m">\psi_d(i_d)</span> as a monotone cubic interpolation
+        (PCHIP, continued linearly outside) through FEMM solutions on the path of the short circuit – no load, <span class="m">-k_{OC}\hat I_{max}</span>, the pre-fault point and the
+        peak itself –, <span class="m">\psi_q(i_q)</span> odd through q-axis solutions at <span class="m">0.25</span>, <span class="m">0.5</span> and <span class="m">1\cdot\hat I_{max}</span>, scaled to <span class="m">\psi_q</span> of the pre-fault point
+        (cross-saturation only via these points). The peak is re-solved and added as a sample point until it changes by less than 0.5&#8239;% (at most
+        8 solutions); the last solved peak is the load case. According to the program this is typically within ±2&#8239;% of a flux-map simulation that covers the short circuit.</li><li><b>Flux maps</b>: as above with the flux maps; <span class="m">i_q&lt;0</span> via the mirror symmetry of the rotor
+        (<span class="m">\psi_q(i_d,-i_q) = 2g(i_d)-\psi_q(i_d,i_q)</span>, <span class="m">\psi_d(i_d,-i_q) = \psi_d(i_d,i_q) - 2i_q g'(i_d)</span> with <span class="m">g(i_d) = \psi_q(i_d,0)</span>, <code>maps_flux</code>); outside
+        the maps continued linearly with the differential inductances at the boundary – not conservative (note; enlarge the map range <span class="m">k</span>).
+        Without flux maps: saturated FEMM characteristics.</li><li><b>Linear</b>: <span class="m">\psi_d = \psi_{PM}+L_di_d</span>, <span class="m">\psi_q = L_qi_q</span>, with <span class="m">L_d</span> as the secant at <span class="m">i_d=-\hat I_{max}</span> and <span class="m">L_q</span> at
+        <span class="m">i_q=\hat I_{max}</span> from the flux map or the current-angle sweep, otherwise from the own solutions (no load, <span class="m">-k_{OC}\hat I_{max}</span>, q-axis). Undamped
+        (<span class="m">R_s=0</span>) the deviation from the sustained short circuit <span class="m">-\psi_{PM}/L_d</span> runs on an ellipse:
+        <div class="eq" id="eq-sc-linear">i_{d,min} = -\frac{\psi_{PM}}{L_d} - \sqrt{\Big(i_{d0}+\frac{\psi_{PM}}{L_d}\Big)^2 + \Big(\frac{L_q}{L_d}\,i_{q0}\Big)^2},</div>
+        from no load <span class="m">-2\psi_{PM}/L_d</span>. The computation includes the resistance as above. With buried magnets <span class="m">L_d</span> at <span class="m">-\hat I</span> is larger than on
+        the way to the peak: the peak is underestimated (according to the program <span class="m">-25\ldots-36</span>&#8239;% for an IPM) – marked as not conservative.</li><li><b>Manual</b>: <span class="m">i_d = -k_{SC}\hat I_{max}</span>, <span class="m">i_q=0</span> (<b class="ui">Short-circuit factor k_SC</b>, default 2); no transient, no speed.</li></ul>
+<p><b>Pre-fault point</b> (<b class="ui">Operating point before the fault</b>): the MTPA point at <span class="m">\hat I_{max}</span> (default, from the flux map or the current-angle sweep,
+otherwise linear MTPA), no load or an own point <span class="m">(\hat I_0,\gamma_0)</span>; from load the peak is higher than from no load.
+<b>Speed</b> (<b class="ui">Speed of the short circuit</b>): by default the base speed at which the MTPA point at <span class="m">\hat I_{max}</span> reaches the voltage limit
+<span class="m">\hat u_{max}</span> (from <span class="m">U_{dc}</span> and the connection),</p>
+<div class="eq">\hat u_{max}^2 = (R_si_d - \omega\psi_q)^2 + (R_si_q + \omega\psi_d)^2 \;\Rightarrow\; \omega_b = \frac{-b+\sqrt{b^2-ac}}{a},\quad a = \psi_d^2+\psi_q^2,\; b = R_s(i_q\psi_d - i_d\psi_q),\; c = R_s^2|i|^2-\hat u_{max}^2</div>
+<p>(<code>base_speed</code>), limited to <span class="m">n_{max}</span>; optionally an own speed. If flux map and current-angle sweep are missing, the check computes its
+own current-angle sweep at <span class="m">\hat I_{max}</span> for this. <span class="m">R_s</span> is the phase resistance at the winding temperature (Chapter&nbsp;{ref:ch-cu}); because a cold winding
+damps less, the program additionally computes the same transient with <span class="m">R_s/(1+0.00393\,(T_{Cu}-20^\circ\mathrm C))</span> and gives its peak in the note
+(the warm case is checked). Eddy currents in the rotor (magnets, sleeve, iron), which damp the transient, are neglected – conservative.</p>
+<div class="figure" id="fig-demag-sc"><img src="figures/demag_shortcircuit.png" width="85%"><p class="caption">Three-phase short circuit of the standard IPMSM
+<code>ipmsm_v</code> from the MTPA point at <span class="m">\hat I_{max} = 200</span>&#8239;A at the base speed 1258&#8239;min<span class="m">^{-1}</span>, model “Automatic” (here the
+flux maps up to <span class="m">1.5\hat I_{max}</span>, which cover the transient); marked is the peak of <span class="m">-i_d</span> solved with FEMM, dotted the
+overcurrent case <span class="m">-2\hat I_{max}</span>. Script <code class="file">docs/handbook/make_figures_demag.py</code>.</p></div>
+<p>The <b>short-circuit map</b> (<code>_run_demag_scmap</code>) repeats the transient for operating points of the efficiency map of the chosen strategy
+(<span class="m">n_s</span> speeds over the range plus the base speed, per speed the point on the envelope and <span class="m">n_t-1</span> torques below it;
+<code>short_circuit_points</code>), each at its speed and from its current, and solves the peak of each point with FEMM. Its fluxes come from the
+flux maps or, without them, from the loss map (up to <span class="m">\hat I_{max}</span>, continued linearly above); “Automatic” here means flux map, without
+re-solving the peak.</p>
+
+<h2 id="sec-critcur">Critical current</h2>
+<p>The critical current of a load case is the current magnitude along its current direction at which more than <span class="m">s_{tol}</span> of the magnet volume exceeds the
+knee. Between the FEMM solutions along the direction – no load (<span class="m">|i|=0</span>), the case itself and the re-solutions (<code>ladders</code>) –
+<span class="m">H_\parallel</span> is piecewise linear in <span class="m">|i|</span>. Per element this gives the smallest current at which it reaches <span class="m">-H_k</span> at any position
+(<code>element_currents</code>; beyond the last solution continued along its last segment), and from this, with the areas, the critical current:</p>
+<div class="eq" id="eq-demag-ic">I_c = \min\Big\{I : \frac{\sum_{e:\,I_e \le I} A_e}{\sum_e A_e} &gt; s_{tol}\Big\},\qquad I_e = \min\{|i| : H_{\parallel,e}(|i|) = -H_k\}.</div>
+<p><b>Re-solving</b> (<code>_refine_critical</code>, <code>refinement_current</code>): a linear extrapolation from no load and one case is up to
+80&#8239;% off for a saturating rotor (with buried magnets on the unsafe side). Therefore the case is solved again at the estimate <span class="m">I_c</span> (secant or regula falsi;
+next to an existing solution 1&#8239;% beyond it; if there are only solutions above, at least 10&#8239;% below them, only below, at least 10&#8239;% above them), until two
+solutions bracket <span class="m">I_c</span> within 1&#8239;% (<code>CRIT_RTOL</code>; at most 8 re-solutions per case, searched up to <span class="m">4\max(|i_{case}|,\hat I_{max})</span>).
+For this the run needs the coercivity data; grade, <span class="m">H_{cJ}</span>, knee factor and tolerance are therefore settings of the critical current (new values make it
+stale, not the check).</p>
+<p><b>Over the magnet temperature</b> the no-load part of the field scales with <span class="m">B_r(T)</span> (keeping the saturation of the computed temperature), the current part stays,
+the knee follows <span class="m">H_{cJ}(T)</span> (<code>temperature_field</code>):</p>
+<div class="eq" id="eq-demag-temp">H_\parallel(T) = H_\parallel(T_M) + \Big(\frac{1+\alpha_{Br}(T-20^\circ\mathrm C)}{1+\alpha_{Br}(T_M-20^\circ\mathrm C)} - 1\Big)\,H_{\parallel,0}(T_M),\qquad H_k(T) = k\,H_{cJ}(T).</div>
+<p>The curve runs over 41 temperatures from <span class="m">\min(20^\circ\mathrm C, T_M)</span> (ferrite with rising <span class="m">H_{cJ}</span>: from <span class="m">-40^\circ</span>C) to 40&#8239;K above
+<span class="m">\max(T_M, T_{w,max})</span> of the grade and ends where the linear <span class="m">H_{cJ}(T)</span> reaches zero. It is re-solved (up to 8 further solutions per case) until solutions
+bracket every point in the current within a factor of 1.5 (<code>CURVE_RATIO</code>; not for points below <span class="m">0.25\hat I_{max}</span>); parts not bracketed
+are dashed and come with a note. If <span class="m">\hat I_{max}</span> lies above the critical current of the overcurrent case, the program warns (results table and
+Operating Point tab): field weakening at the current limit demagnetises the magnets.</p>
+<div class="figure" id="fig-demag-share"><img src="figures/demag_share.png" width="85%"><p class="caption">Demagnetised volume share along the
+load cases overcurrent (<span class="m">-i_d</span>) and short-circuit peak (direction of <span class="m">(i_{d},i_{q})</span> of the peak) with the FEMM solutions (dots, piecewise linear
+in between, <code>share_along</code>), the tolerance 1&#8239;% and the critical current <span class="m">I_c</span>. Standard IPMSM <code>ipmsm_v</code>, N42, 20&#8239;°C, 3 positions.</p></div>
+<p>The <b>d-q map</b> (<code>DemagMap</code>) evaluates the share <span class="m">s</span> on the polar current grid live; its critical current per angle is interpolated linearly between the
+grid currents, i.e. not re-solved (<code>map_critical_current</code>). The results table gives the largest share within
+<span class="m">|i|\le\hat I_{max}</span> and the critical current at <span class="m">\gamma = 90^\circ</span>.</p>
+
+<h3>Example</h3>
+<p>Standard IPMSM <code>ipmsm_v</code> with default inputs (N42, <span class="m">T_M = 20^\circ</span>C, <span class="m">H_k = 0.9\cdot955 = 860</span>&#8239;kA/m,
+<span class="m">\hat I_{max} = 200</span>&#8239;A), 3 positions per slot pitch (<code class="file">docs/handbook/make_figures_demag.py</code>):</p>
+<p class="tcaption" id="tab-demag-example">Results of the check and of the critical current of the standard IPMSM (FEMM)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Load case</th><th><span class="m">i_d / i_q</span> [A]</th><th>min. margin [kA/m]</th><th>demag. share</th><th>Result</th><th><span class="m">I_c</span> [A]</th><th>Solutions along the case</th></tr>
+<tr><td>Overcurrent (<span class="m">-i_d</span>)</td><td class="num">−400 / 0</td><td class="num">−984</td><td class="num">97.1&#8239;%</td><td>DEMAGNETISED</td><td class="num">143</td><td>0, 50, 59, 89, 133, 142, 143, 146, 164, 232, 400</td></tr>
+<tr><td>Short circuit (peak)</td><td class="num">−197 / −19</td><td class="num">−759</td><td class="num">4.28&#8239;%</td><td>DEMAGNETISED</td><td class="num">144</td><td>0, 50, 63, 94, 142, 143, 144, 156, 198</td></tr>
+</table>
+<p>The short circuit ran at the base speed 1258&#8239;min<span class="m">^{-1}</span> from the MTPA point <span class="m">(-170, 106)</span>&#8239;A with <span class="m">R_s = 172.9</span>&#8239;m<span class="m">\Omega</span>; the
+flux maps (for this example up to <span class="m">1.5\,\hat I_{max}</span>) cover it. With a cold winding (<span class="m">131.5</span>&#8239;m<span class="m">\Omega</span>) the peak would be
+<span class="m">i_d = -212</span>&#8239;A (note). Both critical currents are confirmed by FEMM solutions within 1&#8239;% and lie below <span class="m">\hat I_{max} = 200</span>&#8239;A: the program
+warns that field weakening at the current limit demagnetises the magnets. Over the magnet temperature (20 to 120&#8239;°C <span class="m">= T_{w,max}+40</span>&#8239;K) the
+critical current falls to 34&#8239;A at 120&#8239;°C; the solution at 50&#8239;A in the lists comes from re-solving the temperature curve (lower limit
+<span class="m">0.25\hat I_{max}</span>). The steep rise of the overcurrent case at about 245&#8239;A (Figure&nbsp;{ref:fig-demag-share}) lies between the solutions at 232 and
+400&#8239;A, so it is linearly interpolated.</p>
+
+<h2 id="sec-magloss">Eddy-current losses of the magnets</h2>
+<p>The magnet losses (<code class="file">femm/magnet_losses.py</code>) come from the rotation over a full electrical period at the operating point (Chapter&nbsp;{ref:ch-static})
+and from every point of the loss map (Chapter&nbsp;{ref:ch-eff}). In the 2D model the eddy currents flow along the stack. Each magnet segment <span class="m">k</span>
+(area <span class="m">S_k</span>) is insulated from its neighbours; the constant potential gradient along <span class="m">z</span> makes its net current zero:</p>
+<div class="eq" id="eq-pm-j">J = -\sigma\Big(\frac{\partial A_z}{\partial t} - C_k(t)\Big),\qquad C_k = \frac{1}{S_k}\int_{S_k}\frac{\partial A_z}{\partial t}\,dS .</div>
+<p><span class="m">A_z</span> of each magnet element is Fourier-decomposed over the period in the rotor frame (the rotor mesh rotates with it); harmonic <span class="m">n</span>
+(<span class="m">\omega_n = n\omega_1</span>) contributes to the time-averaged loss density:</p>
+<div class="eq" id="eq-pm-p">p = \sum_n \frac{\sigma\,\omega_n^2}{2}\,\big|\hat A_n - \langle\hat A_n\rangle_k\big|^2,\qquad P = \sigma f_1^2\,S_{eff}.</div>
+<p>This takes into account all time harmonics of the field in the rotor frame that the rotor positions resolve (slot harmonics, winding space harmonics,
+saturation effects of the operating point); current harmonics (PWM) are missing, because the currents are sinusoidal. If <span class="m">Q/p</span> is not an integer, the
+rotor field repeats only after <span class="m">p/\gcd(Q,p)</span> periods: then the derivative <span class="m">\partial A/\partial t</span> is decomposed within the computed period
+(<code>window_rate_spectrum</code>; the total loss is exact, the spectrum lies in bins of <span class="m">f_1</span>, note). Because the field does not depend on <span class="m">\sigma</span>, the loss is
+<span class="m">\propto\sigma</span> and <span class="m">\propto f_1^2</span>: speed, conductivity and segmentation act live.</p>
+<ul><li><b>Conductivity</b>: grades of the database bring their own (transverse to the magnetisation), own magnets <b class="ui">Electrical conductivity σ [MS/m]</b>
+        (default 0.67&#8239;MS/m); ferrite is an insulator (no magnet losses), 0 switches them off. The factor <span class="m">k_{PM}</span> (Calibration, Section&nbsp;{ref:sec-cal})
+        multiplies <span class="m">\sigma</span>.</li><li><b>Segments across the width</b> <span class="m">N_c</span> (<b class="ui">Segments across the magnet width</b>, 1…16): in the post-processing every magnet piece
+        of the drawing is divided into <span class="m">N_c</span> equal strips (long side of a straight magnet, arc of a magnet on a circle); only the mean values
+        <span class="m">\langle\hat A_n\rangle_k</span> change. Magnets cut at sector edges are joined, magnets drawn in layers (north/south half)
+        are merged.</li><li><b>Axial segments</b> <span class="m">N_{ax}</span> and finite length: in a segment of length <span class="m">l = L/N_{ax}</span> the currents close over the
+        ends. The 2D current of each segment is decomposed into width modes <span class="m">\cos(m\pi x/b)</span> (<span class="m">m = 1\ldots24</span>, <span class="m">b</span> segment width); each mode
+        loses compared with 2D
+        <div class="eq" id="eq-pm-km">k_m = 1-\frac{2r}{\pi}\tanh\frac{\pi}{2r},\qquad r = \frac{b}{m\,l}</div>
+        (thin plate, field normal to it; <code>mode_factor</code>); the rest (variation over the thickness, finer modes) keeps the 2D value. A field uniform over the width
+        (mode 1) is corrected with the whole width, slot harmonics that alternate within the magnet hardly at all.</li></ul>
+<p>The loss map stores per point the material-independent integrals <span class="m">S[p, N_c, m]</span> for <span class="m">N_c = 1\ldots16</span> and every mode (<code>magnet_integrals</code>);
+<code>effective_integral</code> weights them with <span class="m">k_m</span> and scales them up to the stack length and the whole machine. The outputs are the total loss, the value without end correction,
+loss per magnet, end factor <span class="m">k_{ax}</span>, loss per harmonic, loss density (view <b class="ui">Single OP – Magnet Loss Density</b>), dominant order with skin depth
+<span class="m">\delta = 1/\sqrt{\pi f\mu_0\mu_r\sigma}</span> and width of the eddy-current loops (segment width / mean mode).</p>
+<p><b>Limit: resistance-limited.</b> The reaction of the eddy currents on the field is missing. If the loops of the dominant harmonic are wider than <span class="m">\delta</span>,
+the program warns: the loss is then overestimated. Further notes: more than 10&#8239;% of the loss in the three highest resolved harmonics (more positions needed) and
+fewer than <span class="m">4Q/p</span> positions per period (slot harmonics resolved too coarsely).</p>
+<div class="figure" id="fig-magloss-seg"><img src="figures/demag_magloss_seg.png" width="85%"><p class="caption">Magnet losses of the standard IPMSM <code>ipmsm_v</code>
+(rotation over a full period, 72 positions, <span class="m">\hat I = 50</span>&#8239;A, <span class="m">\gamma = 0</span>, 3000&#8239;min<span class="m">^{-1}</span>, N42 with 0.667&#8239;MS/m) over the number of
+segments across the width for 1, 4 and 10 axial segments, plus the 2D value without end correction; all values live from the same FEMM rotation
+(<code>magnet_losses</code>), logarithmic axis.</p></div>
+<p>In the example (Figure&nbsp;{ref:fig-magloss-seg}) the loss without segmentation is 0.474&#8239;W (2D 0.554&#8239;W, end factor <span class="m">k_{ax}\approx0.85</span> at
+<span class="m">b = 24</span>&#8239;mm, <span class="m">l = 100</span>&#8239;mm). The dominant order is 18 (<span class="m">= Q/p</span>, slot harmonic in the rotor frame, 2700&#8239;Hz) with
+<span class="m">\delta = 11.6</span>&#8239;mm; its eddy-current loops are 23&#8239;mm wide, so the program warns of overestimation. Four segments across the width reduce
+the loss to 0.054&#8239;W; axial segments act mainly on the mode that is uniform over the width and lose effect with a fine division across the width.</p>
+
+<h3 id="sec-sleeveloss">Sleeve</h3>
+<p>A conductive sleeve (<code class="file">femm/sleeve.py</code>) is a closed ring: its currents run along the stack and close over the ends,
+the net current of the <i>whole</i> ring is zero, <span class="m">J = -\sigma(\partial A/\partial t - C(t))</span> with <span class="m">C</span> as the mean over the ring (in the anti-periodic sector
+<span class="m">C = 0</span> from symmetry). The 2D current is decomposed into circumferential orders <span class="m">\nu</span>, each with the end factor <span class="m">k_\nu</span> according to Eq.&nbsp;({ref:eq-pm-km}) with
+<span class="m">r = \pi R/(\nu l)</span>. Here too the loss is resistance-limited and <span class="m">\propto\sigma f_1^2</span>; at <span class="m">\mu_0\sigma\omega t/\alpha &gt; 0.3</span>
+(<span class="m">t</span> thickness, <span class="m">\alpha = \nu/R</span>) or a thickness above <span class="m">\delta</span> the program warns of a shielding effect (loss overestimated). Metallic wedges:
+Section&nbsp;{ref:sec-wedgeloss}.</p>
+
+<h2>Results and scripts</h2>
+<p>The results table (Chapter&nbsp;{ref:ch-results}) has the sections <b class="ui">Demagnetisation check</b> (grade, temperatures, <span class="m">H_{cJ}</span>, <span class="m">H_k</span>, positions,
+<span class="m">\hat I_{max}</span>, HESM field current, short-circuit model with speed, <span class="m">R_s</span>, pre-fault point and peak, per case current, smallest margin, share and
+<b>safe</b>/<b>DEMAGNETISED</b>, maps, notes) and <b class="ui">Critical current (demagnetisation)</b> (critical current per case with “confirmed by a FEMM solution” or
+“estimate”, solutions along the case, smallest value over the temperature, comparison with <span class="m">\hat I_{max}</span>); the magnet losses are in
+<b class="ui">Losses (full rotation)</b> (Section&nbsp;{ref:sec-losstable}). Plots in the tab <b class="ui">Demagnetisation</b>: <b class="ui">Demagnetisation: demagnetised share vs. current</b>
+and <b class="ui">Critical current: over the magnet temperature</b> (only with the critical current), <b class="ui">Demagnetisation: short-circuit current</b>, d-q map and short-circuit maps;
+<b class="ui">Magnet losses: harmonics and magnets</b> with the losses. In scripts: <code>run_demagnetization</code>, <code>run_critical_current</code>, results
+<code>demagnetization_result</code>, <code>critical_current_result</code>, <code>demagnetization</code> (live), <code>demagnetization_map</code>, <code>short_circuit_map</code> and
+<code>magnet_losses</code>, <code>sleeve_losses</code> (Chapter&nbsp;{ref:ch-api}).</p>
+
+<div class="assume"><p class="boxtitle">Assumptions and limits</p>
+<ul><li>Magnets linear (<span class="m">\mu_r</span> constant up to the knee); the check finds the <i>onset</i> of irreversible demagnetisation. The field and
+        the loss of remanence after it are not computed; elements beyond the knee stay on the line in the model.</li><li>Knee as a fixed fraction <span class="m">k</span> of <span class="m">H_{cJ}</span>; <span class="m">H_{cJ}(T)</span> and <span class="m">B_r(T)</span> linear (reversible coefficients), validity
+        ends where <span class="m">H_{cJ}(T)</span> would become zero (note).</li><li>2D field: no end effects; field peaks at sharp magnet corners are mesh effects and are absorbed by the volume tolerance.</li><li>Load cases are stationary current vectors, fixed in the rotor frame, solved over one slot pitch; the magnet temperature is an input.</li><li>Short circuit at constant speed; damping by rotor eddy currents neglected (conservative); flux maps outside their
+        range and the linear model with buried magnets not conservative (marked); “Automatic” with saturated characteristics has
+        cross-coupling only via the solved points.</li><li>Critical current: <span class="m">H_\parallel</span> piecewise linear between the solutions; confirmed only when solutions bracket it within 1&#8239;%; over the
+        temperature the saturation of the computed temperature is kept.</li><li>Magnet and sleeve losses resistance-limited (no field reaction, overestimated for loops wider than <span class="m">\delta</span>); sinusoidal
+        currents, no PWM; end effect via the analytical factor <span class="m">k_m</span> of a thin rectangular plate.</li></ul></div>

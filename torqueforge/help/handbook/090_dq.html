@@ -1,0 +1,64 @@
+<html><head><meta charset="utf-8"><title>dq coordinates and conventions</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="070_femm.html">‹ previous: 7&nbsp;&nbsp;The FEMM model</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="100_static.html">next ›: 9&nbsp;&nbsp;Single point, rotation and losses</a></td></tr></table><a name="ch-dq"></a><h1 id="ch-dq">8&nbsp;&nbsp;dq coordinates and conventions</h1>
+<p><b>Axis of phase A</b>: the direction of positive flux linkage of phase A follows from the conductor phasor:</p>
+<p class="eq" align="center"><img src="../math/4852e2d0096692e8.png" width="272" height="34"></p>
+<p>a coil with its positive side at <i>ϑ</i><sub>1</sub> links flux that lies 90° el. behind the conductor phasor (FEMM sign convention, checked on the SPMSM).</p>
+<p><b>d-axis</b>: centre of the first rotor pole. Its position, seen from the phase A axis, at mechanical rotor position <i>ϑ</i><sub><i>m</i></sub> is</p>
+<p class="eq" align="center"><img src="../math/a3911927200ef446.png" width="141" height="16"></p>
+<p><b>Park transformation</b> (amplitude-invariant):</p>
+<p class="eq" align="center"><img src="../math/970456e3048b42a0.png" width="354" height="18"><br><img src="../math/6513007886734bb1.png" width="360" height="18"></p>
+<p><b>Current vector</b>: amplitude <i>Î</i> and angle <i>γ</i> from the q-axis,</p>
+<p class="eq" align="center"><img src="../math/6a91f7e21b5eb4d7.png" width="190" height="21"></p>
+<p><i>γ</i> &gt; 0 means field weakening (<i>i</i><sub><i>d</i></sub> &lt; 0), <i>γ</i> &lt; 0 field strengthening.</p>
+<p><b>Torque from the fluxes</b>:</p>
+<p class="eq" align="center"><img src="../math/1e4cc4b84c3f8f01.png" width="140" height="18"></p>
+<p><b>Voltage</b> (fundamental, steady state, electrical angular frequency <i>ω</i> = 2<i>π</i><i>n</i><i>p</i>/60):</p>
+<p class="eq" align="center"><img src="../math/8f367571bfab0753.png" width="468" height="29"></p>
+<p>The voltage limit corresponds to the peak of the phase voltage with space vector modulation (SVPWM).
+<b>Power factor</b>: <img src="../math/65635fa3e9e33650.png" width="242" height="14" style="vertical-align: middle">.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="070_femm.html">‹ previous: 7&nbsp;&nbsp;The FEMM model</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="100_static.html">next ›: 9&nbsp;&nbsp;Single point, rotation and losses</a></td></tr></table></body></html>

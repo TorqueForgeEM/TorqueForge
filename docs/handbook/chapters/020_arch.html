@@ -1,0 +1,59 @@
+<h1 id="ch-arch">Softwarearchitektur</h1>
+<h2>Module</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Modul</b></th><th><b>Aufgabe</b></th></tr>
+<tr><td><code class="file">core.py</code></td><td>oberflächenfreie Sitzungslogik (Eingaben vervollständigen und prüfen, Kopplungen, Läufe, abgeleitete Größen), gemeinsam für Oberfläche und Skript-API</td></tr>
+<tr><td><code class="file">api.py</code>, <code class="file">naming.py</code>, <code class="file">scripting.py</code></td><td>Skript-Schnittstelle <code>Model</code>/<code>Results</code>, öffentliche Eingabenamen, Export als <code class="file">.py</code>/<code class="file">.m</code>-Skript und Skriptmodus</td></tr>
+<tr><td><code class="file">project.py</code></td><td>Projektdateien <code class="file">.tqf</code> (Eingaben und Ergebnisse, Formatversion, Prüfsumme)</td></tr>
+<tr><td><code class="file">geometry/catalog.py</code></td><td>Maschinentypen (<code>MachineType</code>), Parameterdefinitionen (<code>Param</code>), Standardwerte, Topologiebaum</td></tr>
+<tr><td><code class="file">geometry/shapes.py</code></td><td>Polygonoperationen auf Basis von shapely (Vereinigung, Differenz, Rotation, Spiegelung, Innenpunkt)</td></tr>
+<tr><td><code class="file">geometry/stator.py</code></td><td>Nutbemessung und genuteter Stator</td></tr>
+<tr><td><code class="file">geometry/rotors/*.py</code></td><td>Rotorkonstruktionen: <code class="file">eesm.py</code>, <code class="file">pm.py</code>, <code class="file">synrm.py</code>, <code class="file">extra.py</code>, <code class="file">common.py</code>; <code class="file">outer.py</code> für Außenrotoren</td></tr>
+<tr><td><code class="file">geometry/machine.py</code></td><td>Zusammenbau Stator + Rotor + Luftspalt (<code>generate_machine</code>)</td></tr>
+<tr><td><code class="file">winding.py</code></td><td>Wicklungsschema, Wicklungsfaktoren, Oberwellen, Parallelzweige, Windungszahlen</td></tr>
+<tr><td><code class="file">dimensions.py</code></td><td>Bemaßungs-Overlay: welche Länge/welchen Winkel ein Parameter steuert</td></tr>
+<tr><td><code class="file">plotting.py</code>, <code class="file">winding_plots.py</code></td><td>Querschnitts- und Wicklungsdiagramme</td></tr>
+<tr><td><code class="file">femm/sketch.py</code></td><td>FEMM-unabhängige 2D-Skizze (Knoten, Segmente, Bögen, Blocklabels), Topologieprüfung</td></tr>
+<tr><td><code class="file">femm/locate.py</code></td><td>Suche nach der FEMM-Installation (<code>FEMM_DIR</code>, Registry, Standardordner)</td></tr>
+<tr><td><code class="file">femm/materials.py</code></td><td>Blechsorten (B–H-Kurve und Verlustdaten), Magnete, Temperatur und Kalibrierung der Materialdaten</td></tr>
+<tr><td><code class="file">dxf_import.py</code>, <code class="file">dxf_export.py</code>, <code class="file">gui/dxf_dialog.py</code></td><td>Rotor/Stator aus einer DXF-Zeichnung, Querschnitt als DXF</td></tr>
+<tr><td><code class="file">loadprofile/</code></td><td>Lastprofile: Fahrzyklen (<code class="file">cycles/</code>), Fahrzeugmodell, Lastspiele, Import, Verluste entlang des Profils</td></tr>
+<tr><td><code class="file">femm/skew.py</code></td><td>Rotor-Stufenschrägung als Mehrschnittmodell</td></tr>
+<tr><td><code class="file">femm/magnet_losses.py</code>, <code class="file">femm/sleeve.py</code>, <code class="file">femm/wedge.py</code></td><td>Wirbelstromverluste in Magneten, Bandage und Rotorkeilen</td></tr>
+<tr><td><code class="file">femm/demag.py</code>, <code class="file">femm/short_circuit.py</code></td><td>Entmagnetisierungsprüfung, dreiphasiger Kurzschluss</td></tr>
+<tr><td><code class="file">xlsx.py</code></td><td>Excel-Arbeitsmappe des Exports (ohne Fremdbibliothek)</td></tr>
+<tr><td><code class="file">femm/model.py</code></td><td>Aufbau des FEMM-Modells: Symmetrie, Halbwellensymmetrie, Netzgrößen, Stator, Rotor, Spulen, Materialien</td></tr>
+<tr><td><code class="file">femm/runner.py</code></td><td>FEMM-Sitzungen, Jobs, Parallelisierung, Ergebnis-Extraktion, Rotation, Leerlauf</td></tr>
+<tr><td><code class="file">femm/analysis.py</code></td><td>Park-Transformation, Periodenrekonstruktion, induzierte Spannung</td></tr>
+<tr><td><code class="file">femm/fluxmap.py</code></td><td>Flusskennfelder, MTPA, Induktivitäten, Drehmoment-Drehzahl-Kennlinie</td></tr>
+<tr><td><code class="file">femm/losses.py</code></td><td>Eisenverluste (Bertotti je Harmonischer), Verlustintegrale</td></tr>
+<tr><td><code class="file">femm/copper.py</code></td><td>Strang- und Erregerwiderstand, Kupferverluste</td></tr>
+<tr><td><code class="file">femm/efficiency.py</code></td><td>Verlustkennfelder, Wirkungsgradkennfelder, Betriebsstrategien</td></tr>
+<tr><td><code class="file">femm/mechanics.py</code></td><td>Rotormechanik: Sektornetz über FEMM, ebener Spannungszustand, Fliehkraft, zyklische Symmetrie</td></tr>
+<tr><td><code class="file">femm/settings.py</code></td><td>Parameter der Tabs Windings/Operating Point/Materials/Analyses/Calibration/FEMM, Analyseplan</td></tr>
+<tr><td><code class="file">femm/report.py</code></td><td>Ergebnistabelle (Abschnitte, Größen, Einheiten), CSV-Export</td></tr>
+<tr><td><code class="file">femm/plots.py</code></td><td>Ergebnisdiagramme (Feld, Kennfelder, Kennlinien, Wirkungsgrad)</td></tr>
+<tr><td><code class="file">gui/app.py</code></td><td>Hauptfenster, Schritte, Live-Berechnungen, Start der FEMM-Läufe, Projekte öffnen/speichern</td></tr>
+<tr><td><code class="file">gui/step_bar.py</code>, <code class="file">gui/topology_selector.py</code></td><td>Schrittleiste mit Zurück/Weiter; Topologieauswahl mit schematischen Knöpfen</td></tr>
+<tr><td><code class="file">gui/results_panel.py</code></td><td>Ergebnisse (Tabelle, Grafiken, Feld, Effizienz), Hintergrund-Worker, CSV- und Bildexport</td></tr>
+<tr><td><code class="file">gui/field_view.py</code>, <code class="file">gui/bh_viewer.py</code></td><td>interaktive Feldansicht (<span class="m">|B|</span>, <span class="m">|H|</span>, <span class="m">A_z</span>, <span class="m">J_z</span>, Feldlinien, Farbskala); B–H-Ansicht</td></tr>
+<tr><td><code class="file">gui/winding_panel.py</code></td><td>Wicklungsansicht (Analyse, Verschaltung, Wickelschema, Statoransicht) und die Seite der Wicklungsfaktormatrix (im Geometry-Tab)</td></tr>
+<tr><td><code class="file">gui/widgets.py</code></td><td>generisches Parameterformular, Hilfe-Knöpfe</td></tr>
+<tr><td><code class="file">gui/theme.py</code>, <code class="file">gui/analysis_style.py</code></td><td>helles/dunkles Farbschema, Stylesheet, Matplotlib-Einstellungen; Symbol und Farbe je Analyse</td></tr>
+</table>
+<h2>Datenfluss</h2>
+<p>Den Datenfluss von den Eingaben bis zu den Ergebnissen zeigt Abbildung&nbsp;{ref:fig-dataflow} in Kapitel&nbsp;{ref:ch-models}.</p>
+<p>Wesentlich ist die Trennung zwischen <i>FEMM-Rohdaten</i> (<code>StudyResult</code>: Feldlösungen, Kennfelder, Verlustintegrale)
+und <i>abgeleiteten Größen</i>. Eisenverluste, Drehmoment-Drehzahl-Kennlinie und Wirkungsgradkennfelder werden aus den Rohdaten
+ohne neuen FEMM-Lauf neu berechnet, sobald sich Drehzahl, Verlustdaten, Zwischenkreisspannung, Schaltung (Stern/Dreieck),
+Widerstand, Wicklungstemperaturen, die Verlust- und Widerstandskalibrierung oder die Betriebsstrategie ändern. Jede abgeleitete Größe
+wird nach ihrem FEMM-Ergebnis und ihren eigenen Eingaben zwischengespeichert; die Oberfläche zeichnet nur die Teile neu, deren
+Ergebnisse sich geändert haben.</p>
+<p>Die Sitzungslogik (Eingaben vervollständigen, Kopplungen, Gültigkeit, Lauf, abgeleitete Größen) liegt oberflächenfrei in
+<code class="file">core.py</code>. Oberfläche und Skript-API nutzen sie gemeinsam und rechnen deshalb identisch.</p>
+<h2>Parameterdefinitionen</h2>
+<p>Alle Eingaben sind als <code>Param</code>-Objekte beschrieben: Schlüssel, Beschriftung, Standardwert, Typ (<code>float</code>, <code>int</code>,
+<code>choice</code>, <code>bool</code>), Auswahlliste, Grenzen, Schrittweite, Sichtbarkeitsfunktion und Hilfetext. Die Oberfläche
+erzeugt ihre Formulare (<code>ParamForm</code>) generisch aus diesen Definitionen. Ein neuer Parameter oder ein neuer Maschinentyp
+erscheint daher automatisch in der Oberfläche. Die Sichtbarkeitsfunktion erhält die aktuellen Werte des Formulars
+(und den Maschinentyp als <code>type_id</code>), so dass z.&#8239;B. Erregerparameter nur bei EESM sichtbar sind.</p>

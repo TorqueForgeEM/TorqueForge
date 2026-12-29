@@ -1,0 +1,162 @@
+TorqueForge - Hinweise und Haftung
+==================================
+
+Copyright (c) 2026 Felix Burkard und Adrian Schäfer. Lizenzgeber: Felix Burkard ("Lizenzgeber").
+
+Bitte lesen Sie diese Hinweise sorgfältig. Mit einem Klick auf "Accept" oder "Yes, don't show again" stimmen Sie ihnen
+zu.
+
+Was Sie mit TorqueForge ("Software") tun dürfen, bestimmt allein die Lizenz ("Lizenz"): die PolyForm Strict
+License 1.0.0 oder eine kommerzielle Lizenz, wenn sie mit dem Lizenzgeber schriftlich vereinbart ist. Diese Hinweise
+fügen der Lizenz keine Bedingungen hinzu. Die PolyForm-Lizenz erlaubt nur die Nutzung zu nichtkommerziellen Zwecken und
+weder die Weitergabe der Software noch Änderungen daran (Ausnahme: Abschnitt 5); jede
+andere Nutzung, auch die Erprobung durch ein Unternehmen für seinen Betrieb, braucht eine kommerzielle Lizenz. Eine
+solche gibt es noch nicht; bei Interesse schreiben Sie an licence@torqueforge.de. Für Gewährleistung und Haftung gelten
+die Abschnitte 7 und 8 dieser Hinweise anstelle des Abschnitts "No Liability" der PolyForm-Lizenz, soweit sie für Sie
+günstiger sind. Rechte, die Ihnen nach zwingendem Recht zustehen, insbesondere als Verbraucher, bleiben unberührt. Diese
+Hinweise gibt es auch auf Englisch; für Nutzer in Deutschland, Österreich und der Schweiz ist die deutsche Fassung
+maßgeblich.
+
+
+1. Art der Software
+   TorqueForge ist ein Ingenieurwerkzeug für den Vorentwurf und die Analyse elektrischer Maschinen. Die
+   Ergebnisse werden mit numerischen und vereinfachten Modellen berechnet: zweidimensionale magnetostatische
+   Finite-Elemente-Analyse mit dem eingebauten Feldlöser oder dem eigenständigen Programm FEMM (eine
+   Staffelung des Rotors als mehrere 2D-Schnitte); für Axial- und Transversalflussmaschinen (TorqueForge 3D)
+   auch 2,5D-Schnitte und dreidimensionale magnetostatische Finite-Elemente-Analyse; außerdem analytische
+   Modelle und Näherungen, unter anderem für Eisen- und Kupferverluste, Wirbelstromverluste in Magneten,
+   Bandagen und Rotorkeilen, mechanische Verluste, Temperaturen, Drehmoment-Drehzahl-Kennlinien,
+   Wirkungsgradkennfelder, Lastprofile und Fahrzyklen, Flusskennfelder, Regelstrategien (z. B. MTPA,
+   Feldschwächung), Kurzschlussströme, Entmagnetisierung, Fliehkraftspannungen und Verformung.
+   Diese Modelle vernachlässigen oder vereinfachen Effekte wie Stirneffekte und dreidimensionale Felder
+   (2D-Analyse), die Rückwirkung von Wirbelströmen, Fertigungstoleranzen und den Einfluss von Stanzen und
+   Montage auf das Material sowie das dynamische Verhalten, Ermüdung und Versagen. Insbesondere gilt:
+   a) Magnete werden mit einer linearen Entmagnetisierungskennlinie modelliert; die Prüfung auf
+      Entmagnetisierung findet nur den Beginn der irreversiblen Entmagnetisierung (wo das Feld das Knie der
+      Kennlinie überschreitet), nicht den Verlust an Remanenz und das Verhalten danach;
+   b) Wirbelstromverluste in Magneten, Bandagen und Rotorkeilen werden aus dem 2D-Feld ohne Rückwirkung der
+      Wirbelströme (widerstandsbegrenzt) und mit einer analytischen Endkorrektur berechnet; sie werden
+      überschätzt, wo die Eindringtiefe klein gegenüber den Segmenten ist;
+   c) Kurzschlussströme werden bei konstanter Drehzahl ohne die Dämpfung durch Wirbelströme im Rotor
+      berechnet;
+   d) Kupferverluste sind Gleichstromverluste bei der angegebenen Wicklungstemperatur, sofern kein Verfahren
+      für die Wechselstromverluste (Skin- und Proximity-Effekt, Kreisströme) gewählt ist; mechanische Verluste
+      (Reibung, Lüftung) sind ausgeschaltet, sofern sie nicht gewählt werden, und dann nur eine Schätzung oder
+      Ihre eigene Eingabe; Oberschwingungen des Umrichters (PWM) werden nicht automatisch bewertet.
+      Wirkungsgrade werden überschätzt, wo Verluste fehlen, am stärksten bei hoher Drehzahl;
+   e) Temperaturen sind Eingaben der elektromagnetischen Analysen. Das optionale thermische Modell
+      (Radialflussmaschinen mit einem Luftspalt) schätzt sie mit einem thermischen Netzwerk und
+      Wärmeübergangskorrelationen; seine Ergebnisse hängen stark von Kontaktwiderständen,
+      Kühlbedingungen und den berechneten Verlusten ab;
+   f) für Axial- und Transversalflussmaschinen werden nur Kupferverluste ausgewertet; Eisen- und
+      Wirbelstromverluste fehlen, daher werden ihre Wirkungsgrade überschätzt.
+   Die Ergebnisse hängen von den Eingaben, dem Netz, den Materialdaten, den Kalibrierfaktoren und den Grenzen
+   der Modelle ab. Sie sind Näherungen und können ungenau, unvollständig oder falsch sein.
+
+
+2. Kein Ersatz für unabhängige Prüfung und fachliches Urteil
+   Die Ergebnisse sollen qualifizierte Personen mit Fachwissen über elektrische Maschinen unterstützen. Sie
+   ersetzen nicht das ingenieurmäßige Urteil, die unabhängige Berechnung, die Messung, die Erprobung von
+   Prototypen oder die Qualifizierung und Freigabe eines Produkts. Sie allein sind verantwortlich für
+   a) die Richtigkeit und Vollständigkeit aller Eingaben, einschließlich Geometrie, Wicklung, Materialien und
+      Betriebspunkten;
+   b) die Plausibilitätsprüfung aller Ergebnisse und ihre unabhängige Überprüfung, bevor Sie sich auf sie
+      verlassen;
+   c) alle Entscheidungen zu Entwurf, Einkauf, Fertigung, Betrieb und Sicherheit auf Grundlage der
+      Ergebnisse; und
+   d) die Übereinstimmung Ihrer Produkte mit den geltenden Gesetzen, Normen und Vorschriften (z. B. IEC 60034,
+      Anforderungen an Produktsicherheit, Maschinen und funktionale Sicherheit).
+
+
+3. Keine sicherheitskritische Nutzung als alleinige Grundlage
+   Die Software wurde nicht für sicherheitskritische Anwendungen entwickelt, geprüft oder zertifiziert und
+   erfüllt nicht die Anforderungen von Normen der funktionalen Sicherheit (z. B. IEC 61508, ISO 26262).
+   Ergebnisse zu mechanischer Festigkeit, Überdrehzahl, Berstdrehzahl, Verformung, Temperaturen,
+   Entmagnetisierung, Spannungsgrenzen, Strömen und Verlusten dürfen niemals die alleinige Grundlage für
+   Entscheidungen sein, deren Fehler Personen verletzen oder Sachen oder die Umwelt schädigen könnte, zum
+   Beispiel in Fahrzeugen, Luftfahrt, Medizinprodukten, kerntechnischen Anlagen, Hebezeugen oder anderen
+   sicherheitsbezogenen Systemen. Rotierende Maschinen können mit hoher Energie versagen; ein solches Versagen
+   muss durch unabhängige Nachweise, ausreichende Sicherheitszuschläge und Versuche verhindert werden.
+
+
+4. Materialdaten, Bibliotheken und Beispiele
+   Materialdaten (Elektrobleche, B-H-Kurven, Verlustdaten, Magnete, Leiter), Vorgabewerte, Beispielmodelle
+   sowie angepasste oder geschätzte Werte (z. B. an veröffentlichte Verlustdaten angepasste Koeffizienten und
+   ihre Extrapolation über die gemessenen Flussdichten und Frequenzen hinaus) dienen nur der Erleichterung.
+   Sie stammen teilweise aus Quellen Dritter oder sind geschätzt, wurden nicht für Ihre Anwendung geprüft und
+   können von den Eigenschaften des tatsächlich verwendeten Materials abweichen. Maßgeblich sind die
+   Datenblätter und bestätigten Werte des Materialherstellers.
+
+
+5. Software Dritter
+   Die Software verwendet Komponenten Dritter unter deren eigenen Lizenzen, unter anderem NGSolve / Netgen für
+   die 3D-Finite-Elemente-Analyse (TorqueForge 3D). FEMM 5, das als 2D-Feldlöser gewählt werden kann, ist ein
+   eigenständiges Programm von David Meeker, das nicht Teil der Software ist und unter eigenen Bedingungen
+   lizenziert wird. Der Lizenzgeber hat keinen Einfluss auf FEMM, das Betriebssystem oder andere Komponenten
+   Dritter und übernimmt keine Verantwortung für deren Funktion, Verfügbarkeit oder Ergebnisse, außer soweit
+   er nach Abschnitt 8 haftet. MATLAB und Simulink sind eingetragene Marken von The MathWorks, Inc.; Windows
+   und Excel sind Marken der Microsoft-Unternehmensgruppe. Andere Produkt- und Firmennamen in der Software
+   oder ihrer Dokumentation können Marken ihrer jeweiligen Inhaber sein. Ihre Nennung bedeutet weder eine
+   Verbindung mit diesen Inhabern noch eine Unterstützung durch sie.
+   Die Lizenz schränkt Ihre Rechte an Komponenten Dritter nach deren eigenen Lizenzen nicht ein. Soweit die
+   GNU Lesser General Public License solcher Komponenten es verlangt, erlaubt der Lizenzgeber Ihnen zusätzlich
+   zur Lizenz, die Software für den eigenen Gebrauch zu ändern und sie zum Debuggen solcher Änderungen
+   zurückzuentwickeln (Reverse Engineering). Die Weitergabe der Software oder geänderter Fassungen ist davon
+   nicht umfasst. Die Bedingungen aller anderen Komponenten Dritter bleiben unberührt.
+
+
+6. Skripte, Projektdateien, Ihre Ergebnisse und Ihr System
+   Der Lizenzgeber beansprucht keine Rechte an Ihren Projekten und Ergebnissen. Ob Sie die Software nutzen
+   dürfen, um sie zu erzeugen, richtet sich nach der Lizenz.
+   Die Skriptschnittstelle führt Python-Skripte mit allen Rechten Ihres Benutzerkontos aus. Führen Sie nur
+   Skripte aus und öffnen Sie nur Projektdateien, deren Quelle Sie vertrauen. Berechnungen können lange dauern
+   und einen großen Teil von Prozessor, Speicher und Festplatte Ihres Computers beanspruchen. Sie sind dafür
+   verantwortlich, Ihre Daten regelmäßig und angemessen zu sichern; Ergebnisse und Projektdateien sollten
+   unabhängig von der Software gespeichert und archiviert werden.
+
+
+7. Gewährleistung
+   Die Software wird mit dem in ihrer Dokumentation beschriebenen Funktionsumfang bereitgestellt. Eine
+   Garantie oder Beschaffenheitsgarantie für bestimmte Eigenschaften, die Genauigkeit der Ergebnisse oder die
+   Eignung für einen bestimmten Zweck wird nicht übernommen, außer der Lizenzgeber hat sie ausdrücklich
+   schriftlich zugesagt. Die Gewährleistung für eine bezahlte Lizenz richtet sich nach der kommerziellen
+   Lizenz, wenn eine vereinbart ist; die gesetzlichen Rechte von Verbrauchern bleiben unberührt. Für
+   unentgeltlich überlassene Fassungen (z. B. den öffentlich verfügbaren Quellcode unter der PolyForm
+   Strict License, Test-, Evaluierungs- oder Betafassungen) haftet der Lizenzgeber für Mängel nur, wenn
+   er sie arglistig verschwiegen hat. Abschnitt 8 a) bleibt unberührt.
+
+
+8. Haftungsbeschränkung
+   a) Der Lizenzgeber haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung des Lebens,
+      des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz oder anderem zwingenden
+      Produkthaftungsrecht, bei arglistig verschwiegenen Mängeln und im Umfang einer übernommenen Garantie.
+   b) Bei leichter Fahrlässigkeit haftet der Lizenzgeber nur für die Verletzung einer wesentlichen
+      Vertragspflicht (einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt
+      erst ermöglicht und auf deren Einhaltung der Lizenznehmer regelmäßig vertraut), und zwar beschränkt auf
+      den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden.
+   c) Für unentgeltlich überlassene Fassungen haftet der Lizenzgeber nur in den Fällen des Abschnitts 8 a).
+   d) Jede weitergehende Haftung, gleich aus welchem Rechtsgrund, ist ausgeschlossen. Insbesondere haftet der
+      Lizenzgeber, vorbehaltlich der Abschnitte 8 a) und b), nicht für Schäden aus der Verwendung von
+      Ergebnissen ohne unabhängige Prüfung, aus falschen Eingaben, aus einer Nutzung entgegen den
+      Abschnitten 2 und 3 oder aus dem Ausfall von Software Dritter. Für Datenverlust haftet der Lizenzgeber,
+      außer in den Fällen des Abschnitts 8 a), nur bis zur Höhe des Aufwands für die Wiederherstellung der
+      Daten aus regelmäßig und angemessen erstellten Sicherungen des Nutzers.
+   e) Die vorstehenden Beschränkungen gelten auch zugunsten der Mitarbeiter, Vertreter und
+      Erfüllungsgehilfen des Lizenzgebers.
+
+
+9. Exportkontrolle und Sanktionen
+   Die Software wird nicht angeboten oder lizenziert an die Regierung Russlands, an in Russland
+   niedergelassene juristische Personen, Organisationen oder Einrichtungen, an die Republik Belarus, ihre
+   Regierung und ihre öffentlichen Einrichtungen sowie an Personen, die in deren Namen oder auf deren
+   Anweisung handeln (Verordnungen (EU) Nr. 833/2014 und (EG) Nr. 765/2006). Sie sind dafür verantwortlich, das
+   für Sie geltende Exportkontroll- und Sanktionsrecht einzuhalten.
+
+
+10. Schlussbestimmungen
+   Es gilt das Recht der Bundesrepublik Deutschland; Verbraucher behalten den Schutz des zwingenden Rechts des
+   Landes, in dem sie leben. Ist eine kommerzielle Lizenz vereinbart, gelten deren Schlussbestimmungen.
+   Sollte eine Bestimmung unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+
+Kontakt: info@torqueforge.de / https://torqueforge.de
+Kommerzielle Lizenzen gibt es noch nicht. Bei Interesse schreiben Sie an licence@torqueforge.de.

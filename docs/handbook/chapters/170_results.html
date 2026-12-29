@@ -1,0 +1,86 @@
+<h1 id="ch-results">Ergebnisse und Export</h1>
+<h2>Ergebnistabelle</h2>
+<p>Abschnitte (<code>summary_rows</code> in <code class="file">femm/report.py</code>) je nach Lauf. Der Results-Tab <b class="ui">Data Table</b> zeigt einen
+Abschnitt nach Wahl (Auswahlliste, jeder Abschnitt mit dem Symbol seiner Analyse) oder alle (<b class="ui">All Sections</b>):</p>
+<ul><li><b>Veraltete Ergebnisse</b> (nur wenn es welche gibt): der Hinweis <b class="ui">Stale – re-run: …</b> mit den veralteten Teilen (ihre Reiter ausgegraut, mit <b class="ui">Reset Settings</b> / <b class="ui">Run Simulation</b>);</li><li><b>Modell</b>: Typ, Nuten/Pole, Sektor, aktive Länge, Rotorlage, Strom, Windungen je Nut/Spule, <span class="m">a</span>, <span class="m">N_s</span>, <span class="m">\hat J</span>, <span class="m">\varphi</span>, Erregung, Laufzeit;</li><li><b>Maschinenkonstanten</b>: Strang- und Erregerwiderstand, <span class="m">\psi_{PM}</span>, <span class="m">k_E</span>, <span class="m">L_d/L_q</span>, <span class="m">k_T</span>, <span class="m">k_M</span>, aktive Massen, Drehmoment je
+        aktiver Masse, Rotorträgheit;</li><li><b>Einzelpunkt</b>: Drehmoment, <span class="m">\psi_{A,B,C}</span>, <span class="m">\max|B_r|</span>, Elementzahl;</li><li><b>Rotation</b>: Bereich, Lagen, mittleres Drehmoment, Welligkeit (absolut, relativ), Min/Max, induzierte Spannung (Strang, verkettet nach Schaltung; Scheitel/effektiv;
+        im Dreieck die 3.&nbsp;Harmonische des Nullsystems), EESM: Erregerspannung;</li><li><b>Leerlauf</b>: Rastmoment (Spitze-Spitze, Min/Max), <span class="m">\psi_0</span>, Leerlaufspannung, <span class="m">k_e</span>, THD, größte Harmonische, EESM: Erregerspannung;</li><li><b>Eisenverluste</b>: Drehzahl/Frequenz, Gesamt, Bereiche, Komponenten, Massen, Hinweise;</li><li><b>Verluste (volle Rotation)</b>: Kupfer, Eisen nach Bereichen und Komponenten, Magnete, Bandage, Keile, Summe; Wellenmoment;</li><li><b>Flusskennfeld</b>: Gitter, Rotorlage bzw. Mittelung, Zeit, <span class="m">\psi_{d0}</span>, Rastmoment, MTPA bei <span class="m">\hat I_{max}</span> (<span class="m">T</span>, <span class="m">\gamma</span>, <span class="m">k_T</span>, <span class="m">L_d</span>, <span class="m">L_q</span>, <span class="m">\cos\varphi</span>), <span class="m">I_{ch}</span>;</li><li><b>Winkel-Sweep</b>, <b>Drehmoment-Drehzahl</b> (Methode, Strategie, Grenzen, Eckdrehzahl, Leistungen, Erregerstrom, Hinweise),</li><li><b>Verlustkennfeld</b> (Gitter, Lösungen, Zeit, Erregerstufen, <span class="m">\alpha</span>, Leerlauf- und Volllastverluste, Drehmoment und Welligkeit bei <span class="m">\gamma = 0</span>)
+        und je Strategie <b>Wirkungsgradkennfeld</b> (<span class="m">\eta_{max}</span> und Ort, größtes Moment, größte Leistung und ihre Drehzahl,
+        <span class="m">R_s</span>, Erregerkupferkoeffizient, Spannungs- und Stromgrenze, mit gelöstem Generatorteil dessen <span class="m">\eta_{max}</span> und größtes
+        Bremsmoment, die Hinweise des Kennfelds – beim Preset Ultra fast zuerst der Hinweis, dass nur Kupferverluste enthalten sind);</li>
+<li><b>AC-Wicklungsverluste</b> (mit einer AC-Methode im Windings-Schritt, Kapitel&nbsp;{ref:ch-ac});</li><li><b>Lastprofil</b>: Zykluswirkungsgrad, Energien, Verlustenergie nach Komponenten, Zeit ohne Betriebspunkt, das Kennfeld und die Herkunft der
+        Bremspunkte, mit denen ausgewertet wurde (Kapitel&nbsp;{ref:ch-lp});</li><li><b>Entmagnetisierungsprüfung</b>: entmagnetisierter Anteil und Ergebnis (sicher / entmagnetisiert) je Lastfall,
+        Kurzschlussspitze, Karten; <b>kritischer Strom</b> (eigener Abschnitt, nur mit dieser Analyse): kritischer Strom je
+        Lastfall mit den Lösungen längs des Falls, sein kleinster Wert über der Temperatur, Warnung bei <span class="m">\hat I_{max}</span> darüber
+        (Kapitel&nbsp;{ref:ch-demag});</li><li><b>Mechanik</b>: Bewertungsdrehzahl, Modell, maximale Vergleichsspannung je Bereich, Streckgrenze, Sicherheitsfaktor, Fließdrehzahl, Aufweitung, Rotormasse, Warnungen
+        (jeder Sicherheitsfaktor unter 1 und jede geöffnete Fuge oben im Abschnitt, die Statuszeile wird gelb).</li></ul>
+<h2>Diagramme</h2>
+<p>Die Diagramme stehen in den Results-Tabs <b class="ui">Single OP</b>, <b class="ui">Flux Maps</b>, <b class="ui">Torque–Speed</b>, <b class="ui">Load Profile</b> und
+<b class="ui">Demagnetisation</b> › <b class="ui">Graphs</b>, <b class="ui">Mechanics</b> und <b class="ui">Simulation Model</b> (Tabellen des Simulink-Modells,
+Kapitel&nbsp;{ref:ch-sim}) (je eine Liste; <b class="ui">Show 2D Fields ›</b> springt zur Feldansicht der Analyse, in TorqueForge 3D <b class="ui">Show 3D Fields ›</b> zu derselben Feldansicht auf dem 3D-Modell):
+Luftspaltinduktion (Einzellage bzw. erste Lage der Rotation); Drehmoment, Flussverkettung, induzierte Spannung, Erregerspannung (Rotation); Rastmoment, Leerlaufspannung und
+ihr Oberschwingungsspektrum (Leerlauf); Eisenverlustaufteilung;
+<span class="m">\psi_{d0}</span>/MTPA über <span class="m">i_f</span> (EESM); 3D-Kennfelder <span class="m">\psi_d</span>, <span class="m">\psi_q</span>, <span class="m">T</span>, <span class="m">L_d/L_q</span>; Betriebsebene; MTPA über Strom; Winkel-Sweep;
+Drehmoment/Leistung über Drehzahl (wahlweise mit elektrischer Grenze und Lastprofil); Spannung, Strom, Winkel über Drehzahl;
+Entmagnetisierung (Anteil über dem Strom längs der Lastfälle, kritischer Strom über der Temperatur, Karten); Fliehkraftspannung über Drehzahl; die Lastprofil-Diagramme
+(Kapitel&nbsp;{ref:ch-lp}).
+Jeder Eintrag trägt Symbol und Farbe seiner Analyse.
+Feldansicht (Kapitel&nbsp;{ref:ch-static}): <span class="m">|B|</span>, <span class="m">|H|</span>, <span class="m">A_z</span> oder <span class="m">J_z</span> bei einer Lage, in der Rotation und im Leerlauf (animierbar, Lage wählbar), Eisenverlustdichte,
+jeweils mit Geometrieumrissen und optional Feldlinien; Vergleichsspannung (Pol, ganzer Rotor) und Verformung durch Fliehkraft.
+In TorqueForge 3D (Kapitel&nbsp;{ref:ch-3d}) schaltet <b class="ui">2D</b> | <b class="ui">3D</b> vor den Menüs der Feldansicht zwischen dem Querschnitt und dem 3D-Modell um;
+dieselben Menüs (Ansicht, Größe, Lösung, Scheibe, Lage, Animation, <b class="ui">Section</b>/<b class="ui">Full Machine</b>, <b class="ui">Outlines</b>) und Farbgrenzen gelten für beide.
+Alle Diagramme haben die Matplotlib-Werkzeugleiste (Zoom, Speichern als PNG/SVG/PDF).</p>
+<h2>Bildexport</h2>
+<p><b class="ui">Export Figure…</b> speichert die gerade gezeigte Ansicht (Diagramm, Feldbild oder Wirkungsgradkennfeld) als PNG, SVG oder PDF.
+<b class="ui">Export All Plots…</b> schreibt in einen Ordner alle Diagramme der Graphs-Liste, jede Größe jedes Wirkungsgradkennfelds, das Verlustkennfeld
+und das Feldbild als PNG, auch die Entmagnetisierungskarten. <b class="ui">Open .fem folder</b> öffnet den Arbeitsordner mit den FEMM-Modelldateien.</p>
+<h2>CSV- und Excel-Export</h2>
+<p><b class="ui">Export CSV…</b> und <b class="ui">Export Excel…</b> öffnen zuerst einen Dialog (<code class="file">gui/results_export_dialog.py</code>): ein Häkchen je
+Analyse mit Tabellen (<code>EXPORT_GROUPS</code> in <code class="file">femm/report.py</code>: Summary table, Rotor Rotation, Open Circuit, Rotor
+Eddy-Current Losses, Flux Maps, Torque–Speed, Loss and Efficiency Maps, Drive-Cycle Losses, Demagnetisation) und für die Lastprofilverluste ein
+Häkchen je Größe von <code class="file">load_profile.csv</code> (<b class="ui">All</b>/<b class="ui">None</b>); <code class="file">export_info.txt</code> (bzw. das Blatt
+<code>info</code>) wird immer geschrieben. Skripte wählen dasselbe mit <code>analyses=</code> und <code>load_profile_quantities=</code>
+(Kapitel&nbsp;{ref:ch-api}).</p>
+<p><b class="ui">Export CSV…</b> schreibt die gewählten Tabellen in einen Ordner: Komma als Trenner, Punkt als Dezimalzeichen, UTF-8 (mit
+Byte-Order-Mark, wo eine Datei Sonderzeichen enthält) – so lesen pandas, numpy und MATLAB (<code>readtable</code>) sie in
+jeder Regionseinstellung. <code class="file">export_info.txt</code> nennt für jede Datei Inhalt, Zeilen, Raster und Konventionen. Die
+Spaltennamen tragen die Einheit und sagen bei Strömen und Spannungen, ob Scheitel- (<code>_peak</code>) oder Effektivwert
+(<code>_rms</code>) und ob Strang- (<code>_phase</code>) oder Leitergröße (<code>_line</code>); <span class="m">d</span>-<span class="m">q</span>-Größen sind
+amplitudeninvariant. <code>nan</code> heißt: kein Wert (außerhalb des Betriebsbereichs). Exportiert man erneut in denselben
+Ordner, fragt die GUI vor dem Ersetzen; Dateien des früheren Exports, die der neue nicht schreibt, werden entfernt.
+Fehler (Datei in Excel geöffnet, Ordner schreibgeschützt) melden Status und Dialog mit Datei und Ursache.</p>
+<p><b class="ui">Export Excel…</b> schreibt dieselben Tabellen als eine Arbeitsmappe (<code class="file">.xlsx</code>, ein Blatt je Tabelle und das
+Blatt <code>info</code>): Zahlen bleiben Zahlen in jeder Spracheinstellung von Excel. Eine CSV-Datei öffnet Excel dagegen
+mit Listentrenner und Dezimalzeichen des Systems (de-DE: Semikolon und Komma) – die CSV bleibt deshalb
+maschinenlesbar, für Excel ist die Arbeitsmappe da. Die 3D-Klassen (AFM/TFM) speichern ihre Tabelle mit
+<b class="ui">Export Table…</b> als CSV oder <code class="file">.xlsx</code>, mit dem Abschnitt <code>Inputs</code> (alle Eingaben der Variante).</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Datei</b></th><th><b>Inhalt</b></th></tr>
+<tr><td><code class="file">summary.csv</code></td><td>Ergebnistabelle: Abschnitt, Größe, <code>value</code>/<code>unit</code> als Zahl mit Einheit
+(Wertepaar <code>a / b</code>: auch <code>value_2</code>/<code>unit_2</code>, …), Texte in <code>text</code></td></tr>
+<tr><td><code class="file">rotation.csv</code></td><td>je Lage: Winkel, <span class="m">T</span>, <span class="m">\psi_{abc}</span>, <span class="m">i_{abc}</span>, <span class="m">\psi_d</span>, <span class="m">\psi_q</span>, <span class="m">i_d</span>, <span class="m">i_q</span></td></tr>
+<tr><td><code class="file">rotation_period.csv</code></td><td>volle Periode (ggf. rekonstruiert): <span class="m">\psi_{abc}</span>, <span class="m">e_{abc}</span></td></tr>
+<tr><td><code class="file">flux_density_period_&lt;r&gt;.csv</code></td><td>volle Periode, <code>rotation</code>/<code>open_circuit</code>: je Element Gruppe, Gebiet, Schwerpunkt, Fläche, <span class="m">\overline{|B|}</span>, <span class="m">|B|_{max}</span></td></tr>
+<tr><td><code class="file">flux_map.csv</code></td><td>je Gitterpunkt (EESM mit <span class="m">i_f</span>): <span class="m">I</span>, <span class="m">\gamma</span>, <span class="m">i_d</span>, <span class="m">i_q</span>, <span class="m">\psi_d</span>, <span class="m">\psi_q</span>, <span class="m">T_{dq}</span>, <span class="m">T_{FEMM}</span>, <span class="m">L_d</span>, <span class="m">L_q</span>, <span class="m">\psi_{abc}</span></td></tr>
+<tr><td><code class="file">field_levels.csv</code></td><td>EESM: <span class="m">\psi_{d0}</span>, MTPA-Drehmoment, -Winkel, <span class="m">\cos\varphi</span> je Erregerstufe</td></tr>
+<tr><td><code class="file">mtpa.csv</code></td><td>MTPA-Trajektorie</td></tr>
+<tr><td><code class="file">current_angle_sweep.csv</code></td><td>schneller Winkel-Sweep inkl. Leerlauf</td></tr>
+<tr><td><code class="file">torque_speed.csv</code></td><td><span class="m">n</span>, <span class="m">T</span>, <span class="m">P</span>, <span class="m">\hat I</span>, <span class="m">\gamma</span>, <span class="m">\hat U</span> (Strang), <span class="m">\cos\varphi</span> (EESM: <span class="m">i_f</span>)</td></tr>
+<tr><td><code class="file">loss_map.csv</code></td><td>je Rasterpunkt: <span class="m">i_f</span>, <span class="m">\hat I</span>, <span class="m">\gamma</span>, <span class="m">\bar T</span>, Welligkeit, <span class="m">\psi_d</span>, <span class="m">\psi_q</span>, 9 Verlustintegrale
+(1&nbsp;Hz), Magnet/Bandage/Keile</td></tr>
+<tr><td><code class="file">loss_map_coefficients.csv</code></td><td>Faktoren für Watt bei jeder Drehzahl: <span class="m">P = c \cdot f_1^{\,n} \cdot S</span></td></tr>
+<tr><td><code class="file">efficiency_map_&lt;s&gt;.csv</code></td><td>je Strategie <code>mtpa</code>/<code>weighted</code>/<code>me</code>/<code>cf</code>: volles Raster
+(Drehzahl außen, Drehmoment innen, <code>nan</code> außerhalb), alle Größen; <code class="file">…_limit.csv</code>: Grenzkurve und Punkt darauf;
+<code class="file">…_generator.csv</code>/<code class="file">…_generator_limit.csv</code>: Generatorteil (Moment negativ)</td></tr>
+<tr><td><code class="file">load_profile.csv</code></td><td>Lastprofil über der Zeit mit jeder Größe seiner Diagramme: Fahrzeuggeschwindigkeit und -beschleunigung,
+Fahrwiderstände, Radkraft, -moment und -leistung, Drehzahl und Moment der Maschine (gefordert und geliefert), Wellenleistung, mechanische Bremse, jede
+Größe des Wirkungsgradkennfelds entlang des Profils, Verluste, Verlustenergie und ob die Stützstelle ausgewertet wurde (<code>nan</code>: ohne Betriebspunkt)</td></tr>
+<tr><td><code class="file">load_profile_vehicle.csv</code></td><td>Fahrzyklus: die Fahrzeug- und Zyklusdaten, mit denen das Profil erzeugt wurde (Parameter, Wert, Einheit)</td></tr>
+<tr><td><code class="file">magnet_losses.csv</code>, <code class="file">sleeve_losses.csv</code>, <code class="file">wedge_losses.csv</code></td><td>Wirbelstromverluste der Rotation je
+Harmonischer (Ordnung im Rotorsystem, Frequenz, Verlust; Summe = Gesamtverlust)</td></tr>
+<tr><td><code class="file">short_circuit.csv</code>, <code class="file">demagnetisation_*.csv</code>, <code class="file">short_circuit_map.csv</code></td><td>Kurzschlussverlauf, Entmagnetisierungskarte über der
+d-q-Ebene, Kurzschlusskarte und kritischer Strom über der Temperatur (Kapitel&nbsp;{ref:ch-demag})</td></tr>
+</table>
+<p>Zusätzlich: Querschnitt als PNG/SVG/PDF und Geometrie als JSON (Polygone als GeoJSON, Saatpunkte, Spulenzuordnung) oder DXF
+(Abschnitt&nbsp;{ref:sec-dxf}).
+Über die Skript-API sind alle Ergebnisse auch als numpy-Felder, CSV und <code class="file">.mat</code> erreichbar (Kapitel&nbsp;{ref:ch-api}).</p>

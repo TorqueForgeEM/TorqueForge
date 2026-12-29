@@ -1,0 +1,101 @@
+<h1 id="ch-mech">Rotormechanik: Fliehkraft</h1>
+<h2>Überblick</h2>
+<p>FEMM besitzt keinen Strukturlöser. TorqueForge nutzt FEMM deshalb nur zum <i>Vernetzen</i> des Rotors und löst das
+Elastizitätsproblem selbst (<code class="file">femm/mechanics.py</code>): ebener Spannungszustand (dünne Bleche), linear-elastisch,
+lineare Dreieckselemente (CST). Last ist die Fliehkraft. Weil das Problem linear ist und die Last mit <span class="m">\omega^2</span> wächst,
+wird es <i>einmal</i> bei <span class="m">\omega = 1\unit{rad/s}</span> gelöst; alle Drehzahlen folgen durch Skalierung:</p>
+<div class="eq">\bm\sigma(n) = \bm\sigma_1\,\omega^2,\qquad \bm u(n) = \bm u_1\,\omega^2,\qquad \omega = \frac{2\pi n}{60}.</div>
+<p>Bewertungsdrehzahl, Überdrehzahlfaktor und Streckgrenze wirken daher live, ohne neuen Lauf.</p>
+<h2>Modell und Vernetzung</h2>
+<ul><li><b>Sektor</b>: eine Polteilung <span class="m">180^\circ/p</span> (Folgepol: ein Polpaar <span class="m">360^\circ/p</span>), unabhängig vom magnetischen Symmetriesektor,
+        denn mechanisch ist jeder Pol gleich (die Magnetpolarität spielt keine Rolle).</li><li><b>Eigenes FEMM-Modell</b> nur des Rotors, bis knapp über <span class="m">r_{out}</span>: Darüber liegt eine dünne Luftschicht der Dicke
+        <span class="m">\min(\delta/3;\;0{,}5\unit{mm})</span>. Gezeichnet wird mit denselben Routinen wie das Magnetmodell
+        (<code>_draw_generic_rotor</code>; SPMSM mit exakten Bögen).
+        Keile und Polseparatoren sind wie im Magnetmodell eigene Gebiete (Netzgröße <span class="m">1{,}5h</span>).</li><li><b>Netz</b>: Elementgröße <span class="m">h</span> im Blech 0,25&#8239;mm (coarse), 0,125&#8239;mm (normal) oder 0,0625&#8239;mm (fine); Magnete <span class="m">h</span>, Spulen <span class="m">1{,}5h</span>,
+        Welle <span class="m">4h</span>, Bögen <span class="m">\le h/r_{out}</span>. Die beiden Sektorschnitte erhalten periodische Randbedingungen; FEMM erzeugt dadurch auf beiden
+        Kanten dieselben Knoten, was die zyklische Kopplung erfordert. FEMM löst ein triviales Feldproblem nur, um Knoten und Elemente auslesen zu können.</li><li><b>Zuordnung</b>: Jedes Dreieck erhält über seinen Schwerpunkt den Bereich aus den Vorschaupolygonen:
+        Blech, Magnet, Erregerspule, Keil/Separator, Welle; alles andere ist Luft und trägt nichts.</li><li><b>Lose Teile</b>: Feste Teile ohne Verbindung zur Welle machen die Steifigkeitsmatrix singulär, z.&#8239;B. eine Erregerspule,
+        die rundum von ihrer Nutisolation umgeben ist (im Magnetmodell Luft). Geschlossene Lufttaschen, die ein loses Teil berühren
+        und nicht zum Luftspalt offen sind, werden deshalb zu <i>Nutisolation</i> (Feststoff). Was danach noch lose ist, wird entfernt und gemeldet.</li></ul>
+<h2>Finite Elemente</h2>
+<p>Für ein Dreieck mit Ecken <span class="m">(x_i,y_i)</span>, <span class="m">b_i = y_j-y_k</span>, <span class="m">c_i = x_k-x_j</span> und Fläche <span class="m">A</span> ist die Dehnungs-Verschiebungs-Matrix</p>
+<table class="eqrow" align="center" cellspacing="0" cellpadding="4"><tr><td valign="middle"><span class="m">\bm B = \frac{1}{2A}</span></td><td valign="middle"><table class="matrix" cellspacing="0" cellpadding="3"><tr><td align="center"><span class="m">b_1</span></td><td align="center">0</td><td align="center"><span class="m">b_2</span></td><td align="center">0</td><td align="center"><span class="m">b_3</span></td><td align="center">0</td></tr><tr><td align="center">0</td><td align="center"><span class="m">c_1</span></td><td align="center">0</td><td align="center"><span class="m">c_2</span></td><td align="center">0</td><td align="center"><span class="m">c_3</span></td></tr><tr><td align="center"><span class="m">c_1</span></td><td align="center"><span class="m">b_1</span></td><td align="center"><span class="m">c_2</span></td><td align="center"><span class="m">b_2</span></td><td align="center"><span class="m">c_3</span></td><td align="center"><span class="m">b_3</span></td></tr></table></td><td valign="middle">,&emsp;&emsp;<span class="m">\bm D = \frac{E}{1-\nu^2}</span></td><td valign="middle"><table class="matrix" cellspacing="0" cellpadding="3"><tr><td align="center">1</td><td align="center"><span class="m">\nu</span></td><td align="center">0</td></tr><tr><td align="center"><span class="m">\nu</span></td><td align="center">1</td><td align="center">0</td></tr><tr><td align="center">0</td><td align="center">0</td><td align="center"><span class="m">\frac{1-\nu}{2}</span></td></tr></table></td></tr></table>
+<p>(ebener Spannungszustand), die Elementsteifigkeit <span class="m">\bm K_e = A\,\bm B^{\mathsf T}\bm D\bm B</span> (Dicke kürzt sich heraus).
+Die Fliehkraft ist eine lineare Volumenkraft <span class="m">\bm b = \rho\omega^2(x,y)</span>; die konsistenten Knotenlasten sind exakt</p>
+<div class="eq">F_{i,x} = \int_A N_i\,\rho\omega^2 x\,\dd A = \frac{\rho\omega^2A}{12}\big(x_1+x_2+x_3+x_i\big)\quad(\text{analog }y).</div>
+<p>Die Assemblierung erfolgt vektorisiert in eine dünn besetzte Matrix (scipy). Kleine Systeme (grobes Netz) werden direkt
+faktorisiert (SuperLU, Minimum-Degree-Ordnung von <span class="m">\bm K+\bm K^{\mathsf T}</span>). Größere werden mit konjugierten Gradienten gelöst,
+vorkonditioniert mit einem glättenden Aggregations-Mehrgitterverfahren (Starrkörpermoden als Nahnullraum, Tschebyschow-Glättung),
+gefolgt von Nachiteration mit dem wahren Residuum, bis der normweise Rückwärtsfehler unter <span class="m">10^{-14}</span> liegt – dieselbe Lösung
+wie der Direktlöser (Abweichung <span class="m">\approx10^{-12}</span>), aber ohne dessen Speicherbedarf: SuperLU reserviert etwa 0,7&#8239;kB je
+Nichtnull-Eintrag (feines Netz über 15&#8239;GB, jetzt etwa 4&#8239;GB).</p>
+<p><b>Zyklische Symmetrie</b>: Jeder Knoten <span class="m">j</span> auf dem Schnitt bei <span class="m">\Theta</span> ist mit seinem Partner <span class="m">i</span> auf dem Schnitt bei <span class="m">0^\circ</span> (gleicher Radius) gekoppelt:</p>
+<div class="eq">\bm u_j = \bm R(\Theta)\,\bm u_i,\qquad \bm u = \bm T\,\bm u_{red},\qquad \bm K_{red} = \bm T^{\mathsf T}\bm K\bm T,\quad \bm F_{red} = \bm T^{\mathsf T}\bm F .</div>
+<p>Der Knoten im Ursprung ist festgehalten; ein tangentialer Freiheitsgrad am äußersten Knoten des <span class="m">0^\circ</span>-Schnitts entfernt je Körper die
+verbleibende Starrkörperdrehung (die Fliehkraft hat kein Moment, die Reaktion ist null). Ein Ring ohne Ursprungsknoten (freie Bohrung,
+Außenläufer) braucht nur die Drehung: Translationen schließt die zyklische Kopplung aus.</p>
+<p><b>Spannungen</b> je Element: <span class="m">\bm\sigma = \bm D\bm B\bm u_e</span>; Vergleichsspannung (eben)</p>
+<div class="eq">\sigma_{vM} = \sqrt{\sigma_x^2-\sigma_x\sigma_y+\sigma_y^2+3\tau_{xy}^2}.</div>
+<h2>Werkstoffe</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Bereich</th><th><span class="m">E</span> [GPa]</th><th><span class="m">\nu</span></th><th><span class="m">\rho</span> [kg/m<span class="m">^3</span>]</th></tr>
+<tr><td>Blech</td><td>200 (einstellbar)</td><td>0,29</td><td>aus den Eisenverlustdaten (z.&#8239;B. 7650)</td></tr>
+<tr><td>Magnet, „nur Masse“ (Standard)</td><td>1</td><td>0,24</td><td>Dichte der Sorte (NdFeB etwa 7500–7600, Ferrit 5000; eigene Werte 7500)</td></tr>
+<tr><td>Magnet, „verklebt, tragend“</td><td>160</td><td>0,24</td><td>ebenso</td></tr>
+<tr><td>Erregerspule</td><td>2</td><td>0,3</td><td><span class="m">\rho_L\,k_{Cu,f}+1200\,(1-k_{Cu,f})</span>; Leiter <span class="m">\rho_L</span>: Kupfer 8900, Aluminium 2700</td></tr>
+<tr><td>Keile, Polseparatoren</td><td colspan="3">aus dem Keilwerkstoff des Materials-Tabs (z.&#8239;B. EP GC 203: 24 / 0,2 / 1900)</td></tr>
+<tr><td>Nutisolation</td><td>3</td><td>0,35</td><td>1400</td></tr>
+<tr><td>Welle (Stahl; nicht bei „Air“ mit freier Bohrung)</td><td>210</td><td>0,3</td><td>7850</td></tr>
+</table>
+<p>Berührende Teile sind verbunden (geklebt), außer der Welle. „Nur Masse“ bedeutet eine nachgiebige Verbindung: Die Magnete belasten das Blech
+mit ihrer Fliehkraft, tragen aber selbst kaum etwas. Das ist für die Stege konservativ. Oberflächenmagnete unter einer Bandage erhalten
+immer ihre wahre Steifigkeit (160&#8239;GPa): Sie werden zwischen Bandage und Blech gedrückt, eine nachgiebige Schicht würde die Vorspannung
+unterschätzen.</p>
+<p><b>Welle–Nabe-Verbindung</b> (Materials › Shaft, <code>mech_shaft</code>): Standard ist die <b>freie Bohrung</b> – die Welle hält nichts
+(exakt für Spiel- und Übergangspassung, Passfeder oder einen geöffneten Pressverband). Dazu werden die gemeinsamen Knoten von Welle und Blech
+verdoppelt; eine Stahlwelle ist ein eigener Körper (freie Vollscheibe, gegen ihre Streckgrenze geprüft), eine nichtmagnetische Welle („Air“)
+fehlt ganz. Eine verklebte Welle senkt die Bohrungsspannung bis etwa auf ein Drittel (Speichenrotor: <span class="m">S = 2{,}0</span> statt <span class="m">0{,}7</span>) und trägt
+Zug in der Fuge – das ist nur für einteilige Rotoren zulässig (Option <b>verklebt</b>). <b>Pressverband</b>: Übermaß <span class="m">\delta</span> als
+Eigendehnung <span class="m">\delta/a</span> der Welle (zweiter Lastfall, Vorspannung), Fuge verbunden, solange sie gedrückt ist; gemeldet werden der Fugendruck
+und die Drehzahl, bei der er zuerst örtlich null wird – darüber gelten die Ergebnisse nicht. Der Pressverband erhöht die Bohrungsspannung
+gegenüber der freien Bohrung.</p>
+<p><b>Hohlwelle</b> (Geometrie › Rotor, <code>r_bore</code>, Skript <code>shaft_bore_radius</code>; 0 = Vollwelle, Standard): Die Welle füllt den
+Ring <span class="m">r_{bore}\ldots r_{in}</span>, die Bohrung ist in jedem Modell Luft – im Querschnitt, im FEMM-Modell (eigenes Label „Air“, für magnetische
+und nichtmagnetische Welle), in der Mechanik und im 3D-Modell. Mechanisch ist die Welle damit ein Ring mit freier Innenfläche: als freier
+Körper, im Pressverband (Fugendruck, für einen Blechring <span class="m">a = r_{in}\ldots b</span>: <span class="m">p = \delta/\{a\,[(\frac{b^2+a^2}{b^2-a^2}+\nu_N)/E_N + (\frac{a^2+c^2}{a^2-c^2}-\nu_W)/E_W]\}</span> mit
+<span class="m">c = r_{bore}</span>) und bei der Abhebedrehzahl; ihre Festigkeitsprüfung gilt dem Ring (größte Spannung an der Bohrung). Mindestwand
+<span class="m">r_{in} - r_{bore} \ge 1</span>&#8239;mm. Außenrotoren haben keine Welle (der Stator liegt innen); bei Doppelrotoren hat der Innenrotor die
+Hohlwelle.</p>
+<p><b>Bandage</b>: Geprüft wird (Faserverbund: Umfangsspannung, Metall: Vergleichsspannung) mit dem größeren von zwei Modellen: dem
+verbundenen Modell mit der Vorspannung des Übermaßes und der Bandage, die die Oberflächenmagnete allein hält (Kleber ohne Zug,
+freier rotierender Ring <span class="m">a\ldots b</span> unter dem mittleren Magnetdruck <span class="m">p = \rho_m\omega^2\sum A\,r/(2\pi a)</span>, Lamé):</p>
+<div class="eq">\sigma_\theta(a) = C_1 + \frac{C_2}{a^2} - \frac{1+3\nu}{8}\rho\omega^2a^2,\quad
+C_2 = \frac{\big(p+k(b^2-a^2)\big)a^2b^2}{b^2-a^2},\quad C_1 = kb^2+\frac{C_2}{b^2},\quad k=\frac{3+\nu}{8}\rho\omega^2 .</div>
+<p>Heben die Magnete vom Blech ab, hilft das Übermaß nicht mehr: Die Versagensdrehzahl ist die des Rückhaltemodells, solange die Vorspannung
+allein die Festigkeit nicht überschreitet. Kontaktdruck der Bandage: positiv gedrückt; Abhebedrehzahlen des Mittelwerts und der ersten Stelle.
+ Die Streckgrenze <span class="m">R_{p0,2}</span> des Blechs (Standard 350&#8239;MPa) steht im Materials-Tab.
+Laminate und Kunststoffe der Keile gelten als isotrop mit ihren Werten in der Laminatebene bzw. in Fließrichtung.</p>
+<p><b>Festigkeit der Keile</b>: Die Spitzen-Vergleichsspannung der Keile und Polseparatoren (gemittelt wie im Blech) wird gegen die
+Festigkeit ihres Werkstoffs geprüft – <span class="m">R_{p0,2}</span> bei Metallen, Zug- bzw. Biegefestigkeit bei Laminaten und Kunststoffen –, mit
+Sicherheitsfaktor und der Drehzahl, bei der sie erreicht wird. Dichte und Steifigkeit gehen in die Lösung ein (neuer Lauf), die Festigkeit wirkt live.</p>
+<h2>Ergebnisse</h2>
+<p>Das Mechanikmodell umfasst einen Rotor; bei Doppelrotormaschinen wird in der Mechanikkarte der Innen- oder Außenrotor gewählt
+(<code>mech_rotor</code>) und für den anderen erneut gerechnet. Die Höchstdrehzahl <span class="m">n_{max}</span> steht unter Operating Point › <b class="ui">Drive Limits</b>;
+sie ist auch die Drehzahlachse von Drehmoment-Drehzahl-Kennlinie und Wirkungsgradkennfeld.</p>
+<p>Bewertet wird bei <span class="m">n_{eval} = k_{over}\,n_{max}</span> (Überdrehzahlfaktor, Standard 1,2):</p>
+<ul><li>maximale Vergleichsspannung je Bereich und der Radius des Maximums im Blech,</li><li>Sicherheitsfaktor <span class="m">S = R_{p0,2}/\sigma_{vM,max}</span> und die Drehzahl, bei der das Blech fließt:
+<div class="eq">n_{y} = \frac{60}{2\pi}\sqrt{\frac{R_{p0,2}}{\sigma_{vM,max,1}}},</div></li><li>radiale Aufweitung der Rotoroberfläche (Maximum, Mittel) und ihr Anteil am Luftspalt,</li><li>Sicherheitsfaktoren und Versagensdrehzahlen von Bandage, Keilen und Welle; jeder Sicherheitsfaktor unter 1 und jede vor <span class="m">n_{eval}</span>
+  öffnende Fuge steht als Warnung am Anfang des Abschnitts (Suche bis <span class="m">10^7</span>&#8239;min<span class="m">^{-1}</span>),</li><li>Rotormasse des Mechanikmodells für die Paketlänge (Blech ohne Stapelfaktor, mit Welle und Bandage; weicht von der Massentabelle ab).</li></ul>
+<p>Feldansicht: Vergleichsspannung für einen Pol oder den ganzen Rotor (Farbskala bis zur größten gemittelten Spitze, darüber gesättigt), überhöhte Verformung mit <span class="m">|\bm u|</span>.
+Diagramm: maximale Spannung je Bereich über der Drehzahl mit Streckgrenze, <span class="m">n_{max}</span> und Überdrehzahl.</p>
+<div class="figure" id="fig-auto17"><img src="figures/mech_ipmsm_stress.png" width="49%"><img src="figures/mech_ipmsm_deform.png" width="49%"><img src="figures/mech_ipmsm_speed.png" width="80%"><p class="caption">IPMSM bei 12&#8239;000&#8239;min<span class="m">^{-1}</span>: Vergleichsspannung (Maximum am Mittelsteg), überhöhte Verformung, maximale Spannung über der Drehzahl.</p></div>
+<div class="figure" id="fig-auto18"><img src="figures/mech_synrm_stress.png" width="49%"><img src="figures/mech_eesm_stress.png" width="49%"><p class="caption">SynRM mit reinen Tangentialstegen (ganzer Rotor: die Segmente zwischen den Barrieren biegen die Stege; über der Streckgrenze rot)
+und Schenkelpol-EESM (die Spulenmasse belastet die Polschuhspitzen).</p></div>
+<h2>Verifikation und Grenzen</h2>
+<p>Gegen die analytische Lösung der rotierenden Vollscheibe (ebener Spannungszustand) geprüft, in <span class="m">45^\circ</span>-, <span class="m">90^\circ</span>- und Vollmodellen:</p>
+<div class="eq">u_r(b) = \frac{\rho\omega^2b^3(1-\nu)}{4E},\qquad \sigma_r(0) = \sigma_\theta(0) = \frac{3+\nu}{8}\rho\omega^2b^2,\qquad \sigma_\theta(b) = \frac{1-\nu}{4}\rho\omega^2b^2 .</div>
+<p>Abweichung: Verschiebung unter 1&#8239;%, Spannungen 3–5&#8239;% (lineare Elemente). Die Aufweitung ist praktisch netzunabhängig.
+Spannungsspitzen an scharfen Ecken sind Singularitäten der linearen Elastizität und wachsen mit feinerem Netz leicht
+(im IPMSM-Beispiel liegt das Maximum bei 12&#8239;000&#8239;min<span class="m">^{-1}</span> mit normalem und feinem Netz bei etwa 500&#8239;MPa). Für dünne Stege sollte das feine Netz gewählt werden.</p>
+<div class="assume"><p class="boxtitle">Annahme</p><p>Linear-elastisch, keine Plastizität, keine Kontaktmechanik (berührende Teile verbunden; Bandage und Pressverband nur bis zum Abheben gültig),
+keine Temperatur (Übermaße bei Betriebstemperatur eingeben) und keine magnetischen Kräfte, kein Drehmoment. Die Ergebnisse sind eine Auslegungsabschätzung, kein Festigkeitsnachweis.</p></div>

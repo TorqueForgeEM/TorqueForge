@@ -1,0 +1,90 @@
+<h1 id="ch-wdg">Wicklung</h1>
+<h2>Nutenstern und Zonenplan</h2>
+<p>Nut <span class="m">s</span> (<span class="m">0</span>-basiert) hat den elektrischen Winkel</p>
+<div class="eq">\vartheta_s = s\cdot\frac{360^\circ\,p}{Q}.</div>
+<p>Sie wird einem der sechs <span class="m">60^\circ</span>-Sektoren zugeordnet, Index <span class="m">\lfloor(\vartheta_s+30^\circ)/60^\circ\rfloor \bmod 6</span>,
+in der Reihenfolge A+, C<span class="m">-</span>, B+, A<span class="m">-</span>, C+, B<span class="m">-</span>. Das ergibt die Oberlage.</p>
+<ul><li><b>Einschicht</b>, falls die Lochzahl <span class="m">q = Q/(2p\cdot 3)</span> ganzzahlig ist und die Spulenweite <span class="m">y = Q/(2p)</span> (Durchmesserwicklung). Spulen laufen von jeder positiven Nut <span class="m">s</span> nach <span class="m">s+y</span>.</li><li><b>Zweischicht</b> sonst: Jede Spule führt von der Oberlage der Nut <span class="m">s</span> zur Unterlage der Nut <span class="m">s+y</span>; die Unterlage erhält dabei die Phase mit umgekehrtem Vorzeichen.</li></ul>
+<p>Eine symmetrische Drehstromwicklung existiert, wenn <span class="m">Q/\gcd(Q,p)</span> durch 3 teilbar ist (<code>is_balanced</code>).
+Standard-Spulenweite: <span class="m">y = \lfloor Q/(2p)\rfloor</span>. Im Querschnitt liegt bei Zweischicht die Oberlage in der linken (gegen den Uhrzeigersinn liegenden) und die Unterlage in der rechten Nuthälfte.
+Der Zonenplan als Zeichenkette (z.&#8239;B. <code>aA|Ab|...</code>) listet je Nut Unter- und Oberlage, Großbuchstaben positiv.</p>
+<h2>Wicklungsfaktor und Oberwellen</h2>
+<p>Der Wicklungsfaktor der Ordnung <span class="m">\nu</span> folgt aus der Zeigersumme der Spulen-EMK von Phase&nbsp;A:</p>
+<div class="eq">k_{w,\nu} = \frac{1}{2N_c}\left|\sum_{c}\sigma_c\left(e^{\,j s_c a_\nu} - e^{\,j(s_c+y)a_\nu}\right)\right|,\qquad a_\nu = \frac{\pi\,2p\,\nu}{Q},</div>
+<p>mit Startnut <span class="m">s_c</span>, Vorzeichen <span class="m">\sigma_c</span> und Spulenzahl <span class="m">N_c</span> von Phase&nbsp;A. Ausgewertet wird jede Welle mit
+<span class="m">n = 1, 2, \dots</span> Polpaaren am Umfang, <span class="m">\nu = n/p</span> bezogen auf die Arbeitswelle: Bruchlochwicklungen haben Sub- und
+Zwischenharmonische mit nicht ganzzahligem <span class="m">\nu</span> (z.&#8239;B. <span class="m">Q=12</span>, <span class="m">2p=10</span>: <span class="m">\nu = 0{,}2;\ 1{,}4;\ 2{,}2;\dots</span>).
+Gelistet werden die Wellen mit <span class="m">k_{w,\nu}\ne0</span>; Wellen mit <span class="m">n/t</span> durch 3 teilbar (<span class="m">t=\gcd(Q,p)</span>) heben sich im
+Drehstrom-Strombelag auf und entfallen (Ganzlochwicklung: <span class="m">\nu = 3, 9, \dots</span>). Das Spektrum umfasst <span class="m">\nu\le30</span>.
+Die Oberwellenstreuung ist</p>
+<div class="eq">\sigma_d = \sum_{\nu\ne1}\left(\frac{k_{w,\nu}}{\nu\,k_{w,1}}\right)^2 \qquad (n \le 200\,p),</div>
+<p>für <span class="m">Q=48</span>, <span class="m">2p=8</span>, <span class="m">y=6</span> also <span class="m">\sigma_d = 2{,}8\,\%</span>, für <span class="m">Q=12</span>, <span class="m">2p=10</span>, <span class="m">y=1</span> <span class="m">\sigma_d = 96{,}4\,\%</span>.
+Die Spulenweitenauswahl listet alle <span class="m">y\le\lceil1{,}5\,Q/(2p)\rceil</span> mit <span class="m">k_{w1}&gt;0{,}05</span>, nach <span class="m">k_{w1}</span> absteigend sortiert
+(mit Einordnung Durchmesser-, Sehnen- oder verlängerte Wicklung).</p>
+<p><b>Wicklungsfaktormatrix</b>: Für jede Kombination <span class="m">Q\times2p</span> wird die beste Wicklung (höchstes <span class="m">k_{w1}</span>) der zugelassenen
+Kategorien bestimmt: Ganzloch, Bruchloch, konzentriert (<span class="m">y=1</span>) oder unsymmetrisch. Die Matrix steht im Geometry-Tab neben Stator und Rotor;
+eine angeklickte Zelle wird mit <b class="ui">Apply to Machine</b> in den Stator übernommen. Die Auswahl <b class="ui">Show kw1</b> /
+<b class="ui">Show Radial Force Order r</b> legt fest, ob die Zellen <span class="m">k_{w1}</span> oder die niedrigste Radialkraftordnung zeigen;
+<b class="ui">Color by Value</b> färbt nach dem gezeigten Wert. Der Tooltip jeder Zelle nennt beide.</p>
+<p id="sec-radial-order"><b>Radialkraftordnung</b>: Die radiale Kraftdichte im Luftspalt ist proportional zu <span class="m">B^2</span> und enthält
+die Ordnungen <span class="m">\nu\pm\mu</span> aller Paare von Feldwellen. Im Leerlauf sind das die Rotorwellen <span class="m">(2k+1)\,p</span>,
+durch die Nutung um <span class="m">\pm mQ</span> moduliert; Summen und Differenzen sind ganzzahlige Kombinationen von <span class="m">2p</span> und <span class="m">Q</span>,
+die niedrigste von null verschiedene Ordnung ist daher</p>
+<div class="eq" id="eq-radial-order">r = \mathrm{ggT}(Q,\,2p)</div>
+<p>(<code>radial_force_order</code> in <code class="file">winding.py</code>). Unter Last kommen die Wellen der Ständer-MMK hinzu
+(Ordnungen <span class="m">n</span> mit <span class="m">k_{w,n/p}\ne0</span>, <span class="m">n/t</span> kein Vielfaches von 3, <span class="m">t=\mathrm{ggT}(Q,p)</span>).
+Für die symmetrischen Wicklungen des Programms ergeben sie keine niedrigere Ordnung: Das wurde für alle symmetrischen
+Kombinationen bis <span class="m">Q=72</span>, <span class="m">2p=40</span> (verteilt und konzentriert) über die Restklassen der Wellenordnungen
+modulo <span class="m">\mathrm{kgV}(2p,Q)</span> nachgerechnet (<code class="file">tests/test_waveform.py</code>). Beispiele: <span class="m">Q=9</span>,
+<span class="m">2p=8</span>: <span class="m">r=1</span> – ein umlaufender einseitiger magnetischer Zug auf den Rotor; <span class="m">Q=12</span>,
+<span class="m">2p=10</span>: <span class="m">r=2</span> – ovale Verformung des Ständers, meist die lauteste Mode; <span class="m">Q=48</span>,
+<span class="m">2p=8</span>: <span class="m">r=8</span>. Die statische Verformung des Ständerjochs durch eine Kraftwelle der Ordnung <span class="m">r\ge2</span>
+fällt näherungsweise mit <span class="m">1/r^4</span>; die Ordnung sagt nichts über Amplitude und Frequenz der Kraftwelle aus (dafür wäre die
+Feldlösung auszuwerten). Die Kennzahl steht auch in der Wicklungsansicht neben <span class="m">k_{w1}</span> und
+<span class="m">\sigma_d</span> und in der API (<code>Model.radial_force_order()</code>).</p>
+<div class="figure" id="fig-auto3"><img src="figures/layout_48_8.png"><img src="figures/harmonics_48_8.png"><p class="caption">Ganzlochwicklung <span class="m">Q=48</span>, <span class="m">2p=8</span>: Zonenplan, Oberwellenspektrum und Nutenstern (Spulenzeiger je Phase verkettet).</p></div>
+<div class="figure" id="fig-auto4"><img src="figures/layout_12_10.png"><img src="figures/harmonics_12_10.png"><p class="caption">Zahnspulenwicklung <span class="m">Q=12</span>, <span class="m">2p=10</span>, <span class="m">y=1</span> (Zweischicht).</p></div>
+<h2>Windungszahlen</h2>
+<p>Vorgegeben wird die <b>Windungszahl je Spule</b> <span class="m">N_c</span> und die Zahl paralleler Zweige <span class="m">a</span>:</p>
+<div class="eq align">N_{slot} &amp;= N_c\ \text{(Einschicht)}\quad\text{bzw.}\quad N_{slot} = 2N_c\ \text{(Zweischicht)}\qquad\text{(Leiter je Nut)},\\
+N_{s} &amp;= \frac{n_{c,Ph}\,N_c}{a} = \frac{Q\,N_{slot}}{6a}\qquad\text{(Reihenwindungen je Strang)},</div>
+<p>mit <span class="m">n_{c,Ph} = Q/6</span> (Einschicht) bzw. <span class="m">Q/3</span> (Zweischicht) Spulen je Strang. Wechselt die Spulenweite zwischen Ein- und Zweischicht, verdoppeln bzw. halbieren sich bei gleichem <span class="m">N_c</span> also <span class="m">N_{slot}</span> und <span class="m">N_s</span>.</p>
+<h2>Parallele Zweige</h2>
+<p>Ein Strang wird in <span class="m">a</span> Zweige aus jeweils aufeinanderfolgenden Spulen geteilt. Zulässig ist <span class="m">a</span> nur, wenn die Spulenzahl durch <span class="m">a</span> teilbar ist
+und alle Zweige dieselbe EMK (Zeigersumme) haben; sonst fließen Kreisströme (<code>phase_branches</code>):</p>
+<div class="eq">\underline E_k = \sum_{c\in\text{Zweig }k}\underline e_c,\qquad |\underline E_k-\underline E_1|\le10^{-6}\,\max(1,|\underline E_1|)\quad\forall k.</div>
+<p>Das reproduziert die Regeln der Wicklungstheorie: Einschicht <span class="m">a\mid p</span>, Zweischicht <span class="m">a\mid2p</span>, Bruchloch <span class="m">a\mid t</span> bzw. <span class="m">2t</span>.
+Die Ansicht <b class="ui">Connection</b> zeichnet jeden Strang als Reihe von Spulen (Nuten, Windungen, Polarität) zwischen Strangklemme und Sternpunkt, die parallelen Zweige übereinander.</p>
+<div class="figure" id="fig-auto5"><img src="figures/connection_48_8_a2.png" width="95%"><p class="caption">Verschaltung von Strang A (<span class="m">Q=48</span>, <span class="m">2p=8</span>, <span class="m">N_{slot}=10</span>, <span class="m">a=2</span>).</p></div>
+<h2 id="sec-connection">Stern- und Dreieckschaltung</h2>
+<p>Alle Stranggrößen des Programms (Strom <span class="m">\hat I</span>, Flussverkettung, induzierte Spannung, Strangwiderstand) beziehen sich auf
+<i>eine</i> Strangwicklung. Die Schaltung (Windings › <b class="ui">Connection</b>) ändert nur, wie sie an den Klemmen erscheinen, und wird
+ohne neuen FEMM-Lauf ausgewertet:</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th></th><th>Stern (Y)</th><th>Dreieck (<span class="m">\Delta</span>)</th></tr>
+<tr><td>Spannungsgrenze einer Strangwicklung (SVPWM)</td><td><span class="m">U_{dc}/\sqrt3</span></td><td><span class="m">U_{dc}</span></td></tr>
+<tr><td>verkettete Spannung</td><td><span class="m">\sqrt3\cdot</span> Strangspannung (<span class="m">u_{AB} = e_A-e_B</span>)</td><td>Strangspannung (<span class="m">u_{AB} = e_A-e_0</span>)</td></tr>
+<tr><td>Leiterstrom</td><td>Strangstrom</td><td><span class="m">\sqrt3\cdot</span> Strangstrom</td></tr>
+</table>
+<p>Bei gleicher Wicklung erreicht das Dreieck etwa die <span class="m">\sqrt3</span>-fache Eckdrehzahl bei <span class="m">\sqrt3</span>-fachem Leiterstrom. Drehmoment-Drehzahl-Kennlinie,
+Wirkungsgradkennfelder (Spannungsgrenze, verkettete Spannung, Leiterstrom), das Diagramm der induzierten Spannung und die Ergebnistabelle
+folgen der Schaltung. Im Dreieck treiben die durch drei teilbaren Oberschwingungen der induzierten Spannung (Nullsystem
+<span class="m">e_0 = (e_A+e_B+e_C)/3</span>) einen Kreisstrom in der geschlossenen Masche; das Diagramm zeigt <span class="m">3e_0</span>, die Tabelle dessen Amplitude der 3.&nbsp;Harmonischen.</p>
+<p>Die Ansicht <b class="ui">Connection</b> zeichnet alle drei Stränge als Spulenketten von den Klemmen A, B, C bis zum Sternpunkt N bzw. im Dreieck
+zur Klemme des Folgestrangs (A<span class="m">\to</span>B, B<span class="m">\to</span>C, C<span class="m">\to</span>A). <b class="ui">Winding Diagram</b> ist das klassische abgewickelte Wickelschema: nummerierte Nuten,
+jede Spule mit Wickelköpfen (Zweischicht: Oberlage durchgezogen, Unterlage gestrichelt nebeneinander in der Nut) und die Reihenschaltung
+der Spulen zu den Parallelzweigen. <b class="ui">Stator View</b> zeigt einen vereinfachten Stator mit den Spulenseiten (Punkt: Strom aus der Ebene,
+Kreuz: in die Ebene) und jedem Wickelkopf als Bogen, die Nuten nummeriert wie im Querschnitt (Nut&nbsp;1 an der <span class="m">+x</span>-Achse, gegen den
+Uhrzeigersinn). Beide Ansichten zeigen alle Stränge oder einen.
+<b class="ui">Slot Fill</b> zeichnet die Leiter maßstäblich in eine Nut, mit dem Leiterquerschnitt <span class="m">A_\mathrm{Cu}=k_\mathrm{Cu}A_\mathrm{Nut}/N_\mathrm{Nut}</span>:
+als Kreise (<b class="ui">Round wire</b>) oder, nur bei <b class="ui">Parallel Slot</b> und Zweischichtwicklung, als Rechtecke (<b class="ui">Hairpin</b>; die Tabelle
+im Windings-Schritt nennt dann Breite <span class="m">\times</span> Höhe, Leiter dünner als 0,5&nbsp;mm oder mit einem Seitenverhältnis über 10 werden
+gemeldet). Oberlage heißt überall die Lage der Hinleiter: im Modell und bei Runddraht die Nuthälfte gegen den Uhrzeigersinn, bei
+Hairpins die Hälfte an der Nutöffnung. Ob das Kupfer passt, prüft die Ansicht mit Isolation: die Nutauskleidung
+(<b class="ui">Slot liner thickness</b>, Vorgabe 0,25&nbsp;mm) liegt am ganzen Nutumfang, die Nut wird um ihre Dicke verkleinert (ohne
+Phasentrenner zwischen den Lagen); der Lack (<b class="ui">Conductor enamel per side</b>, Vorgabe 0,045&nbsp;mm, etwa Grad&nbsp;2 nach
+IEC&nbsp;60317-0-1 bei 1&nbsp;mm Draht) vergrößert den Runddraht auf <span class="m">d_\mathrm{Cu}+2t</span> und das Hairpin-Rechteck in Breite und Höhe um <span class="m">2t</span>.
+Die Ansicht nennt das höchste <span class="m">k_\mathrm{Cu}</span>, das so passt; passt es nicht, warnen die Ansicht und der Windings-Schritt. <span class="m">k_\mathrm{Cu}</span>,
+<span class="m">R_s</span> und die Durchflutung im FEMM-Modell bleiben auf das blanke Kupfer bezogen: Auskleidung und Lack ändern kein Ergebnis.
+Die Ansicht dient nur der Darstellung, das
+FEMM-Modell rechnet weiter mit homogenisierten Spulenseiten; <b class="ui">Open Hairpin Winding Configurator</b> ist noch eine Demo.</p>

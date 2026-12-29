@@ -1,0 +1,137 @@
+<html><head><meta charset="utf-8"><title>Future work</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="70_limitations.html">‹ previous: 8&nbsp;&nbsp;Limitations of the current state</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="90_appendix_running.html">next ›: A&nbsp;&nbsp;How to run</a></td></tr></table><a name="s-80_future-0"></a><h1 id="s-80_future-0">9&nbsp;&nbsp;Future work</h1>
+
+<a name="s-80_future-1"></a><h2 id="s-80_future-1">9.1&nbsp;&nbsp;End windings (P7)</h2>
+<ul>
+<li><b>Geometry:</b> per coil an end-winding bundle – a straight extension and an arc around the stack end, derived
+from the coil span and the slot positions of the winding layout (<code>WindingLayout</code>); tetrahedral mesh in the
+end region (prisms remain in the active part).</li>
+<li><b>Sources:</b> a closed coil needs a divergence-free current density. Plan: a current-flow problem
+∇ · σ∇φ = 0 per coil gives J, and the <b>T-source method</b> (curl T = J, T in H(curl)) gives the consistent right-hand
+side ∫ T · curl v.</li>
+<li><b>Results:</b> flux linkage along the conductor path, end-winding leakage inductance.</li>
+</ul>
+
+<a name="s-80_future-2"></a><h2 id="s-80_future-2">9.2&nbsp;&nbsp;Skew and axial segmentation of the radial-flux 3D model (P9)</h2>
+<p>The 2D analyses of the radial-flux machines already have a rotor step skew (multi-slice FEMM), and the axial-flux
+machines have tooth and magnet skew (chapter <a href="60_axial_flux.html">6</a>); the radial-flux 3D model and its 3D FEM do not.</p>
+<ul>
+<li><b>Step skew</b> follows directly from the axial layout: per axial slice a rotor angle offset (the rotor-position
+code <code>rotor_motion</code> already turns and wraps the rotor regions of a cross-section, which could then be done
+per slice).</li>
+<li>Continuous skew needs a twisted mesh or many slices; axial magnet segmentation in the FEM model (today display only)
+becomes relevant together with eddy currents.</li>
+</ul>
+
+<a name="s-80_future-3"></a><h2 id="s-80_future-3">9.3&nbsp;&nbsp;Eddy currents in magnets and sleeve (P9)</h2>
+<p>Time-harmonic A–φ formulation or a transient solution, with the magnet segmentation (width and axial) as real
+geometry. This would give 3D magnet losses, including the end effects that 2D magnet-loss models cannot capture.</p>
+
+<a name="s-80_future-4"></a><h2 id="s-80_future-4">9.4&nbsp;&nbsp;Forces and losses</h2>
+<ul>
+<li><b>Axial force</b> on an offset rotor from the Maxwell stress over a surface around the rotor (P6 study
+"offset → axial force"); the offset models are already available.</li>
+<li><b>3D iron losses</b> from B per element with the existing loss models of TorqueForge.</li>
+<li>Torque checks by Maxwell stress tensor and virtual work in addition to Arkkio.</li>
+</ul>
+
+<a name="s-80_future-5"></a><h2 id="s-80_future-5">9.5&nbsp;&nbsp;Sliding band and studies (P4, P5)</h2>
+<ul>
+<li><b>Sliding band:</b> the AGE band as a structured θ–z prism mesh; rotating by k · Δθ reconnects its elements
+(no remesh); arbitrary angles via a finer band or Nitsche/mortar coupling. Target: torque-ripple noise below the 2D level
+and a time per position ≤ 3 × a static solve.</li>
+<li><b>Study objects (radial flux):</b> static, rotation and flux-map studies returning <code>FemmResult</code>/<code>SweepResult</code>-like
+objects, so that the dq transform, back-EMF, harmonics, flux maps and torque–speed curves come from the existing
+<code>torqueforge.femm.analysis</code> and <code>fluxmap</code> code. API: <code>Model3D.solve(...)</code>,
+<code>torqueforge3d.Study</code>. The axial- and transverse-flux classes already do this for flux maps, the
+current angle sweep and the demagnetisation check (<code>torqueforge3d/analyses3d.py</code>).</li>
+</ul>
+
+<a name="s-80_future-6"></a><h2 id="s-80_future-6">9.6&nbsp;&nbsp;Product integration and packaging (P8)</h2>
+<ul>
+<li>An analysis option "3D FEM" for the radial-flux machines in the Analyses step, with results in the Results view
+(3D field plots of |B| on surfaces and cuts) – as the axial- and transverse-flux classes already run their 3D models
+in a separate process; the rotor overhang and axial offset would then return to the GUI.</li>
+<li>Performance targets: a static sector solve ≤ 1 min, a rotation over 1/6 period ≤ 15 min on a workstation; threads,
+optionally MPI.</li>
+</ul>
+
+<a name="s-80_future-7"></a><h2 id="s-80_future-7">9.7&nbsp;&nbsp;Axial-flux machines</h2>
+<ul>
+<li><b>Rotors, windings and shapes:</b> interior and consequent-pole magnets, Halbach arrays, distributed windings
+(end windings then need the general T-source of P7), magnet shapes along the axis (bread-loaf magnets, chamfers).</li>
+<li><b>Losses and forces:</b> eddy currents in magnets and solid back irons (the main loss mechanism of many AFM),
+iron losses from the 3D field, the axial attraction of the rotor discs.</li>
+<li><b>Performance:</b> a sliding interface in the air-gap plane (the gap is flat, so a structured θ mesh across the
+gap would allow rotation without remeshing); anisotropic tape-wound cores in 3D.</li>
+<li>Comparison with measurements.</li>
+</ul>
+
+<a name="s-80_future-8"></a><h2 id="s-80_future-8">9.8&nbsp;&nbsp;Transverse-flux machines</h2>
+<ul>
+<li><b>Coupling of the phases:</b> a three-ring model to quantify the leakage across the phase gap and a shared rotor
+back iron (today one phase, the machine by superposition).</li>
+<li>The STEP export of the transverse-flux model is still to be written; the original parameter sets of the reference machines
+for an exact comparison with the paper.</li>
+<li><b>Losses:</b> iron losses from the 3D field (SMC and laminated cores) and eddy currents in solid back irons.</li>
+</ul>
+
+<a name="s-80_future-9"></a><h2 id="s-80_future-9">9.9&nbsp;&nbsp;Risks</h2>
+<a name="tab-risks"></a><p class="tcaption" id="tab-risks"><b>Table 11:</b> Risks of the remaining work.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="27%">Risk</th><th width="25%">Effect</th><th>Mitigation</th></tr>
+<tr><td>number of unknowns (thin gap, long stack)</td><td>memory, time</td><td>prisms with graded z-layers, sector + half
+model, higher order only where needed</td></tr>
+<tr><td>H(curl) system singular / badly conditioned</td><td>no convergence</td><td><code>nograds</code>, regularisation,
+BDDC; consistent (divergence-free) sources</td></tr>
+<tr><td>torque noise from remeshing</td><td>ripple wrong</td><td>Arkkio torque, sliding band (P5)</td></tr>
+<tr><td>lamination anisotropy material data</td><td>end effects uncertain</td><td>parameter study, measurement later</td></tr>
+<tr><td>end-winding geometry too simple</td><td>end leakage off</td><td>simple bundle geometry first, compare with
+formulas, refine only if needed</td></tr>
+</table>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="70_limitations.html">‹ previous: 8&nbsp;&nbsp;Limitations of the current state</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="90_appendix_running.html">next ›: A&nbsp;&nbsp;How to run</a></td></tr></table></body></html>

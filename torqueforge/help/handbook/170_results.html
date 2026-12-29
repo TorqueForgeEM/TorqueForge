@@ -1,0 +1,133 @@
+<html><head><meta charset="utf-8"><title>Results and Export</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="165_sim.html">‹ previous: 18&nbsp;&nbsp;Simulation Model (Simulink)</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="180_project.html">next ›: 20&nbsp;&nbsp;Project files</a></td></tr></table><a name="ch-results"></a><h1 id="ch-results">19&nbsp;&nbsp;Results and Export</h1>
+<a name="s-170_results-1"></a><h2 id="s-170_results-1">19.1&nbsp;&nbsp;Results table</h2>
+<p>Sections (<code>summary_rows</code> in <code class="file">femm/report.py</code>) depending on the run. The Results tab <b class="ui">Data Table</b> shows
+one section of choice (selection list, each section with the symbol of its analysis) or all of them (<b class="ui">All Sections</b>):</p>
+<ul><li><b>Stale results</b> (only if there are any): the note <b class="ui">Stale – re-run: …</b> with the stale parts (their tabs greyed out, with <b class="ui">Reset Settings</b> / <b class="ui">Run Simulation</b>);</li><li><b>Model</b>: type, slots/poles, sector, active length, rotor position, current, turns per slot/coil, <i>a</i>, <i>N</i><sub><i>s</i></sub>, <i>Ĵ</i>, <i>φ</i>, excitation, run time;</li><li><b>Machine constants</b>: phase and field resistance, <i>ψ</i><sub><i>PM</i></sub>, <i>k</i><sub><i>E</i></sub>, <i>L</i><sub><i>d</i></sub>/<i>L</i><sub><i>q</i></sub>, <i>k</i><sub><i>T</i></sub>, <i>k</i><sub><i>M</i></sub>, active masses, torque per
+        active mass, rotor inertia;</li><li><b>Single point</b>: torque, <i>ψ</i><sub><i>A</i>,<i>B</i>,<i>C</i></sub>, max&#8239;|<i>B</i><sub><i>r</i></sub>|, number of elements;</li><li><b>Rotation</b>: range, positions, mean torque, ripple (absolute, relative), min/max, induced voltage (phase, line-to-line according to the connection; peak/RMS;
+        in delta the 3rd&nbsp;harmonic of the zero-sequence system), EESM: field voltage;</li><li><b>No load</b>: cogging torque (peak-to-peak, min/max), <i>ψ</i><sub>0</sub>, no-load voltage, <i>k</i><sub><i>e</i></sub>, THD, largest harmonic, EESM: field voltage;</li><li><b>Iron losses</b>: speed/frequency, total, regions, components, masses, notes;</li><li><b>Losses (full rotation)</b>: copper, iron by regions and components, magnets, sleeve, wedges, sum; shaft torque;</li><li><b>Flux map</b>: grid, rotor position or averaging, time, <i>ψ</i><sub><i>d</i>0</sub>, cogging torque, MTPA at <i>Î</i><sub><i>max</i></sub> (<i>T</i>, <i>γ</i>, <i>k</i><sub><i>T</i></sub>, <i>L</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub>, cos&#8239;<i>φ</i>), <i>I</i><sub><i>ch</i></sub>;</li><li><b>Angle sweep</b>, <b>torque-speed</b> (method, strategy, limits, base speed, powers, field current, notes),</li><li><b>Loss map</b> (grid, solutions, time, field levels, <i>α</i>, no-load and full-load losses, torque and ripple at <i>γ</i> = 0)
+        and per strategy the <b>efficiency map</b> (<i>η</i><sub><i>max</i></sub> and location, largest torque, largest power and its speed,
+        <i>R</i><sub><i>s</i></sub>, field copper coefficient, voltage and current limit, with a solved generator part its <i>η</i><sub><i>max</i></sub> and largest
+        braking torque, the notes of the map – with the preset Ultra fast first the note that only copper losses are included);</li>
+<li><b>AC winding losses</b> (with an AC method in the Windings step, Chapter&nbsp;<a href="135_ac.html#ch-ac">13</a>);</li><li><b>Load profile</b>: cycle efficiency, energies, loss energy by component, time without an operating point, the map and the origin of the
+        braking points with which it was evaluated (Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>);</li><li><b>Demagnetisation check</b>: demagnetised share and result (safe / demagnetised) per load case,
+        short-circuit peak, maps; <b>critical current</b> (separate section, only with this analysis): critical current per
+        load case with the solutions along the case, its smallest value over the temperature, warning if <i>Î</i><sub><i>max</i></sub> lies above it
+        (Chapter&nbsp;<a href="155_demag.html#ch-demag">16</a>);</li><li><b>Mechanics</b>: evaluation speed, model, maximum von Mises stress per region, yield strength, safety factor, yield speed, radial growth, rotor mass, warnings
+        (every safety factor below 1 and every opened joint at the top of the section, the status line turns yellow).</li></ul>
+<a name="s-170_results-2"></a><h2 id="s-170_results-2">19.2&nbsp;&nbsp;Plots</h2>
+<p>The plots are in the Results tabs <b class="ui">Single OP</b>, <b class="ui">Flux Maps</b>, <b class="ui">Torque–Speed</b>, <b class="ui">Load Profile</b> and
+<b class="ui">Demagnetisation</b> › <b class="ui">Graphs</b>, <b class="ui">Mechanics</b> and <b class="ui">Simulation Model</b> (tables of the Simulink model,
+Chapter&nbsp;<a href="165_sim.html#ch-sim">18</a>) (one list each; <b class="ui">Show 2D Fields ›</b> jumps to the field view of the analysis, in TorqueForge 3D <b class="ui">Show 3D Fields ›</b> to the same field view on the 3D model):
+air-gap flux density (single position or first position of the rotation); torque, flux linkage, induced voltage, field voltage (rotation); cogging torque, no-load voltage and
+its harmonic spectrum (no load); iron-loss breakdown;
+<i>ψ</i><sub><i>d</i>0</sub>/MTPA over <i>i</i><sub><i>f</i></sub> (EESM); 3D maps <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>, <i>T</i>, <i>L</i><sub><i>d</i></sub>/<i>L</i><sub><i>q</i></sub>; operating plane; MTPA over current; angle sweep;
+torque/power over speed (optionally with electrical limit and load profile); voltage, current, angle over speed;
+demagnetisation (share over the current along the load cases, critical current over the temperature, maps); centrifugal stress over speed; the load-profile plots
+(Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>).
+Each entry carries the symbol and colour of its analysis.
+Field view (Chapter&nbsp;<a href="100_static.html#ch-static">9</a>): |<i>B</i>|, |<i>H</i>|, <i>A</i><sub><i>z</i></sub> or <i>J</i><sub><i>z</i></sub> at one position, in the rotation and at no load (animatable, position selectable), iron-loss density,
+each with geometry outlines and optionally field lines; von Mises stress (pole, whole rotor) and deformation by centrifugal force.
+In TorqueForge 3D (Chapter&nbsp;<a href="230_3d.html#ch-3d">26</a>) <b class="ui">2D</b> | <b class="ui">3D</b> in front of the menus of the field view switches between the cross-section and the 3D model;
+the same menus (view, quantity, solution, slice, position, animation, <b class="ui">Section</b>/<b class="ui">Full Machine</b>, <b class="ui">Outlines</b>) and colour limits apply to both.
+All plots have the Matplotlib toolbar (zoom, save as PNG/SVG/PDF).</p>
+<a name="s-170_results-3"></a><h2 id="s-170_results-3">19.3&nbsp;&nbsp;Image export</h2>
+<p><b class="ui">Export Figure…</b> saves the view currently shown (plot, field image or efficiency map) as PNG, SVG or PDF.
+<b class="ui">Export All Plots…</b> writes into a folder all plots of the Graphs list, every quantity of every efficiency map, the loss map
+and the field image as PNG, also the demagnetisation maps. <b class="ui">Open .fem folder</b> opens the working folder with the FEMM model files.</p>
+<a name="s-170_results-4"></a><h2 id="s-170_results-4">19.4&nbsp;&nbsp;CSV and Excel export</h2>
+<p><b class="ui">Export CSV…</b> and <b class="ui">Export Excel…</b> first open a dialog (<code class="file">gui/results_export_dialog.py</code>): one tick per
+analysis with tables (<code>EXPORT_GROUPS</code> in <code class="file">femm/report.py</code>: Summary table, Rotor Rotation, Open Circuit, Rotor
+Eddy-Current Losses, Flux Maps, Torque–Speed, Loss and Efficiency Maps, Drive-Cycle Losses, Demagnetisation) and, for the load-profile losses, one
+tick per quantity of <code class="file">load_profile.csv</code> (<b class="ui">All</b>/<b class="ui">None</b>); <code class="file">export_info.txt</code> (or the sheet
+<code>info</code>) is always written. Scripts choose the same with <code>analyses=</code> and <code>load_profile_quantities=</code>
+(Chapter&nbsp;<a href="190_api.html#ch-api">21</a>).</p>
+<p><b class="ui">Export CSV…</b> writes the chosen tables into a folder: comma as separator, point as decimal sign, UTF-8 (with
+byte-order mark where a file contains special characters) – so pandas, numpy and MATLAB (<code>readtable</code>) read them in
+every regional setting. <code class="file">export_info.txt</code> gives for every file its content, rows, grid and conventions. The
+column names carry the unit and state for currents and voltages whether peak (<code>_peak</code>) or RMS value
+(<code>_rms</code>) and whether phase (<code>_phase</code>) or line quantity (<code>_line</code>); <i>d</i>-<i>q</i> quantities are
+amplitude-invariant. <code>nan</code> means: no value (outside the operating range). If one exports again into the same
+folder, the GUI asks before replacing; files of the earlier export that the new one does not write are removed.
+Errors (file open in Excel, folder write-protected) are reported by status line and dialog with file and cause.</p>
+<p><b class="ui">Export Excel…</b> writes the same tables as one workbook (<code class="file">.xlsx</code>, one sheet per table and the
+sheet <code>info</code>): numbers stay numbers in every language setting of Excel. A CSV file, by contrast, is opened by Excel
+with the system's list separator and decimal sign (de-DE: semicolon and comma) – the CSV therefore stays
+machine-readable, and the workbook is there for Excel. The 3D classes (AFM/TFM) save their table with
+<b class="ui">Export Table…</b> as CSV or <code class="file">.xlsx</code>, with the section <code>Inputs</code> (all inputs of the variant).</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>File</b></th><th><b>Content</b></th></tr>
+<tr><td><code class="file">summary.csv</code></td><td>results table: section, quantity, <code>value</code>/<code>unit</code> as number with unit
+(value pair <code>a / b</code>: also <code>value_2</code>/<code>unit_2</code>, …), texts in <code>text</code></td></tr>
+<tr><td><code class="file">rotation.csv</code></td><td>per position: angle, <i>T</i>, <i>ψ</i><sub><i>abc</i></sub>, <i>i</i><sub><i>abc</i></sub>, <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>, <i>i</i><sub><i>d</i></sub>, <i>i</i><sub><i>q</i></sub></td></tr>
+<tr><td><code class="file">rotation_period.csv</code></td><td>full period (reconstructed if necessary): <i>ψ</i><sub><i>abc</i></sub>, <i>e</i><sub><i>abc</i></sub></td></tr>
+<tr><td><code class="file">flux_density_period_&lt;r&gt;.csv</code></td><td>full period, <code>rotation</code>/<code>open_circuit</code>: per element group, region, centroid, area, <img src="../math/b04f12ba4e43bafb.png" width="18" height="18" style="vertical-align: middle">, |<i>B</i>|<sub><i>max</i></sub></td></tr>
+<tr><td><code class="file">flux_map.csv</code></td><td>per grid point (EESM with <i>i</i><sub><i>f</i></sub>): <i>I</i>, <i>γ</i>, <i>i</i><sub><i>d</i></sub>, <i>i</i><sub><i>q</i></sub>, <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>, <i>T</i><sub><i>dq</i></sub>, <i>T</i><sub><i>FEMM</i></sub>, <i>L</i><sub><i>d</i></sub>, <i>L</i><sub><i>q</i></sub>, <i>ψ</i><sub><i>abc</i></sub></td></tr>
+<tr><td><code class="file">field_levels.csv</code></td><td>EESM: <i>ψ</i><sub><i>d</i>0</sub>, MTPA torque, MTPA angle, cos&#8239;<i>φ</i> per field level</td></tr>
+<tr><td><code class="file">mtpa.csv</code></td><td>MTPA trajectory</td></tr>
+<tr><td><code class="file">current_angle_sweep.csv</code></td><td>fast angle sweep incl. no load</td></tr>
+<tr><td><code class="file">torque_speed.csv</code></td><td><i>n</i>, <i>T</i>, <i>P</i>, <i>Î</i>, <i>γ</i>, <i>Û</i> (phase), cos&#8239;<i>φ</i> (EESM: <i>i</i><sub><i>f</i></sub>)</td></tr>
+<tr><td><code class="file">loss_map.csv</code></td><td>per grid point: <i>i</i><sub><i>f</i></sub>, <i>Î</i>, <i>γ</i>, <i>T̅</i>, ripple, <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub>, 9 loss integrals
+(1&nbsp;Hz), magnet/sleeve/wedges</td></tr>
+<tr><td><code class="file">loss_map_coefficients.csv</code></td><td>factors for watts at any speed: <i>P</i> = <i>c</i>·<i>f</i><sub>1</sub><sup>&#8239;<i>n</i></sup>·<i>S</i></td></tr>
+<tr><td><code class="file">efficiency_map_&lt;s&gt;.csv</code></td><td>per strategy <code>mtpa</code>/<code>weighted</code>/<code>me</code>/<code>cf</code>: full grid
+(speed outer, torque inner, <code>nan</code> outside), all quantities; <code class="file">…_limit.csv</code>: limit curve and point on it;
+<code class="file">…_generator.csv</code>/<code class="file">…_generator_limit.csv</code>: generator part (torque negative)</td></tr>
+<tr><td><code class="file">load_profile.csv</code></td><td>load profile over time with every quantity of its plots: vehicle speed and acceleration,
+driving resistances, wheel force, torque and power, speed and torque of the machine (demanded and delivered), shaft power, mechanical brake, every
+quantity of the efficiency map along the profile, losses, loss energy and whether the sample point was evaluated (<code>nan</code>: without an operating point)</td></tr>
+<tr><td><code class="file">load_profile_vehicle.csv</code></td><td>drive cycle: the vehicle and cycle data with which the profile was generated (parameter, value, unit)</td></tr>
+<tr><td><code class="file">magnet_losses.csv</code>, <code class="file">sleeve_losses.csv</code>, <code class="file">wedge_losses.csv</code></td><td>eddy-current losses of the rotation per
+harmonic (order in the rotor frame, frequency, loss; sum = total loss)</td></tr>
+<tr><td><code class="file">short_circuit.csv</code>, <code class="file">demagnetisation_*.csv</code>, <code class="file">short_circuit_map.csv</code></td><td>short-circuit transient, demagnetisation map over the
+d-q plane, short-circuit map and critical current over the temperature (Chapter&nbsp;<a href="155_demag.html#ch-demag">16</a>)</td></tr>
+</table>
+<p>In addition: cross-section as PNG/SVG/PDF and geometry as JSON (polygons as GeoJSON, seed points, coil assignment) or DXF
+(Section&nbsp;<a href="040_geo.html#sec-dxf">4.3.8</a>).
+Via the script API all results are also available as numpy arrays, CSV and <code class="file">.mat</code> (Chapter&nbsp;<a href="190_api.html#ch-api">21</a>).</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="165_sim.html">‹ previous: 18&nbsp;&nbsp;Simulation Model (Simulink)</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="180_project.html">next ›: 20&nbsp;&nbsp;Project files</a></td></tr></table></body></html>

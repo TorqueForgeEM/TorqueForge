@@ -1,0 +1,15 @@
+<h1 id="ch-3d">TorqueForge 3D</h1>
+<p><code>uv run --group 3d python -m torqueforge3d.gui</code> bzw. <code class="file">TorqueForge.bat</code> startet das TorqueForge-Fenster mit dem Paket
+<code class="file">torqueforge3d</code> (Abhängigkeitsgruppe <code>3d</code>); <code>uv run torqueforge</code> startet das 2D-Fenster ohne es. Der Windows-Installer enthält
+beide Teile. TorqueForge 3D ergänzt:</p>
+<ul><li>für die Radialflussmaschinen eine Ansicht <b class="ui">3D Model</b> (Schrägung, Magnetsegmente, Explosionsansicht, Schnitte; nur zur Anzeige,
+        in den Materialfarben – gelöst wird mit FEMM wie in diesem Handbuch) und den Geometrieexport als STEP;</li><li>in <b class="ui">Results</b> › <b class="ui">Fields</b> die Umschaltung <b class="ui">2D</b> | <b class="ui">3D</b>: jede Feldansicht der Ergebnisse auf dem 3D-Modell, mit denselben
+        Menüs wie auf dem Querschnitt. Das Feld des Querschnitts gilt über die ganze aktive Länge (2D-Modell; bei Schrägung das der gewählten Scheibe auf
+        jedem Segment), der Rotor steht in seiner Lage; Teile jenseits der aktiven Länge sind grau. <b class="ui">Thermal – Cross-Section Temperature</b>
+        zeigt das 3D-Temperaturfeld des thermischen Modells (Scheiben längs der Achse, Wickelköpfe, Gehäuse, Lagerschilde, Lager und Kühlmittel aus den
+        Knoten des Netzes). Einfärbungen nach Feld oder Temperatur gibt es nur hier, nicht in <b class="ui">3D Model</b>;</li><li>die Maschinenklassen <b>Axial Flux</b> (AFM: Einzelstator/-rotor, Doppelrotor, Doppelstator, Mehrfachstapel; 2.5D-Schnitte mit
+        FEMM, 3D-FE-Modell mit NGSolve oder eine Kombination) und <b>Transverse Flux</b> (TFM: UI-, U-, Klauenpol-, Z-, E-Kern und
+        Zahnscheiben; 3D-FE-Modell mit NGSolve) mit Einzellage, Rotation, Leerlauf, Flusskennfeldern, Drehmoment-Drehzahl-Kennlinie und
+        Entmagnetisierungsprüfung. Verluste sind dort nur Kupferverluste (keine Eisen- und Wirbelstromverluste), deshalb gibt es für sie
+        kein Wirkungsgradkennfeld, keine Lastprofilverluste und (vorerst) keine Rotormechanik in der Oberfläche.</li></ul>
+<p>Dokumentation: <code class="file">docs/3d/README.md</code>, <code class="file">AFM.md</code>, <code class="file">TFM.md</code>, <code class="file">ANALYSES3D.md</code>.</p>

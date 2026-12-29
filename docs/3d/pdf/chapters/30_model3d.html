@@ -1,0 +1,115 @@
+<h1>The 3D model from the 2D cross-section</h1>
+
+<p>The 3D model is not drawn separately: it is derived from the 2D FEMM model that every TorqueForge analysis solves.
+Whatever the user sets in the GUI or in a script – geometry, winding, materials, magnet direction, rotor position,
+sector or full model – appears in 3D exactly as in 2D. The construction has three steps: the regions of the
+cross-section, the axial layout and the CAD model.</p>
+
+<h2>Regions of the cross-section</h2>
+<p><code>layout.regions_2d(model)</code> turns the FEMM sketch into polygons: every closed face with its block label
+becomes a <code>Region2D</code> with material, FEMM group (stator, rotor, second rotor), magnetisation direction
+(degrees or a FEMM formula in <code>theta</code>, e.g. for Halbach arrays) and the mesh size of the block label. The
+air-gap element (AGE) of FEMM is not a region of the sketch – it is the special element that couples rotor and stator
+in the gap. In 3D the ring between its two arcs becomes a region of its own (part <code>gap</code>): it carries the
+torque integral and is the place of the later sliding interface. A double-rotor machine has two such bands.</p>
+
+<div class="figure" id="fig-regions"><img src="figures/regions2d_ipmsm_v.png" width="64%">
+<p class="caption">The 2D regions of the default IPMSM (45° anti-periodic sector) as the 3D layout sees them; the AGE
+band (yellow) is the thin ring in the middle of the air gap. Magnets and flux-barrier air are separate regions inside
+the rotor-iron polygon.</p></div>
+
+<h2>Axial layout</h2>
+<p><code>AxialLayout(stator_length, rotor_length, rotor_offset, end_space, half)</code> describes the axial extents
+(all in mm):</p>
+<ul>
+<li>the stator stack of length <code>stator_length</code> (default: the stack length of the 2D model) is centred at
+z = 0;</li>
+<li>the rotor – iron, magnets, shaft, sleeve and field winding – has the length <code>rotor_length</code> (default: the
+stator length) and is centred at z = <code>rotor_offset</code> (command line: <code>--rotor-length</code>,
+<code>--offset</code>); the GUI's 3D view always uses rotor length = stator length and offset 0 for now;</li>
+<li><code>end_space</code> of air is added beyond the longest part at both ends (default 20 % of the outer
+radius);</li>
+<li><code>half=True</code> keeps only z ≥ 0 with a symmetry plane at z = 0 (needs offset 0).</li>
+</ul>
+<p>The domain is cut at every end face into axial <i>slices</i>. In each slice every 2D region either keeps its material
+(inside the length of its part, <code>active</code>) or becomes air. The air of one part inside a slice is merged into
+one region, so the end region is not cut up by slots, pockets and magnets. The <b>coil sides and field coils are the
+exception</b>: they continue straight through the end region as air conductors that still carry their current density,
+up to the end planes of the domain, where the boundary condition closes the current loop (no end windings yet, see
+chapter {ch:50_fem}). {fig:axial} shows the four typical layouts.</p>
+
+<div class="figure" id="fig-axial"><img src="figures/axial_layouts.png" width="100%">
+<p class="caption">Axial layouts of the SPMSM: the flush 2.5D setting (one slice,
+no end region), a symmetric 10 mm overhang with 25 mm end space (5 slices), the same with a 10 mm rotor offset (4 slices,
+asymmetric) and the axially half model (3 slices). Blue ticks mark the slice boundaries.</p></div>
+
+<p>Every 3D region (solid, later mesh domain) is named <code>part/material/index/slice</code>, for example
+<code>rotor/Magnet/21/z2</code>; <code>Model3D.region(name)</code> returns its material, magnetisation direction, group,
+its axial extent and whether it is active or overhang/end air. <code>Model3D.summary()</code> prints the lengths,
+overhangs, slices and the volumes per material, e.g. for the model of {fig:hero}:</p>
+<pre class="code">Cross-section: 45° sector, antiperiodic (6 slots, 1 pole, ×8)
+Stator length 100 mm, rotor length 120 mm, rotor offset 0 mm, end space 23 mm
+Rotor overhang: 10 mm (z-) / 10 mm (z+)
+Domain z = -83 ... 83 mm in 5 slices, 112 regions</pre>
+
+<h2>Rotor position</h2>
+<p>The 2D model draws the rotor at 0° and turns it inside FEMM's air-gap element (FEMM settings › rotor start angle).
+The 3D model has no such element, so <code>rotor_motion.rotate_rotor</code> turns the rotor regions themselves. In a
+sector model the part that leaves the sector on one side re-enters on the other, rotated back by the sector angle –
+with opposite polarity in an anti-periodic sector (magnetisation + 180°, field-coil current reversed). Cut points on
+the sector sides become corners, and cut points on a chord of a discretised circle are moved onto the circle so that the
+cut meets the arcs of the bands exactly. Stator and AGE bands stay in place. This is how the rotation study V2 obtains
+its rotor positions (one new mesh per position).</p>
+
+<h2>CAD model and STEP export</h2>
+<p><code>torqueforge3d.occ</code> builds a conformal OpenCASCADE model through <code>netgen.occ</code>:</p>
+<ul>
+<li>the outlines of the 2D polygons are cut at their corners (a polyline that turns by less than 15° at a node continues
+smoothly there); between two corners each piece becomes one straight edge, true circular arcs (centre fitted and
+snapped to the origin) or – for a fine polyline such as a curved SynRM flux barrier – one interpolating spline;</li>
+<li>each piece is built once in a canonical direction and shared by both regions it separates, and every face is built
+on the same reference plane (+z normal), so neighbouring solids meet on identical edges and faces;</li>
+<li>every region becomes one prism solid named after the region; <code>build_shape</code> glues all solids into one
+conformal shape. <code>Model3D.write_step(path)</code> exports it, <code>Model3D.geometry().GenerateMesh(maxh=…)</code>
+meshes it with tetrahedra (the FE solver itself uses prisms, chapter {ch:50_fem}).</li>
+<li><code>write_step(path, air=False)</code> keeps only the machine parts (iron, magnets, coil sides, shaft – no air of
+slots, pockets, air gap and end region), <code>full=True</code> writes the whole machine: the sector turned about the
+axis (the geometry repeats every sector also for an anti-periodic model, only the magnetisation alternates), the
+copies glued conformally and named <code>…/s&lt;k&gt;</code>. The GUI offers both choices with <b>Export Geometry…</b> › STEP in the
+Geometry step (also for the axial-flux machines, chapter {ch:60_axial_flux}; the radial-flux model with the rotor as
+long as the stator).</li>
+</ul>
+
+<h2>Machine topologies</h2>
+<p>The construction is generic: it works for every machine type whose 2D FEMM model TorqueForge can build – inner and
+outer rotors, double rotors with two air gaps, wound-field rotors whose field coils are extruded with the rotor, and
+Halbach magnets whose magnetisation is a formula. {fig:spm} to {fig:eesm} show examples.</p>
+
+<div class="figure" id="fig-spm"><img src="figures/model_spmsm_sectors.png" width="85%">
+<p class="caption">SPMSM, flush rotor: four of the eight copies of the modelled sector and its axial section.</p></div>
+
+<div class="figure" id="fig-outer"><img src="figures/model_outer_spmsm.png" width="85%">
+<p class="caption">Outer-rotor SPMSM with a 110 mm rotor (5 mm overhang per side): the rotor ring with its surface
+magnets lies outside the stator; the axial section shows the overhang of the outer rotor beyond the stator teeth.</p></div>
+
+<div class="figure" id="fig-double"><img src="figures/model_double_ipmsm_v.png" width="85%">
+<p class="caption">Double-rotor IPMSM: V magnets in an inner and an outer rotor, one stator in between with
+slots towards both air gaps (coil materials <code>Coil X</code> and <code>Coil X o</code>). The axial section shows both rotors, the stator and the two air gaps.</p></div>
+
+<div class="figure" id="fig-eesm"><img src="figures/model_eesm_overhang.png" width="85%">
+<p class="caption">Electrically excited synchronous machine with a 110 mm rotor: the field coils on the salient rotor
+poles are part of the rotor and overhang with it.</p></div>
+
+<h2>Scripting</h2>
+<pre class="code">from torqueforge.api import Model
+from torqueforge3d import build_model3d
+
+m3 = build_model3d(Model("ipmsm_v").femm_model(),
+                   rotor_length=120.0,   # rotor longer than the stator (default: stator length)
+                   rotor_offset=0.0,     # axial shift of the rotor centre
+                   end_space=None,       # air beyond the longest part (default 20 % of R_out)
+                   half=False)           # True: only z &gt;= 0 (symmetry plane), needs offset 0
+print(m3.summary())
+m3.preview("ipmsm_v.png", sectors="all")   # 3D view + axial section (matplotlib)
+m3.write_step("ipmsm_v.step")              # CAD model
+mesh = m3.geometry().GenerateMesh(maxh=5)  # tetrahedral mesh of the CAD model</pre>

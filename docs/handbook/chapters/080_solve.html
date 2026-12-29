@@ -1,0 +1,52 @@
+<h1 id="ch-solve">Lösen und Parallelisierung</h1>
+<h2>Studien, Jobs und Batches</h2>
+<p>Eine <code>FemmStudy</code> zeichnet das Modell einmal in eine FEMM-Sitzung. Alle Analysen werden als <i>Jobs</i> formuliert (<code>_Job</code>):
+Rotorlage [° mech.], Phasenwinkel [° el.], Skalierung der Stromamplitude, Skalierung des Erregerstroms und Extraktionsart
+(<code>tp</code>: Drehmoment und <span class="m">\psi_{abc}</span>; <code>tpb</code>: zusätzlich <span class="m">(B_x,B_y)</span> je Element; <code>full</code>: vollständiges Ergebnis mit Netz und Luftspaltfeld).
+Pro Job werden nur geändert:</p>
+<ol><li>AGE-Innenwinkel (Rotorlage),</li><li>Stromdichten aller Spulenmaterialien (<span class="m">J = \sigma\,\hat J\,k\cos(\varphi-120^\circ m)</span>) und Erregermaterialien (<span class="m">\pm J_f\cdot k_f</span>),</li></ol>
+<p>dann <code>mi_analyze</code> und <code>mi_loadsolution</code>. Ein Lauf (<code>run_study</code>) sammelt die Jobs <i>aller</i> gewählten Analysen
+in einem Batch (<code>execute</code>), damit zwischen den Analysen keine Instanz untätig wartet. Jede Analyse liefert dazu eine <code>assemble</code>-Funktion,
+die ihre Ergebnisse aus dem flachen Ergebnisvektor zusammensetzt.</p>
+<h2>Parallele FEMM-Instanzen</h2>
+<ul><li>Instanz 0 ist die Hauptsitzung und wird sofort geöffnet. Die übrigen Instanzen starten in eigenen Threads und zeichnen das Modell selbst.
+        Sie steigen in die Arbeit ein, sobald sie bereit sind (etwa 0,3&#8239;s).</li><li>Alle Instanzen ziehen Jobs aus <i>einer</i> gemeinsamen Warteschlange; schnellere lösen einfach mehr.</li><li>Anzahl automatisch: <span class="m">\min(20,\;\text{CPU-Kerne}-1)</span>, höchstens so viele wie Lösungen; manuell einstellbar
+        (FEMM › <b class="ui">Parallel solutions</b>). Mit „Show solver window“ ist nur die erste Instanz sichtbar.</li><li>Jede Hilfsinstanz löst in eine eigene Datei<br> <code class="file">&lt;stem&gt;_&lt;pid&gt;_&lt;uid&gt;_&lt;k&gt;.fem</code>, die beim Schließen gelöscht wird.</li><li>Das Netz ist in allen Instanzen identisch (gleiche Geometrie, deterministischer Vernetzer). Für Rotationen wird das geprüft (gleiche Elementzahl).</li><li><b>Gruppen-Reduktion</b>: Jobs mit derselben <code>reduce</code>-Funktion bilden eine Gruppe. Sobald der letzte Job einer Gruppe gelöst ist,
+        werden ihre Ergebnisse im Worker-Thread zu einem kleinen Ergebnis reduziert (z.&#8239;B. Verlustintegrale eines Verlustkennfeld-Punktes)
+        und die großen <span class="m">B</span>-Felder freigegeben. Der Speicher bleibt dadurch klein.</li><li><b>Schnelles Parsen</b>: Große numerische Antworten<br> (<code>mo_getallb</code>, <code>mo_getallnodes</code>, <code>mo_getallelements</code>) werden
+        direkt vom Socket gelesen und mit numpy zerlegt (<code>fast_table</code>), statt jede Zahl in Python auszuwerten.
+        Das hält den GIL frei, sodass die Instanzen tatsächlich parallel arbeiten.</li><li>Fortschritt und Restzeit: <span class="m">t_{rest} = \frac{t}{k}(N-k)</span> nach <span class="m">k</span> von <span class="m">N</span> Lösungen; <b class="ui">Stop</b> beendet alle Instanzen.</li></ul>
+<p>Gemessen: 66 Lösungen in 3,6&#8239;s statt 27,4&#8239;s (Faktor 7,5), bitgleich zur Einzelinstanz. Ein vollständiger Analyselauf der
+IPMSM mit V-Lage dauert mit Halbperiode und <span class="m">H</span>/<span class="m">J</span> aus <span class="m">B</span> (Abschnitte&nbsp;{ref:sec-halfwave} und&nbsp;{ref:sec-extract}) 17&#8239;s statt zuvor 51&#8239;s
+(eine Instanz: 135&#8239;s statt 278&#8239;s).</p>
+<h2 id="sec-ownsolver">Eigener Feldlöser</h2>
+<p>FEMM › <b class="ui">Field solver</b> wählt, wer die 2D-Feldprobleme löst: der eingebaute Löser von TorqueForge
+(Voreinstellung) oder FEMM&#8239;5.
+Beide erhalten dasselbe Modell und dasselbe Netz, mit gleichen Elementen, B–H-Kurven und Luftspaltelement. Der eingebaute Löser arbeitet
+in Threads statt in eigenen Prozessen und braucht keine FEMM-Installation, aber einen Prozessor mit AVX2.</p>
+<p>Er löst das nichtlineare System mit dem Newton-Verfahren und einer direkten Zerlegung, bis das Residuum unter 10<sup>−9</sup> der
+Erregung liegt. FEMM bricht mit seiner Standardgenauigkeit 10<sup>−8</sup> früher ab. Drehmoment und Flussverkettung stimmen trotzdem auf
+etwa 10<sup>−6</sup> überein, die Flussdichte <i>einzelner kleiner Elemente</i> kann um bis zu 0,2&#8239;T abweichen. Mit
+FEMM-Genauigkeit 10<sup>−12</sup> verschwinden diese Unterschiede (unter 0,1&#8239;mT).</p>
+<h2 id="sec-halfwave">Halbwellensymmetrie</h2>
+<p>Wiederholt sich die Maschine mit umgekehrtem Vorzeichen nach jeder Polteilung (wechselnde Pole, ganzzahlige Nutenzahl je Pol, Wicklung
+jedes Pols das Negative des vorigen; <code>model.half_wave</code>), so ist das Feld eine halbe elektrische Periode später in jedem Statorelement
+das Negative und in jedem Rotorelement (im Rotorsystem) dasselbe. Für Rotationen über eine volle Periode – Eisenverluste, Leerlauf,
+Verlustkennfeld, über die volle Periode gemittelte Flusskennfelder – wird dann nur die erste Hälfte der Lagen gelöst (bei gerader
+Lagenzahl), die zweite folgt exakt: Statorfeld negiert, Rotorfeld wiederholt. Das halbiert diese Lösungen und wurde an 15 Maschinentypen
+gegen die volle Periode geprüft.</p>
+<div class="note"><p class="boxtitle">Mehrere TorqueForge-Prozesse</p><p>Die Hauptinstanz löst in <code>%TEMP%/torqueforge/</code><code class="file">torqueforge_model_&lt;pid&gt;.fem</code>, das Mechanikmodell in
+<code class="file">torqueforge_mech_&lt;pid&gt;.fem</code>, die Hilfsinstanzen in eigene Dateien. Alle Namen enthalten die Prozess-ID, sodass mehrere
+gleichzeitig laufende TorqueForge-Programme oder Skripte denselben Arbeitsordner nutzen können.</p></div>
+<h2 id="sec-extract">Extraktion</h2>
+<p><b>Drehmoment</b>: <span class="m">T = \operatorname{Re}\,\code{mo_gapintegral(AGE,0)}</span> (Maxwell-Spannung im AGE, ganze Maschine).</p>
+<p><b>Flussverkettung</b> je Strang aus dem mittleren Vektorpotential der Spulenseiten:</p>
+<div class="eq">\psi_k = \frac{n_{rep}\,N_{side}}{a\,A_{side}}\left(\int_{V_{k+}}\!A_z\,\dd V-\int_{V_{k-}}\!A_z\,\dd V\right),</div>
+<p>mit <span class="m">n_{rep}</span> Sektorwiederholungen, <span class="m">N_{side} = N_{slot}/2</span> Windungen je Spulenseite (1 bei Stromdichte-Erregung) und <span class="m">a</span> Parallelzweigen.
+<code>mo_blockintegral(1)</code> liefert <span class="m">\int A_z\,\dd V</span> inklusive Paketlänge.</p>
+<p><b>Vollergebnis</b> (<code>full</code>): zusätzlich Luftspaltinduktion <span class="m">B_r</span>, <span class="m">B_t</span> entlang des AGE (mindestens 91 Winkel), Knoten,
+Dreieckselemente, Gruppen, Flächen, Schwerpunkte, <span class="m">(B_x,B_y)</span> und <span class="m">A_z</span> je Element.</p>
+<p><b>&lt;span class="m"&gt;H&lt;/span&gt; und &lt;span class="m"&gt;J&lt;/span&gt;</b>: In der ersten Lage kommen <span class="m">H</span> und <span class="m">J</span> aus FEMM am Schwerpunkt jedes Elements (Punktabfragen blockweise über den
+Sitzungssocket, etwa 0,3&#8239;s; Elementwerte ohne FEMM-Glättung, konsistent mit <span class="m">B</span>). In den weiteren Lagen einer Rotation wäre das etwa so
+teuer wie die Lösung selbst; dort ist <span class="m">J_z</span> die Quellstromdichte der Spulen, und <span class="m">H</span> folgt aus <span class="m">B</span> (Stahl: die paketgemittelte B–H-Kurve,
+übrige Gebiete: <span class="m">\mu_r</span> und Koerzitivfeld der ersten Lage). Im Stahl liegt das innerhalb 0,8&#8239;% von FEMM, sonst exakt.</p>

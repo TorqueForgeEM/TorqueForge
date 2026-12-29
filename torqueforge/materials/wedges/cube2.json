@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "cube2",
+ "name": "CuBe2 (CW101C)",
+ "trade_name": "Copper-beryllium CuBe2, age hardened (C17200)",
+ "manufacturer": "Typical values",
+ "category": "metal",
+ "family": "Copper alloy",
+ "density": 8260.0,
+ "youngs_modulus_gpa": 131.0,
+ "poisson": 0.3,
+ "strength_mpa": 1000.0,
+ "strength_kind": "yield",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": 0.078,
+ "conductivity_ms_m": 12.821,
+ "thermal_conductivity": 105.0,
+ "max_temperature_c": 200.0,
+ "source": {
+  "document": "EN 12163 / 12167 CW101C, age-hardened; alloy data sheets (physical properties)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Wedge and damper-bar material of high-speed generators: high strength and still a good conductor (≈ 12.8 MS/m, 22 % IACS).",
+   "R_p0.2 ≈ 1000 MPa after age hardening (temper dependent)."
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+
+
+TorqueForge 3D in addition
+--------------------------
+For the 3D models, the 3D field solutions and the interactive 3D views the program contains:
+  * NGSolve 6.2.2608 (ngsolve; GNU Lesser General Public License v2.1), https://ngsolve.org. Built by the makers of
+    TorqueForge from the unmodified source code, without the optional solver library UMFPACK. Its library
+    (netgen\libngsolve.dll) and Python modules (ngsolve\) are ordinary files in the installation folder; they may be
+    replaced by compatible versions. Source code: https://github.com/NGSolve/ngsolve/tree/v6.2.2608. The source code
+    and the build script are also with the release of TorqueForge this program came with (file
+    ngsolve-6.2.2608-source.zip).
+  * OpenBLAS with LAPACK, used by NGSolve (ngsolve-openblas; BSD-3-Clause, BSD-3-Clause-Open-MPI;
+    ngsolve-openblas-LICENSE.txt)
+  * Netgen 6.2.2608 (netgen-mesher; GNU Lesser General Public License v2.1). Its DLLs and Python modules (netgen\,
+    pyngcore\) are ordinary files in the installation folder; they may be replaced by compatible versions. Source
+    code: https://github.com/NGSolve/netgen/tree/v6.2.2608
+  * Open CASCADE Technology 7.8.1 (netgen-occt; GNU Lesser General Public License v2.1 with the Open CASCADE
+    exception, texts: LGPL-2.1.txt, OCCT_LGPL_EXCEPTION.txt). Netgen and TorqueForge use facilities provided by the
+    Open CASCADE Technology software. DLLs in the folder bin\, replaceable. Source code:
+    https://github.com/Open-Cascade-SAS/OCCT/tree/V7_8_1
+  * Intel oneAPI Math Kernel Library (mkl), Threading Building Blocks (tbb) and tcmlib (Intel Simplified Software
+    License), Unified Memory Framework (umf, Apache-2.0 with LLVM exceptions, with hwloc, BSD-3-Clause). DLLs in
+    the folder Library\bin; the third-party parts of these libraries are listed in the files
+    third-party-programs.txt.
+  * Intel OpenMP run-time library (intel-openmp; Intel End User License Agreement for Developer Tools). For this
+    library (Library\bin\libiomp5md.dll) the following applies between you and the licensor of TorqueForge: you may
+    use it only as part of TorqueForge; you may not reverse engineer, decompile or disassemble it, except where
+    mandatory law allows it; and the limitation of liability in section 7 of that agreement applies in favour of
+    Intel.
+  * PyOpenGL (BSD; PyOpenGL-LICENSE.txt), pyqtgraph (MIT) with colorama (BSD-3-Clause)

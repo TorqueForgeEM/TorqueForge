@@ -1,0 +1,71 @@
+<h1 id="ch-fluxmap">Flux Maps</h1>
+<h2>Grid</h2>
+<p>Every grid point of a flux map is a current vector <span class="m">(i_d,i_q)</span>. Both grid types cover field weakening (<span class="m">i_d&lt;0</span>) and
+field strengthening (<span class="m">i_d&gt;0</span>):</p>
+<ul><li><b>Polar</b> (<code>PolarFluxMap</code>, default): <span class="m">I\in[0,k\hat I_{max}]\times\gamma\in[-90^\circ,90^\circ]</span>. The grid follows the current circle
+        (no points outside it); the open-circuit point <span class="m">I=0</span> is solved only once.</li><li><b>Cartesian</b> (<code>FluxMapResult</code>): <span class="m">i_d\in[-k\hat I_{max},k\hat I_{max}]\times i_q\in[0,k\hat I_{max}]</span>; <span class="m">i_d=0</span> always lies on the grid
+        (open-circuit point <span class="m">(0,0)</span>), the corner points lie outside the current circle (overload).</li></ul>
+<p>The current range follows the drive limit <span class="m">\hat I_{max}</span> (Operating Point › <b class="ui">Drive Limits</b>), not the current <span class="m">\hat I</span> of the
+single operating point: to extend the maps, increase <span class="m">\hat I_{max}</span> or <span class="m">k</span>. The range factor <span class="m">k&gt;1</span> adds overload data
+(the torque-speed curve uses <span class="m">\hat I_{max}</span> as the current limit).
+Job per point: phase angle <span class="m">\varphi = \theta + 90^\circ + \gamma</span>, scaling <span class="m">I/\hat I_{max}</span>.
+<span class="m">\psi_d</span>, <span class="m">\psi_q</span> follow from <span class="m">\psi_{abc}</span> (Park with the <span class="m">\theta</span> of the respective position).</p>
+<p><b>Rotor position</b> (<code>map_rotor</code>):</p>
+<ul><li><i>Fixed rotor position</i> (default): one solution per grid point at the rotor position of the Solver tab,</li><li><i>1/6 rotation</i> or <i>Full rotation</i>: every grid point is rotated over <span class="m">60^\circ</span> or <span class="m">360^\circ</span> el., the current vector stays fixed in the
+        rotor frame (<span class="m">\varphi_k = \theta(\vartheta_{m,k})+90^\circ+\gamma</span>); <span class="m">\psi_d</span>, <span class="m">\psi_q</span> and the torque are the mean values over the positions
+        and therefore free of the slotting ripple of a single position. The positions per <span class="m">60^\circ</span> el. are an input (default 6); the number of solutions
+        multiplies with the number of positions, for a full period of a half-wave symmetric machine with half of it (Section&nbsp;{ref:sec-halfwave}).</li></ul>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Grid</th><th>Cartesian (<span class="m">n_d\times n_q</span>)</th><th>Solutions</th><th>polar (<span class="m">n_I\times n_\gamma</span>)</th><th>Solutions</th></tr>
+<tr><td>Coarse</td><td><span class="m">9\times5</span></td><td>45</td><td><span class="m">5\times13</span></td><td><span class="m">(5-1)\cdot13+1 = 53</span></td></tr>
+<tr><td>Fine</td><td><span class="m">17\times9</span></td><td>153</td><td><span class="m">9\times19</span></td><td><span class="m">(9-1)\cdot19+1 = 153</span></td></tr>
+<tr><td>Custom</td><td><span class="m">n_d\times n_q</span> (+&#8239;<span class="m">i_d=0</span>)</td><td></td><td><span class="m">n_I\times n_\gamma</span></td><td><span class="m">(n_I-1)n_\gamma+1</span></td></tr>
+</table>
+<p>The numbers of solutions apply to a fixed rotor position and per field level. <i>Coarse</i> is sufficient for torque-speed and MTPA (typically a few percent
+deviation where the saturation changes quickly), <i>Fine</i> gives smooth maps, reliable <span class="m">L_d/L_q</span> and the MTPV region.</p>
+<p><b>EESM, HESM</b>: the field current is the third coordinate. For every level <span class="m">i_f = 0\ldots I_{f,max}</span> (5 levels for Coarse and Fine, otherwise free) a 2D map
+is created (<code>FieldFluxMaps</code>); the number of solutions multiplies accordingly. Between the levels, splines (order <span class="m">\le3</span>) interpolate along <span class="m">i_f</span>.
+With <span class="m">I_{f,min} \ne 0</span> the levels span <span class="m">I_{f,min}\ldots I_{f,max}</span> with the same level spacing (<code>field_fractions</code>;
+negative values down to <span class="m">-I_{f,max}</span> are possible for every machine with a field winding, Chapter&nbsp;{ref:ch-exc}): <span class="m">-I_{f,max}</span> 9 levels
+(Coarse polar: <span class="m">9\times53 = 477</span> solutions instead of 265), <span class="m">-\tfrac12 I_{f,max}</span> 7, <span class="m">0.3\,I_{f,max}</span> 4; a custom number of levels spans the
+range (with <span class="m">i_f = 0</span> inside it, the same spacing on both sides).</p>
+<p><b>Other maps.</b> The flux maps of this chapter (<b class="ui">Flux Maps</b>) are separate from two others: the
+simulation model solves its own <span class="m">i_d\times i_q</span> maps with its own range <span class="m">k</span>, its own field range <span class="m">k_f</span> and
+rotor positions over one period (Chapter&nbsp;{ref:ch-sim}); the preset <b class="ui">Ultra fast</b> of the efficiency map solves torque and flux linkages
+on the polar grid of the loss map (Section&nbsp;{ref:sec-eff-presets}). None of them uses the maps of this chapter.</p>
+<h3 id="sec-adaptive">Adaptive levels</h3>
+<p>Where the saturation knee lies depends on the geometry: a field winding can saturate within the first tenth of its current range,
+the stator much later. Fixed non-uniform levels therefore fit only one machine. With <b class="ui">Level placement</b> =
+<i>Adaptive</i> (flux and loss maps, all resolutions including Custom), the uniform levels of the resolution remain,
+and a few extra levels are placed where this machine needs them. Before the map, cheap probes run (one magnetostatic
+solution each at a fixed rotor position, together about 35–70 solutions):</p>
+<ul><li>Stator current: <span class="m">\psi_d</span>, <span class="m">\psi_q</span> over <span class="m">\hat I = 0\ldots k\hat I_{max}</span> at <span class="m">\gamma = 0^\circ</span> and <span class="m">45^\circ</span> (Cartesian: along <span class="m">i_d</span> at <span class="m">i_q=0</span>
+and along <span class="m">i_q</span> at <span class="m">i_d=0</span>), with a field winding at the strongest excitation;</li><li>Field current (EESM, HESM): <span class="m">\psi_d</span>, <span class="m">\psi_q</span> over <span class="m">i_f = I_{f,min}\ldots I_{f,max}</span> at open circuit and at <span class="m">\tfrac12\hat I_{max}</span>, <span class="m">\gamma = 45^\circ</span>.</li></ul>
+<p>Each extra level goes, one after the other, into the interval with the largest error <span class="m">e = \max|\psi - \psi_{chord}|/\Delta\psi_{max} + (\Delta x)^2</span>:
+the largest deviation of the (shape-preserving interpolated) probe curves from the straight line between the levels of the interval, all
+flux linkages on a common scale <span class="m">\Delta\psi_{max}</span> (their largest range of values), plus the square of the interval width normalised
+to the range, for quantities that are curved anyway (torque, losses). The level is placed at the point of the largest
+deviation, or in the middle when the width decides. A saturating curve thus gets the extra level at its knee,
+a straight one in the widest interval. Presets: <span class="m">+1</span> stator current level (Cartesian <span class="m">+1</span> each along <span class="m">i_d</span> and <span class="m">i_q</span>) and <span class="m">+2</span>
+field levels (loss map: <span class="m">+1</span> and <span class="m">+1</span>, the partial-load levels already cover the lower field range);
+Custom: own inputs. Every map point is solved exactly as in the uniform grid, only the position of the levels
+comes from the machine. The progress display names the chosen levels; they are also in the result (<code>currents</code>, <code>i_f</code>
+or <code>i_d</code>, <code>i_q</code>). Uniform and adaptive maps are different settings: a change makes the results
+stale.</p>
+<p>For the example of an EESM whose excitation saturates at about 10&#8239;% of <span class="m">I_{f,max}</span> (reference: 13 current and 17 field levels), the
+mean efficiency deviation with the former <i>Fast</i> (field levels <span class="m">0, \tfrac14, \tfrac12, 1</span>, <span class="m">+1/+2</span> adaptive) drops from 0.73 to 0.26 percentage points, at <span class="m">T &lt; 0.2\,T_{max}</span> from 1.07 to 0.50; with
+<i>Medium</i> from 0.13 to 0.14 and from 0.12 to 0.09 respectively (the partial-load levels of Medium already largely cover the knee). With uniform Fast, the optimiser wrongly chose
+<span class="m">\gamma &lt; 0</span> at low torque in 153 cells (reference: 16).</p>
+<h2>Interpolation</h2>
+<p>Between the grid points, <span class="m">\psi_d</span> and <span class="m">\psi_q</span> are interpolated with bicubic splines (<code>RectBivariateSpline</code>, lower order with fewer than four points per axis).
+For the polar grid, the spline is evaluated in <span class="m">(|i|,\gamma)</span>, with <span class="m">\gamma</span> clipped to the grid range.</p>
+<h2>Derived quantities</h2>
+<ul><li><b>Torque from the fluxes</b> <span class="m">T_{dq} = \frac32 p(\psi_d i_q-\psi_q i_d)</span> (alongside the FEMM torque at this position).</li><li><b>Apparent inductances</b> <span class="m">L_d = (\psi_d-\psi_{d0})/i_d</span>, <span class="m">L_q = (\psi_q-\psi_{q0})/i_q</span> at the grid points (undefined at <span class="m">i_d=0</span> or <span class="m">i_q=0</span>).
+        They are interpolated from the grid points themselves, because dividing interpolated fluxes by small currents would amplify the spline ripple.</li><li><b>MTPA</b>: for 41 currents <span class="m">0\ldots\hat I_{max}</span>, the maximum torque over <span class="m">\gamma</span> is searched on a fine grid (<span class="m">0.05^\circ</span>, over the angle range of the map);
+        <code>mtpa_at</code> returns torque, <span class="m">\gamma</span>, <span class="m">k_T = T/I</span>, <span class="m">L_d</span>, <span class="m">L_q</span> and the power factor at <span class="m">R=0</span>:
+        <span class="m">\cos\varphi = \cos\big(\operatorname{atan2}(\psi_d,-\psi_q)-\operatorname{atan2}(i_q,i_d)\big)</span>. <span class="m">L_d</span> at the MTPA point is referred to
+        <span class="m">\psi_d(0,i_q)</span>, <span class="m">L_d = (\psi_d(i_d,i_q)-\psi_d(0,i_q))/i_d</span> (defined also for <span class="m">i_d\to0</span>).</li><li><b>Characteristic current</b> <span class="m">I_{ch} = \psi_{d0}/L_d</span> with <span class="m">L_d</span> at the strongest field weakening (<span class="m">i_d=-I_{max}</span>, <span class="m">i_q=0</span>).</li><li>Open-circuit flux <span class="m">\psi_{d0}</span> (magnets or excitation) and cogging torque at this position (or averaged).</li><li>3D surfaces of every map (spline-interpolated, FEMM points marked; arranged fixed after the first drawing so that they do not jump when rotated)
+        and an operating plane with torque lines, current circle and MTPA curve.</li><li>EESM: <span class="m">\psi_{d0}</span>, MTPA torque, angle and power factor over <span class="m">i_f</span>; selection of the <span class="m">i_f</span> level for the 2D/3D plots.</li></ul>
+<div class="figure" id="fig-auto10"><img src="figures/fluxmap_psi_d.png" width="48%"><img src="figures/fluxmap_psi_q.png" width="48%"><p class="caption">Flux maps <span class="m">\psi_d(i_d,i_q)</span> and <span class="m">\psi_q(i_d,i_q)</span> of the IPMSM (polar, fine grid <span class="m">9\times19</span>, <span class="m">\gamma = -90\ldots90^\circ</span>,
+fixed rotor position; points = FEMM solutions).</p></div>
+<div class="figure" id="fig-auto11"><img src="figures/operating_plane.png" width="60%"><img src="figures/mtpa.png" width="85%"><p class="caption">Operating plane with torque lines, current circle and MTPA curve; MTPA torque and angle over the current.</p></div>

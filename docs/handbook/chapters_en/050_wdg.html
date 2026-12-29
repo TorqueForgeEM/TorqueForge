@@ -1,0 +1,90 @@
+<h1 id="ch-wdg">Winding</h1>
+<h2>Slot star and layout</h2>
+<p>Slot <span class="m">s</span> (<span class="m">0</span>-based) has the electrical angle</p>
+<div class="eq">\vartheta_s = s\cdot\frac{360^\circ\,p}{Q}.</div>
+<p>It is assigned to one of the six <span class="m">60^\circ</span> sectors, index <span class="m">\lfloor(\vartheta_s+30^\circ)/60^\circ\rfloor \bmod 6</span>,
+in the order A+, C<span class="m">-</span>, B+, A<span class="m">-</span>, C+, B<span class="m">-</span>. This gives the top layer.</p>
+<ul><li><b>Single layer</b> if the number of slots per pole and phase <span class="m">q = Q/(2p\cdot 3)</span> is an integer and the coil pitch is <span class="m">y = Q/(2p)</span> (full-pitch winding). Coils run from every positive slot <span class="m">s</span> to <span class="m">s+y</span>.</li><li><b>Double layer</b> otherwise: each coil runs from the top layer of slot <span class="m">s</span> to the bottom layer of slot <span class="m">s+y</span>; the bottom layer receives the phase with the opposite sign.</li></ul>
+<p>A balanced three-phase winding exists if <span class="m">Q/\gcd(Q,p)</span> is divisible by 3 (<code>is_balanced</code>).
+Default coil pitch: <span class="m">y = \lfloor Q/(2p)\rfloor</span>. In the cross-section of a double-layer winding the top layer lies in the left (counter-clockwise) half of the slot and the bottom layer in the right half.
+The layout as a string (e.g. <code>aA|Ab|...</code>) lists the bottom and top layer of each slot, capital letters positive.</p>
+<h2>Winding factor and harmonics</h2>
+<p>The winding factor of order <span class="m">\nu</span> follows from the phasor sum of the coil EMFs of phase&nbsp;A:</p>
+<div class="eq">k_{w,\nu} = \frac{1}{2N_c}\left|\sum_{c}\sigma_c\left(e^{\,j s_c a_\nu} - e^{\,j(s_c+y)a_\nu}\right)\right|,\qquad a_\nu = \frac{\pi\,2p\,\nu}{Q},</div>
+<p>with start slot <span class="m">s_c</span>, sign <span class="m">\sigma_c</span> and number of coils <span class="m">N_c</span> of phase&nbsp;A. Every wave with
+<span class="m">n = 1, 2, \dots</span> pole pairs around the circumference is evaluated, <span class="m">\nu = n/p</span> relative to the working wave: fractional-slot windings have sub- and
+interharmonics with non-integer <span class="m">\nu</span> (e.g. <span class="m">Q=12</span>, <span class="m">2p=10</span>: <span class="m">\nu = 0.2;\ 1.4;\ 2.2;\dots</span>).
+The waves with <span class="m">k_{w,\nu}\ne0</span> are listed; waves with <span class="m">n/t</span> divisible by 3 (<span class="m">t=\gcd(Q,p)</span>) cancel in the
+three-phase current loading and are omitted (integer-slot winding: <span class="m">\nu = 3, 9, \dots</span>). The spectrum covers <span class="m">\nu\le30</span>.
+The differential leakage (harmonic leakage) is</p>
+<div class="eq">\sigma_d = \sum_{\nu\ne1}\left(\frac{k_{w,\nu}}{\nu\,k_{w,1}}\right)^2 \qquad (n \le 200\,p),</div>
+<p>so for <span class="m">Q=48</span>, <span class="m">2p=8</span>, <span class="m">y=6</span> it is <span class="m">\sigma_d = 2.8\,\%</span>, for <span class="m">Q=12</span>, <span class="m">2p=10</span>, <span class="m">y=1</span> <span class="m">\sigma_d = 96.4\,\%</span>.
+The coil pitch selection lists all <span class="m">y\le\lceil1.5\,Q/(2p)\rceil</span> with <span class="m">k_{w1}&gt;0.05</span>, sorted by descending <span class="m">k_{w1}</span>
+(classified as full-pitch, short-pitch or long-pitch winding).</p>
+<p><b>Winding factor matrix</b>: for every combination <span class="m">Q\times2p</span> the best winding (highest <span class="m">k_{w1}</span>) of the permitted
+categories is determined: integer-slot, fractional-slot, concentrated (<span class="m">y=1</span>) or unbalanced. The matrix is in the Geometry tab next to Stator and Rotor;
+a clicked cell is transferred to the stator with <b class="ui">Apply to Machine</b>. The choice <b class="ui">Show kw1</b> /
+<b class="ui">Show Radial Force Order r</b> sets whether the cells show <span class="m">k_{w1}</span> or the lowest radial force order;
+<b class="ui">Color by Value</b> colours them by the value shown. The tooltip of every cell names both.</p>
+<p id="sec-radial-order"><b>Radial force order</b>: the radial force density in the air gap is proportional to <span class="m">B^2</span> and holds
+the orders <span class="m">\nu\pm\mu</span> of every pair of field waves. At no load these are the rotor waves <span class="m">(2k+1)\,p</span>,
+modulated by the slotting by <span class="m">\pm mQ</span>; sums and differences are integer combinations of <span class="m">2p</span> and <span class="m">Q</span>,
+so the lowest non-zero order is</p>
+<div class="eq" id="eq-radial-order">r = \mathrm{gcd}(Q,\,2p)</div>
+<p>(<code>radial_force_order</code> in <code class="file">winding.py</code>). Under load the waves of the stator MMF are added
+(orders <span class="m">n</span> with <span class="m">k_{w,n/p}\ne0</span>, <span class="m">n/t</span> not a multiple of 3, <span class="m">t=\mathrm{gcd}(Q,p)</span>).
+For the symmetric windings of the program they give no lower order: this was checked for every symmetric
+combination up to <span class="m">Q=72</span>, <span class="m">2p=40</span> (distributed and concentrated) from the residues of the wave orders
+modulo <span class="m">\mathrm{lcm}(2p,Q)</span> (<code class="file">tests/test_waveform.py</code>). Examples: <span class="m">Q=9</span>,
+<span class="m">2p=8</span>: <span class="m">r=1</span> – a rotating unbalanced magnetic pull on the rotor; <span class="m">Q=12</span>,
+<span class="m">2p=10</span>: <span class="m">r=2</span> – oval deformation of the stator, usually the loudest mode; <span class="m">Q=48</span>,
+<span class="m">2p=8</span>: <span class="m">r=8</span>. The static deformation of the stator yoke by a force wave of order <span class="m">r\ge2</span>
+falls roughly with <span class="m">1/r^4</span>; the order says nothing about the amplitude and frequency of the force wave (that would need an
+evaluation of the field solution). The figure is also shown in the winding view next to <span class="m">k_{w1}</span> and
+<span class="m">\sigma_d</span> and in the API (<code>Model.radial_force_order()</code>).</p>
+<div class="figure" id="fig-auto3"><img src="figures/layout_48_8.png"><img src="figures/harmonics_48_8.png"><p class="caption">Integer-slot winding <span class="m">Q=48</span>, <span class="m">2p=8</span>: layout, harmonic spectrum and slot star (coil phasors chained per phase).</p></div>
+<div class="figure" id="fig-auto4"><img src="figures/layout_12_10.png"><img src="figures/harmonics_12_10.png"><p class="caption">Tooth-coil winding <span class="m">Q=12</span>, <span class="m">2p=10</span>, <span class="m">y=1</span> (double layer).</p></div>
+<h2>Numbers of turns</h2>
+<p>The input is the <b>number of turns per coil</b> <span class="m">N_c</span> and the number of parallel paths <span class="m">a</span>:</p>
+<div class="eq align">N_{slot} &amp;= N_c\ \text{(single layer)}\quad\text{or}\quad N_{slot} = 2N_c\ \text{(double layer)}\qquad\text{(conductors per slot)},\\
+N_{s} &amp;= \frac{n_{c,Ph}\,N_c}{a} = \frac{Q\,N_{slot}}{6a}\qquad\text{(series turns per phase)},</div>
+<p>with <span class="m">n_{c,Ph} = Q/6</span> (single layer) or <span class="m">Q/3</span> (double layer) coils per phase. If the coil pitch changes between single and double layer, <span class="m">N_{slot}</span> and <span class="m">N_s</span> therefore double or halve for the same <span class="m">N_c</span>.</p>
+<h2>Parallel paths</h2>
+<p>A phase is divided into <span class="m">a</span> parallel paths, each of consecutive coils. <span class="m">a</span> is permitted only if the number of coils is divisible by <span class="m">a</span>
+and all parallel paths have the same EMF (phasor sum); otherwise circulating currents flow (<code>phase_branches</code>):</p>
+<div class="eq">\underline E_k = \sum_{c\in\text{path }k}\underline e_c,\qquad |\underline E_k-\underline E_1|\le10^{-6}\,\max(1,|\underline E_1|)\quad\forall k.</div>
+<p>This reproduces the rules of winding theory: single layer <span class="m">a\mid p</span>, double layer <span class="m">a\mid2p</span>, fractional slot <span class="m">a\mid t</span> or <span class="m">2t</span>.
+The <b class="ui">Connection</b> view draws each phase as a series of coils (slots, turns, polarity) between the phase terminal and the star point, with the parallel paths stacked.</p>
+<div class="figure" id="fig-auto5"><img src="figures/connection_48_8_a2.png" width="95%"><p class="caption">Connection of phase A (<span class="m">Q=48</span>, <span class="m">2p=8</span>, <span class="m">N_{slot}=10</span>, <span class="m">a=2</span>).</p></div>
+<h2 id="sec-connection">Star and delta connection</h2>
+<p>All phase quantities of the program (current <span class="m">\hat I</span>, flux linkage, induced voltage, phase resistance) refer to
+<i>one</i> phase winding. The connection (Windings › <b class="ui">Connection</b>) only changes how they appear at the terminals and is
+evaluated without a new FEMM run:</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th></th><th>Star (Y)</th><th>Delta (<span class="m">\Delta</span>)</th></tr>
+<tr><td>Voltage limit of a phase winding (SVPWM)</td><td><span class="m">U_{dc}/\sqrt3</span></td><td><span class="m">U_{dc}</span></td></tr>
+<tr><td>Line-to-line voltage</td><td><span class="m">\sqrt3\cdot</span> phase voltage (<span class="m">u_{AB} = e_A-e_B</span>)</td><td>phase voltage (<span class="m">u_{AB} = e_A-e_0</span>)</td></tr>
+<tr><td>Line current</td><td>phase current</td><td><span class="m">\sqrt3\cdot</span> phase current</td></tr>
+</table>
+<p>With the same winding, delta reaches about <span class="m">\sqrt3</span> times the corner speed at <span class="m">\sqrt3</span> times the line current. The torque–speed characteristic,
+the efficiency maps (voltage limit, line-to-line voltage, line current), the induced-voltage plot and the results table
+follow the connection. In delta, the harmonics of the induced voltage divisible by three (zero sequence
+<span class="m">e_0 = (e_A+e_B+e_C)/3</span>) drive a circulating current in the closed loop; the plot shows <span class="m">3e_0</span>, the table its 3rd&nbsp;harmonic amplitude.</p>
+<p>The <b class="ui">Connection</b> view draws all three phases as chains of coils from the terminals A, B, C to the star point N or, in delta,
+to the terminal of the following phase (A<span class="m">\to</span>B, B<span class="m">\to</span>C, C<span class="m">\to</span>A). <b class="ui">Winding Diagram</b> is the classic developed winding diagram: numbered slots,
+each coil with its end windings (double layer: top layer solid, bottom layer dashed, side by side in the slot) and the series connection
+of the coils into the parallel paths. <b class="ui">Stator View</b> shows a simplified stator with the coil sides (dot: current out of the plane,
+cross: into the plane) and every end winding as an arc, the slots numbered as in the cross-section (slot&nbsp;1 on the <span class="m">+x</span> axis,
+counter-clockwise). Both views show all phases or one.
+<b class="ui">Slot Fill</b> draws the conductors to scale in a slot, with the conductor cross-section <span class="m">A_\mathrm{Cu}=k_\mathrm{Cu}A_\mathrm{slot}/N_\mathrm{slot}</span>:
+as circles (<b class="ui">Round wire</b>) or, only with <b class="ui">Parallel Slot</b> and a double-layer winding, as rectangles (<b class="ui">Hairpin</b>; the table
+in the Windings step then gives width <span class="m">\times</span> height; conductors thinner than 0.5&nbsp;mm or with an aspect ratio above 10 are
+reported). Top layer everywhere means the layer of the go conductors: in the model and for round wire the counter-clockwise half of the slot, for
+hairpins the half at the slot opening. Whether the copper fits is checked by the view with insulation: the slot liner
+(<b class="ui">Slot liner thickness</b>, default 0.25&nbsp;mm) lines the whole slot perimeter, the slot is shrunk by its thickness (without
+phase separators between the layers); the enamel (<b class="ui">Conductor enamel per side</b>, default 0.045&nbsp;mm, about grade&nbsp;2 according to
+IEC&nbsp;60317-0-1 for 1&nbsp;mm wire) enlarges the round wire to <span class="m">d_\mathrm{Cu}+2t</span> and the hairpin rectangle by <span class="m">2t</span> in width and height.
+The view gives the highest <span class="m">k_\mathrm{Cu}</span> that fits this way; if it does not fit, the view and the Windings step warn. <span class="m">k_\mathrm{Cu}</span>,
+<span class="m">R_s</span> and the ampere-turns in the FEMM model remain referred to the bare copper: liner and enamel change no result.
+The view is for display only; the
+FEMM model still computes with homogenised coil sides; <b class="ui">Open Hairpin Winding Configurator</b> is still a demo.</p>

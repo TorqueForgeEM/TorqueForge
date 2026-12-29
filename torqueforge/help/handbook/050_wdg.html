@@ -1,0 +1,136 @@
+<html><head><meta charset="utf-8"><title>Winding</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="040_geo.html">‹ previous: 4&nbsp;&nbsp;Geometry</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="060_exc.html">next ›: 6&nbsp;&nbsp;Operating point, materials and calibration</a></td></tr></table><a name="ch-wdg"></a><h1 id="ch-wdg">5&nbsp;&nbsp;Winding</h1>
+<a name="s-050_wdg-1"></a><h2 id="s-050_wdg-1">5.1&nbsp;&nbsp;Slot star and layout</h2>
+<p>Slot <i>s</i> (0-based) has the electrical angle</p>
+<p class="eq" align="center"><img src="../math/04a36474e87962b2.png" width="92" height="24"></p>
+<p>It is assigned to one of the six 60° sectors, index ⌊(<i>ϑ</i><sub><i>s</i></sub> + 30°)/60°⌋mod&#8239;6,
+in the order A+, C−, B+, A−, C+, B−. This gives the top layer.</p>
+<ul><li><b>Single layer</b> if the number of slots per pole and phase <i>q</i> = <i>Q</i>/(2<i>p</i>·3) is an integer and the coil pitch is <i>y</i> = <i>Q</i>/(2<i>p</i>) (full-pitch winding). Coils run from every positive slot <i>s</i> to <i>s</i> + <i>y</i>.</li><li><b>Double layer</b> otherwise: each coil runs from the top layer of slot <i>s</i> to the bottom layer of slot <i>s</i> + <i>y</i>; the bottom layer receives the phase with the opposite sign.</li></ul>
+<p>A balanced three-phase winding exists if <i>Q</i>/gcd&#8239;(<i>Q</i>,<i>p</i>) is divisible by 3 (<code>is_balanced</code>).
+Default coil pitch: <i>y</i> = ⌊<i>Q</i>/(2<i>p</i>)⌋. In the cross-section of a double-layer winding the top layer lies in the left (counter-clockwise) half of the slot and the bottom layer in the right half.
+The layout as a string (e.g. <code>aA|Ab|...</code>) lists the bottom and top layer of each slot, capital letters positive.</p>
+<a name="s-050_wdg-2"></a><h2 id="s-050_wdg-2">5.2&nbsp;&nbsp;Winding factor and harmonics</h2>
+<p>The winding factor of order <i>ν</i> follows from the phasor sum of the coil EMFs of phase&nbsp;A:</p>
+<p class="eq" align="center"><img src="../math/b17444ba22ec1377.png" width="346" height="30"></p>
+<p>with start slot <i>s</i><sub><i>c</i></sub>, sign <i>σ</i><sub><i>c</i></sub> and number of coils <i>N</i><sub><i>c</i></sub> of phase&nbsp;A. Every wave with
+<i>n</i> = 1,2,… pole pairs around the circumference is evaluated, <i>ν</i> = <i>n</i>/<i>p</i> relative to the working wave: fractional-slot windings have sub- and
+interharmonics with non-integer <i>ν</i> (e.g. <i>Q</i> = 12, 2<i>p</i> = 10: <i>ν</i> = 0.2; 1.4; 2.2;…).
+The waves with <i>k</i><sub><i>w</i>,<i>ν</i></sub> ≠ 0 are listed; waves with <i>n</i>/<i>t</i> divisible by 3 (<i>t</i> = gcd&#8239;(<i>Q</i>,<i>p</i>)) cancel in the
+three-phase current loading and are omitted (integer-slot winding: <i>ν</i> = 3,9,…). The spectrum covers <i>ν</i> ≤ 30.
+The differential leakage (harmonic leakage) is</p>
+<p class="eq" align="center"><img src="../math/946049350503fbf0.png" width="217" height="37"></p>
+<p>so for <i>Q</i> = 48, 2<i>p</i> = 8, <i>y</i> = 6 it is <i>σ</i><sub><i>d</i></sub> = 2.8&#8239;%, for <i>Q</i> = 12, 2<i>p</i> = 10, <i>y</i> = 1 <i>σ</i><sub><i>d</i></sub> = 96.4&#8239;%.
+The coil pitch selection lists all <i>y</i> ≤ ⌈1.5&#8239;<i>Q</i>/(2<i>p</i>)⌉ with <i>k</i><sub><i>w</i>1</sub> &gt; 0.05, sorted by descending <i>k</i><sub><i>w</i>1</sub>
+(classified as full-pitch, short-pitch or long-pitch winding).</p>
+<p><b>Winding factor matrix</b>: for every combination <i>Q</i>×2<i>p</i> the best winding (highest <i>k</i><sub><i>w</i>1</sub>) of the permitted
+categories is determined: integer-slot, fractional-slot, concentrated (<i>y</i> = 1) or unbalanced. The matrix is in the Geometry tab next to Stator and Rotor;
+a clicked cell is transferred to the stator with <b class="ui">Apply to Machine</b>. The choice <b class="ui">Show kw1</b> /
+<b class="ui">Show Radial Force Order r</b> sets whether the cells show <i>k</i><sub><i>w</i>1</sub> or the lowest radial force order;
+<b class="ui">Color by Value</b> colours them by the value shown. The tooltip of every cell names both.</p>
+<p id="sec-radial-order"><b>Radial force order</b>: the radial force density in the air gap is proportional to <i>B</i><sup>2</sup> and holds
+the orders <i>ν</i>±<i>μ</i> of every pair of field waves. At no load these are the rotor waves (2<i>k</i> + 1)&#8239;<i>p</i>,
+modulated by the slotting by ±<i>mQ</i>; sums and differences are integer combinations of 2<i>p</i> and <i>Q</i>,
+so the lowest non-zero order is</p>
+<a name="eq-radial-order"></a><table class="eq" width="100%" cellspacing="0" cellpadding="2"><tr><td width="10%"></td><td align="center"><img src="../math/00784ef2dcf5f07c.png" width="97" height="16"></td><td width="10%" align="right">(1)</td></tr></table>
+<p>(<code>radial_force_order</code> in <code class="file">winding.py</code>). Under load the waves of the stator MMF are added
+(orders <i>n</i> with <i>k</i><sub><i>w</i>,<i>n</i>/<i>p</i></sub> ≠ 0, <i>n</i>/<i>t</i> not a multiple of 3, <i>t</i> = gcd(<i>Q</i>,<i>p</i>)).
+For the symmetric windings of the program they give no lower order: this was checked for every symmetric
+combination up to <i>Q</i> = 72, 2<i>p</i> = 40 (distributed and concentrated) from the residues of the wave orders
+modulo lcm(2<i>p</i>,<i>Q</i>) (<code class="file">tests/test_waveform.py</code>). Examples: <i>Q</i> = 9,
+2<i>p</i> = 8: <i>r</i> = 1 – a rotating unbalanced magnetic pull on the rotor; <i>Q</i> = 12,
+2<i>p</i> = 10: <i>r</i> = 2 – oval deformation of the stator, usually the loudest mode; <i>Q</i> = 48,
+2<i>p</i> = 8: <i>r</i> = 8. The static deformation of the stator yoke by a force wave of order <i>r</i> ≥ 2
+falls roughly with 1/<i>r</i><sup>4</sup>; the order says nothing about the amplitude and frequency of the force wave (that would need an
+evaluation of the field solution). The figure is also shown in the winding view next to <i>k</i><sub><i>w</i>1</sub> and
+<i>σ</i><sub><i>d</i></sub> and in the API (<code>Model.radial_force_order()</code>).</p>
+<a name="fig-auto3"></a><div class="figure" id="fig-auto3"><img src="figures/layout_48_8.png"><img src="figures/harmonics_48_8.png"><p class="caption"><b>Figure 5:</b> Integer-slot winding <i>Q</i> = 48, 2<i>p</i> = 8: layout, harmonic spectrum and slot star (coil phasors chained per phase).</p></div>
+<a name="fig-auto4"></a><div class="figure" id="fig-auto4"><img src="figures/layout_12_10.png"><img src="figures/harmonics_12_10.png"><p class="caption"><b>Figure 6:</b> Tooth-coil winding <i>Q</i> = 12, 2<i>p</i> = 10, <i>y</i> = 1 (double layer).</p></div>
+<a name="s-050_wdg-3"></a><h2 id="s-050_wdg-3">5.3&nbsp;&nbsp;Numbers of turns</h2>
+<p>The input is the <b>number of turns per coil</b> <i>N</i><sub><i>c</i></sub> and the number of parallel paths <i>a</i>:</p>
+<p class="eq" align="center"><img src="../math/e148bd2390a47e7e.png" width="554" height="16"><br><img src="../math/e78efa83df10fe93.png" width="322" height="21"></p>
+<p>with <i>n</i><sub><i>c</i>,<i>Ph</i></sub> = <i>Q</i>/6 (single layer) or <i>Q</i>/3 (double layer) coils per phase. If the coil pitch changes between single and double layer, <i>N</i><sub><i>slot</i></sub> and <i>N</i><sub><i>s</i></sub> therefore double or halve for the same <i>N</i><sub><i>c</i></sub>.</p>
+<a name="s-050_wdg-4"></a><h2 id="s-050_wdg-4">5.4&nbsp;&nbsp;Parallel paths</h2>
+<p>A phase is divided into <i>a</i> parallel paths, each of consecutive coils. <i>a</i> is permitted only if the number of coils is divisible by <i>a</i>
+and all parallel paths have the same EMF (phasor sum); otherwise circulating currents flow (<code>phase_branches</code>):</p>
+<p class="eq" align="center"><img src="../math/5d0cf1e74afe012e.png" width="370" height="34"></p>
+<p>This reproduces the rules of winding theory: single layer <i>a</i>|<i>p</i>, double layer <i>a</i>|2<i>p</i>, fractional slot <i>a</i>|<i>t</i> or 2<i>t</i>.
+The <b class="ui">Connection</b> view draws each phase as a series of coils (slots, turns, polarity) between the phase terminal and the star point, with the parallel paths stacked.</p>
+<a name="fig-auto5"></a><div class="figure" id="fig-auto5"><img src="figures/connection_48_8_a2.png" width="95%"><p class="caption"><b>Figure 7:</b> Connection of phase A (<i>Q</i> = 48, 2<i>p</i> = 8, <i>N</i><sub><i>slot</i></sub> = 10, <i>a</i> = 2).</p></div>
+<a name="sec-connection"></a><h2 id="sec-connection">5.5&nbsp;&nbsp;Star and delta connection</h2>
+<p>All phase quantities of the program (current <i>Î</i>, flux linkage, induced voltage, phase resistance) refer to
+<i>one</i> phase winding. The connection (Windings › <b class="ui">Connection</b>) only changes how they appear at the terminals and is
+evaluated without a new FEMM run:</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th></th><th>Star (Y)</th><th>Delta (Δ)</th></tr>
+<tr><td>Voltage limit of a phase winding (SVPWM)</td><td><img src="../math/6001784fb4ff41c2.png" width="49" height="18" style="vertical-align: middle"></td><td><i>U</i><sub><i>dc</i></sub></td></tr>
+<tr><td>Line-to-line voltage</td><td><img src="../math/f1f362a00b14719b.png" width="32" height="16" style="vertical-align: middle"> phase voltage (<i>u</i><sub><i>AB</i></sub> = <i>e</i><sub><i>A</i></sub>−<i>e</i><sub><i>B</i></sub>)</td><td>phase voltage (<i>u</i><sub><i>AB</i></sub> = <i>e</i><sub><i>A</i></sub>−<i>e</i><sub>0</sub>)</td></tr>
+<tr><td>Line current</td><td>phase current</td><td><img src="../math/f1f362a00b14719b.png" width="32" height="16" style="vertical-align: middle"> phase current</td></tr>
+</table>
+<p>With the same winding, delta reaches about <img src="../math/522546ac8d789b1a.png" width="22" height="16" style="vertical-align: middle"> times the corner speed at <img src="../math/522546ac8d789b1a.png" width="22" height="16" style="vertical-align: middle"> times the line current. The torque–speed characteristic,
+the efficiency maps (voltage limit, line-to-line voltage, line current), the induced-voltage plot and the results table
+follow the connection. In delta, the harmonics of the induced voltage divisible by three (zero sequence
+<i>e</i><sub>0</sub> = (<i>e</i><sub><i>A</i></sub> + <i>e</i><sub><i>B</i></sub> + <i>e</i><sub><i>C</i></sub>)/3) drive a circulating current in the closed loop; the plot shows 3<i>e</i><sub>0</sub>, the table its 3rd&nbsp;harmonic amplitude.</p>
+<p>The <b class="ui">Connection</b> view draws all three phases as chains of coils from the terminals A, B, C to the star point N or, in delta,
+to the terminal of the following phase (A→B, B→C, C→A). <b class="ui">Winding Diagram</b> is the classic developed winding diagram: numbered slots,
+each coil with its end windings (double layer: top layer solid, bottom layer dashed, side by side in the slot) and the series connection
+of the coils into the parallel paths. <b class="ui">Stator View</b> shows a simplified stator with the coil sides (dot: current out of the plane,
+cross: into the plane) and every end winding as an arc, the slots numbered as in the cross-section (slot&nbsp;1 on the + <i>x</i> axis,
+counter-clockwise). Both views show all phases or one.
+<b class="ui">Slot Fill</b> draws the conductors to scale in a slot, with the conductor cross-section <img src="../math/0918b704c378f0bf.png" width="122" height="14" style="vertical-align: middle">:
+as circles (<b class="ui">Round wire</b>) or, only with <b class="ui">Parallel Slot</b> and a double-layer winding, as rectangles (<b class="ui">Hairpin</b>; the table
+in the Windings step then gives width × height; conductors thinner than 0.5&nbsp;mm or with an aspect ratio above 10 are
+reported). Top layer everywhere means the layer of the go conductors: in the model and for round wire the counter-clockwise half of the slot, for
+hairpins the half at the slot opening. Whether the copper fits is checked by the view with insulation: the slot liner
+(<b class="ui">Slot liner thickness</b>, default 0.25&nbsp;mm) lines the whole slot perimeter, the slot is shrunk by its thickness (without
+phase separators between the layers); the enamel (<b class="ui">Conductor enamel per side</b>, default 0.045&nbsp;mm, about grade&nbsp;2 according to
+IEC&nbsp;60317-0-1 for 1&nbsp;mm wire) enlarges the round wire to <img src="../math/ef894e5a23c1e1d1.png" width="49" height="13" style="vertical-align: middle"> and the hairpin rectangle by 2<i>t</i> in width and height.
+The view gives the highest <img src="../math/0b8cac449aaa538e.png" width="21" height="13" style="vertical-align: middle"> that fits this way; if it does not fit, the view and the Windings step warn. <img src="../math/0b8cac449aaa538e.png" width="21" height="13" style="vertical-align: middle">,
+<i>R</i><sub><i>s</i></sub> and the ampere-turns in the FEMM model remain referred to the bare copper: liner and enamel change no result.
+The view is for display only; the
+FEMM model still computes with homogenised coil sides; <b class="ui">Open Hairpin Winding Configurator</b> is still a demo.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="040_geo.html">‹ previous: 4&nbsp;&nbsp;Geometry</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="060_exc.html">next ›: 6&nbsp;&nbsp;Operating point, materials and calibration</a></td></tr></table></body></html>

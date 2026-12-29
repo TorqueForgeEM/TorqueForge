@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "id": "magnetic-epoxy",
+ "name": "Magnetic wedge",
+ "trade_name": "Iron-powder filled glass-epoxy",
+ "manufacturer": "Typical values",
+ "category": "magnetic",
+ "family": "Magnetic slot wedge",
+ "density": 3500.0,
+ "youngs_modulus_gpa": 14.5,
+ "poisson": 0.3,
+ "strength_mpa": 150.0,
+ "strength_kind": "flexural",
+ "mu_r": 3.4,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.6,
+ "max_temperature_c": 155.0,
+ "source": {
+  "document": "",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "About 75 % iron powder in glass cloth and epoxy resin: magnetic (μr ≈ 3.4 at 0.3 T, lower at higher flux density – the model uses a constant μr), electrically insulating (no eddy currents).",
+   "Density 3.5 g/cm³, flexural strength ≥ 150 MPa at 23 °C (120 MPa at 150 °C), modulus ≈ 14.5 GPa; no tensile value available: the flexural strength is the strength of the check.",
+   "Temperature index 155 °C (IEC 60216)."
+  ]
+ }
+}

@@ -1,0 +1,266 @@
+<html><head><meta charset="utf-8"><title>Geometry</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="030_gui.html">‹ previous: 3&nbsp;&nbsp;User interface and workflow</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="050_wdg.html">next ›: 5&nbsp;&nbsp;Winding</a></td></tr></table><a name="ch-geo"></a><h1 id="ch-geo">4&nbsp;&nbsp;Geometry</h1>
+<a name="s-040_geo-1"></a><h2 id="s-040_geo-1">4.1&nbsp;&nbsp;Conventions</h2>
+<p>All lengths are in millimetres, angles internally in radians (parameters with <code>_deg</code> in degrees). The polygons are built with
+shapely. A sector starts at 0° and runs counterclockwise. Slot&nbsp;1 occupies the angular range
+[0,2<i>α</i><sub><i>STA</i></sub>], pole&nbsp;1 the range [0,<i>τ</i><sub><i>p</i></sub>] with the pole pitch <i>τ</i><sub><i>p</i></sub> = <i>π</i>/<i>p</i>.
+The sector view draws a selectable number of poles (with the matching number of slots), the full view the whole machine.</p>
+<p><b>Polygon tools</b> (<code class="file">shapes.py</code>): <code>polygon</code> repairs self-intersections (<code>make_valid</code>) and keeps only area parts.
+<code>union</code> merges with an optional snapping grid (<code>GRID</code> = 10<sup>−6</sup>&#8239;mm), so that rotated copies fuse without seams.
+<code>subtract</code> and <code>union</code> discard hair-thin leftovers (narrower than 0.01&#8239;mm): when magnets or pockets are cut out along a differently
+discretised arc, dozens of iron slivers without area would otherwise remain (consequent-pole, surface, inset and salient-pole rotors).
+<code>has_overlap</code> reports overlaps above 10<sup>−6</sup>&#8239;mm<sup>2</sup>.
+<code>interior_point</code> returns the seed point of a region as the <i>pole of inaccessibility</i> (<code>polylabel</code>), i.e. the point with
+the largest distance from the boundary; it later becomes the FEMM block label.</p>
+<a name="sec-stator"></a><h2 id="sec-stator">4.2&nbsp;&nbsp;Stator</h2>
+<a name="s-040_geo-3"></a><h3 id="s-040_geo-3">4.2.1&nbsp;&nbsp;Slot dimensioning</h3>
+<p>Inputs: outer radius <i>R</i><sub><i>out</i></sub>, bore radius <i>R</i><sub><i>in</i></sub>, number of pole pairs <i>p</i>, number of slots <i>Q</i>, slot opening <i>B</i><sub><i>s</i>0</sub>, opening depth <i>H</i><sub><i>s</i>0</sub>,
+tooth tip height <i>H</i><sub><i>s</i>1</sub>, slot depth <i>H</i><sub><i>s</i>2</sub>, slot width <i>B</i><sub><i>s</i>2</sub>, tooth width ratio, corner radius <i>R</i> and shape
+(<i>Parallel Tooth</i> = constant tooth width, <i>Parallel Slot</i> = constant slot width).</p>
+<p>Half slot pitch and slot pitch at the bore:</p>
+<p class="eq" align="center"><img src="../math/f8d9ed6671584f48.png" width="166" height="22"></p>
+<p>Tooth width (if not given directly) from the ratio <i>k</i><sub><i>t</i></sub> (default 0.5):</p>
+<p class="eq" align="center"><img src="../math/a2eb78839e71acf7.png" width="146" height="16"></p>
+<p>Slot width at the end of the tooth tip taper:</p>
+<p class="eq" align="center"><img src="../math/c71620de2900d124.png" width="552" height="20"></p>
+<p>With a parallel tooth the slot widens outwards:</p>
+<p class="eq" align="center"><img src="../math/cb1609fcdf0996df.png" width="366" height="18"></p>
+<p>With a parallel slot, <i>B</i><sub><i>s</i>2</sub> = <i>B</i><sub><i>s</i>1</sub> and <i>A</i><sub><i>cal</i></sub> = <i>B</i><sub><i>s</i>1</sub><i>H</i><sub><i>s</i>2</sub>. If <i>H</i><sub><i>s</i>2</sub> is not given, it follows from the copper area
+<img src="../math/18eedf11ed4d0a29.png" width="149" height="21" style="vertical-align: middle">. For the parallel tooth with corner radius this is a quadratic equation
+<i>a</i><i>H</i><sub><i>s</i>2</sub><sup>2</sup> + <i>b</i><i>H</i><sub><i>s</i>2</sub> + <i>c</i> = 0 with</p>
+<p class="eq" align="center"><img src="../math/234c797890d9d372.png" width="366" height="16"><br><img src="../math/870c06557c484daf.png" width="492" height="20"><br><img src="../math/0b1be4edb1721306.png" width="192" height="18"></p>
+<p>Total slot depth <i>h</i><sub><i>s</i></sub> = <i>H</i><sub><i>s</i>0</sub> + <i>H</i><sub><i>s</i>1</sub> + <i>H</i><sub><i>s</i>2</sub>, yoke height <i>h</i><sub><i>y</i></sub> = <i>R</i><sub><i>out</i></sub>−(<i>R</i><sub><i>in</i></sub> + <i>h</i><sub><i>s</i></sub>).</p>
+<a name="s-040_geo-4"></a><h3 id="s-040_geo-4">4.2.2&nbsp;&nbsp;Slot contour and assembly</h3>
+<p>The slot is first constructed symmetrically about the + <i>y</i> axis (<code>slot_profile</code>) with the points
+<i>a</i><sub>1</sub> (bore corner of the opening), <i>a</i><sub>2</sub> (top edge of the opening), <i>w</i><sub>2</sub> (end of the tooth tip taper), <i>c</i><sub>2</sub> (upper coil corner).
+With a corner radius, the corner <i>c</i><sub>2</sub> is replaced by a circular arc about the centre
+(<i>x</i><sub><i>c</i>2</sub> + <i>R</i>cos&#8239;<i>α</i><sub><i>STA</i></sub>,&#8197;<i>y</i><sub><i>c</i>2</sub> + <i>R</i>sin&#8239;<i>α</i><sub><i>STA</i></sub>) over 90° + <i>α</i><sub><i>STA</i></sub>.
+From this result the polygons <code>slot_air</code> (opening), <code>wedge</code> (wedge, tooth tip taper), <code>coil_left</code> and <code>coil_right</code>
+(two coil sides left/right of the slot centre line) and the lamination as an annular sector minus the cut-out. Then the slot is rotated by
+−(90°−<i>α</i><sub><i>STA</i></sub>) into the range [0,2<i>α</i><sub><i>STA</i></sub>] and copied by the slot pitch 360°/<i>Q</i> for each drawn slot.
+For the full machine the core is generated in one piece so that no artificial seams arise between the slot pitches.</p>
+<p><b>Coil sides:</b> Each slot supplies two coil sides (<code>left</code> = the counterclockwise half, <code>right</code>) with geometry and seed point.
+They are later assigned to the winding and become FEMM coil blocks.</p>
+<a name="s-040_geo-5"></a><h2 id="s-040_geo-5">4.3&nbsp;&nbsp;Rotor topologies</h2>
+<a name="fig-topo"></a><div class="figure" id="fig-topo"><img src="figures/topologies.png"><p class="caption"><b>Figure 3:</b> Rotor topologies of the inner rotors with default parameters (without SPM bar magnets and HESM; sector with two poles; stator coils coloured by phase;
+magnets red = north, green = south).</p></div>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Family</b></th><th><b>Type (ID)</b></th><th><b>Construction</b></th></tr>
+<tr><td>EESM</td><td><code>eesm_non_salient</code></td><td>cylindrical rotor with <i>N</i><sub><i>r</i></sub> field slots per pole on both sides of an unslotted pole head</td></tr>
+<tr><td>EESM</td><td><code>eesm</code></td><td>salient pole with pole shank, pole shoe (eccentric, sinusoidal air gap or concentric), field coil and pole separators</td></tr>
+<tr><td>SPM</td><td><code>spmsm</code></td><td>arc magnets on back iron, radially or parallel magnetised</td></tr>
+<tr><td>SPM</td><td><code>spmsm_loaf</code></td><td>bread-loaf magnets: flat inner surface, outer arc of smaller radius</td></tr>
+<tr><td>SPM</td><td><code>spmsm_bar</code></td><td>rectangular bar magnets on flat seats in the back iron</td></tr>
+<tr><td>SPM</td><td><code>spmsm_inset</code></td><td>magnets inset into the rotor, iron teeth between them</td></tr>
+<tr><td>SPM</td><td><code>spmsm_cp</code></td><td>consequent pole: magnets (all north) on every second pole, iron poles between them</td></tr>
+<tr><td>SPM</td><td><code>spmsm_halbach</code></td><td>Halbach array with 2–8 segments per pole</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_i</code></td><td>one bar magnet per pole, optional centre web, end pockets up to the bridge</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_v</code></td><td>V-shaped magnet pair with flux barriers</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_double_v</code></td><td>two nested V layers</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_delta</code></td><td>V layer plus a bar magnet above it (Δ)</td></tr>
+<tr><td>IPM</td><td><code>ipmsm_spoke</code></td><td>radial, tangentially magnetised spoke magnets</td></tr>
+<tr><td>SynRM</td><td><code>synrm</code></td><td>fluid-shaped barriers (Joukowski lines), 1–4 layers</td></tr>
+<tr><td>SynRM</td><td><code>synrm_arc</code></td><td>circular-arc barriers</td></tr>
+<tr><td>SynRM</td><td><code>synrm_u</code></td><td>U-shaped barriers</td></tr>
+<tr><td>SynRM</td><td><code>synrm_flat</code></td><td>straight barriers</td></tr>
+<tr><td>SynRM</td><td><code>synrm_salient</code></td><td>salient-pole reluctance rotor with deep cut-outs</td></tr>
+<tr><td>PMa-SynRM</td><td><code>pmasynrm</code></td><td>fluid barriers with magnets in the barrier centre</td></tr>
+<tr><td>PMa-SynRM</td><td><code>pmasynrm_u</code></td><td>U barriers with magnets in the bottom</td></tr>
+</table>
+<p>Common building blocks (<code class="file">common.py</code>): <code>shaft_shape</code> (shaft disc or shaft sector), <code>rotor_core</code>
+(lamination ring or annular sector before all cut-outs) and <code>build_v_layer</code> (one V layer); <code class="file">shaft.py</code>: <code>with_shaft_bore</code> cuts the bore <i>r</i><sub><i>bore</i></sub> of a hollow shaft out of the shaft (polygon <code>bore</code>, air). For all types, poles
+are replicated with alternating polarity (odd poles north). Magnets are split into a <i>pole-facing</i> and a
+<i>core-facing</i> half, which are coloured as <code>magnets_north</code> and <code>magnets_south</code> respectively.</p>
+<a name="s-040_geo-6"></a><h3 id="s-040_geo-6">4.3.1&nbsp;&nbsp;EESM with salient poles</h3>
+<p>The pole is built symmetrically about the + <i>y</i> axis. With the pole coverage <i>α</i><sub><i>pu</i></sub>, the half pole arc is
+<i>ϑ</i><sub><i>h</i></sub> = <i>α</i><sub><i>pu</i></sub>&#8239;<i>τ</i><sub><i>p</i></sub>/2 and the nominal tip width <i>x</i><sub><i>tip</i></sub> = <i>r</i><sub><i>out</i></sub>sin&#8239;<i>ϑ</i><sub><i>h</i></sub>.</p>
+<ul><li><b>Eccentric circular arc</b> (default): circle through the pole crown and both tips with drop <i>h</i><sub><i>ps</i>,<i>c</i></sub>,
+<p class="eq" align="center"><img src="../math/33a3ce6dc8aa3a5e.png" width="265" height="29"></p>
+<p>contour <i>x</i> = <i>R</i><sub><i>shoe</i></sub>sin&#8239;<i>β</i>, <i>y</i> = −<i>d</i><sub><i>ecc</i></sub> + <i>R</i><sub><i>shoe</i></sub>cos&#8239;<i>β</i> for |<i>β</i>| ≤ arcsin&#8239;(<i>x</i><sub><i>tip</i></sub>/<i>R</i><sub><i>shoe</i></sub>).</p></li><li><b>Sinusoidal air gap</b>: <i>g</i>(<i>ϑ</i>) = <i>g</i><sub>0</sub>/cos&#8239;(<i>p</i><i>ϑ</i>), contour <i>r</i>(<i>ϑ</i>) = max&#8239;(<i>r</i><sub><i>in</i></sub> + 1,&#8197;<i>r</i><sub><i>out</i></sub> + <i>g</i><sub>0</sub>−<i>g</i>(<i>ϑ</i>)).</li><li><b>Concentric</b>: pole shoe on the circle <i>r</i><sub><i>out</i></sub> with tip width and tip depth.</li></ul>
+<p>Below the pole shoe follow the straight tip <i>h</i><sub><i>ps</i>,<i>s</i></sub>, the pole shank (width, depth, optional tilt angle) and the rotor yoke circle.
+The two notch corners of the pole have their own radii: <i>r</i><sub><i>pt</i></sub> between pole shank and underside of the pole shoe and <i>r</i><sub><i>pr</i></sub> between pole shank
+and yoke circle, each as a tangential arc (at the yoke tangential to the circle). The iron wins the corner; if the coil lies in it, the coil loses
+the area, and the conductor cross-section <i>k</i><sub><i>Cu</i>,<i>f</i></sub><i>A</i><sub><i>f</i></sub>/<i>N</i><sub><i>f</i></sub> follows the drawn coil area. If the radii do not fit on the flank,
+the geometry reports an error. The general corner radius <i>r</i><sub><i>c</i></sub> does not apply to these rotors; for the HESM rotors it now only rounds the
+magnet pockets. For the outer rotor the coil ends at the yoke circle and cuts
+no notch into the yoke; the coil area is therefore slightly smaller than the rectangle of coil width and coil depth.
+The field coil lies on both sides of the shank (width, depth, insulation thicknesses to shank and tip). At the pole pitch boundary it is clipped
+either as a <i>trapezoid</i> (outer corners pulled along the coil edges onto the boundary line) or exactly with the pole sector.
+Between the coils of adjacent poles, separators are created, bounded by the ratios <code>seperator_low</code>/<code>seperator_up</code>.</p>
+<a name="s-040_geo-7"></a><h3 id="s-040_geo-7">4.3.2&nbsp;&nbsp;EESM without salient poles (cylindrical rotor)</h3>
+<p><i>N</i><sub><i>r</i></sub> slots per pole (even number) lie symmetrically on both sides of the pole head with arc <i>α</i><sub><i>head</i></sub>
+(in degrees if &gt; 1, otherwise as a fraction of the pole pitch; limited to 0.1…0.7&#8239;<i>τ</i><sub><i>p</i></sub>). Slot angles:</p>
+<p class="eq" align="center"><img src="../math/9318543cf5abe658.png" width="408" height="22"></p>
+<p>Each slot has an opening (<i>B</i><sub><i>r</i>0</sub>, <i>H</i><sub><i>r</i>0</sub>), wedge (<i>H</i><sub><i>r</i>1</sub>), coil space (<i>H</i><sub><i>r</i>2</sub>, <i>B</i><sub><i>r</i>2</sub>) and slot insulation.</p>
+<a name="s-040_geo-8"></a><h3 id="s-040_geo-8">4.3.3&nbsp;&nbsp;Surface magnets</h3>
+<ul><li><b>Arc magnets</b>: annular sectors <i>r</i><sub><i>Fe</i></sub>…<i>r</i><sub><i>Fe</i></sub> + <i>h</i><sub><i>m</i></sub> over <i>α</i><sub><i>m</i></sub><i>τ</i><sub><i>p</i></sub>, air between them.
+  Outer radius <i>r</i><sub><i>out</i></sub> = <i>r</i><sub><i>Fe</i></sub> + <i>h</i><sub><i>m</i></sub> (the air-gap parameters are kept consistent).</li><li><b>Bread loaf</b>: outer arc with radius <i>R</i><sub><i>l</i></sub> = <i>k</i><sub><i>l</i></sub>&#8239;<i>r</i><sub><i>out</i></sub> and centre <i>c</i> = <i>r</i><sub><i>out</i></sub>−<i>R</i><sub><i>l</i></sub> on the pole axis,
+<p class="eq" align="center"><img src="../math/bf2cfb7cbc446a34.png" width="240" height="25"></p>
+<p>thinner magnet edges and a more sinusoidal air-gap field. Parallel magnetisation along the pole axis.</p></li><li><b>Inset</b>: magnets in pockets <i>r</i><sub><i>out</i></sub>−<i>h</i><sub><i>m</i></sub>…<i>r</i><sub><i>out</i></sub>, iron teeth up to the surface (q-axis saliency).</li><li><b>Consequent pole</b>: magnets (all north) on odd poles, iron poles with arc <i>α</i><sub><i>Fe</i></sub> between them. Neighbouring poles are not mirror images with reversed sign; the model therefore uses only periodic pole-pair sectors (<code>antiperiodic = False</code>).</li><li><b>Halbach</b>: <i>m</i> segments per pole; the segment with centre angle <i>t</i> is magnetised in the direction
+<p class="eq" align="center"><img src="../math/83887729f915b70a.png" width="236" height="16"></p>
+<p>(<i>ϑ</i><sub><i>c</i></sub> centre of the first pole). This concentrates the field towards the air gap; the sense of rotation <i>s</i><sub><i>H</i></sub> = −1 was checked in FEMM.</p></li></ul>
+<a name="s-040_geo-9"></a><h3 id="s-040_geo-9">4.3.4&nbsp;&nbsp;Buried magnets</h3>
+<p><b>V layer</b> (<code>build_v_layer</code>): With the half V angle <i>γ</i><sub><i>V</i></sub> = <i>α</i><sub><i>V</i></sub>/2, the magnet direction <b><i>u</i></b> = (cos&#8239;<i>γ</i><sub><i>V</i></sub>,sin&#8239;<i>γ</i><sub><i>V</i></sub>)
+and the normal <b><i>n</i></b> = (−sin&#8239;<i>γ</i><sub><i>V</i></sub>,cos&#8239;<i>γ</i><sub><i>V</i></sub>), the following points arise starting from the centre web <b><i>p</i></b><sub><i>web</i></sub> = (<i>r</i><sub><i>apex</i></sub>,<i>w</i><sub><i>web</i></sub>/2):</p>
+<p class="eq" align="center"><img src="../math/c15d58c2905e1e20.png" width="460" height="14"></p>
+<p>If the magnet protrudes beyond <i>r</i><sub><i>out</i></sub>−<i>w</i><sub><i>bridge</i></sub>, <i>w</i><sub><i>m</i></sub> is shortened (down to the minimum factor). The outer barrier tip lies
+in the extension <img src="../math/4af0eb8b08eca495.png" width="121" height="17" style="vertical-align: middle">, limited to the bridge circle <i>r</i><sub><i>out</i></sub>−<i>w</i><sub><i>bridge</i></sub>.
+The default values are chosen so that the barriers reach the outer bridge; otherwise the iron next to the tip short-circuits the magnet flux.</p>
+<p><b>Further IPM types</b>: bar magnet (I) with inner surface at <i>r</i><sub><i>m</i></sub> and end pockets; Δ type from V layer plus bar magnet;
+spoke magnets radially between <i>r</i><sub><i>in</i></sub> + <i>w</i><sub><i>bridge</i>,<i>in</i></sub> and <i>r</i><sub><i>out</i></sub>−<i>w</i><sub><i>bridge</i>,<i>out</i></sub>−<i>d</i><sub><i>notch</i></sub> with an outer notch, alternately magnetised.</p>
+<a name="s-040_geo-10"></a><h3 id="s-040_geo-10">4.3.5&nbsp;&nbsp;Synchronous reluctance</h3>
+<p><b>Fluid barriers</b> according to the flow analogy: the barrier line at the distance <i>d</i> below the surface has the constant</p>
+<p class="eq" align="center"><img src="../math/3b5286f9b45577f3.png" width="220" height="25"></p>
+<p>evaluated at the pole centre <i>ϑ</i> = <i>π</i>/(2<i>p</i>), and the shape</p>
+<p class="eq" align="center"><img src="../math/9890751440b2d131.png" width="213" height="34"></p>
+<p>The bridge angle follows from sin&#8239;(<i>p</i><i>ϑ</i><sub><i>b</i></sub>) = <i>C</i>&#8239;<i>q</i><sub><i>b</i></sub><sup><i>p</i></sup>/(<i>q</i><sub><i>b</i></sub><sup>2<i>p</i></sup>−1) with <i>q</i><sub><i>b</i></sub> = (<i>r</i><sub><i>out</i></sub>−<i>b</i>)/<i>r</i><sub><i>sh</i></sub>.
+Each layer <i>i</i> is defined by distance <code>Distance_i</code> (to the surface or to the previous barrier), thickness <code>Dicke_i</code> and bridge <code>Bridge_i</code>.</p>
+<p><b>Circular-arc barriers</b>: arcs about the point <i>x</i><sub><i>c</i></sub> = <i>r</i><sub><i>out</i></sub>/cos&#8239;(<i>τ</i><sub><i>p</i></sub>/2) on the pole axis (intersection of the tangents at the pole boundaries),
+radii <i>R</i><sub><i>o</i></sub> = <i>x</i><sub><i>c</i></sub>−(<i>r</i><sub><i>out</i></sub>−<i>d</i>) and <i>R</i><sub><i>i</i></sub> = <i>R</i><sub><i>o</i></sub> + <i>t</i>, ends on the bridge circle.
+<b>U barriers</b>: bottom across the pole axis (half length <i>k</i><sub><i>U</i></sub>·<i>x</i><sub><i>mid</i></sub>tan&#8239;(<i>τ</i><sub><i>p</i></sub>/2)), legs parallel to the pole boundaries.
+<b>Straight barriers</b>: strips perpendicular to the pole axis. All are fitted into the pole with a rib of the bridge width.
+<b>Salient-pole reluctance rotor</b>: cut-outs on the pole axes, iron poles (arc <i>α</i><sub><i>p</i></sub>) on the pole boundaries.</p>
+<p>For all reluctance rotors the <i>pole axis is the direction of low permeance</i> (d axis), so that <i>γ</i> = 0…90°
+delivers motoring torque (Chapter&nbsp;<a href="090_dq.html#ch-dq">8</a>).</p>
+<p><b>PMa-SynRM</b>: In each barrier <i>i</i> sits a magnet of width <code>Magnet_i</code> in the barrier centre (filling the thickness), magnetised along the pole axis; 0 means no magnet.
+With U barriers all magnets are rectangles: the centre magnet lies on the straight bottom and is at most as wide as it.
+The side magnets <code>MagnetSide_i</code> (one per leg) fill the leg thickness, stand with their ends perpendicular to the barrier and sit centred on the straight leg section, at most as long as it.
+They are magnetised across the leg towards the pole axis.
+Fluid barriers are curved and therefore have no side magnets.
+In the cross-section view all magnets of a pole are drawn in the colour of that pole: red for a north pole at the air gap, green for a south pole.</p>
+<a name="s-040_geo-11"></a><h3 id="s-040_geo-11">4.3.6&nbsp;&nbsp;Magnetisation directions</h3>
+<p>Rotor builders whose magnetisation does not follow from the shape (arc segments, Halbach, magnets in curved barriers)
+supply it explicitly in <code>para[&quot;magnet_dirs&quot;]</code> as a list (point, angle). For all other buried magnets:
+magnetisation perpendicular to the longest magnet edge, into the pole for north poles, out of it for south poles (<code>_magnet_direction</code>).
+Arc magnets (<code>spmsm</code>) can be chosen parallel (direction of the pole axis) or radial.</p>
+<a name="s-040_geo-12"></a><h3 id="s-040_geo-12">4.3.7&nbsp;&nbsp;Assembly and validity</h3>
+<p><code>generate_machine</code> computes the rotor outer radius via the type-dependent function <code>outer_radius</code>
+(surface magnets: <i>r</i><sub><i>Fe</i></sub> + <i>h</i><sub><i>m</i></sub>) and the air gap <i>δ</i> = <i>R</i><sub><i>in</i></sub>−<i>r</i><sub><i>out</i></sub>. If <i>δ</i> ≤ 0, an error is reported.
+Stator, rotor and air-gap ring or sector together form the cross-section (<code>Machine</code>). <code>valid</code> is true only if the
+geometry passes the checks that a FEMM model needs: rotor parts inside the rotor ring, no overlap of adjacent poles or
+slots, slots inside the stator ring. Impossible inputs (slot opening wider than the slot pitch, <i>r</i><sub><i>in</i></sub> ≥ <i>r</i><sub><i>out</i></sub>, overlapping
+rotor slots, …) are reported with input and limit; an invalid cross-section is not drawn.
+The JSON export contains all polygons (GeoJSON), parameters, seed points and the assignment of the coil sides.</p>
+<a name="sec-dxf"></a><h3 id="sec-dxf">4.3.8&nbsp;&nbsp;DXF import and export</h3>
+<p><b>Import</b> (<code class="file">dxf_import.py</code>; <b class="ui">Topology › Import DXF…</b>, scripts <code>Model.import_dxf</code>): rotor, stator or both come from
+a DXF drawing. Lines, arcs, circles, polylines with bulge, ellipses, splines and blocks are read exactly
+(≤ 2&#8239;<i>μ</i>m from the curve) and joined into closed regions; a contour that ends on itself is closed, a real
+gap is rejected. A point clicked into a region gives it its role (rotor: iron, magnet, field coil, shaft, wedge; stator: iron,
+coil, wedge); everything else is air. Number of poles or slots (symmetry), pole axis (d axis) and slot axis are detected and rotated into the frame of the
+parametric machines, so that winding, rotor position and current angle mean the same; the parametric part is scaled to the
+air gap. Magnetisation parallel, perpendicular to the long side of each magnet (can also be specified per magnet). Imported machines
+compute all analyses of the parametric ones (checked: the imported drawing of a parametric machine gives its torque within
+0.5&#8239;%). Changes of the number of pole pairs, number of slots and type that an import fixes are rejected until the import is removed.</p>
+<p><b>Export</b> (<code class="file">dxf_export.py</code>; <b class="ui">Export Geometry…</b> › DXF, scripts <code>model.export_geometry(&quot;m.dxf&quot;)</code>): the cross-section (sector
+or full machine) with one closed contour per region, one layer per part and region (e.g. <code>STATOR_COIL</code>,
+<code>ROTOR_SEPARATOR</code>), circles about the axis as exact arcs, unit mm. An exported cross-section imports again into the same
+machine (air gap and whole magnets preserved).</p>
+<p>Fig.&nbsp;<a href="040_geo.html#fig-full">4</a> shows a complete IPMSM with winding.</p>
+<a name="fig-full"></a><div class="figure" id="fig-full"><img src="figures/ipmsm_full.png" width="62%"><p class="caption"><b>Figure 4:</b> IPMSM (single V shape), 54 slots, 6 poles, full view with phase assignment of the coil sides.</p></div>
+<a name="sec-arrangements"></a><h3 id="sec-arrangements">4.3.9&nbsp;&nbsp;Outer rotor and double rotor</h3>
+<p>Each of the 20 rotor topologies of the table exists in three arrangements (<code>MachineType.arrangement</code>): <i>inner rotor</i>
+(<code>inner</code>), <i>outer rotor</i> (<code>outer</code>, type ID <code>outer_...</code>) and <i>double rotor</i> (<code>double</code>,
+type ID <code>double_...</code>); the topology tree is divided first by these arrangements. In addition there are 8 hybrid-excited
+rotors (HESM: cylindrical or salient-pole rotor with spoke, bar, V or surface magnets, <code>hesm_*</code>),
+only as inner rotors – 68 machine types in total (<code>torqueforge.api.types()</code>).</p>
+<p><b>Stator.</b>  <code>calculate_stator_slot_parameters(geom, side)</code> dimensions the slots at the bore
+(<code>side=&quot;inner&quot;</code>) or at the outer radius (<code>side=&quot;outer&quot;</code>). For slots on the outside the slot depth points
+inwards; the half slot width of the parallel tooth flanks is <i>w</i>(<i>y</i>) = <i>y</i>tan&#8239;<i>α</i>−<i>b</i><sub><i>z</i></sub>/(2cos&#8239;<i>α</i>) (valid for both
+directions; on the outside the slot narrows with depth). From this <i>B</i><sub><i>s</i>1</sub> = 2&#8239;<i>w</i>(<i>R</i><sub><i>out</i></sub>−<i>H</i><sub><i>s</i>0</sub>−<i>H</i><sub><i>s</i>1</sub>) and
+<i>B</i><sub><i>s</i>2</sub> = <i>B</i><sub><i>s</i>1</sub>−2<i>H</i><sub><i>s</i>2</sub>tan&#8239;<i>α</i>; if the slot closes, an error is reported. <code>slot_profile</code> works with
+the sign sgn = −1 and the air-gap radius <i>R</i><sub><i>gap</i></sub> = <i>R</i><sub><i>out</i></sub>. The double-rotor stator
+(<code>generate_stator(geom, &quot;double&quot;)</code>) carries slots on both sides (same number of slots and winding, dimensions of the
+outer slots <code>so_*</code>); if the slots overlap, the ring is too thin.</p>
+<p><b>Outer rotors.</b>  The rotor is a ring around the stator: <code>r_in</code> is its radius at the air gap,
+<code>r_out</code> its outer radius. Straight constructions (surface and inset magnets, bars, V layers, spokes,
+salient poles with coils, rotor slots) are built natively mirrored at the air gap: the depth counts from the air gap
+outwards, V layers open towards the air gap, salient poles protrude inwards. The flux barriers of the
+reluctance rotors are created by inversion at the air-gap circle,</p>
+<p class="eq" align="center"><img src="../math/3127f2050a614d26.png" width="190" height="29"></p>
+<p>from the barriers of an equivalent inner rotor (depth <i>d</i> outside ↔ <i>d</i><sub><i>inner</i></sub> inside, shaft radius
+<i>r</i><sub><i>gap</i></sub><sup>2</sup>/<i>r</i><sub><i>out</i></sub>). The mapping is conformal: field lines of the inner rotor become field lines of the outer rotor, circles
+remain circles. Convention: the first pole of every rotor drives the flux radially <i>outwards</i> across its
+air gap (for the outer rotor, the south side of the magnets of the first pole therefore faces the air gap).</p>
+<p><b>Double rotor.</b>  Inner and outer rotor have the same topology; the parameters of the outer rotor carry the
+prefix <code>o_</code>. Defaults: the inner rotor is scaled to the stator bore (all lengths with the ratio of the
+air-gap radii); the outer rotor is that of the outer-rotor machine of the same topology, moved to the outer air gap and
+only slightly thickened (factor 1.1).
+With the same polarity at the same angle, the flux passes radially through the stator (thin yoke), and the series-connected
+windings of both sides add up.</p>
+<p><b>Magnetic connection and offset of the outer side (stator with yoke).</b>  Two stator parameters, only for the
+stator with yoke (<code>catalog.outer_side_shift</code>):</p>
+<ul><li><code>flux_path</code>: <i>Series</i> (default, N–S) – the north pole on the inside faces a south pole on the outside; the flux passes
+        radially through teeth and yoke, and in the yoke the two sides largely cancel in the circumferential direction (a thin yoke suffices;
+        the arrangement of the yokeless stator). <i>Parallel</i> (N–N) – like poles face each other; each side closes
+        its flux via the yoke (sides decoupled, the yoke carries both fluxes). Parallel reverses the magnets (or the
+        field winding) of the outer rotor <i>and</i> the outer winding so that the voltages still add up.</li><li><code>outer_shift</code> <i>k</i> [slots]: outer winding and outer rotor are rotated together by <i>k</i> slot pitches. The
+        outer side remains a rigid machine (its voltage stays in phase); only the position of its poles relative to the inner ones
+        changes. <i>k</i> = odd number of pole pitches (<i>k</i> = <i>m</i>&#8239;<i>Q</i>/2<i>p</i>, <i>m</i> odd) corresponds to Parallel, an even number to
+        Series; in between, the sides are offset (e.g. half a pole pitch: cogging torques partly compensated).
+        N–N via the offset is possible exactly when 2<i>p</i>/gcd(<i>Q</i>,2<i>p</i>) is odd.</li></ul>
+<p>Implementation: the outer winding fills slot <i>s</i> with the conductor of slot <i>s</i>−<i>k</i> (sign −1 for Parallel); the outer rotor
+is drawn rotated (<code>catalog.turned_rotor</code>: two more poles starting two pole pitches back, clipped to the window of the
+sector, each pole keeps its identity – polarity of magnets and field coils from the shifted
+pole start). Sector and half-period symmetry are preserved because the outer side is rotated rigidly.
+With the default stator (yoke 9&#8239;mm) the yoke saturates with Parallel: double-rotor SPMSM 198&#8239;Nm (Series) versus 116&#8239;Nm;
+with a 23&#8239;mm yoke 201 versus 194&#8239;Nm.</p>
+<p><b>Yokeless, segmented stator.</b>  With <code>stator_type = &quot;yokeless&quot;</code> the double-rotor stator consists of
+separate tooth segments with parallel flanks of width <i>b</i><sub><i>t</i></sub> (<code>tooth_width</code>), which reach from the
+inner to the outer air gap, with tooth tips on both sides (inside <i>B</i><sub><i>s</i>0</sub>,<i>H</i><sub><i>s</i>0</sub>,<i>H</i><sub><i>s</i>1</sub>, outside
+<code>so_B_s0</code>, <code>so_H_s0</code>, <code>so_H_s1</code>). The slots run through and carry <i>one</i> winding; each coil side
+fills one slot half between the tooth tips; the half slot width is <i>w</i>(<i>y</i>) = <i>y</i>tan&#8239;<i>α</i>−<i>b</i><sub><i>t</i></sub>/(2cos&#8239;<i>α</i>)
+(<i>B</i><sub><i>s</i>1</sub> = 2<i>w</i>(<i>y</i><sub><i>w</i>,<i>i</i></sub>), <i>B</i><sub><i>s</i>2</sub> = 2<i>w</i>(<i>y</i><sub><i>w</i>,<i>a</i></sub>), <i>H</i><sub><i>s</i>2</sub> = <i>y</i><sub><i>w</i>,<i>a</i></sub>−<i>y</i><sub><i>w</i>,<i>i</i></sub>). The flux passes radially from rotor to rotor
+through the teeth; there is no yoke (no yoke band for the iron losses). In the FEMM model each tooth segment is a
+separate iron region with its own label (<code>_draw_yokeless_stator</code>); tooth-coil windings (coil pitch 1) fit best.</p>
+<a name="s-040_geo-15"></a><h2 id="s-040_geo-15">4.4&nbsp;&nbsp;Dimension overlay</h2>
+<p><code>dimensions(machine, key)</code> describes the dimension of a parameter as a list of <code>Dim</code> objects of the kinds
+<code>linear</code> (arrow <i>p</i><sub>1</sub>↔<i>p</i><sub>2</sub>), <code>radius</code> (from the centre), <code>angle</code> (arc), <code>outline</code> (polyline),
+<code>region</code> (highlighted area, “spotlight”) and <code>callout</code> (text with arrow). The positions come from the
+construction points that the rotor builders store in <code>para[&quot;frame&quot;]</code>. A test ensures that every visible parameter
+of all types has a dimension and that the drawn lengths match the parameters.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="030_gui.html">‹ previous: 3&nbsp;&nbsp;User interface and workflow</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="050_wdg.html">next ›: 5&nbsp;&nbsp;Winding</a></td></tr></table></body></html>

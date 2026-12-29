@@ -1,0 +1,76 @@
+<html><head><meta charset="utf-8"><title>Analyseplan und Lösungsanzahlen</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="190_api.html">‹ zurück: 21&nbsp;&nbsp;Skript-Schnittstelle (Python, MATLAB)</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="080_solve.html">weiter ›: 23&nbsp;&nbsp;Lösen und Parallelisierung</a></td></tr></table><a name="ch-plan"></a><h1 id="ch-plan">22&nbsp;&nbsp;Analyseplan und Lösungsanzahlen</h1>
+<p><code>analysis_plan</code> (<code class="file">femm/settings.py</code>) löst die Auswahl des Analyses-Tabs mit allen Abhängigkeiten auf:</p>
+<ul><li>Die Verluste kommen aus der Rotation über die volle Periode.</li><li><b class="ui">Drive-cycle losses</b> hakt das Wirkungsgradkennfeld an; sie selbst lösen nichts (Kapitel&nbsp;<a href="150_lp.html#ch-lp">15</a>).</li><li>Die Lagen je Periode von Rotation (Standard) und Verlustkennfeld (Presets Medium und Accurate) werden auf die Nutharmonischen angehoben (mindestens 4
+        bzw. 8 je Nutteilung, Abschnitt&nbsp;<a href="100_static.html#sec-iron">9.4</a>); der Plan nennt das als Hinweis, beim Preset Fast warnt er, dass die Rotorverluste unterschätzt werden.</li><li>Das Preset <b class="ui">Ultra fast</b> löst je Punkt <code>em_flux_positions</code> Lagen über 60° el. (ohne die
+        Sechstelperiodensymmetrie über 360°), nicht halbiert und nicht angehoben, ohne Verlustintegrale und ohne AC-Kennfeld
+        (<code>em_flux_only</code>; Abschnitt&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>).</li><li>Mit <i>Adaptive</i> kommen zu Fluss- und Verlustkennfeldern die Zusatzstufen und die Proben, die sie platzieren (<code>adaptive.probe_count</code>,
+        Abschnitt&nbsp;<a href="110_fluxmap.html#sec-adaptive">10.1.1</a>).</li><li>Die Drehmoment-Drehzahl-Methoden Medium und Accurate erzeugen eigene Flusskennfelder (grobes polares Gitter, <i>k</i> = 1; fest bzw. 1/6 Rotation mit 6 Lagen),
+        sofern <b class="ui">Flux map generation</b> nicht angehakt ist; sonst nutzt die Kennlinie diese Kennfelder, und es wird kein Winkelsweep gerechnet.</li><li>Folgepolmaschinen rotieren immer über die volle Periode (keine Halbwellensymmetrie); das gilt auch für den Leerlauf.</li><li>Mit Erregerwicklung (EESM, HESM) kommen die Erregerstufen über <i>i</i><sub><i>f</i></sub>/<i>I</i><sub><i>f</i>,<i>max</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>/<i>I</i><sub><i>f</i>,<i>max</i></sub>…1 hinzu; mit
+        <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0 behalten sie ihre Stufenweite, <i>i</i><sub><i>f</i></sub> = 0 ist eine Stufe (<code>field_fractions</code>). Der schnelle Winkelsweep
+        der Drehmoment-Drehzahl-Kennlinie wird bei einer HESM und bei <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 je Erregerstufe im Abstand <img src="../math/fbe46e5613c127c9.png" width="42" height="17" style="vertical-align: middle"> gerechnet.</li><li>Generatorbetrieb (<b class="ui">Motor and generator</b>) erweitert die Winkel des Verlustkennfelds bis 180°−<i>γ</i><sub><i>min</i></sub>.</li><li>Halbwellensymmetrische Maschinen lösen bei voller Periode nur die Hälfte der Lagen (gerade Lagenzahl), Abschnitt&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>.</li><li>Entmagnetisierungsprüfung und kritischer Strom sind getrennte Teile (Kapitel&nbsp;<a href="155_demag.html#ch-demag">16</a>): Der kritische Strom ist eine Option der Prüfkarte
+        und läuft nur mit angehakter Prüfung; Lastfälle, Toleranz und Lagen teilen beide.</li><li>Das Simulationsmodell löst eigene <i>i</i><sub><i>d</i></sub>×<i>i</i><sub><i>q</i></sub>-Kennfelder (Kapitel&nbsp;<a href="165_sim.html#ch-sim">18</a>), die AC-Wicklungsverluste eigene Feldlösungen
+        oder eine Auswertung je Teil (Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>).</li><li>Die Mechanik zählt als eine zusätzliche Lösung (Rotornetz in einer eigenen FEMM-Sitzung); für die Zahl paralleler Instanzen wird sie nicht mitgezählt.</li></ul>
+<p>Lösungszahl (<code>solutions</code> des Plans, die Summe seiner <code>counts</code>):</p>
+<p class="eq" align="center"><img src="../math/4a618c6219170d96.png" width="628" height="17"><br><img src="../math/4ec63e40ae6e3ff4.png" width="198" height="16"></p>
+<p>mit <i>N</i><sub><i>rot</i></sub> = round(<i>n</i><sub>60</sub>Δ/60), <i>N</i><sub><i>oc</i></sub> = round(<i>n</i><sub>60,<i>oc</i></sub>Δ<sub><i>oc</i></sub>/60),
+<i>N</i><sub><i>map</i></sub> = <i>n</i><sub><i>d</i></sub><i>n</i><sub><i>q</i></sub>&#8239;<i>n</i><sub><i>f</i></sub>&#8239;<i>n</i><sub><i>pos</i></sub> (kartesisch, <i>n</i><sub><i>d</i></sub> einschließlich <i>i</i><sub><i>d</i></sub> = 0) bzw. ((<i>n</i><sub><i>I</i></sub>−1)<i>n</i><sub><i>γ</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i></sub>&#8239;<i>n</i><sub><i>pos</i></sub> (polar),
+<i>n</i><sub><i>pos</i></sub> = 1 bei fester Rotorlage, sonst round(<i>n</i><sub>60,<i>map</i></sub>Δ<sub><i>map</i></sub>/60),
+<i>N</i><sub><i>sweep</i></sub> = (<i>n</i><sub><i>γ</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i>,<i>ts</i></sub> (schneller Winkelsweep, <i>n</i><sub><i>f</i>,<i>ts</i></sub> Erregerstufen, sonst 1),
+<i>N</i><sub><i>em</i></sub> = ((<i>n</i><sub><i>I</i>,<i>em</i></sub>−1)&#8239;<i>n</i><sub><i>γ</i>,<i>em</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i>,<i>em</i></sub>&#8239;<i>N</i><sub><i>pos</i></sub> mit den Stufen einschließlich Teillast- und adaptiven Zusatzstufen
+(Tabelle&nbsp;<a href="140_eff.html#tab-eff-presets">5</a>), <i>N</i><sub><i>demag</i></sub>, <i>N</i><sub><i>crit</i></sub>, <i>N</i><sub><i>dmap</i></sub>, <i>N</i><sub><i>scmap</i></sub> die Lösungen von
+Entmagnetisierungsprüfung, kritischem Strom und ihren Karten (Schätzung, Kapitel&nbsp;<a href="155_demag.html#ch-demag">16</a>), <i>N</i><sub><i>sim</i></sub> die des Simulationsmodells,
+<i>N</i><sub><i>probe</i></sub> die Proben adaptiver Stufen, <i>N</i><sub><i>AC</i></sub> die der AC-Verluste und <i>N</i><sub><i>sk</i></sub> die Zahl der
+Schrägungsstufen (Abschnitt&nbsp;<a href="070_femm.html#sec-skew">7.9</a>; 1 ohne Schrägung); bei voller Periode und Halbwellensymmetrie zählen <i>N</i><sub><i>rot</i></sub>, <i>N</i><sub><i>oc</i></sub>, <i>n</i><sub><i>pos</i></sub>
+und <i>N</i><sub><i>pos</i></sub> (außer bei Ultra fast) zur Hälfte.
+Jede Analyse ist ein eigener Teil des Laufs mit eigener Lösungszahl; bereits gelöste Teile werden übersprungen.
+Der Kopf des Analyses-Tabs nennt <i>N</i> der angehakten Analysen mit Zeitschätzung und Instanzenzahl
+(<code>_update_analyses_head</code>); jede angehakte Karte zeigt in ihrer Zusammenfassung, was sie mit ihren Einstellungen löst, und ihre eigene
+Lösungszahl (<code>_update_card_summaries</code>; die Lastprofilverluste ohne eigene Lösungen), während des Laufs den gelösten Anteil
+(Kapitel&nbsp;<a href="030_gui.html#ch-gui">3</a>)</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="190_api.html">‹ zurück: 21&nbsp;&nbsp;Skript-Schnittstelle (Python, MATLAB)</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="080_solve.html">weiter ›: 23&nbsp;&nbsp;Lösen und Parallelisierung</a></td></tr></table></body></html>

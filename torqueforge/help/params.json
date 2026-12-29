@@ -1,0 +1,2346 @@
+{
+"slot_type": {
+"de": "handbuch/900_parameter.html#p-slot_type",
+"en": "handbook/900_parameter.html#p-slot_type"
+},
+"slot_bottom": {
+"de": "handbuch/900_parameter.html#p-slot_bottom",
+"en": "handbook/900_parameter.html#p-slot_bottom"
+},
+"R_out": {
+"de": "handbuch/900_parameter.html#p-R_out",
+"en": "handbook/900_parameter.html#p-R_out"
+},
+"R_in": {
+"de": "handbuch/900_parameter.html#p-R_in",
+"en": "handbook/900_parameter.html#p-R_in"
+},
+"air_gap": {
+"de": "handbuch/900_parameter.html#p-air_gap",
+"en": "handbook/900_parameter.html#p-air_gap"
+},
+"gap_drive": {
+"de": "handbuch/900_parameter.html#p-gap_drive",
+"en": "handbook/900_parameter.html#p-gap_drive"
+},
+"Zp": {
+"de": "handbuch/900_parameter.html#p-Zp",
+"en": "handbook/900_parameter.html#p-Zp"
+},
+"N_slot": {
+"de": "handbuch/900_parameter.html#p-N_slot",
+"en": "handbook/900_parameter.html#p-N_slot"
+},
+"stack_length": {
+"de": "handbuch/900_parameter.html#p-stack_length",
+"en": "handbook/900_parameter.html#p-stack_length"
+},
+"skew_steps": {
+"de": "handbuch/900_parameter.html#p-skew_steps",
+"en": "handbook/900_parameter.html#p-skew_steps"
+},
+"skew_angle": {
+"de": "handbuch/900_parameter.html#p-skew_angle",
+"en": "handbook/900_parameter.html#p-skew_angle"
+},
+"B_s0": {
+"de": "handbuch/900_parameter.html#p-B_s0",
+"en": "handbook/900_parameter.html#p-B_s0"
+},
+"H_s0": {
+"de": "handbuch/900_parameter.html#p-H_s0",
+"en": "handbook/900_parameter.html#p-H_s0"
+},
+"H_s1": {
+"de": "handbuch/900_parameter.html#p-H_s1",
+"en": "handbook/900_parameter.html#p-H_s1"
+},
+"H_s2": {
+"de": "handbuch/900_parameter.html#p-H_s2",
+"en": "handbook/900_parameter.html#p-H_s2"
+},
+"tooth_width": {
+"de": "handbuch/900_parameter.html#p-tooth_width",
+"en": "handbook/900_parameter.html#p-tooth_width"
+},
+"B_s2": {
+"de": "handbuch/900_parameter.html#p-B_s2",
+"en": "handbook/900_parameter.html#p-B_s2"
+},
+"R": {
+"de": "handbuch/900_parameter.html#p-R",
+"en": "handbook/900_parameter.html#p-R"
+},
+"air_gap_o": {
+"de": "handbuch/900_parameter.html#p-air_gap_o",
+"en": "handbook/900_parameter.html#p-air_gap_o"
+},
+"gap_drive_o": {
+"de": "handbuch/900_parameter.html#p-gap_drive_o",
+"en": "handbook/900_parameter.html#p-gap_drive_o"
+},
+"stator_type": {
+"de": "handbuch/900_parameter.html#p-stator_type",
+"en": "handbook/900_parameter.html#p-stator_type"
+},
+"flux_path": {
+"de": "handbuch/900_parameter.html#p-flux_path",
+"en": "handbook/900_parameter.html#p-flux_path"
+},
+"outer_shift": {
+"de": "handbuch/900_parameter.html#p-outer_shift",
+"en": "handbook/900_parameter.html#p-outer_shift"
+},
+"so_slot_type": {
+"de": "handbuch/900_parameter.html#p-so_slot_type",
+"en": "handbook/900_parameter.html#p-so_slot_type"
+},
+"so_slot_bottom": {
+"de": "handbuch/900_parameter.html#p-so_slot_bottom",
+"en": "handbook/900_parameter.html#p-so_slot_bottom"
+},
+"so_B_s0": {
+"de": "handbuch/900_parameter.html#p-so_B_s0",
+"en": "handbook/900_parameter.html#p-so_B_s0"
+},
+"so_H_s0": {
+"de": "handbuch/900_parameter.html#p-so_H_s0",
+"en": "handbook/900_parameter.html#p-so_H_s0"
+},
+"so_H_s1": {
+"de": "handbuch/900_parameter.html#p-so_H_s1",
+"en": "handbook/900_parameter.html#p-so_H_s1"
+},
+"so_H_s2": {
+"de": "handbuch/900_parameter.html#p-so_H_s2",
+"en": "handbook/900_parameter.html#p-so_H_s2"
+},
+"so_tooth_width": {
+"de": "handbuch/900_parameter.html#p-so_tooth_width",
+"en": "handbook/900_parameter.html#p-so_tooth_width"
+},
+"so_B_s2": {
+"de": "handbuch/900_parameter.html#p-so_B_s2",
+"en": "handbook/900_parameter.html#p-so_B_s2"
+},
+"so_R": {
+"de": "handbuch/900_parameter.html#p-so_R",
+"en": "handbook/900_parameter.html#p-so_R"
+},
+"r_in": {
+"de": "handbuch/900_parameter.html#p-r_in",
+"en": "handbook/900_parameter.html#p-r_in"
+},
+"r_bore": {
+"de": "handbuch/900_parameter.html#p-r_bore",
+"en": "handbook/900_parameter.html#p-r_bore"
+},
+"r_out": {
+"de": "handbuch/900_parameter.html#p-r_out",
+"en": "handbook/900_parameter.html#p-r_out"
+},
+"pole_shoe_type": {
+"de": "handbuch/900_parameter.html#p-pole_shoe_type",
+"en": "handbook/900_parameter.html#p-pole_shoe_type"
+},
+"alpha_pu": {
+"de": "handbuch/900_parameter.html#p-alpha_pu",
+"en": "handbook/900_parameter.html#p-alpha_pu"
+},
+"hps_s": {
+"de": "handbuch/900_parameter.html#p-hps_s",
+"en": "handbook/900_parameter.html#p-hps_s"
+},
+"hps_c": {
+"de": "handbuch/900_parameter.html#p-hps_c",
+"en": "handbook/900_parameter.html#p-hps_c"
+},
+"pole_width": {
+"de": "handbuch/900_parameter.html#p-pole_width",
+"en": "handbook/900_parameter.html#p-pole_width"
+},
+"pole_depth": {
+"de": "handbuch/900_parameter.html#p-pole_depth",
+"en": "handbook/900_parameter.html#p-pole_depth"
+},
+"pole_tip_width": {
+"de": "handbuch/900_parameter.html#p-pole_tip_width",
+"en": "handbook/900_parameter.html#p-pole_tip_width"
+},
+"pole_tip_depth": {
+"de": "handbuch/900_parameter.html#p-pole_tip_depth",
+"en": "handbook/900_parameter.html#p-pole_tip_depth"
+},
+"pole_angle": {
+"de": "handbuch/900_parameter.html#p-pole_angle",
+"en": "handbook/900_parameter.html#p-pole_angle"
+},
+"r_pole_tip": {
+"de": "handbuch/900_parameter.html#p-r_pole_tip",
+"en": "handbook/900_parameter.html#p-r_pole_tip"
+},
+"r_pole_root": {
+"de": "handbuch/900_parameter.html#p-r_pole_root",
+"en": "handbook/900_parameter.html#p-r_pole_root"
+},
+"coil_width": {
+"de": "handbuch/900_parameter.html#p-coil_width",
+"en": "handbook/900_parameter.html#p-coil_width"
+},
+"coil_depth": {
+"de": "handbuch/900_parameter.html#p-coil_depth",
+"en": "handbook/900_parameter.html#p-coil_depth"
+},
+"coil_clipping_mode": {
+"de": "handbuch/900_parameter.html#p-coil_clipping_mode",
+"en": "handbook/900_parameter.html#p-coil_clipping_mode"
+},
+"seperator_low": {
+"de": "handbuch/900_parameter.html#p-seperator_low",
+"en": "handbook/900_parameter.html#p-seperator_low"
+},
+"seperator_up": {
+"de": "handbuch/900_parameter.html#p-seperator_up",
+"en": "handbook/900_parameter.html#p-seperator_up"
+},
+"sleeve": {
+"de": "handbuch/900_parameter.html#p-sleeve",
+"en": "handbook/900_parameter.html#p-sleeve"
+},
+"sleeve_thickness": {
+"de": "handbuch/900_parameter.html#p-sleeve_thickness",
+"en": "handbook/900_parameter.html#p-sleeve_thickness"
+},
+"N_r_slots_per_pole": {
+"de": "handbuch/900_parameter.html#p-N_r_slots_per_pole",
+"en": "handbook/900_parameter.html#p-N_r_slots_per_pole"
+},
+"alpha_pole_head": {
+"de": "handbuch/900_parameter.html#p-alpha_pole_head",
+"en": "handbook/900_parameter.html#p-alpha_pole_head"
+},
+"B_r0": {
+"de": "handbuch/900_parameter.html#p-B_r0",
+"en": "handbook/900_parameter.html#p-B_r0"
+},
+"H_r0": {
+"de": "handbuch/900_parameter.html#p-H_r0",
+"en": "handbook/900_parameter.html#p-H_r0"
+},
+"H_r1": {
+"de": "handbuch/900_parameter.html#p-H_r1",
+"en": "handbook/900_parameter.html#p-H_r1"
+},
+"H_r2": {
+"de": "handbuch/900_parameter.html#p-H_r2",
+"en": "handbook/900_parameter.html#p-H_r2"
+},
+"B_r2": {
+"de": "handbuch/900_parameter.html#p-B_r2",
+"en": "handbook/900_parameter.html#p-B_r2"
+},
+"r_fillet": {
+"de": "handbuch/900_parameter.html#p-r_fillet",
+"en": "handbook/900_parameter.html#p-r_fillet"
+},
+"num_layers": {
+"de": "handbuch/900_parameter.html#p-num_layers",
+"en": "handbook/900_parameter.html#p-num_layers"
+},
+"Distance_1": {
+"de": "handbuch/900_parameter.html#p-Distance_1",
+"en": "handbook/900_parameter.html#p-Distance_1"
+},
+"Dicke_1": {
+"de": "handbuch/900_parameter.html#p-Dicke_1",
+"en": "handbook/900_parameter.html#p-Dicke_1"
+},
+"Bridge_1": {
+"de": "handbuch/900_parameter.html#p-Bridge_1",
+"en": "handbook/900_parameter.html#p-Bridge_1"
+},
+"Web_1": {
+"de": "handbuch/900_parameter.html#p-Web_1",
+"en": "handbook/900_parameter.html#p-Web_1"
+},
+"Distance_2": {
+"de": "handbuch/900_parameter.html#p-Distance_2",
+"en": "handbook/900_parameter.html#p-Distance_2"
+},
+"Dicke_2": {
+"de": "handbuch/900_parameter.html#p-Dicke_2",
+"en": "handbook/900_parameter.html#p-Dicke_2"
+},
+"Bridge_2": {
+"de": "handbuch/900_parameter.html#p-Bridge_2",
+"en": "handbook/900_parameter.html#p-Bridge_2"
+},
+"Web_2": {
+"de": "handbuch/900_parameter.html#p-Web_2",
+"en": "handbook/900_parameter.html#p-Web_2"
+},
+"Distance_3": {
+"de": "handbuch/900_parameter.html#p-Distance_3",
+"en": "handbook/900_parameter.html#p-Distance_3"
+},
+"Dicke_3": {
+"de": "handbuch/900_parameter.html#p-Dicke_3",
+"en": "handbook/900_parameter.html#p-Dicke_3"
+},
+"Bridge_3": {
+"de": "handbuch/900_parameter.html#p-Bridge_3",
+"en": "handbook/900_parameter.html#p-Bridge_3"
+},
+"Web_3": {
+"de": "handbuch/900_parameter.html#p-Web_3",
+"en": "handbook/900_parameter.html#p-Web_3"
+},
+"Distance_4": {
+"de": "handbuch/900_parameter.html#p-Distance_4",
+"en": "handbook/900_parameter.html#p-Distance_4"
+},
+"Dicke_4": {
+"de": "handbuch/900_parameter.html#p-Dicke_4",
+"en": "handbook/900_parameter.html#p-Dicke_4"
+},
+"Bridge_4": {
+"de": "handbuch/900_parameter.html#p-Bridge_4",
+"en": "handbook/900_parameter.html#p-Bridge_4"
+},
+"Web_4": {
+"de": "handbuch/900_parameter.html#p-Web_4",
+"en": "handbook/900_parameter.html#p-Web_4"
+},
+"r_iron_out": {
+"de": "handbuch/900_parameter.html#p-r_iron_out",
+"en": "handbook/900_parameter.html#p-r_iron_out"
+},
+"magnet_thickness": {
+"de": "handbuch/900_parameter.html#p-magnet_thickness",
+"en": "handbook/900_parameter.html#p-magnet_thickness"
+},
+"alpha_m": {
+"de": "handbuch/900_parameter.html#p-alpha_m",
+"en": "handbook/900_parameter.html#p-alpha_m"
+},
+"alpha_v": {
+"de": "handbuch/900_parameter.html#p-alpha_v",
+"en": "handbook/900_parameter.html#p-alpha_v"
+},
+"w_m": {
+"de": "handbuch/900_parameter.html#p-w_m",
+"en": "handbook/900_parameter.html#p-w_m"
+},
+"h_m": {
+"de": "handbuch/900_parameter.html#p-h_m",
+"en": "handbook/900_parameter.html#p-h_m"
+},
+"r_apex": {
+"de": "handbuch/900_parameter.html#p-r_apex",
+"en": "handbook/900_parameter.html#p-r_apex"
+},
+"w_web": {
+"de": "handbuch/900_parameter.html#p-w_web",
+"en": "handbook/900_parameter.html#p-w_web"
+},
+"w_bridge": {
+"de": "handbuch/900_parameter.html#p-w_bridge",
+"en": "handbook/900_parameter.html#p-w_bridge"
+},
+"pocket_shape": {
+"de": "handbuch/900_parameter.html#p-pocket_shape",
+"en": "handbook/900_parameter.html#p-pocket_shape"
+},
+"l_pocket": {
+"de": "handbuch/900_parameter.html#p-l_pocket",
+"en": "handbook/900_parameter.html#p-l_pocket"
+},
+"l_barrier": {
+"de": "handbuch/900_parameter.html#p-l_barrier",
+"en": "handbook/900_parameter.html#p-l_barrier"
+},
+"l_barrier_in": {
+"de": "handbuch/900_parameter.html#p-l_barrier_in",
+"en": "handbook/900_parameter.html#p-l_barrier_in"
+},
+"alpha_v1": {
+"de": "handbuch/900_parameter.html#p-alpha_v1",
+"en": "handbook/900_parameter.html#p-alpha_v1"
+},
+"w_m1": {
+"de": "handbuch/900_parameter.html#p-w_m1",
+"en": "handbook/900_parameter.html#p-w_m1"
+},
+"h_m1": {
+"de": "handbuch/900_parameter.html#p-h_m1",
+"en": "handbook/900_parameter.html#p-h_m1"
+},
+"r_apex1": {
+"de": "handbuch/900_parameter.html#p-r_apex1",
+"en": "handbook/900_parameter.html#p-r_apex1"
+},
+"w_web1": {
+"de": "handbuch/900_parameter.html#p-w_web1",
+"en": "handbook/900_parameter.html#p-w_web1"
+},
+"w_bridge1": {
+"de": "handbuch/900_parameter.html#p-w_bridge1",
+"en": "handbook/900_parameter.html#p-w_bridge1"
+},
+"l_barrier1": {
+"de": "handbuch/900_parameter.html#p-l_barrier1",
+"en": "handbook/900_parameter.html#p-l_barrier1"
+},
+"l_barrier_in1": {
+"de": "handbuch/900_parameter.html#p-l_barrier_in1",
+"en": "handbook/900_parameter.html#p-l_barrier_in1"
+},
+"pocket_shape1": {
+"de": "handbuch/900_parameter.html#p-pocket_shape1",
+"en": "handbook/900_parameter.html#p-pocket_shape1"
+},
+"l_pocket1": {
+"de": "handbuch/900_parameter.html#p-l_pocket1",
+"en": "handbook/900_parameter.html#p-l_pocket1"
+},
+"alpha_v2": {
+"de": "handbuch/900_parameter.html#p-alpha_v2",
+"en": "handbook/900_parameter.html#p-alpha_v2"
+},
+"w_m2": {
+"de": "handbuch/900_parameter.html#p-w_m2",
+"en": "handbook/900_parameter.html#p-w_m2"
+},
+"h_m2": {
+"de": "handbuch/900_parameter.html#p-h_m2",
+"en": "handbook/900_parameter.html#p-h_m2"
+},
+"r_apex2": {
+"de": "handbuch/900_parameter.html#p-r_apex2",
+"en": "handbook/900_parameter.html#p-r_apex2"
+},
+"w_web2": {
+"de": "handbuch/900_parameter.html#p-w_web2",
+"en": "handbook/900_parameter.html#p-w_web2"
+},
+"w_bridge2": {
+"de": "handbuch/900_parameter.html#p-w_bridge2",
+"en": "handbook/900_parameter.html#p-w_bridge2"
+},
+"l_barrier2": {
+"de": "handbuch/900_parameter.html#p-l_barrier2",
+"en": "handbook/900_parameter.html#p-l_barrier2"
+},
+"l_barrier_in2": {
+"de": "handbuch/900_parameter.html#p-l_barrier_in2",
+"en": "handbook/900_parameter.html#p-l_barrier_in2"
+},
+"pocket_shape2": {
+"de": "handbuch/900_parameter.html#p-pocket_shape2",
+"en": "handbook/900_parameter.html#p-pocket_shape2"
+},
+"l_pocket2": {
+"de": "handbuch/900_parameter.html#p-l_pocket2",
+"en": "handbook/900_parameter.html#p-l_pocket2"
+},
+"l_m": {
+"de": "handbuch/900_parameter.html#p-l_m",
+"en": "handbook/900_parameter.html#p-l_m"
+},
+"w_bridge_in": {
+"de": "handbuch/900_parameter.html#p-w_bridge_in",
+"en": "handbook/900_parameter.html#p-w_bridge_in"
+},
+"w_bridge_out": {
+"de": "handbuch/900_parameter.html#p-w_bridge_out",
+"en": "handbook/900_parameter.html#p-w_bridge_out"
+},
+"w_notch": {
+"de": "handbuch/900_parameter.html#p-w_notch",
+"en": "handbook/900_parameter.html#p-w_notch"
+},
+"d_notch": {
+"de": "handbuch/900_parameter.html#p-d_notch",
+"en": "handbook/900_parameter.html#p-d_notch"
+},
+"loaf_ratio": {
+"de": "handbuch/900_parameter.html#p-loaf_ratio",
+"en": "handbook/900_parameter.html#p-loaf_ratio"
+},
+"alpha_iron": {
+"de": "handbuch/900_parameter.html#p-alpha_iron",
+"en": "handbook/900_parameter.html#p-alpha_iron"
+},
+"segments": {
+"de": "handbuch/900_parameter.html#p-segments",
+"en": "handbook/900_parameter.html#p-segments"
+},
+"halbach_layout": {
+"de": "handbuch/900_parameter.html#p-halbach_layout",
+"en": "handbook/900_parameter.html#p-halbach_layout"
+},
+"halbach_main": {
+"de": "handbuch/900_parameter.html#p-halbach_main",
+"en": "handbook/900_parameter.html#p-halbach_main"
+},
+"halbach_mode": {
+"de": "handbuch/900_parameter.html#p-halbach_mode",
+"en": "handbook/900_parameter.html#p-halbach_mode"
+},
+"halbach_angles": {
+"de": "handbuch/900_parameter.html#p-halbach_angles",
+"en": "handbook/900_parameter.html#p-halbach_angles"
+},
+"halbach_side_angle": {
+"de": "handbuch/900_parameter.html#p-halbach_side_angle",
+"en": "handbook/900_parameter.html#p-halbach_side_angle"
+},
+"r_m": {
+"de": "handbuch/900_parameter.html#p-r_m",
+"en": "handbook/900_parameter.html#p-r_m"
+},
+"w_m_v": {
+"de": "handbuch/900_parameter.html#p-w_m_v",
+"en": "handbook/900_parameter.html#p-w_m_v"
+},
+"h_m_v": {
+"de": "handbuch/900_parameter.html#p-h_m_v",
+"en": "handbook/900_parameter.html#p-h_m_v"
+},
+"l_barrier_v": {
+"de": "handbuch/900_parameter.html#p-l_barrier_v",
+"en": "handbook/900_parameter.html#p-l_barrier_v"
+},
+"r_m_i": {
+"de": "handbuch/900_parameter.html#p-r_m_i",
+"en": "handbook/900_parameter.html#p-r_m_i"
+},
+"w_m_i": {
+"de": "handbuch/900_parameter.html#p-w_m_i",
+"en": "handbook/900_parameter.html#p-w_m_i"
+},
+"h_m_i": {
+"de": "handbuch/900_parameter.html#p-h_m_i",
+"en": "handbook/900_parameter.html#p-h_m_i"
+},
+"l_barrier_i": {
+"de": "handbuch/900_parameter.html#p-l_barrier_i",
+"en": "handbook/900_parameter.html#p-l_barrier_i"
+},
+"u_ratio": {
+"de": "handbuch/900_parameter.html#p-u_ratio",
+"en": "handbook/900_parameter.html#p-u_ratio"
+},
+"alpha_p": {
+"de": "handbuch/900_parameter.html#p-alpha_p",
+"en": "handbook/900_parameter.html#p-alpha_p"
+},
+"notch_depth": {
+"de": "handbuch/900_parameter.html#p-notch_depth",
+"en": "handbook/900_parameter.html#p-notch_depth"
+},
+"Magnet_1": {
+"de": "handbuch/900_parameter.html#p-Magnet_1",
+"en": "handbook/900_parameter.html#p-Magnet_1"
+},
+"Magnet_2": {
+"de": "handbuch/900_parameter.html#p-Magnet_2",
+"en": "handbook/900_parameter.html#p-Magnet_2"
+},
+"Magnet_3": {
+"de": "handbuch/900_parameter.html#p-Magnet_3",
+"en": "handbook/900_parameter.html#p-Magnet_3"
+},
+"Magnet_4": {
+"de": "handbuch/900_parameter.html#p-Magnet_4",
+"en": "handbook/900_parameter.html#p-Magnet_4"
+},
+"MagnetSide_1": {
+"de": "handbuch/900_parameter.html#p-MagnetSide_1",
+"en": "handbook/900_parameter.html#p-MagnetSide_1"
+},
+"MagnetSide_2": {
+"de": "handbuch/900_parameter.html#p-MagnetSide_2",
+"en": "handbook/900_parameter.html#p-MagnetSide_2"
+},
+"MagnetSide_3": {
+"de": "handbuch/900_parameter.html#p-MagnetSide_3",
+"en": "handbook/900_parameter.html#p-MagnetSide_3"
+},
+"MagnetSide_4": {
+"de": "handbuch/900_parameter.html#p-MagnetSide_4",
+"en": "handbook/900_parameter.html#p-MagnetSide_4"
+},
+"pm_r": {
+"de": "handbuch/900_parameter.html#p-pm_r",
+"en": "handbook/900_parameter.html#p-pm_r"
+},
+"pm_l": {
+"de": "handbuch/900_parameter.html#p-pm_l",
+"en": "handbook/900_parameter.html#p-pm_l"
+},
+"pm_w": {
+"de": "handbuch/900_parameter.html#p-pm_w",
+"en": "handbook/900_parameter.html#p-pm_w"
+},
+"pm_h": {
+"de": "handbuch/900_parameter.html#p-pm_h",
+"en": "handbook/900_parameter.html#p-pm_h"
+},
+"pm_alpha_v": {
+"de": "handbuch/900_parameter.html#p-pm_alpha_v",
+"en": "handbook/900_parameter.html#p-pm_alpha_v"
+},
+"pm_web": {
+"de": "handbuch/900_parameter.html#p-pm_web",
+"en": "handbook/900_parameter.html#p-pm_web"
+},
+"pm_alpha": {
+"de": "handbuch/900_parameter.html#p-pm_alpha",
+"en": "handbook/900_parameter.html#p-pm_alpha"
+},
+"r_iron_in": {
+"de": "handbuch/900_parameter.html#p-r_iron_in",
+"en": "handbook/900_parameter.html#p-r_iron_in"
+},
+"magnetization": {
+"de": "handbuch/900_parameter.html#p-magnetization",
+"en": "handbook/900_parameter.html#p-magnetization"
+},
+"o_r_in": {
+"de": "handbuch/900_parameter.html#p-o_r_in",
+"en": "handbook/900_parameter.html#p-o_r_in"
+},
+"o_r_out": {
+"de": "handbuch/900_parameter.html#p-o_r_out",
+"en": "handbook/900_parameter.html#p-o_r_out"
+},
+"o_N_r_slots_per_pole": {
+"de": "handbuch/900_parameter.html#p-o_N_r_slots_per_pole",
+"en": "handbook/900_parameter.html#p-o_N_r_slots_per_pole"
+},
+"o_alpha_pole_head": {
+"de": "handbuch/900_parameter.html#p-o_alpha_pole_head",
+"en": "handbook/900_parameter.html#p-o_alpha_pole_head"
+},
+"o_B_r0": {
+"de": "handbuch/900_parameter.html#p-o_B_r0",
+"en": "handbook/900_parameter.html#p-o_B_r0"
+},
+"o_H_r0": {
+"de": "handbuch/900_parameter.html#p-o_H_r0",
+"en": "handbook/900_parameter.html#p-o_H_r0"
+},
+"o_H_r1": {
+"de": "handbuch/900_parameter.html#p-o_H_r1",
+"en": "handbook/900_parameter.html#p-o_H_r1"
+},
+"o_H_r2": {
+"de": "handbuch/900_parameter.html#p-o_H_r2",
+"en": "handbook/900_parameter.html#p-o_H_r2"
+},
+"o_B_r2": {
+"de": "handbuch/900_parameter.html#p-o_B_r2",
+"en": "handbook/900_parameter.html#p-o_B_r2"
+},
+"o_r_fillet": {
+"de": "handbuch/900_parameter.html#p-o_r_fillet",
+"en": "handbook/900_parameter.html#p-o_r_fillet"
+},
+"o_pole_shoe_type": {
+"de": "handbuch/900_parameter.html#p-o_pole_shoe_type",
+"en": "handbook/900_parameter.html#p-o_pole_shoe_type"
+},
+"o_alpha_pu": {
+"de": "handbuch/900_parameter.html#p-o_alpha_pu",
+"en": "handbook/900_parameter.html#p-o_alpha_pu"
+},
+"o_hps_s": {
+"de": "handbuch/900_parameter.html#p-o_hps_s",
+"en": "handbook/900_parameter.html#p-o_hps_s"
+},
+"o_hps_c": {
+"de": "handbuch/900_parameter.html#p-o_hps_c",
+"en": "handbook/900_parameter.html#p-o_hps_c"
+},
+"o_pole_width": {
+"de": "handbuch/900_parameter.html#p-o_pole_width",
+"en": "handbook/900_parameter.html#p-o_pole_width"
+},
+"o_pole_depth": {
+"de": "handbuch/900_parameter.html#p-o_pole_depth",
+"en": "handbook/900_parameter.html#p-o_pole_depth"
+},
+"o_r_pole_tip": {
+"de": "handbuch/900_parameter.html#p-o_r_pole_tip",
+"en": "handbook/900_parameter.html#p-o_r_pole_tip"
+},
+"o_r_pole_root": {
+"de": "handbuch/900_parameter.html#p-o_r_pole_root",
+"en": "handbook/900_parameter.html#p-o_r_pole_root"
+},
+"o_coil_width": {
+"de": "handbuch/900_parameter.html#p-o_coil_width",
+"en": "handbook/900_parameter.html#p-o_coil_width"
+},
+"o_coil_depth": {
+"de": "handbuch/900_parameter.html#p-o_coil_depth",
+"en": "handbook/900_parameter.html#p-o_coil_depth"
+},
+"o_r_iron_in": {
+"de": "handbuch/900_parameter.html#p-o_r_iron_in",
+"en": "handbook/900_parameter.html#p-o_r_iron_in"
+},
+"o_magnet_thickness": {
+"de": "handbuch/900_parameter.html#p-o_magnet_thickness",
+"en": "handbook/900_parameter.html#p-o_magnet_thickness"
+},
+"o_alpha_m": {
+"de": "handbuch/900_parameter.html#p-o_alpha_m",
+"en": "handbook/900_parameter.html#p-o_alpha_m"
+},
+"o_magnetization": {
+"de": "handbuch/900_parameter.html#p-o_magnetization",
+"en": "handbook/900_parameter.html#p-o_magnetization"
+},
+"o_loaf_ratio": {
+"de": "handbuch/900_parameter.html#p-o_loaf_ratio",
+"en": "handbook/900_parameter.html#p-o_loaf_ratio"
+},
+"o_w_m": {
+"de": "handbuch/900_parameter.html#p-o_w_m",
+"en": "handbook/900_parameter.html#p-o_w_m"
+},
+"o_alpha_iron": {
+"de": "handbuch/900_parameter.html#p-o_alpha_iron",
+"en": "handbook/900_parameter.html#p-o_alpha_iron"
+},
+"o_segments": {
+"de": "handbuch/900_parameter.html#p-o_segments",
+"en": "handbook/900_parameter.html#p-o_segments"
+},
+"o_halbach_layout": {
+"de": "handbuch/900_parameter.html#p-o_halbach_layout",
+"en": "handbook/900_parameter.html#p-o_halbach_layout"
+},
+"o_halbach_main": {
+"de": "handbuch/900_parameter.html#p-o_halbach_main",
+"en": "handbook/900_parameter.html#p-o_halbach_main"
+},
+"o_halbach_mode": {
+"de": "handbuch/900_parameter.html#p-o_halbach_mode",
+"en": "handbook/900_parameter.html#p-o_halbach_mode"
+},
+"o_halbach_angles": {
+"de": "handbuch/900_parameter.html#p-o_halbach_angles",
+"en": "handbook/900_parameter.html#p-o_halbach_angles"
+},
+"o_halbach_side_angle": {
+"de": "handbuch/900_parameter.html#p-o_halbach_side_angle",
+"en": "handbook/900_parameter.html#p-o_halbach_side_angle"
+},
+"o_r_m": {
+"de": "handbuch/900_parameter.html#p-o_r_m",
+"en": "handbook/900_parameter.html#p-o_r_m"
+},
+"o_h_m": {
+"de": "handbuch/900_parameter.html#p-o_h_m",
+"en": "handbook/900_parameter.html#p-o_h_m"
+},
+"o_w_web": {
+"de": "handbuch/900_parameter.html#p-o_w_web",
+"en": "handbook/900_parameter.html#p-o_w_web"
+},
+"o_w_bridge": {
+"de": "handbuch/900_parameter.html#p-o_w_bridge",
+"en": "handbook/900_parameter.html#p-o_w_bridge"
+},
+"o_l_barrier": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier",
+"en": "handbook/900_parameter.html#p-o_l_barrier"
+},
+"o_alpha_v": {
+"de": "handbuch/900_parameter.html#p-o_alpha_v",
+"en": "handbook/900_parameter.html#p-o_alpha_v"
+},
+"o_r_apex": {
+"de": "handbuch/900_parameter.html#p-o_r_apex",
+"en": "handbook/900_parameter.html#p-o_r_apex"
+},
+"o_l_barrier_in": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier_in",
+"en": "handbook/900_parameter.html#p-o_l_barrier_in"
+},
+"o_alpha_v1": {
+"de": "handbuch/900_parameter.html#p-o_alpha_v1",
+"en": "handbook/900_parameter.html#p-o_alpha_v1"
+},
+"o_w_m1": {
+"de": "handbuch/900_parameter.html#p-o_w_m1",
+"en": "handbook/900_parameter.html#p-o_w_m1"
+},
+"o_h_m1": {
+"de": "handbuch/900_parameter.html#p-o_h_m1",
+"en": "handbook/900_parameter.html#p-o_h_m1"
+},
+"o_r_apex1": {
+"de": "handbuch/900_parameter.html#p-o_r_apex1",
+"en": "handbook/900_parameter.html#p-o_r_apex1"
+},
+"o_w_web1": {
+"de": "handbuch/900_parameter.html#p-o_w_web1",
+"en": "handbook/900_parameter.html#p-o_w_web1"
+},
+"o_w_bridge1": {
+"de": "handbuch/900_parameter.html#p-o_w_bridge1",
+"en": "handbook/900_parameter.html#p-o_w_bridge1"
+},
+"o_l_barrier1": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier1",
+"en": "handbook/900_parameter.html#p-o_l_barrier1"
+},
+"o_l_barrier_in1": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier_in1",
+"en": "handbook/900_parameter.html#p-o_l_barrier_in1"
+},
+"o_alpha_v2": {
+"de": "handbuch/900_parameter.html#p-o_alpha_v2",
+"en": "handbook/900_parameter.html#p-o_alpha_v2"
+},
+"o_w_m2": {
+"de": "handbuch/900_parameter.html#p-o_w_m2",
+"en": "handbook/900_parameter.html#p-o_w_m2"
+},
+"o_h_m2": {
+"de": "handbuch/900_parameter.html#p-o_h_m2",
+"en": "handbook/900_parameter.html#p-o_h_m2"
+},
+"o_r_apex2": {
+"de": "handbuch/900_parameter.html#p-o_r_apex2",
+"en": "handbook/900_parameter.html#p-o_r_apex2"
+},
+"o_w_web2": {
+"de": "handbuch/900_parameter.html#p-o_w_web2",
+"en": "handbook/900_parameter.html#p-o_w_web2"
+},
+"o_w_bridge2": {
+"de": "handbuch/900_parameter.html#p-o_w_bridge2",
+"en": "handbook/900_parameter.html#p-o_w_bridge2"
+},
+"o_l_barrier2": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier2",
+"en": "handbook/900_parameter.html#p-o_l_barrier2"
+},
+"o_l_barrier_in2": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier_in2",
+"en": "handbook/900_parameter.html#p-o_l_barrier_in2"
+},
+"o_w_m_v": {
+"de": "handbuch/900_parameter.html#p-o_w_m_v",
+"en": "handbook/900_parameter.html#p-o_w_m_v"
+},
+"o_h_m_v": {
+"de": "handbuch/900_parameter.html#p-o_h_m_v",
+"en": "handbook/900_parameter.html#p-o_h_m_v"
+},
+"o_l_barrier_v": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier_v",
+"en": "handbook/900_parameter.html#p-o_l_barrier_v"
+},
+"o_r_m_i": {
+"de": "handbuch/900_parameter.html#p-o_r_m_i",
+"en": "handbook/900_parameter.html#p-o_r_m_i"
+},
+"o_w_m_i": {
+"de": "handbuch/900_parameter.html#p-o_w_m_i",
+"en": "handbook/900_parameter.html#p-o_w_m_i"
+},
+"o_h_m_i": {
+"de": "handbuch/900_parameter.html#p-o_h_m_i",
+"en": "handbook/900_parameter.html#p-o_h_m_i"
+},
+"o_l_barrier_i": {
+"de": "handbuch/900_parameter.html#p-o_l_barrier_i",
+"en": "handbook/900_parameter.html#p-o_l_barrier_i"
+},
+"o_l_m": {
+"de": "handbuch/900_parameter.html#p-o_l_m",
+"en": "handbook/900_parameter.html#p-o_l_m"
+},
+"o_w_bridge_in": {
+"de": "handbuch/900_parameter.html#p-o_w_bridge_in",
+"en": "handbook/900_parameter.html#p-o_w_bridge_in"
+},
+"o_w_bridge_out": {
+"de": "handbuch/900_parameter.html#p-o_w_bridge_out",
+"en": "handbook/900_parameter.html#p-o_w_bridge_out"
+},
+"o_w_notch": {
+"de": "handbuch/900_parameter.html#p-o_w_notch",
+"en": "handbook/900_parameter.html#p-o_w_notch"
+},
+"o_d_notch": {
+"de": "handbuch/900_parameter.html#p-o_d_notch",
+"en": "handbook/900_parameter.html#p-o_d_notch"
+},
+"o_num_layers": {
+"de": "handbuch/900_parameter.html#p-o_num_layers",
+"en": "handbook/900_parameter.html#p-o_num_layers"
+},
+"o_Distance_1": {
+"de": "handbuch/900_parameter.html#p-o_Distance_1",
+"en": "handbook/900_parameter.html#p-o_Distance_1"
+},
+"o_Dicke_1": {
+"de": "handbuch/900_parameter.html#p-o_Dicke_1",
+"en": "handbook/900_parameter.html#p-o_Dicke_1"
+},
+"o_Bridge_1": {
+"de": "handbuch/900_parameter.html#p-o_Bridge_1",
+"en": "handbook/900_parameter.html#p-o_Bridge_1"
+},
+"o_Web_1": {
+"de": "handbuch/900_parameter.html#p-o_Web_1",
+"en": "handbook/900_parameter.html#p-o_Web_1"
+},
+"o_Distance_2": {
+"de": "handbuch/900_parameter.html#p-o_Distance_2",
+"en": "handbook/900_parameter.html#p-o_Distance_2"
+},
+"o_Dicke_2": {
+"de": "handbuch/900_parameter.html#p-o_Dicke_2",
+"en": "handbook/900_parameter.html#p-o_Dicke_2"
+},
+"o_Bridge_2": {
+"de": "handbuch/900_parameter.html#p-o_Bridge_2",
+"en": "handbook/900_parameter.html#p-o_Bridge_2"
+},
+"o_Web_2": {
+"de": "handbuch/900_parameter.html#p-o_Web_2",
+"en": "handbook/900_parameter.html#p-o_Web_2"
+},
+"o_Distance_3": {
+"de": "handbuch/900_parameter.html#p-o_Distance_3",
+"en": "handbook/900_parameter.html#p-o_Distance_3"
+},
+"o_Dicke_3": {
+"de": "handbuch/900_parameter.html#p-o_Dicke_3",
+"en": "handbook/900_parameter.html#p-o_Dicke_3"
+},
+"o_Bridge_3": {
+"de": "handbuch/900_parameter.html#p-o_Bridge_3",
+"en": "handbook/900_parameter.html#p-o_Bridge_3"
+},
+"o_Web_3": {
+"de": "handbuch/900_parameter.html#p-o_Web_3",
+"en": "handbook/900_parameter.html#p-o_Web_3"
+},
+"o_Distance_4": {
+"de": "handbuch/900_parameter.html#p-o_Distance_4",
+"en": "handbook/900_parameter.html#p-o_Distance_4"
+},
+"o_Dicke_4": {
+"de": "handbuch/900_parameter.html#p-o_Dicke_4",
+"en": "handbook/900_parameter.html#p-o_Dicke_4"
+},
+"o_Bridge_4": {
+"de": "handbuch/900_parameter.html#p-o_Bridge_4",
+"en": "handbook/900_parameter.html#p-o_Bridge_4"
+},
+"o_Web_4": {
+"de": "handbuch/900_parameter.html#p-o_Web_4",
+"en": "handbook/900_parameter.html#p-o_Web_4"
+},
+"o_u_ratio": {
+"de": "handbuch/900_parameter.html#p-o_u_ratio",
+"en": "handbook/900_parameter.html#p-o_u_ratio"
+},
+"o_alpha_p": {
+"de": "handbuch/900_parameter.html#p-o_alpha_p",
+"en": "handbook/900_parameter.html#p-o_alpha_p"
+},
+"o_notch_depth": {
+"de": "handbuch/900_parameter.html#p-o_notch_depth",
+"en": "handbook/900_parameter.html#p-o_notch_depth"
+},
+"o_Magnet_1": {
+"de": "handbuch/900_parameter.html#p-o_Magnet_1",
+"en": "handbook/900_parameter.html#p-o_Magnet_1"
+},
+"o_Magnet_2": {
+"de": "handbuch/900_parameter.html#p-o_Magnet_2",
+"en": "handbook/900_parameter.html#p-o_Magnet_2"
+},
+"o_Magnet_3": {
+"de": "handbuch/900_parameter.html#p-o_Magnet_3",
+"en": "handbook/900_parameter.html#p-o_Magnet_3"
+},
+"o_Magnet_4": {
+"de": "handbuch/900_parameter.html#p-o_Magnet_4",
+"en": "handbook/900_parameter.html#p-o_Magnet_4"
+},
+"o_MagnetSide_1": {
+"de": "handbuch/900_parameter.html#p-o_MagnetSide_1",
+"en": "handbook/900_parameter.html#p-o_MagnetSide_1"
+},
+"o_MagnetSide_2": {
+"de": "handbuch/900_parameter.html#p-o_MagnetSide_2",
+"en": "handbook/900_parameter.html#p-o_MagnetSide_2"
+},
+"o_MagnetSide_3": {
+"de": "handbuch/900_parameter.html#p-o_MagnetSide_3",
+"en": "handbook/900_parameter.html#p-o_MagnetSide_3"
+},
+"o_MagnetSide_4": {
+"de": "handbuch/900_parameter.html#p-o_MagnetSide_4",
+"en": "handbook/900_parameter.html#p-o_MagnetSide_4"
+},
+"coil_span": {
+"de": "handbuch/900_parameter.html#p-coil_span",
+"en": "handbook/900_parameter.html#p-coil_span"
+},
+"turns_per_coil": {
+"de": "handbuch/900_parameter.html#p-turns_per_coil",
+"en": "handbook/900_parameter.html#p-turns_per_coil"
+},
+"conductor_shape": {
+"de": "handbuch/900_parameter.html#p-conductor_shape",
+"en": "handbook/900_parameter.html#p-conductor_shape"
+},
+"strands": {
+"de": "handbuch/900_parameter.html#p-strands",
+"en": "handbook/900_parameter.html#p-strands"
+},
+"parallel_paths": {
+"de": "handbuch/900_parameter.html#p-parallel_paths",
+"en": "handbook/900_parameter.html#p-parallel_paths"
+},
+"connection": {
+"de": "handbuch/900_parameter.html#p-connection",
+"en": "handbook/900_parameter.html#p-connection"
+},
+"cu_fill": {
+"de": "handbuch/900_parameter.html#p-cu_fill",
+"en": "handbook/900_parameter.html#p-cu_fill"
+},
+"slot_liner": {
+"de": "handbuch/900_parameter.html#p-slot_liner",
+"en": "handbook/900_parameter.html#p-slot_liner"
+},
+"wire_enamel": {
+"de": "handbuch/900_parameter.html#p-wire_enamel",
+"en": "handbook/900_parameter.html#p-wire_enamel"
+},
+"field_turns": {
+"de": "handbuch/900_parameter.html#p-field_turns",
+"en": "handbook/900_parameter.html#p-field_turns"
+},
+"cu_fill_field": {
+"de": "handbuch/900_parameter.html#p-cu_fill_field",
+"en": "handbook/900_parameter.html#p-cu_fill_field"
+},
+"rs_mode": {
+"de": "handbuch/900_parameter.html#p-rs_mode",
+"en": "handbook/900_parameter.html#p-rs_mode"
+},
+"r_phase": {
+"de": "handbuch/900_parameter.html#p-r_phase",
+"en": "handbook/900_parameter.html#p-r_phase"
+},
+"cu_end_factor": {
+"de": "handbuch/900_parameter.html#p-cu_end_factor",
+"en": "handbook/900_parameter.html#p-cu_end_factor"
+},
+"cu_end_factor_field": {
+"de": "handbuch/900_parameter.html#p-cu_end_factor_field",
+"en": "handbook/900_parameter.html#p-cu_end_factor_field"
+},
+"cu_temp": {
+"de": "handbuch/900_parameter.html#p-cu_temp",
+"en": "handbook/900_parameter.html#p-cu_temp"
+},
+"magnet_temp": {
+"de": "handbuch/900_parameter.html#p-magnet_temp",
+"en": "handbook/900_parameter.html#p-magnet_temp"
+},
+"cu_temp_field": {
+"de": "handbuch/900_parameter.html#p-cu_temp_field",
+"en": "handbook/900_parameter.html#p-cu_temp_field"
+},
+"ac_method": {
+"de": "handbuch/900_parameter.html#p-ac_method",
+"en": "handbook/900_parameter.html#p-ac_method"
+},
+"ac_map_freqs": {
+"de": "handbuch/900_parameter.html#p-ac_map_freqs",
+"en": "handbook/900_parameter.html#p-ac_map_freqs"
+},
+"ac_calibration": {
+"de": "handbuch/900_parameter.html#p-ac_calibration",
+"en": "handbook/900_parameter.html#p-ac_calibration"
+},
+"ac_source": {
+"de": "handbuch/900_parameter.html#p-ac_source",
+"en": "handbook/900_parameter.html#p-ac_source"
+},
+"ac_paths": {
+"de": "handbuch/900_parameter.html#p-ac_paths",
+"en": "handbook/900_parameter.html#p-ac_paths"
+},
+"ac_strands": {
+"de": "handbuch/900_parameter.html#p-ac_strands",
+"en": "handbook/900_parameter.html#p-ac_strands"
+},
+"ac_samples": {
+"de": "handbuch/900_parameter.html#p-ac_samples",
+"en": "handbook/900_parameter.html#p-ac_samples"
+},
+"ac_per_delta": {
+"de": "handbuch/900_parameter.html#p-ac_per_delta",
+"en": "handbook/900_parameter.html#p-ac_per_delta"
+},
+"ac_mesh_order": {
+"de": "handbuch/900_parameter.html#p-ac_mesh_order",
+"en": "handbook/900_parameter.html#p-ac_mesh_order"
+},
+"speed_rpm": {
+"de": "handbuch/900_parameter.html#p-speed_rpm",
+"en": "handbook/900_parameter.html#p-speed_rpm"
+},
+"u_dc": {
+"de": "handbuch/900_parameter.html#p-u_dc",
+"en": "handbook/900_parameter.html#p-u_dc"
+},
+"n_max": {
+"de": "handbuch/900_parameter.html#p-n_max",
+"en": "handbook/900_parameter.html#p-n_max"
+},
+"current_drive": {
+"de": "handbuch/900_parameter.html#p-current_drive",
+"en": "handbook/900_parameter.html#p-current_drive"
+},
+"current_peak": {
+"de": "handbuch/900_parameter.html#p-current_peak",
+"en": "handbook/900_parameter.html#p-current_peak"
+},
+"J_cu": {
+"de": "handbuch/900_parameter.html#p-J_cu",
+"en": "handbook/900_parameter.html#p-J_cu"
+},
+"angle_ref": {
+"de": "handbuch/900_parameter.html#p-angle_ref",
+"en": "handbook/900_parameter.html#p-angle_ref"
+},
+"current_angle": {
+"de": "handbuch/900_parameter.html#p-current_angle",
+"en": "handbook/900_parameter.html#p-current_angle"
+},
+"phase_angle": {
+"de": "handbuch/900_parameter.html#p-phase_angle",
+"en": "handbook/900_parameter.html#p-phase_angle"
+},
+"current_waveform": {
+"de": "handbuch/900_parameter.html#p-current_waveform",
+"en": "handbook/900_parameter.html#p-current_waveform"
+},
+"waveform_conduction": {
+"de": "handbuch/900_parameter.html#p-waveform_conduction",
+"en": "handbook/900_parameter.html#p-waveform_conduction"
+},
+"waveform_flat_top": {
+"de": "handbuch/900_parameter.html#p-waveform_flat_top",
+"en": "handbook/900_parameter.html#p-waveform_flat_top"
+},
+"current_max": {
+"de": "handbuch/900_parameter.html#p-current_max",
+"en": "handbook/900_parameter.html#p-current_max"
+},
+"current_max_drive": {
+"de": "handbuch/900_parameter.html#p-current_max_drive",
+"en": "handbook/900_parameter.html#p-current_max_drive"
+},
+"J_cu_max": {
+"de": "handbuch/900_parameter.html#p-J_cu_max",
+"en": "handbook/900_parameter.html#p-J_cu_max"
+},
+"field_current_drive": {
+"de": "handbuch/900_parameter.html#p-field_current_drive",
+"en": "handbook/900_parameter.html#p-field_current_drive"
+},
+"field_current": {
+"de": "handbuch/900_parameter.html#p-field_current",
+"en": "handbook/900_parameter.html#p-field_current"
+},
+"J_f_cu": {
+"de": "handbuch/900_parameter.html#p-J_f_cu",
+"en": "handbook/900_parameter.html#p-J_f_cu"
+},
+"field_current_max": {
+"de": "handbuch/900_parameter.html#p-field_current_max",
+"en": "handbook/900_parameter.html#p-field_current_max"
+},
+"field_current_max_drive": {
+"de": "handbuch/900_parameter.html#p-field_current_max_drive",
+"en": "handbook/900_parameter.html#p-field_current_max_drive"
+},
+"J_f_cu_max": {
+"de": "handbuch/900_parameter.html#p-J_f_cu_max",
+"en": "handbook/900_parameter.html#p-J_f_cu_max"
+},
+"field_current_min": {
+"de": "handbuch/900_parameter.html#p-field_current_min",
+"en": "handbook/900_parameter.html#p-field_current_min"
+},
+"lp_on": {
+"de": "handbuch/900_parameter.html#p-lp_on",
+"en": "handbook/900_parameter.html#p-lp_on"
+},
+"lp_source": {
+"de": "handbuch/900_parameter.html#p-lp_source",
+"en": "handbook/900_parameter.html#p-lp_source"
+},
+"lp_cycle": {
+"de": "handbuch/900_parameter.html#p-lp_cycle",
+"en": "handbook/900_parameter.html#p-lp_cycle"
+},
+"lp_repeat": {
+"de": "handbuch/900_parameter.html#p-lp_repeat",
+"en": "handbook/900_parameter.html#p-lp_repeat"
+},
+"lp_mass": {
+"de": "handbuch/900_parameter.html#p-lp_mass",
+"en": "handbook/900_parameter.html#p-lp_mass"
+},
+"lp_lambda": {
+"de": "handbuch/900_parameter.html#p-lp_lambda",
+"en": "handbook/900_parameter.html#p-lp_lambda"
+},
+"lp_cr": {
+"de": "handbuch/900_parameter.html#p-lp_cr",
+"en": "handbook/900_parameter.html#p-lp_cr"
+},
+"lp_cw": {
+"de": "handbuch/900_parameter.html#p-lp_cw",
+"en": "handbook/900_parameter.html#p-lp_cw"
+},
+"lp_area": {
+"de": "handbuch/900_parameter.html#p-lp_area",
+"en": "handbook/900_parameter.html#p-lp_area"
+},
+"lp_rho": {
+"de": "handbuch/900_parameter.html#p-lp_rho",
+"en": "handbook/900_parameter.html#p-lp_rho"
+},
+"lp_grade": {
+"de": "handbuch/900_parameter.html#p-lp_grade",
+"en": "handbook/900_parameter.html#p-lp_grade"
+},
+"lp_wheel": {
+"de": "handbuch/900_parameter.html#p-lp_wheel",
+"en": "handbook/900_parameter.html#p-lp_wheel"
+},
+"lp_ratio": {
+"de": "handbuch/900_parameter.html#p-lp_ratio",
+"en": "handbook/900_parameter.html#p-lp_ratio"
+},
+"lp_eta_gear": {
+"de": "handbuch/900_parameter.html#p-lp_eta_gear",
+"en": "handbook/900_parameter.html#p-lp_eta_gear"
+},
+"lp_machines": {
+"de": "handbuch/900_parameter.html#p-lp_machines",
+"en": "handbook/900_parameter.html#p-lp_machines"
+},
+"lp_duty": {
+"de": "handbuch/900_parameter.html#p-lp_duty",
+"en": "handbook/900_parameter.html#p-lp_duty"
+},
+"lp_speed": {
+"de": "handbuch/900_parameter.html#p-lp_speed",
+"en": "handbook/900_parameter.html#p-lp_speed"
+},
+"lp_torque": {
+"de": "handbuch/900_parameter.html#p-lp_torque",
+"en": "handbook/900_parameter.html#p-lp_torque"
+},
+"lp_duration": {
+"de": "handbuch/900_parameter.html#p-lp_duration",
+"en": "handbook/900_parameter.html#p-lp_duration"
+},
+"lp_on_time": {
+"de": "handbuch/900_parameter.html#p-lp_on_time",
+"en": "handbook/900_parameter.html#p-lp_on_time"
+},
+"lp_rest": {
+"de": "handbuch/900_parameter.html#p-lp_rest",
+"en": "handbook/900_parameter.html#p-lp_rest"
+},
+"lp_period": {
+"de": "handbuch/900_parameter.html#p-lp_period",
+"en": "handbook/900_parameter.html#p-lp_period"
+},
+"lp_ratio_on": {
+"de": "handbuch/900_parameter.html#p-lp_ratio_on",
+"en": "handbook/900_parameter.html#p-lp_ratio_on"
+},
+"lp_periods": {
+"de": "handbuch/900_parameter.html#p-lp_periods",
+"en": "handbook/900_parameter.html#p-lp_periods"
+},
+"lp_dt": {
+"de": "handbuch/900_parameter.html#p-lp_dt",
+"en": "handbook/900_parameter.html#p-lp_dt"
+},
+"stator_steel": {
+"de": "handbuch/900_parameter.html#p-stator_steel",
+"en": "handbook/900_parameter.html#p-stator_steel"
+},
+"stator_loss_model": {
+"de": "handbuch/900_parameter.html#p-stator_loss_model",
+"en": "handbook/900_parameter.html#p-stator_loss_model"
+},
+"stator_mu_r": {
+"de": "handbuch/900_parameter.html#p-stator_mu_r",
+"en": "handbook/900_parameter.html#p-stator_mu_r"
+},
+"stator_bh": {
+"de": "handbuch/900_parameter.html#p-stator_bh",
+"en": "handbook/900_parameter.html#p-stator_bh"
+},
+"stator_thickness": {
+"de": "handbuch/900_parameter.html#p-stator_thickness",
+"en": "handbook/900_parameter.html#p-stator_thickness"
+},
+"stator_conductivity": {
+"de": "handbuch/900_parameter.html#p-stator_conductivity",
+"en": "handbook/900_parameter.html#p-stator_conductivity"
+},
+"stator_density": {
+"de": "handbuch/900_parameter.html#p-stator_density",
+"en": "handbook/900_parameter.html#p-stator_density"
+},
+"stator_p_ref": {
+"de": "handbuch/900_parameter.html#p-stator_p_ref",
+"en": "handbook/900_parameter.html#p-stator_p_ref"
+},
+"stator_b_ref": {
+"de": "handbuch/900_parameter.html#p-stator_b_ref",
+"en": "handbook/900_parameter.html#p-stator_b_ref"
+},
+"stator_f_ref": {
+"de": "handbuch/900_parameter.html#p-stator_f_ref",
+"en": "handbook/900_parameter.html#p-stator_f_ref"
+},
+"stator_stacking": {
+"de": "handbuch/900_parameter.html#p-stator_stacking",
+"en": "handbook/900_parameter.html#p-stator_stacking"
+},
+"stator_alpha": {
+"de": "handbuch/900_parameter.html#p-stator_alpha",
+"en": "handbook/900_parameter.html#p-stator_alpha"
+},
+"stator_k_e": {
+"de": "handbuch/900_parameter.html#p-stator_k_e",
+"en": "handbook/900_parameter.html#p-stator_k_e"
+},
+"winding_conductor": {
+"de": "handbuch/900_parameter.html#p-winding_conductor",
+"en": "handbook/900_parameter.html#p-winding_conductor"
+},
+"rotor_steel": {
+"de": "handbuch/900_parameter.html#p-rotor_steel",
+"en": "handbook/900_parameter.html#p-rotor_steel"
+},
+"rotor_loss_model": {
+"de": "handbuch/900_parameter.html#p-rotor_loss_model",
+"en": "handbook/900_parameter.html#p-rotor_loss_model"
+},
+"rotor_mu_r": {
+"de": "handbuch/900_parameter.html#p-rotor_mu_r",
+"en": "handbook/900_parameter.html#p-rotor_mu_r"
+},
+"rotor_bh": {
+"de": "handbuch/900_parameter.html#p-rotor_bh",
+"en": "handbook/900_parameter.html#p-rotor_bh"
+},
+"rotor_thickness": {
+"de": "handbuch/900_parameter.html#p-rotor_thickness",
+"en": "handbook/900_parameter.html#p-rotor_thickness"
+},
+"rotor_conductivity": {
+"de": "handbuch/900_parameter.html#p-rotor_conductivity",
+"en": "handbook/900_parameter.html#p-rotor_conductivity"
+},
+"rotor_density": {
+"de": "handbuch/900_parameter.html#p-rotor_density",
+"en": "handbook/900_parameter.html#p-rotor_density"
+},
+"rotor_p_ref": {
+"de": "handbuch/900_parameter.html#p-rotor_p_ref",
+"en": "handbook/900_parameter.html#p-rotor_p_ref"
+},
+"rotor_b_ref": {
+"de": "handbuch/900_parameter.html#p-rotor_b_ref",
+"en": "handbook/900_parameter.html#p-rotor_b_ref"
+},
+"rotor_f_ref": {
+"de": "handbuch/900_parameter.html#p-rotor_f_ref",
+"en": "handbook/900_parameter.html#p-rotor_f_ref"
+},
+"rotor_stacking": {
+"de": "handbuch/900_parameter.html#p-rotor_stacking",
+"en": "handbook/900_parameter.html#p-rotor_stacking"
+},
+"rotor_alpha": {
+"de": "handbuch/900_parameter.html#p-rotor_alpha",
+"en": "handbook/900_parameter.html#p-rotor_alpha"
+},
+"rotor_k_e": {
+"de": "handbuch/900_parameter.html#p-rotor_k_e",
+"en": "handbook/900_parameter.html#p-rotor_k_e"
+},
+"mech_yield": {
+"de": "handbuch/900_parameter.html#p-mech_yield",
+"en": "handbook/900_parameter.html#p-mech_yield"
+},
+"mech_E_iron": {
+"de": "handbuch/900_parameter.html#p-mech_E_iron",
+"en": "handbook/900_parameter.html#p-mech_E_iron"
+},
+"magnet": {
+"de": "handbuch/900_parameter.html#p-magnet",
+"en": "handbook/900_parameter.html#p-magnet"
+},
+"magnet_br": {
+"de": "handbuch/900_parameter.html#p-magnet_br",
+"en": "handbook/900_parameter.html#p-magnet_br"
+},
+"magnet_mu_r": {
+"de": "handbuch/900_parameter.html#p-magnet_mu_r",
+"en": "handbook/900_parameter.html#p-magnet_mu_r"
+},
+"magnet_alpha_br": {
+"de": "handbuch/900_parameter.html#p-magnet_alpha_br",
+"en": "handbook/900_parameter.html#p-magnet_alpha_br"
+},
+"magnet_hcj": {
+"de": "handbuch/900_parameter.html#p-magnet_hcj",
+"en": "handbook/900_parameter.html#p-magnet_hcj"
+},
+"magnet_alpha_hcj": {
+"de": "handbuch/900_parameter.html#p-magnet_alpha_hcj",
+"en": "handbook/900_parameter.html#p-magnet_alpha_hcj"
+},
+"magnet_knee": {
+"de": "handbuch/900_parameter.html#p-magnet_knee",
+"en": "handbook/900_parameter.html#p-magnet_knee"
+},
+"magnet_sigma": {
+"de": "handbuch/900_parameter.html#p-magnet_sigma",
+"en": "handbook/900_parameter.html#p-magnet_sigma"
+},
+"magnet_seg_width": {
+"de": "handbuch/900_parameter.html#p-magnet_seg_width",
+"en": "handbook/900_parameter.html#p-magnet_seg_width"
+},
+"magnet_seg_axial": {
+"de": "handbuch/900_parameter.html#p-magnet_seg_axial",
+"en": "handbook/900_parameter.html#p-magnet_seg_axial"
+},
+"mech_magnet": {
+"de": "handbuch/900_parameter.html#p-mech_magnet",
+"en": "handbook/900_parameter.html#p-mech_magnet"
+},
+"field_conductor": {
+"de": "handbuch/900_parameter.html#p-field_conductor",
+"en": "handbook/900_parameter.html#p-field_conductor"
+},
+"sleeve_material": {
+"de": "handbuch/900_parameter.html#p-sleeve_material",
+"en": "handbook/900_parameter.html#p-sleeve_material"
+},
+"sleeve_sigma": {
+"de": "handbuch/900_parameter.html#p-sleeve_sigma",
+"en": "handbook/900_parameter.html#p-sleeve_sigma"
+},
+"sleeve_rho": {
+"de": "handbuch/900_parameter.html#p-sleeve_rho",
+"en": "handbook/900_parameter.html#p-sleeve_rho"
+},
+"sleeve_E": {
+"de": "handbuch/900_parameter.html#p-sleeve_E",
+"en": "handbook/900_parameter.html#p-sleeve_E"
+},
+"sleeve_nu": {
+"de": "handbuch/900_parameter.html#p-sleeve_nu",
+"en": "handbook/900_parameter.html#p-sleeve_nu"
+},
+"sleeve_strength": {
+"de": "handbuch/900_parameter.html#p-sleeve_strength",
+"en": "handbook/900_parameter.html#p-sleeve_strength"
+},
+"sleeve_kind": {
+"de": "handbuch/900_parameter.html#p-sleeve_kind",
+"en": "handbook/900_parameter.html#p-sleeve_kind"
+},
+"sleeve_interference": {
+"de": "handbuch/900_parameter.html#p-sleeve_interference",
+"en": "handbook/900_parameter.html#p-sleeve_interference"
+},
+"shaft": {
+"de": "handbuch/900_parameter.html#p-shaft",
+"en": "handbook/900_parameter.html#p-shaft"
+},
+"mech_shaft": {
+"de": "handbuch/900_parameter.html#p-mech_shaft",
+"en": "handbook/900_parameter.html#p-mech_shaft"
+},
+"mech_shaft_interference": {
+"de": "handbuch/900_parameter.html#p-mech_shaft_interference",
+"en": "handbook/900_parameter.html#p-mech_shaft_interference"
+},
+"mech_shaft_yield": {
+"de": "handbuch/900_parameter.html#p-mech_shaft_yield",
+"en": "handbook/900_parameter.html#p-mech_shaft_yield"
+},
+"wedge_material": {
+"de": "handbuch/900_parameter.html#p-wedge_material",
+"en": "handbook/900_parameter.html#p-wedge_material"
+},
+"wedge_mu_r": {
+"de": "handbuch/900_parameter.html#p-wedge_mu_r",
+"en": "handbook/900_parameter.html#p-wedge_mu_r"
+},
+"wedge_sigma": {
+"de": "handbuch/900_parameter.html#p-wedge_sigma",
+"en": "handbook/900_parameter.html#p-wedge_sigma"
+},
+"wedge_rho": {
+"de": "handbuch/900_parameter.html#p-wedge_rho",
+"en": "handbook/900_parameter.html#p-wedge_rho"
+},
+"wedge_E": {
+"de": "handbuch/900_parameter.html#p-wedge_E",
+"en": "handbook/900_parameter.html#p-wedge_E"
+},
+"wedge_nu": {
+"de": "handbuch/900_parameter.html#p-wedge_nu",
+"en": "handbook/900_parameter.html#p-wedge_nu"
+},
+"wedge_strength": {
+"de": "handbuch/900_parameter.html#p-wedge_strength",
+"en": "handbook/900_parameter.html#p-wedge_strength"
+},
+"run_static": {
+"de": "handbuch/900_parameter.html#p-run_static",
+"en": "handbook/900_parameter.html#p-run_static"
+},
+"run_rotation": {
+"de": "handbuch/900_parameter.html#p-run_rotation",
+"en": "handbook/900_parameter.html#p-run_rotation"
+},
+"rotation_span": {
+"de": "handbuch/900_parameter.html#p-rotation_span",
+"en": "handbook/900_parameter.html#p-rotation_span"
+},
+"steps_per_60": {
+"de": "handbuch/900_parameter.html#p-steps_per_60",
+"en": "handbook/900_parameter.html#p-steps_per_60"
+},
+"run_open_circuit": {
+"de": "handbuch/900_parameter.html#p-run_open_circuit",
+"en": "handbook/900_parameter.html#p-run_open_circuit"
+},
+"oc_span": {
+"de": "handbuch/900_parameter.html#p-oc_span",
+"en": "handbook/900_parameter.html#p-oc_span"
+},
+"oc_steps_per_60": {
+"de": "handbuch/900_parameter.html#p-oc_steps_per_60",
+"en": "handbook/900_parameter.html#p-oc_steps_per_60"
+},
+"run_fluxmap": {
+"de": "handbuch/900_parameter.html#p-run_fluxmap",
+"en": "handbook/900_parameter.html#p-run_fluxmap"
+},
+"run_torque_speed": {
+"de": "handbuch/900_parameter.html#p-run_torque_speed",
+"en": "handbook/900_parameter.html#p-run_torque_speed"
+},
+"torque_speed_method": {
+"de": "handbuch/900_parameter.html#p-torque_speed_method",
+"en": "handbook/900_parameter.html#p-torque_speed_method"
+},
+"ts_strategy": {
+"de": "handbuch/900_parameter.html#p-ts_strategy",
+"en": "handbook/900_parameter.html#p-ts_strategy"
+},
+"ts_gamma_min": {
+"de": "handbuch/900_parameter.html#p-ts_gamma_min",
+"en": "handbook/900_parameter.html#p-ts_gamma_min"
+},
+"ts_gamma_max": {
+"de": "handbuch/900_parameter.html#p-ts_gamma_max",
+"en": "handbook/900_parameter.html#p-ts_gamma_max"
+},
+"ts_gamma_steps": {
+"de": "handbuch/900_parameter.html#p-ts_gamma_steps",
+"en": "handbook/900_parameter.html#p-ts_gamma_steps"
+},
+"map_rotor": {
+"de": "handbuch/900_parameter.html#p-map_rotor",
+"en": "handbook/900_parameter.html#p-map_rotor"
+},
+"map_steps_per_60": {
+"de": "handbuch/900_parameter.html#p-map_steps_per_60",
+"en": "handbook/900_parameter.html#p-map_steps_per_60"
+},
+"map_grid": {
+"de": "handbuch/900_parameter.html#p-map_grid",
+"en": "handbook/900_parameter.html#p-map_grid"
+},
+"map_resolution": {
+"de": "handbuch/900_parameter.html#p-map_resolution",
+"en": "handbook/900_parameter.html#p-map_resolution"
+},
+"map_spacing": {
+"de": "handbuch/900_parameter.html#p-map_spacing",
+"en": "handbook/900_parameter.html#p-map_spacing"
+},
+"map_add_i": {
+"de": "handbuch/900_parameter.html#p-map_add_i",
+"en": "handbook/900_parameter.html#p-map_add_i"
+},
+"map_add_f": {
+"de": "handbuch/900_parameter.html#p-map_add_f",
+"en": "handbook/900_parameter.html#p-map_add_f"
+},
+"map_nd": {
+"de": "handbuch/900_parameter.html#p-map_nd",
+"en": "handbook/900_parameter.html#p-map_nd"
+},
+"map_nq": {
+"de": "handbuch/900_parameter.html#p-map_nq",
+"en": "handbook/900_parameter.html#p-map_nq"
+},
+"map_ni": {
+"de": "handbuch/900_parameter.html#p-map_ni",
+"en": "handbook/900_parameter.html#p-map_ni"
+},
+"map_ng": {
+"de": "handbuch/900_parameter.html#p-map_ng",
+"en": "handbook/900_parameter.html#p-map_ng"
+},
+"map_nf": {
+"de": "handbuch/900_parameter.html#p-map_nf",
+"en": "handbook/900_parameter.html#p-map_nf"
+},
+"map_range": {
+"de": "handbuch/900_parameter.html#p-map_range",
+"en": "handbook/900_parameter.html#p-map_range"
+},
+"run_effmap": {
+"de": "handbuch/900_parameter.html#p-run_effmap",
+"en": "handbook/900_parameter.html#p-run_effmap"
+},
+"em_resolution": {
+"de": "handbuch/900_parameter.html#p-em_resolution",
+"en": "handbook/900_parameter.html#p-em_resolution"
+},
+"em_flux_positions": {
+"de": "handbuch/900_parameter.html#p-em_flux_positions",
+"en": "handbook/900_parameter.html#p-em_flux_positions"
+},
+"em_spacing": {
+"de": "handbuch/900_parameter.html#p-em_spacing",
+"en": "handbook/900_parameter.html#p-em_spacing"
+},
+"em_ni": {
+"de": "handbuch/900_parameter.html#p-em_ni",
+"en": "handbook/900_parameter.html#p-em_ni"
+},
+"em_ng": {
+"de": "handbuch/900_parameter.html#p-em_ng",
+"en": "handbook/900_parameter.html#p-em_ng"
+},
+"em_nf": {
+"de": "handbuch/900_parameter.html#p-em_nf",
+"en": "handbook/900_parameter.html#p-em_nf"
+},
+"em_add_i": {
+"de": "handbuch/900_parameter.html#p-em_add_i",
+"en": "handbook/900_parameter.html#p-em_add_i"
+},
+"em_add_f": {
+"de": "handbuch/900_parameter.html#p-em_add_f",
+"en": "handbook/900_parameter.html#p-em_add_f"
+},
+"em_positions": {
+"de": "handbuch/900_parameter.html#p-em_positions",
+"en": "handbook/900_parameter.html#p-em_positions"
+},
+"em_gamma_min": {
+"de": "handbuch/900_parameter.html#p-em_gamma_min",
+"en": "handbook/900_parameter.html#p-em_gamma_min"
+},
+"em_mtpa": {
+"de": "handbuch/900_parameter.html#p-em_mtpa",
+"en": "handbook/900_parameter.html#p-em_mtpa"
+},
+"em_weighted": {
+"de": "handbuch/900_parameter.html#p-em_weighted",
+"en": "handbook/900_parameter.html#p-em_weighted"
+},
+"em_k_rotor": {
+"de": "handbuch/900_parameter.html#p-em_k_rotor",
+"en": "handbook/900_parameter.html#p-em_k_rotor"
+},
+"em_me": {
+"de": "handbuch/900_parameter.html#p-em_me",
+"en": "handbook/900_parameter.html#p-em_me"
+},
+"em_cf": {
+"de": "handbuch/900_parameter.html#p-em_cf",
+"en": "handbook/900_parameter.html#p-em_cf"
+},
+"em_operation": {
+"de": "handbuch/900_parameter.html#p-em_operation",
+"en": "handbook/900_parameter.html#p-em_operation"
+},
+"run_cycle_losses": {
+"de": "handbuch/900_parameter.html#p-run_cycle_losses",
+"en": "handbook/900_parameter.html#p-run_cycle_losses"
+},
+"cl_strategy": {
+"de": "handbuch/900_parameter.html#p-cl_strategy",
+"en": "handbook/900_parameter.html#p-cl_strategy"
+},
+"run_demag": {
+"de": "handbuch/900_parameter.html#p-run_demag",
+"en": "handbook/900_parameter.html#p-run_demag"
+},
+"demag_tol": {
+"de": "handbuch/900_parameter.html#p-demag_tol",
+"en": "handbook/900_parameter.html#p-demag_tol"
+},
+"demag_oc": {
+"de": "handbuch/900_parameter.html#p-demag_oc",
+"en": "handbook/900_parameter.html#p-demag_oc"
+},
+"demag_k_oc": {
+"de": "handbuch/900_parameter.html#p-demag_k_oc",
+"en": "handbook/900_parameter.html#p-demag_k_oc"
+},
+"demag_sc": {
+"de": "handbuch/900_parameter.html#p-demag_sc",
+"en": "handbook/900_parameter.html#p-demag_sc"
+},
+"demag_sc_method": {
+"de": "handbuch/900_parameter.html#p-demag_sc_method",
+"en": "handbook/900_parameter.html#p-demag_sc_method"
+},
+"demag_k_sc": {
+"de": "handbuch/900_parameter.html#p-demag_k_sc",
+"en": "handbook/900_parameter.html#p-demag_k_sc"
+},
+"demag_prefault": {
+"de": "handbuch/900_parameter.html#p-demag_prefault",
+"en": "handbook/900_parameter.html#p-demag_prefault"
+},
+"demag_pre_current": {
+"de": "handbuch/900_parameter.html#p-demag_pre_current",
+"en": "handbook/900_parameter.html#p-demag_pre_current"
+},
+"demag_pre_gamma": {
+"de": "handbuch/900_parameter.html#p-demag_pre_gamma",
+"en": "handbook/900_parameter.html#p-demag_pre_gamma"
+},
+"demag_sc_speed_mode": {
+"de": "handbuch/900_parameter.html#p-demag_sc_speed_mode",
+"en": "handbook/900_parameter.html#p-demag_sc_speed_mode"
+},
+"demag_sc_speed": {
+"de": "handbuch/900_parameter.html#p-demag_sc_speed",
+"en": "handbook/900_parameter.html#p-demag_sc_speed"
+},
+"demag_own": {
+"de": "handbuch/900_parameter.html#p-demag_own",
+"en": "handbook/900_parameter.html#p-demag_own"
+},
+"demag_own_current": {
+"de": "handbuch/900_parameter.html#p-demag_own_current",
+"en": "handbook/900_parameter.html#p-demag_own_current"
+},
+"demag_own_gamma": {
+"de": "handbuch/900_parameter.html#p-demag_own_gamma",
+"en": "handbook/900_parameter.html#p-demag_own_gamma"
+},
+"demag_map": {
+"de": "handbuch/900_parameter.html#p-demag_map",
+"en": "handbook/900_parameter.html#p-demag_map"
+},
+"demag_map_k": {
+"de": "handbuch/900_parameter.html#p-demag_map_k",
+"en": "handbook/900_parameter.html#p-demag_map_k"
+},
+"demag_map_ni": {
+"de": "handbuch/900_parameter.html#p-demag_map_ni",
+"en": "handbook/900_parameter.html#p-demag_map_ni"
+},
+"demag_map_ng": {
+"de": "handbuch/900_parameter.html#p-demag_map_ng",
+"en": "handbook/900_parameter.html#p-demag_map_ng"
+},
+"demag_scmap": {
+"de": "handbuch/900_parameter.html#p-demag_scmap",
+"en": "handbook/900_parameter.html#p-demag_scmap"
+},
+"demag_scmap_strategy": {
+"de": "handbuch/900_parameter.html#p-demag_scmap_strategy",
+"en": "handbook/900_parameter.html#p-demag_scmap_strategy"
+},
+"demag_scmap_ns": {
+"de": "handbuch/900_parameter.html#p-demag_scmap_ns",
+"en": "handbook/900_parameter.html#p-demag_scmap_ns"
+},
+"demag_scmap_nt": {
+"de": "handbuch/900_parameter.html#p-demag_scmap_nt",
+"en": "handbook/900_parameter.html#p-demag_scmap_nt"
+},
+"demag_positions": {
+"de": "handbuch/900_parameter.html#p-demag_positions",
+"en": "handbook/900_parameter.html#p-demag_positions"
+},
+"run_demag_crit": {
+"de": "handbuch/900_parameter.html#p-run_demag_crit",
+"en": "handbook/900_parameter.html#p-run_demag_crit"
+},
+"run_mech": {
+"de": "handbuch/900_parameter.html#p-run_mech",
+"en": "handbook/900_parameter.html#p-run_mech"
+},
+"mech_mesh": {
+"de": "handbuch/900_parameter.html#p-mech_mesh",
+"en": "handbook/900_parameter.html#p-mech_mesh"
+},
+"mech_rotor": {
+"de": "handbuch/900_parameter.html#p-mech_rotor",
+"en": "handbook/900_parameter.html#p-mech_rotor"
+},
+"mech_overspeed": {
+"de": "handbuch/900_parameter.html#p-mech_overspeed",
+"en": "handbook/900_parameter.html#p-mech_overspeed"
+},
+"run_simmodel": {
+"de": "handbuch/900_parameter.html#p-run_simmodel",
+"en": "handbook/900_parameter.html#p-run_simmodel"
+},
+"sim_fund_dl": {
+"de": "handbuch/900_parameter.html#p-sim_fund_dl",
+"en": "handbook/900_parameter.html#p-sim_fund_dl"
+},
+"sim_fund_if": {
+"de": "handbuch/900_parameter.html#p-sim_fund_if",
+"en": "handbook/900_parameter.html#p-sim_fund_if"
+},
+"sim_harm_dl": {
+"de": "handbuch/900_parameter.html#p-sim_harm_dl",
+"en": "handbook/900_parameter.html#p-sim_harm_dl"
+},
+"sim_harm_if": {
+"de": "handbuch/900_parameter.html#p-sim_harm_if",
+"en": "handbook/900_parameter.html#p-sim_harm_if"
+},
+"sim_rotor": {
+"de": "handbuch/900_parameter.html#p-sim_rotor",
+"en": "handbook/900_parameter.html#p-sim_rotor"
+},
+"sim_steps_per_60": {
+"de": "handbuch/900_parameter.html#p-sim_steps_per_60",
+"en": "handbook/900_parameter.html#p-sim_steps_per_60"
+},
+"sim_nd": {
+"de": "handbuch/900_parameter.html#p-sim_nd",
+"en": "handbook/900_parameter.html#p-sim_nd"
+},
+"sim_nq": {
+"de": "handbuch/900_parameter.html#p-sim_nq",
+"en": "handbook/900_parameter.html#p-sim_nq"
+},
+"sim_range": {
+"de": "handbuch/900_parameter.html#p-sim_range",
+"en": "handbook/900_parameter.html#p-sim_range"
+},
+"sim_mirror": {
+"de": "handbuch/900_parameter.html#p-sim_mirror",
+"en": "handbook/900_parameter.html#p-sim_mirror"
+},
+"sim_nf": {
+"de": "handbuch/900_parameter.html#p-sim_nf",
+"en": "handbook/900_parameter.html#p-sim_nf"
+},
+"sim_range_f": {
+"de": "handbuch/900_parameter.html#p-sim_range_f",
+"en": "handbook/900_parameter.html#p-sim_range_f"
+},
+"sim_refine": {
+"de": "handbuch/900_parameter.html#p-sim_refine",
+"en": "handbook/900_parameter.html#p-sim_refine"
+},
+"sim_refine_th": {
+"de": "handbuch/900_parameter.html#p-sim_refine_th",
+"en": "handbook/900_parameter.html#p-sim_refine_th"
+},
+"sim_npsi": {
+"de": "handbuch/900_parameter.html#p-sim_npsi",
+"en": "handbook/900_parameter.html#p-sim_npsi"
+},
+"sim_inv_pca": {
+"de": "handbuch/900_parameter.html#p-sim_inv_pca",
+"en": "handbook/900_parameter.html#p-sim_inv_pca"
+},
+"sim_matlab": {
+"de": "handbuch/900_parameter.html#p-sim_matlab",
+"en": "handbook/900_parameter.html#p-sim_matlab"
+},
+"run_thermal": {
+"de": "handbuch/900_parameter.html#p-run_thermal",
+"en": "handbook/900_parameter.html#p-run_thermal"
+},
+"th_model": {
+"de": "handbuch/900_parameter.html#p-th_model",
+"en": "handbook/900_parameter.html#p-th_model"
+},
+"th_slices": {
+"de": "handbuch/900_parameter.html#p-th_slices",
+"en": "handbook/900_parameter.html#p-th_slices"
+},
+"th_coupling": {
+"de": "handbuch/900_parameter.html#p-th_coupling",
+"en": "handbook/900_parameter.html#p-th_coupling"
+},
+"th_full_dt": {
+"de": "handbuch/900_parameter.html#p-th_full_dt",
+"en": "handbook/900_parameter.html#p-th_full_dt"
+},
+"th_op": {
+"de": "handbuch/900_parameter.html#p-th_op",
+"en": "handbook/900_parameter.html#p-th_op"
+},
+"th_s1": {
+"de": "handbuch/900_parameter.html#p-th_s1",
+"en": "handbook/900_parameter.html#p-th_s1"
+},
+"th_peak": {
+"de": "handbuch/900_parameter.html#p-th_peak",
+"en": "handbook/900_parameter.html#p-th_peak"
+},
+"th_peak_speed": {
+"de": "handbuch/900_parameter.html#p-th_peak_speed",
+"en": "handbook/900_parameter.html#p-th_peak_speed"
+},
+"th_cycle": {
+"de": "handbuch/900_parameter.html#p-th_cycle",
+"en": "handbook/900_parameter.html#p-th_cycle"
+},
+"th_t0": {
+"de": "handbuch/900_parameter.html#p-th_t0",
+"en": "handbook/900_parameter.html#p-th_t0"
+},
+"cal_bh_stator": {
+"de": "handbuch/900_parameter.html#p-cal_bh_stator",
+"en": "handbook/900_parameter.html#p-cal_bh_stator"
+},
+"cal_fe_stator": {
+"de": "handbuch/900_parameter.html#p-cal_fe_stator",
+"en": "handbook/900_parameter.html#p-cal_fe_stator"
+},
+"cal_bh_rotor": {
+"de": "handbuch/900_parameter.html#p-cal_bh_rotor",
+"en": "handbook/900_parameter.html#p-cal_bh_rotor"
+},
+"cal_fe_rotor": {
+"de": "handbuch/900_parameter.html#p-cal_fe_rotor",
+"en": "handbook/900_parameter.html#p-cal_fe_rotor"
+},
+"cal_br": {
+"de": "handbuch/900_parameter.html#p-cal_br",
+"en": "handbook/900_parameter.html#p-cal_br"
+},
+"cal_pm": {
+"de": "handbuch/900_parameter.html#p-cal_pm",
+"en": "handbook/900_parameter.html#p-cal_pm"
+},
+"cal_sl": {
+"de": "handbuch/900_parameter.html#p-cal_sl",
+"en": "handbook/900_parameter.html#p-cal_sl"
+},
+"cal_wd": {
+"de": "handbuch/900_parameter.html#p-cal_wd",
+"en": "handbook/900_parameter.html#p-cal_wd"
+},
+"cal_rs": {
+"de": "handbuch/900_parameter.html#p-cal_rs",
+"en": "handbook/900_parameter.html#p-cal_rs"
+},
+"cal_ac": {
+"de": "handbuch/900_parameter.html#p-cal_ac",
+"en": "handbook/900_parameter.html#p-cal_ac"
+},
+"cal_rf": {
+"de": "handbuch/900_parameter.html#p-cal_rf",
+"en": "handbook/900_parameter.html#p-cal_rf"
+},
+"extent": {
+"de": "handbuch/900_parameter.html#p-extent",
+"en": "handbook/900_parameter.html#p-extent"
+},
+"rotor_angle": {
+"de": "handbuch/900_parameter.html#p-rotor_angle",
+"en": "handbook/900_parameter.html#p-rotor_angle"
+},
+"mesh": {
+"de": "handbuch/900_parameter.html#p-mesh",
+"en": "handbook/900_parameter.html#p-mesh"
+},
+"field_solver": {
+"de": "handbuch/900_parameter.html#p-field_solver",
+"en": "handbook/900_parameter.html#p-field_solver"
+},
+"precision": {
+"de": "handbuch/900_parameter.html#p-precision",
+"en": "handbook/900_parameter.html#p-precision"
+},
+"min_angle": {
+"de": "handbuch/900_parameter.html#p-min_angle",
+"en": "handbook/900_parameter.html#p-min_angle"
+},
+"run_mode": {
+"de": "handbuch/900_parameter.html#p-run_mode",
+"en": "handbook/900_parameter.html#p-run_mode"
+},
+"instances_mode": {
+"de": "handbuch/900_parameter.html#p-instances_mode",
+"en": "handbook/900_parameter.html#p-instances_mode"
+},
+"instances": {
+"de": "handbuch/900_parameter.html#p-instances",
+"en": "handbook/900_parameter.html#p-instances"
+},
+"fw_bearing_d": {
+"de": "handbuch/900_parameter.html#p-fw_bearing_d",
+"en": "handbook/900_parameter.html#p-fw_bearing_d"
+},
+"fw_bearings": {
+"de": "handbuch/900_parameter.html#p-fw_bearings",
+"en": "handbook/900_parameter.html#p-fw_bearings"
+},
+"fw_f0": {
+"de": "handbuch/900_parameter.html#p-fw_f0",
+"en": "handbook/900_parameter.html#p-fw_f0"
+},
+"fw_model": {
+"de": "handbuch/900_parameter.html#p-fw_model",
+"en": "handbook/900_parameter.html#p-fw_model"
+},
+"fw_nu": {
+"de": "handbuch/900_parameter.html#p-fw_nu",
+"en": "handbook/900_parameter.html#p-fw_nu"
+},
+"fw_windage_k": {
+"de": "handbuch/900_parameter.html#p-fw_windage_k",
+"en": "handbook/900_parameter.html#p-fw_windage_k"
+},
+"iron_loss_method": {
+"de": "handbuch/900_parameter.html#p-iron_loss_method",
+"en": "handbook/900_parameter.html#p-iron_loss_method"
+},
+"lavers_k": {
+"de": "handbuch/900_parameter.html#p-lavers_k",
+"en": "handbook/900_parameter.html#p-lavers_k"
+},
+"th_air": {
+"de": "handbuch/900_parameter.html#p-th_air",
+"en": "handbook/900_parameter.html#p-th_air"
+},
+"th_air_speed": {
+"de": "handbuch/900_parameter.html#p-th_air_speed",
+"en": "handbook/900_parameter.html#p-th_air_speed"
+},
+"th_ambient": {
+"de": "handbuch/900_parameter.html#p-th_ambient",
+"en": "handbook/900_parameter.html#p-th_ambient"
+},
+"th_b_d_de": {
+"de": "handbuch/900_parameter.html#p-th_b_d_de",
+"en": "handbook/900_parameter.html#p-th_b_d_de"
+},
+"th_b_d_nde": {
+"de": "handbuch/900_parameter.html#p-th_b_d_nde",
+"en": "handbook/900_parameter.html#p-th_b_d_nde"
+},
+"th_b_od_de": {
+"de": "handbuch/900_parameter.html#p-th_b_od_de",
+"en": "handbook/900_parameter.html#p-th_b_od_de"
+},
+"th_b_od_nde": {
+"de": "handbuch/900_parameter.html#p-th_b_od_nde",
+"en": "handbook/900_parameter.html#p-th_b_od_nde"
+},
+"th_b_same": {
+"de": "handbuch/900_parameter.html#p-th_b_same",
+"en": "handbook/900_parameter.html#p-th_b_same"
+},
+"th_b_w_de": {
+"de": "handbuch/900_parameter.html#p-th_b_w_de",
+"en": "handbook/900_parameter.html#p-th_b_w_de"
+},
+"th_b_w_nde": {
+"de": "handbuch/900_parameter.html#p-th_b_w_nde",
+"en": "handbook/900_parameter.html#p-th_b_w_nde"
+},
+"th_ec_rings": {
+"de": "handbuch/900_parameter.html#p-th_ec_rings",
+"en": "handbook/900_parameter.html#p-th_ec_rings"
+},
+"th_emissivity": {
+"de": "handbuch/900_parameter.html#p-th_emissivity",
+"en": "handbook/900_parameter.html#p-th_emissivity"
+},
+"th_endcap": {
+"de": "handbuch/900_parameter.html#p-th_endcap",
+"en": "handbook/900_parameter.html#p-th_endcap"
+},
+"th_es_f_ew": {
+"de": "handbuch/900_parameter.html#p-th_es_f_ew",
+"en": "handbook/900_parameter.html#p-th_es_f_ew"
+},
+"th_es_f_field": {
+"de": "handbuch/900_parameter.html#p-th_es_f_field",
+"en": "handbook/900_parameter.html#p-th_es_f_field"
+},
+"th_es_f_frame": {
+"de": "handbuch/900_parameter.html#p-th_es_f_frame",
+"en": "handbook/900_parameter.html#p-th_es_f_frame"
+},
+"th_es_f_rotor": {
+"de": "handbuch/900_parameter.html#p-th_es_f_rotor",
+"en": "handbook/900_parameter.html#p-th_es_f_rotor"
+},
+"th_es_k1": {
+"de": "handbuch/900_parameter.html#p-th_es_k1",
+"en": "handbook/900_parameter.html#p-th_es_k1"
+},
+"th_es_k2": {
+"de": "handbuch/900_parameter.html#p-th_es_k2",
+"en": "handbook/900_parameter.html#p-th_es_k2"
+},
+"th_es_k3": {
+"de": "handbuch/900_parameter.html#p-th_es_k3",
+"en": "handbook/900_parameter.html#p-th_es_k3"
+},
+"th_es_model": {
+"de": "handbuch/900_parameter.html#p-th_es_model",
+"en": "handbook/900_parameter.html#p-th_es_model"
+},
+"th_es_vfactor": {
+"de": "handbuch/900_parameter.html#p-th_es_vfactor",
+"en": "handbook/900_parameter.html#p-th_es_vfactor"
+},
+"th_ew_overhang": {
+"de": "handbuch/900_parameter.html#p-th_ew_overhang",
+"en": "handbook/900_parameter.html#p-th_ew_overhang"
+},
+"th_ew_surface": {
+"de": "handbuch/900_parameter.html#p-th_ew_surface",
+"en": "handbook/900_parameter.html#p-th_ew_surface"
+},
+"th_fin_count": {
+"de": "handbuch/900_parameter.html#p-th_fin_count",
+"en": "handbook/900_parameter.html#p-th_fin_count"
+},
+"th_fin_height": {
+"de": "handbuch/900_parameter.html#p-th_fin_height",
+"en": "handbook/900_parameter.html#p-th_fin_height"
+},
+"th_fin_thick": {
+"de": "handbuch/900_parameter.html#p-th_fin_thick",
+"en": "handbook/900_parameter.html#p-th_fin_thick"
+},
+"th_gap_bearing": {
+"de": "handbuch/900_parameter.html#p-th_gap_bearing",
+"en": "handbook/900_parameter.html#p-th_gap_bearing"
+},
+"th_gap_factor": {
+"de": "handbuch/900_parameter.html#p-th_gap_factor",
+"en": "handbook/900_parameter.html#p-th_gap_factor"
+},
+"th_gap_housing": {
+"de": "handbuch/900_parameter.html#p-th_gap_housing",
+"en": "handbook/900_parameter.html#p-th_gap_housing"
+},
+"th_gap_liner": {
+"de": "handbuch/900_parameter.html#p-th_gap_liner",
+"en": "handbook/900_parameter.html#p-th_gap_liner"
+},
+"th_gap_magnet": {
+"de": "handbuch/900_parameter.html#p-th_gap_magnet",
+"en": "handbook/900_parameter.html#p-th_gap_magnet"
+},
+"th_gap_shaft": {
+"de": "handbuch/900_parameter.html#p-th_gap_shaft",
+"en": "handbook/900_parameter.html#p-th_gap_shaft"
+},
+"th_goodness": {
+"de": "handbuch/900_parameter.html#p-th_goodness",
+"en": "handbook/900_parameter.html#p-th_goodness"
+},
+"th_h_material": {
+"de": "handbuch/900_parameter.html#p-th_h_material",
+"en": "handbook/900_parameter.html#p-th_h_material"
+},
+"th_h_overhang": {
+"de": "handbuch/900_parameter.html#p-th_h_overhang",
+"en": "handbook/900_parameter.html#p-th_h_overhang"
+},
+"th_h_thick": {
+"de": "handbuch/900_parameter.html#p-th_h_thick",
+"en": "handbook/900_parameter.html#p-th_h_thick"
+},
+"th_impreg": {
+"de": "handbuch/900_parameter.html#p-th_impreg",
+"en": "handbook/900_parameter.html#p-th_impreg"
+},
+"th_j_channels": {
+"de": "handbuch/900_parameter.html#p-th_j_channels",
+"en": "handbook/900_parameter.html#p-th_j_channels"
+},
+"th_j_flow": {
+"de": "handbuch/900_parameter.html#p-th_j_flow",
+"en": "handbook/900_parameter.html#p-th_j_flow"
+},
+"th_j_fluid": {
+"de": "handbuch/900_parameter.html#p-th_j_fluid",
+"en": "handbook/900_parameter.html#p-th_j_fluid"
+},
+"th_j_height": {
+"de": "handbuch/900_parameter.html#p-th_j_height",
+"en": "handbook/900_parameter.html#p-th_j_height"
+},
+"th_j_inlet": {
+"de": "handbuch/900_parameter.html#p-th_j_inlet",
+"en": "handbook/900_parameter.html#p-th_j_inlet"
+},
+"th_j_layout": {
+"de": "handbuch/900_parameter.html#p-th_j_layout",
+"en": "handbook/900_parameter.html#p-th_j_layout"
+},
+"th_j_wall": {
+"de": "handbuch/900_parameter.html#p-th_j_wall",
+"en": "handbook/900_parameter.html#p-th_j_wall"
+},
+"th_j_width": {
+"de": "handbuch/900_parameter.html#p-th_j_width",
+"en": "handbook/900_parameter.html#p-th_j_width"
+},
+"th_jacket": {
+"de": "handbuch/900_parameter.html#p-th_jacket",
+"en": "handbook/900_parameter.html#p-th_jacket"
+},
+"th_k_bond": {
+"de": "handbuch/900_parameter.html#p-th_k_bond",
+"en": "handbook/900_parameter.html#p-th_k_bond"
+},
+"th_k_housing": {
+"de": "handbuch/900_parameter.html#p-th_k_housing",
+"en": "handbook/900_parameter.html#p-th_k_housing"
+},
+"th_k_impreg": {
+"de": "handbuch/900_parameter.html#p-th_k_impreg",
+"en": "handbook/900_parameter.html#p-th_k_impreg"
+},
+"th_k_interlam": {
+"de": "handbuch/900_parameter.html#p-th_k_interlam",
+"en": "handbook/900_parameter.html#p-th_k_interlam"
+},
+"th_k_lam": {
+"de": "handbuch/900_parameter.html#p-th_k_lam",
+"en": "handbook/900_parameter.html#p-th_k_lam"
+},
+"th_k_liner": {
+"de": "handbuch/900_parameter.html#p-th_k_liner",
+"en": "handbook/900_parameter.html#p-th_k_liner"
+},
+"th_k_magnet": {
+"de": "handbuch/900_parameter.html#p-th_k_magnet",
+"en": "handbook/900_parameter.html#p-th_k_magnet"
+},
+"th_lim_field": {
+"de": "handbuch/900_parameter.html#p-th_lim_field",
+"en": "handbook/900_parameter.html#p-th_lim_field"
+},
+"th_lim_magnet": {
+"de": "handbuch/900_parameter.html#p-th_lim_magnet",
+"en": "handbook/900_parameter.html#p-th_lim_magnet"
+},
+"th_lim_winding": {
+"de": "handbuch/900_parameter.html#p-th_lim_winding",
+"en": "handbook/900_parameter.html#p-th_lim_winding"
+},
+"th_n_ref": {
+"de": "handbuch/900_parameter.html#p-th_n_ref",
+"en": "handbook/900_parameter.html#p-th_n_ref"
+},
+"th_oil": {
+"de": "handbuch/900_parameter.html#p-th_oil",
+"en": "handbook/900_parameter.html#p-th_oil"
+},
+"th_oil_flow": {
+"de": "handbuch/900_parameter.html#p-th_oil_flow",
+"en": "handbook/900_parameter.html#p-th_oil_flow"
+},
+"th_oil_fluid": {
+"de": "handbuch/900_parameter.html#p-th_oil_fluid",
+"en": "handbook/900_parameter.html#p-th_oil_fluid"
+},
+"th_oil_h": {
+"de": "handbuch/900_parameter.html#p-th_oil_h",
+"en": "handbook/900_parameter.html#p-th_oil_h"
+},
+"th_oil_inlet": {
+"de": "handbuch/900_parameter.html#p-th_oil_inlet",
+"en": "handbook/900_parameter.html#p-th_oil_inlet"
+},
+"th_oil_wet": {
+"de": "handbuch/900_parameter.html#p-th_oil_wet",
+"en": "handbook/900_parameter.html#p-th_oil_wet"
+},
+"th_p_bearing": {
+"de": "handbuch/900_parameter.html#p-th_p_bearing",
+"en": "handbook/900_parameter.html#p-th_p_bearing"
+},
+"th_p_windage": {
+"de": "handbuch/900_parameter.html#p-th_p_windage",
+"en": "handbook/900_parameter.html#p-th_p_windage"
+},
+"th_s_bore": {
+"de": "handbuch/900_parameter.html#p-th_s_bore",
+"en": "handbook/900_parameter.html#p-th_s_bore"
+},
+"th_s_flow": {
+"de": "handbuch/900_parameter.html#p-th_s_flow",
+"en": "handbook/900_parameter.html#p-th_s_flow"
+},
+"th_s_fluid": {
+"de": "handbuch/900_parameter.html#p-th_s_fluid",
+"en": "handbook/900_parameter.html#p-th_s_fluid"
+},
+"th_s_inlet": {
+"de": "handbuch/900_parameter.html#p-th_s_inlet",
+"en": "handbook/900_parameter.html#p-th_s_inlet"
+},
+"th_shaft_cool": {
+"de": "handbuch/900_parameter.html#p-th_shaft_cool",
+"en": "handbook/900_parameter.html#p-th_shaft_cool"
+}
+}

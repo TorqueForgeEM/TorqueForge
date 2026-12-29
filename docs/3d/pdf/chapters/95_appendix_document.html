@@ -1,0 +1,70 @@
+<h1>Building and extending this document</h1>
+
+<h2>Build</h2>
+<p>The PDF is generated from HTML with PySide6 (<code>QTextDocument</code> laid out at 96 dpi and drawn into a 300 dpi
+<code>QPdfWriter</code>) – no additional dependency. From the repository root:</p>
+<pre class="code">.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py              # existing figures
+.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py --figures    # remake all figures
+.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py --figures --no-gui --no-fem
+.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py --png 1 3 20 # pages to _check/
+.venv/Scripts/python.exe docs/3d/pdf/make_figures.py --list    # figure names
+.venv/Scripts/python.exe docs/3d/pdf/make_figures.py --only model field</pre>
+<ul>
+<li><code>make_figures.py</code> writes the PNG figures (150 dpi) to <code>figures/</code>; each figure runs in its own
+try/except and failures are logged in <code>figures/_log.txt</code>. The
+figure <code>field_fem</code> runs a coarse 3D solve (about 30 s; <code>--no-fem</code> skips it).</li>
+<li><code>gui_shots.py</code> took the screenshots of the earlier radial-flux 3D GUI (with its 3D FEM box); that GUI no
+longer exists, so <code>make_figures.py</code> does not run it any more. Screenshots of the real window need an
+interactive Windows session: with <code>QT_QPA_PLATFORM=offscreen</code> the OpenGL view stays empty and the fonts are
+missing (<code>afm_gui_shots.py</code>).</li>
+<li><code>build_pdf.py</code> numbers chapters, sections, figures and tables, builds the table of contents (two layout
+passes for the page numbers), adds header and footer and writes <code>TorqueForge3D_Documentation.pdf</code>. A missing
+image or reference is reported and shown as a red placeholder; the build does not fail.</li>
+</ul>
+
+<h2>Files</h2>
+<p class="tcaption" id="tab-docfiles">Files under <code>docs/3d/pdf/</code>.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="34%">File</th><th>Content</th></tr>
+<tr><td><code>build_pdf.py</code></td><td>the builder (see above)</td></tr>
+<tr><td><code>make_figures.py</code></td><td>figure generation (also the transverse-flux figures
+<code>tfm_*.png</code>, geometry only)</td></tr>
+<tr><td><code>gui_shots.py</code></td><td>screenshots of the earlier radial-flux 3D GUI (Model View and 3D FEM boxes,
+which no longer exist); not run by <code>make_figures.py</code>, its <code>gui_3d_*.png</code> are not used</td></tr>
+<tr><td><code>afm_gui_shots.py</code></td><td>screenshots of the axial-flux class of the GUI incl. the field picture (real window,
+runs a 2.5D rotation; <code>--no-run</code>: without it)</td></tr>
+<tr><td><code>make_afm_figures.py</code></td><td>figures of the axial-flux chapter (<code>--fem</code>: also the 2.5D
+rotation)</td></tr>
+<tr><td><code>title.html</code></td><td>title page with abstract (<code>{date}</code> is replaced by the build date)</td></tr>
+<tr><td><code>style.css</code></td><td>stylesheet (Qt rich-text CSS subset; px = 1/96 in)</td></tr>
+<tr><td><code>chapters/NN_name.html</code></td><td>one HTML fragment per chapter; <b>every</b> file is included, in name
+order; names starting with <code>9</code> are appendices (A, B, …)</td></tr>
+<tr><td><code>figures/*.png</code></td><td>figures; <code>afm_*.png</code> are reserved for the axial-flux chapter,
+<code>tfm_*.png</code> for the transverse-flux chapter</td></tr>
+</table>
+
+<h2>Adding or replacing a chapter (e.g. axial-flux machines)</h2>
+<ol>
+<li>Replace <code>chapters/60_axial_flux.html</code> (or add a new file such as <code>chapters/65_afm_results.html</code>;
+the two-digit prefix sets the position). The file is an HTML fragment – no <code>&lt;html&gt;</code>/<code>&lt;body&gt;</code>
+– that starts with exactly one <code>&lt;h1&gt;Title&lt;/h1&gt;</code>; use <code>&lt;h2&gt;</code> and
+<code>&lt;h3&gt;</code> for sections. Do not number headings, figures or tables yourself.</li>
+<li>Put the figures into <code>figures/afm_*.png</code> (any PNG; about 150 dpi and up to ~1800 px wide works well). They
+are referenced relative to <code>docs/3d/pdf/</code>:
+<pre class="code">&lt;div class="figure" id="fig-afm-yokeless"&gt;&lt;img src="figures/afm_yokeless.png" width="80%"&gt;
+&lt;p class="caption"&gt;Yokeless machine, 3D model and multi-slice cut.&lt;/p&gt;&lt;/div&gt;
+
+As shown in {{fig:afm-yokeless}}, ...            → "As shown in Figure 23, ..."
+&lt;p class="tcaption" id="tab-afm-topologies"&gt;AFM topologies.&lt;/p&gt;
+&lt;table class="data" width="100%" cellpadding="3"&gt; &lt;tr&gt;&lt;th&gt;…&lt;/th&gt;&lt;/tr&gt; … &lt;/table&gt;
+see {{tab:afm-topologies}}, chapter {{ch:60_axial_flux}}</pre>
+<code>width</code> is a percentage of the text width (default 100 %). Figure ids must be unique in the whole document.</li>
+<li>Code: <code>&lt;pre class="code"&gt;…&lt;/pre&gt;</code>; a highlighted box: <code>&lt;div class="note"&gt;…&lt;/div&gt;</code>;
+formulas as text with <code>&lt;sub&gt;</code>/<code>&lt;sup&gt;</code> and Unicode (Qt rich text has no math
+typesetting). Do not nest <code>&lt;div&gt;</code> inside a figure or note.</li>
+<li>In the text, a reference is written with single braces; double braces give the literal text (as in the
+example above).</li>
+<li>Rebuild with <code>build_pdf.py</code> (add <code>--png N</code> to look at page N) and check the console for
+"missing:" lines. If the AFM figures are produced by a script, either add a function to <code>make_figures.py</code> (one
+entry in <code>FIGURES</code>) or keep a separate script that writes <code>figures/afm_*.png</code>.</li>
+</ol>

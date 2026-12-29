@@ -1,0 +1,47 @@
+<h1 id="ch-limits">Annahmen und Grenzen</h1>
+<ul><li><b>2D, magnetostatisch</b>: keine Endeffekte, keine Wickelkopfstreuung, kein transienter Löser für die Maschine. Spannungsgespeister Betrieb ist nicht enthalten; Wirbelströme wirken nicht
+        auf das Feld zurück. Die Stromverdrängung in der Statorwicklung rechnet das Nut-Submodell der AC-Wicklungsverluste
+        nach, wenn eine AC-Methode gewählt ist (Kapitel&nbsp;{ref:ch-ac}).</li><li><b>Rotor-Stufenschrägung</b> als Mehrschnittmodell (2D-Schnitte, kein axialer Fluss zwischen den Segmenten); eine stetige Schrägung
+        wird durch Stufen angenähert.</li><li><b>Magnet-Wirbelstromverluste</b> (<code class="file">femm/magnet_losses.py</code>) aus der Rotation über eine volle Periode (auch in den
+        Verlust- und Wirkungsgradkennfeldern): <span class="m">A_z</span> jedes Magnetelements wird im Rotorsystem Fourier-zerlegt, je isoliertem Segment
+        wird der Mittelwert abgezogen (Nettostrom null), Verlustdichte <span class="m">\sigma\omega_n^2|\hat A_n-\langle\hat A_n\rangle|^2/2</span> je Harmonischer.
+        Segmentierung über die Breite in der Nachbearbeitung, axiale Segmentierung und endliche Länge über einen analytischen
+        Endfaktor des Rechtecksegments; Leitfähigkeit und Segmentierung wirken live, Verlust <span class="m">\propto f^2</span>. Grenze: widerstandsbegrenzt,
+        die Rückwirkung der Wirbelströme auf das Feld ist vernachlässigt – bei Segmenten, die nicht schmal gegen die Eindringtiefe sind,
+        wird der Verlust überschätzt (Warnung). Ferrit ist ein Isolator (keine Magnetverluste).</li><li><b>Homogenisierte Spulen</b>: Stromdichte gleichmäßig über die Spulenseite; Einzelleiter werden nicht aufgelöst.</li><li><b>Sinusförmige Ströme</b>; Spannungen als Grundwelle (Kennlinien, Kennfelder).</li><li><b>Flusskennfelder</b> standardmäßig bei fester Rotorlage (wahlweise über 1/6 oder eine volle Rotation gemittelt); Verlustkennfelder mitteln immer über eine volle Periode.</li><li><b>Eisenverluste</b> nach Bertotti je Harmonischer (rotierende Felder als Summe zweier Komponenten), ohne Minorschleifen-Korrektur,
+        Rückwirkung der Wirbelströme auf das Feld vernachlässigt; Rotorverlust bei nicht ganzzahligem <span class="m">Q/p</span> nur eine Schätzung.</li><li><b>Kupferverluste</b> mit Gleichstromwiderstand bei fester, je Wicklung vorgegebener Temperatur; die Stromverdrängung
+        nur mit einer AC-Methode (Kapitel&nbsp;{ref:ch-ac}, sonst fehlt sie). PWM-Oberschwingungen fehlen immer. Ohne
+        AC-Methode ist der Wirkungsgrad daher überschätzt, am meisten bei hoher Drehzahl.</li><li><b>Temperaturen</b> sind Eingaben; es gibt kein thermisches Modell.</li><li><b>Lastprofil</b>: quasistatisch, Betriebspunkte aus den stationären Wirkungsgradkennfeldern (keine Dynamik der Regelung).</li><li><b>Kurzschluss</b>: bei konstanter Drehzahl, Dämpfung durch Wirbelströme im Rotor vernachlässigt (konservativ); das lineare Modell
+        ist bei vergrabenen Magneten nicht konservativ (gekennzeichnet).</li><li><b>Magnete</b>: lineare Entmagnetisierungsgerade, reversible Temperaturabhängigkeit von <span class="m">B_r</span>.</li><li><b>Entmagnetisierung</b> – zwei Analysen mit eigenem Häkchen, eigener Erledigt-Markierung und eigenem Fingerabdruck:
+        die <b>Prüfung</b> (Karte D, <b class="ui">Demagnetisation check</b>) löst nur die Lastfälle (einzelne Strompunkte) und gibt je Fall den
+        entmagnetisierten Anteil und „sicher“ / „DEMAGNETISED“ – schnell, Koerzitivfeldstärke, Knickfaktor und Toleranz werden live
+        ausgewertet; der <b>kritische Strom</b> (Karte Ic, <b class="ui">Critical current</b>) löst die Fälle längs ihrer Stromrichtung und über der
+        Temperatur nach (unten) – eine Option der Prüfung: er läuft nur mit angehakter Prüfung (abgehakt bleibt sein Häkchen unsichtbar gesetzt, es läuft aber nichts davon) und rechnet auf deren Lösungen;
+        neue Sorte, <span class="m">H_{cJ}</span>, Knickfaktor oder Toleranz machen nur ihn veraltet (HESM: die Toleranz wählt das Erregerende, also auch die
+        Prüfung). d-q-Karte und Kurzschlusskarte sind Prüfungen an vielen einzelnen Strompunkten und Optionen der Prüfung. Die 3D-Maschinenklassen (AFM, TFM) haben nur die Prüfung (ihr kritischer Strom bleibt
+        die lineare Schätzung zwischen den Lösungen, als unbestätigt gekennzeichnet). Je Magnetelement wird die
+        Feldkomponente längs der Magnetisierung <span class="m">H_\parallel = \bm B\cdot\hat{\bm m}/(\mu_0\mu_r) - H_c</span> mit dem Knickfeld
+        <span class="m">H_k(T) = k\,H_{cJ}(T)</span> (Knickfaktor <span class="m">k</span>, <span class="m">H_{cJ}</span> mit Temperaturkoeffizient bei Magnettemperatur) verglichen, in den Lastfällen
+        Leerlauf, Überstrom <span class="m">-i_d = k_{OC}\hat I_{max}</span>, ein benutzerdefinierter Betriebspunkt (<span class="m">i_d = -\hat I\sin\gamma</span>, <span class="m">i_q = \hat I\cos\gamma</span>) und
+        Spitze des dreiphasigen Kurzschlusses („Automatic“: die Flusskennfelder, wenn sie
+        den ganzen Übergang abdecken, sonst gesättigte Kennlinien aus FEMM-Lösungen auf seinem Pfad, an der Spitze nachgelöst; linear
+        – als nicht konservativ gekennzeichnet – oder manuell), jeweils über eine Nutteilung. Ergebnisse: Reserve je Element, entmagnetisierter
+        Volumenanteil je Magnet und kritischer Strom (tolerierter Volumenanteil, Standard 1&#8239;%), auch über der Magnettemperatur. Der kritische
+        Strom wird mit FEMM nachgelöst, bis zwei Lösungen ihn auf 1&#8239;% einschließen (eine lineare Extrapolation aus einem Lastfall liegt bis
+        80&#8239;% daneben, bei vergrabenen Magneten auf der unsicheren Seite); über der Temperatur wird er nachgelöst, bis Lösungen jeden Punkt
+        innerhalb <span class="m">\times1{,}5</span> einschließen (sonst gestrichelt). Erweiterungen: d-q-Karte des entmagnetisierten Anteils (<span class="m">\hat I = 0\ldots
+        k\hat I_{max}</span>) und Kurzschlusskarte über Betriebspunkten des Wirkungsgradkennfelds.
+        <b>HESM</b>: Die Erregerwicklung wirkt auf die Magnete wie ein zweiter, rotorfester d-Strom im Erregerstrombereich
+        <span class="m">I_{f,min}\ldots I_{f,max}</span>. Welches Ende ungünstiger ist, hängt vom Flusspfad ab: Magnete in Reihe zum Fluss der Erregerwicklung entmagnetisiert der
+        Erregerstrom, der sie schwächt; Magnete in einem Parallelpfad kann auch der Erregerstrom entmagnetisieren, der den Luftspaltfluss
+        verstärkt (die Wicklung treibt dann einen Teil ihres Flusses rückwärts durch die Magnete). Keines von beiden wird angenommen. <span class="m">H_\parallel</span> ist (bis auf Sättigung) linear in <span class="m">i_f</span>, der
+        ungünstigste Erregerstrom liegt also an einem Ende des Bereichs: Leerlauf und Überstrom (ohne Überstromfall: Leerlauf) werden an
+        beiden Enden gelöst (<span class="m">I_{f,min}</span> und <span class="m">I_{f,max}</span>; <span class="m">2\times</span> die Lagen mehr); das Ende mit dem kleineren <span class="m">H_\parallel</span> beim tolerierten Volumenanteil
+        ist der Erregerstrom aller Lastfälle, des Nachlösens des kritischen Stroms und der d-q-Karte. Die Tabelle nennt ihn und beide Werte.
+        Schon mit <span class="m">I_{f,min} = 0</span> ist meist <span class="m">i_f = 0</span> (Erregung aus) das ungünstigere Ende
+        (<code>hesm_v</code> 70 statt 123&#8239;A, <code>hesm_bar</code> 207 statt 340&#8239;A). Ein negatives <span class="m">I_{f,min}</span> setzt die Magnete dem
+        entmagnetisierenden Ende aus: Mit <span class="m">I_{f,min} = -I_{f,max}</span> entmagnetisieren die Standard-HESM bei viel kleineren Strömen (FEMM, grobes Netz, kritischer
+        Strom <span class="m">-i_d</span>: <code>hesm_v</code> 21 statt 123&#8239;A, <code>hesm_surface</code> 31 statt 98&#8239;A, <code>hesm_spoke</code> 63 statt 204&#8239;A).
+        Ein Kurzschlussfall entfällt bei Erregerwicklung.
+        Grenze: Das FEMM-Modell bleibt linear; die Prüfung findet den <i>Beginn</i> der irreversiblen Entmagnetisierung, das Feld
+        danach und der Remanenzverlust werden nicht berechnet.</li><li><b>Mechanische Verluste</b> nicht enthalten; Drehmoment = Luftspaltdrehmoment.</li><li><b>Rotormechanik</b> nur Fliehkraft, linear-elastisch, alle Teile verbunden (Kapitel&nbsp;{ref:ch-mech}).</li></ul>

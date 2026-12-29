@@ -1,0 +1,30 @@
+<h1 id="ch-plan">Analyseplan und Lösungsanzahlen</h1>
+<p><code>analysis_plan</code> (<code class="file">femm/settings.py</code>) löst die Auswahl des Analyses-Tabs mit allen Abhängigkeiten auf:</p>
+<ul><li>Die Verluste kommen aus der Rotation über die volle Periode.</li><li><b class="ui">Drive-cycle losses</b> hakt das Wirkungsgradkennfeld an; sie selbst lösen nichts (Kapitel&nbsp;{ref:ch-lp}).</li><li>Die Lagen je Periode von Rotation (Standard) und Verlustkennfeld (Presets Medium und Accurate) werden auf die Nutharmonischen angehoben (mindestens 4
+        bzw. 8 je Nutteilung, Abschnitt&nbsp;{ref:sec-iron}); der Plan nennt das als Hinweis, beim Preset Fast warnt er, dass die Rotorverluste unterschätzt werden.</li><li>Das Preset <b class="ui">Ultra fast</b> löst je Punkt <code>em_flux_positions</code> Lagen über <span class="m">60^\circ</span> el. (ohne die
+        Sechstelperiodensymmetrie über <span class="m">360^\circ</span>), nicht halbiert und nicht angehoben, ohne Verlustintegrale und ohne AC-Kennfeld
+        (<code>em_flux_only</code>; Abschnitt&nbsp;{ref:sec-eff-presets}).</li><li>Mit <i>Adaptive</i> kommen zu Fluss- und Verlustkennfeldern die Zusatzstufen und die Proben, die sie platzieren (<code>adaptive.probe_count</code>,
+        Abschnitt&nbsp;{ref:sec-adaptive}).</li><li>Die Drehmoment-Drehzahl-Methoden Medium und Accurate erzeugen eigene Flusskennfelder (grobes polares Gitter, <span class="m">k=1</span>; fest bzw. 1/6 Rotation mit 6 Lagen),
+        sofern <b class="ui">Flux map generation</b> nicht angehakt ist; sonst nutzt die Kennlinie diese Kennfelder, und es wird kein Winkelsweep gerechnet.</li><li>Folgepolmaschinen rotieren immer über die volle Periode (keine Halbwellensymmetrie); das gilt auch für den Leerlauf.</li><li>Mit Erregerwicklung (EESM, HESM) kommen die Erregerstufen über <span class="m">i_f/I_{f,max} = I_{f,min}/I_{f,max}\ldots1</span> hinzu; mit
+        <span class="m">I_{f,min}&lt;0</span> behalten sie ihre Stufenweite, <span class="m">i_f = 0</span> ist eine Stufe (<code>field_fractions</code>). Der schnelle Winkelsweep
+        der Drehmoment-Drehzahl-Kennlinie wird bei einer HESM und bei <span class="m">I_{f,min}\ne0</span> je Erregerstufe im Abstand <span class="m">\tfrac12 I_{f,max}</span> gerechnet.</li><li>Generatorbetrieb (<b class="ui">Motor and generator</b>) erweitert die Winkel des Verlustkennfelds bis <span class="m">180^\circ-\gamma_{min}</span>.</li><li>Halbwellensymmetrische Maschinen lösen bei voller Periode nur die Hälfte der Lagen (gerade Lagenzahl), Abschnitt&nbsp;{ref:sec-halfwave}.</li><li>Entmagnetisierungsprüfung und kritischer Strom sind getrennte Teile (Kapitel&nbsp;{ref:ch-demag}): Der kritische Strom ist eine Option der Prüfkarte
+        und läuft nur mit angehakter Prüfung; Lastfälle, Toleranz und Lagen teilen beide.</li><li>Das Simulationsmodell löst eigene <span class="m">i_d\times i_q</span>-Kennfelder (Kapitel&nbsp;{ref:ch-sim}), die AC-Wicklungsverluste eigene Feldlösungen
+        oder eine Auswertung je Teil (Kapitel&nbsp;{ref:ch-ac}).</li><li>Die Mechanik zählt als eine zusätzliche Lösung (Rotornetz in einer eigenen FEMM-Sitzung); für die Zahl paralleler Instanzen wird sie nicht mitgezählt.</li></ul>
+<p>Lösungszahl (<code>solutions</code> des Plans, die Summe seiner <code>counts</code>):</p>
+<div class="eq align">N = N_{sk}\big(N_{static} + N_{rot} + N_{oc} + N_{map} + N_{sweep} + N_{em} + N_{demag} + N_{crit} + N_{dmap} + N_{scmap} + N_{sim}\big)\\
+\qquad + N_{probe} + N_{mech} + N_{AC},</div>
+<p>mit <span class="m">N_{rot} = \operatorname{round}(n_{60}\Delta/60)</span>, <span class="m">N_{oc} = \operatorname{round}(n_{60,oc}\Delta_{oc}/60)</span>,
+<span class="m">N_{map} = n_dn_q\,n_f\,n_{pos}</span> (kartesisch, <span class="m">n_d</span> einschließlich <span class="m">i_d=0</span>) bzw. <span class="m">((n_I-1)n_\gamma+1)\,n_f\,n_{pos}</span> (polar),
+<span class="m">n_{pos} = 1</span> bei fester Rotorlage, sonst <span class="m">\operatorname{round}(n_{60,map}\Delta_{map}/60)</span>,
+<span class="m">N_{sweep} = (n_\gamma+1)\,n_{f,ts}</span> (schneller Winkelsweep, <span class="m">n_{f,ts}</span> Erregerstufen, sonst 1),
+<span class="m">N_{em} = ((n_{I,em}-1)\,n_{\gamma,em}+1)\,n_{f,em}\,N_{pos}</span> mit den Stufen einschließlich Teillast- und adaptiven Zusatzstufen
+(Tabelle&nbsp;{ref:tab-eff-presets}), <span class="m">N_{demag}</span>, <span class="m">N_{crit}</span>, <span class="m">N_{dmap}</span>, <span class="m">N_{scmap}</span> die Lösungen von
+Entmagnetisierungsprüfung, kritischem Strom und ihren Karten (Schätzung, Kapitel&nbsp;{ref:ch-demag}), <span class="m">N_{sim}</span> die des Simulationsmodells,
+<span class="m">N_{probe}</span> die Proben adaptiver Stufen, <span class="m">N_{AC}</span> die der AC-Verluste und <span class="m">N_{sk}</span> die Zahl der
+Schrägungsstufen (Abschnitt&nbsp;{ref:sec-skew}; 1 ohne Schrägung); bei voller Periode und Halbwellensymmetrie zählen <span class="m">N_{rot}</span>, <span class="m">N_{oc}</span>, <span class="m">n_{pos}</span>
+und <span class="m">N_{pos}</span> (außer bei Ultra fast) zur Hälfte.
+Jede Analyse ist ein eigener Teil des Laufs mit eigener Lösungszahl; bereits gelöste Teile werden übersprungen.
+Der Kopf des Analyses-Tabs nennt <span class="m">N</span> der angehakten Analysen mit Zeitschätzung und Instanzenzahl
+(<code>_update_analyses_head</code>); jede angehakte Karte zeigt in ihrer Zusammenfassung, was sie mit ihren Einstellungen löst, und ihre eigene
+Lösungszahl (<code>_update_card_summaries</code>; die Lastprofilverluste ohne eigene Lösungen), während des Laufs den gelösten Anteil
+(Kapitel&nbsp;{ref:ch-gui})</p>

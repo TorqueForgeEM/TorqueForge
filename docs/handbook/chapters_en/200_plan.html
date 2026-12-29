@@ -1,0 +1,30 @@
+<h1 id="ch-plan">Analysis plan and solution counts</h1>
+<p><code>analysis_plan</code> (<code class="file">femm/settings.py</code>) resolves the selection of the Analyses tab with all its dependencies:</p>
+<ul><li>The losses come from the rotation over the full period.</li><li><b class="ui">Drive-cycle losses</b> ticks the efficiency map; it solves nothing itself (Chapter&nbsp;{ref:ch-lp}).</li><li>The positions per period of the rotation (Standard) and of the loss map (presets Medium and Accurate) are raised to the slot harmonics (at least 4
+        and 8 per slot pitch, respectively, Section&nbsp;{ref:sec-iron}); the plan states this as a note; with the preset Fast it warns that the rotor losses are underestimated.</li><li>The preset <b class="ui">Ultra fast</b> solves <code>em_flux_positions</code> positions per point over <span class="m">60^\circ</span> el. (without the
+        sixth-period symmetry over <span class="m">360^\circ</span>), not halved and not raised, without loss integrals and without AC map
+        (<code>em_flux_only</code>; Section&nbsp;{ref:sec-eff-presets}).</li><li>With <i>Adaptive</i>, the flux and loss maps get the additional levels and the probes that place them (<code>adaptive.probe_count</code>,
+        Section&nbsp;{ref:sec-adaptive}).</li><li>The torque-speed methods Medium and Accurate generate their own flux maps (coarse polar grid, <span class="m">k=1</span>; fixed or 1/6 rotation with 6 positions, respectively),
+        unless <b class="ui">Flux map generation</b> is ticked; otherwise the characteristic uses those maps, and no angle sweep is computed.</li><li>Consequent-pole machines always rotate over the full period (no half-wave symmetry); this also applies to the open circuit.</li><li>With a field winding (EESM, HESM) the field levels over <span class="m">i_f/I_{f,max} = I_{f,min}/I_{f,max}\ldots1</span> are added; with
+        <span class="m">I_{f,min}&lt;0</span> they keep their level spacing, <span class="m">i_f = 0</span> is a level (<code>field_fractions</code>). The fast angle sweep
+        of the torque-speed characteristic is computed for a HESM and for <span class="m">I_{f,min}\ne0</span> per field level at a spacing of <span class="m">\tfrac12 I_{f,max}</span>.</li><li>Generator operation (<b class="ui">Motor and generator</b>) extends the angles of the loss map up to <span class="m">180^\circ-\gamma_{min}</span>.</li><li>Half-wave-symmetric machines solve only half of the positions over a full period (even number of positions), Section&nbsp;{ref:sec-halfwave}.</li><li>Demagnetisation check and critical current are separate parts (Chapter&nbsp;{ref:ch-demag}): the critical current is an option of the check card
+        and runs only with the check ticked; both share load cases, tolerance and positions.</li><li>The simulation model solves its own <span class="m">i_d\times i_q</span> maps (Chapter&nbsp;{ref:ch-sim}), the AC winding losses their own field solutions
+        or an evaluation per part (Chapter&nbsp;{ref:ch-ac}).</li><li>The mechanics counts as one additional solution (rotor mesh in its own FEMM session); it is not counted for the number of parallel instances.</li></ul>
+<p>Number of solutions (<code>solutions</code> of the plan, the sum of its <code>counts</code>):</p>
+<div class="eq align">N = N_{sk}\big(N_{static} + N_{rot} + N_{oc} + N_{map} + N_{sweep} + N_{em} + N_{demag} + N_{crit} + N_{dmap} + N_{scmap} + N_{sim}\big)\\
+\qquad + N_{probe} + N_{mech} + N_{AC},</div>
+<p>with <span class="m">N_{rot} = \operatorname{round}(n_{60}\Delta/60)</span>, <span class="m">N_{oc} = \operatorname{round}(n_{60,oc}\Delta_{oc}/60)</span>,
+<span class="m">N_{map} = n_dn_q\,n_f\,n_{pos}</span> (Cartesian, <span class="m">n_d</span> including <span class="m">i_d=0</span>) or <span class="m">((n_I-1)n_\gamma+1)\,n_f\,n_{pos}</span> (polar),
+<span class="m">n_{pos} = 1</span> at a fixed rotor position, otherwise <span class="m">\operatorname{round}(n_{60,map}\Delta_{map}/60)</span>,
+<span class="m">N_{sweep} = (n_\gamma+1)\,n_{f,ts}</span> (fast angle sweep, <span class="m">n_{f,ts}</span> field levels, otherwise 1),
+<span class="m">N_{em} = ((n_{I,em}-1)\,n_{\gamma,em}+1)\,n_{f,em}\,N_{pos}</span> with the levels including the part-load and adaptive additional levels
+(Table&nbsp;{ref:tab-eff-presets}), <span class="m">N_{demag}</span>, <span class="m">N_{crit}</span>, <span class="m">N_{dmap}</span>, <span class="m">N_{scmap}</span> the solutions of
+the demagnetisation check, the critical current and their maps (estimate, Chapter&nbsp;{ref:ch-demag}), <span class="m">N_{sim}</span> those of the simulation model,
+<span class="m">N_{probe}</span> the probes of adaptive levels, <span class="m">N_{AC}</span> those of the AC losses and <span class="m">N_{sk}</span> the number of
+skew steps (Section&nbsp;{ref:sec-skew}; 1 without skew); over a full period with half-wave symmetry, <span class="m">N_{rot}</span>, <span class="m">N_{oc}</span>, <span class="m">n_{pos}</span>
+and <span class="m">N_{pos}</span> (except with Ultra fast) count half.
+Every analysis is a separate part of the run with its own number of solutions; parts already solved are skipped.
+The head of the Analyses tab states <span class="m">N</span> of the ticked analyses with a time estimate and the number of instances
+(<code>_update_analyses_head</code>); every ticked card shows in its summary what it solves with its settings, and its own
+number of solutions (<code>_update_card_summaries</code>; the load-profile losses without solutions of their own), and during the run the solved share
+(Chapter&nbsp;{ref:ch-gui}).</p>

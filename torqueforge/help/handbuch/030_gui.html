@@ -1,0 +1,181 @@
+<html><head><meta charset="utf-8"><title>Bedienoberfläche und Arbeitsablauf</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="015_modelle.html">‹ zurück: 2&nbsp;&nbsp;Modellübersicht: welches Modell hinter welchem Ergebnis steht</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="040_geo.html">weiter ›: 4&nbsp;&nbsp;Geometrie</a></td></tr></table><a name="ch-gui"></a><h1 id="ch-gui">3&nbsp;&nbsp;Bedienoberfläche und Arbeitsablauf</h1>
+<a name="s-030_gui-1"></a><h2 id="s-030_gui-1">3.1&nbsp;&nbsp;Fensteraufbau</h2>
+<p>Das Hauptfenster ist zweigeteilt. Links stehen die Eingaben, rechts die Ansichten. Oben links liegen Logo und die Projektknöpfe
+<b class="ui">New</b> (Strg+N, leeres Modell mit den Standardeinstellungen), <b class="ui">Open</b> (Strg+O, Projekt <code class="file">.tqf</code> oder Python-Modellskript <code class="file">.py</code>),
+<b class="ui">Save</b> (Strg+S) und <b class="ui">Save as…</b> (Strg+Umschalt+S, auch als Python- oder MATLAB-Skript, Kapitel&nbsp;<a href="180_project.html#ch-project">20</a> und&nbsp;<a href="190_api.html#ch-api">21</a>).
+Beim Programmstart und bei <b class="ui">New</b> ist eine IPMSM mit einfacher V-Lage eingestellt.</p>
+<p>Die Eingaben sind als <b>Schrittleiste</b> angeordnet: Die Auslegung wird von links nach rechts durchlaufen; bereits durchlaufene
+Schritte sind blau gefüllt, der aktuelle orange; <b class="ui">Back</b>/<b class="ui">Next</b> unter der Seite gehen einen Schritt weiter. Rechts in der Leiste,
+abgesetzt, liegen die Einstellungen Calibration, FEMM und Display.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Schritt</b></th><th><b>Inhalt</b></th><th><b>zugehörige Ansicht</b></th></tr>
+<tr><td>1 Topology</td><td>Bauform (Innenläufer, Außenläufer, Doppelrotor) und Rotorfamilie als Knöpfe mit Schemaskizze, dann der Rotortyp; beim Doppelrotor die Statorbauart</td><td>Cross-Section</td></tr>
+<tr><td>2 Geometry</td><td>Unter-Tabs Stator (mit aktiver Länge), Rotor und Pole Slot Combination Matrix</td><td>Cross-Section</td></tr>
+<tr><td>3 Windings</td><td>Windungen je Spule, Parallelzweige, Schaltung (Stern/Dreieck), Kupferfüllfaktor, Strangwiderstand; EESM: Erregerwindungen je Pol, Füllfaktor</td><td>Winding</td></tr>
+<tr><td>4 Materials</td><td>alle Bauteile mit Material, Eisenverlustdaten, mechanische Daten</td><td>Cross-Section</td></tr>
+<tr><td>5 Operating Point</td><td>vier Gruppen: <b class="ui">Drive Limits</b> (<i>Î</i><sub><i>max</i></sub> oder <i>Ĵ</i><sub><i>Cu</i>,<i>max</i></sub>, <i>I</i><sub><i>f</i>,<i>min</i></sub>, <i>I</i><sub><i>f</i>,<i>max</i></sub> oder <i>J</i><sub><i>f</i>,<i>Cu</i>,<i>max</i></sub>, <i>U</i><sub><i>dc</i></sub>, <i>n</i><sub><i>max</i></sub>; Kapitel&nbsp;<a href="060_exc.html#ch-exc">6</a>), <b class="ui">Single Operating Point</b> (Drehzahl, Strangstrom <i>oder</i> Stromdichte, Stromwinkel; EESM/HESM: Erregerstrom), <b class="ui">Drive Temperatures</b> (Wicklungen, Magnete), <b class="ui">Load Profile</b> (Kapitel&nbsp;<a href="150_lp.html#ch-lp">15</a>)</td><td>Cross-Section, Load Profile</td></tr>
+<tr><td>6 Analyses</td><td>eine Karte je Analyse mit Häkchen, Fortschrittsring, eigenem <b class="ui">Run</b> und ihren Einstellungen; darunter das <b class="ui">Log</b>, unten links <b class="ui">Run Analyses</b></td><td>Results</td></tr>
+<tr><td>Calibration</td><td>Faktoren auf die Materialdaten (Abschnitt&nbsp;<a href="060_exc.html#sec-cal">6.7</a>)</td><td>B–H Curves</td></tr>
+<tr><td>Solver</td><td>Modellausdehnung, Rotorlage, Netz, Löser, Löser-Fenster, parallele Prozesse</td><td>Cross-Section</td></tr>
+<tr><td>Display</td><td>Theme (Sonne-/Mond-Knöpfe), Ansicht (Sektor/360°), Anzeigeoptionen, Bauteil- und Phasenfarben, Rotationsanimation</td><td>Cross-Section</td></tr>
+</table>
+<p><b>Tab-Synchronisation:</b> Beim Wechsel des Schritts wird die zugehörige rechte Ansicht ausgewählt (Tabelle oben, <code>VIEW_FOR_TAB</code>).
+Die rechten Tabs bleiben frei umschaltbar.</p>
+<p>Die rechte Seite enthält</p>
+<ul><li><b class="ui">Cross-Section</b>: Querschnitt (Sektor oder Vollmaschine, Umschaltknopf oben rechts) mit Legende, optional Saatpunkten, Gitter,
+        Phasenfarben und Magnetisierungspfeilen; Stator und Rotor lassen sich ausblenden (Display); <b class="ui">Reset Defaults</b>, <b class="ui">Export Figure</b>, <b class="ui">Export Geometry…</b> (JSON oder DXF),</li><li><b class="ui">Winding</b>: Unter-Tabs <b class="ui">Analysis</b> (Spulenweite, Zonenplan, Spektrum, Nutenstern), <b class="ui">Connection</b> (Verschaltung),
+        <b class="ui">Winding Diagram</b> (abgewickeltes Wickelschema), <b class="ui">Stator View</b> und <b class="ui">Slot Fill</b> (Leiter in der Nut),</li><li><b class="ui">B–H Curves</b>: B–H-Kurven der Bleche bzw. Entmagnetisierungsgeraden der Magnete mit Vorschau (Abschnitt&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>),</li><li><b class="ui">Load Profile</b>: das Lastprofil des Operating-Point-Schritts (Fahrzyklus bzw. Drehzahl und Moment über der Zeit)
+        und seine Betriebspunkte als Drehzahl-Moment-Karte (Kapitel&nbsp;<a href="150_lp.html#ch-lp">15</a>); sichtbar, sobald das Lastprofil
+        angehakt ist (auch ohne <b class="ui">Drive-cycle losses</b>),</li><li><b class="ui">Results</b>: bis zu zehn Unter-Tabs: <b class="ui">Data Table</b> (ein Abschnitt je Analyse, wählbar, oder alle), <b class="ui">Fields</b> | <b class="ui">Single OP</b> (Diagramme des
+        Einzelbetriebspunkts: Einzelposition, Rotation, Leerlauf, Verluste), <b class="ui">Flux Maps</b>, <b class="ui">Torque–Speed</b>, <b class="ui">Efficiency</b>
+        (nach einem Verlustkennfeld-Lauf), <b class="ui">Load Profile</b>, <b class="ui">Demagnetisation</b> (nur mit Entmagnetisierungsergebnissen:
+        <b class="ui">Cases</b> – die Tabellenabschnitte der Prüfung und des kritischen Stroms, die auch in <b class="ui">Data Table</b> stehen; <b class="ui">Graphs</b>
+        – entmagnetisierter Anteil über dem Strom, Kurzschlussverlauf, kritischer Strom über der Temperatur, Karten) und
+        <b class="ui">Mechanics</b> (Fliehkraftspannung über der Drehzahl) und <b class="ui">Simulation Model</b> (Tabellen des Simulink-Modells,
+        Kapitel&nbsp;<a href="165_sim.html#ch-sim">18</a>); die Tabs der Analysen erscheinen, sobald sie Ergebnisse haben. <b class="ui">Show 2D Fields ›</b> über einem Diagramm
+        springt zur Feldansicht der Analyse, aus der es stammt (in TorqueForge 3D <b class="ui">Show 3D Fields ›</b> zu derselben Ansicht auf dem 3D-Modell).
+        <b class="ui">Fields</b> enthält alle Feldansichten, benannt nach dem Tab ihrer Analyse (<b class="ui">Single OP – Rotation</b>,
+        <b class="ui">Flux Maps – Field</b>, <b class="ui">Demagnetisation – &lt;Fall&gt;</b> je Lastfall mit <i>H</i><sub><i>d</i></sub>/<i>H</i><sub><i>k</i></sub> als Standard, <i>H</i><sub><i>d</i></sub> und den
+        Feldgrößen seiner Lösung, <b class="ui">Mechanics – Von Mises Stress</b>, …; bei Stufenschrägung ein Menü der Scheibe).
+        Nach jedem Lauf springt die Ansicht direkt auf <b class="ui">Fields</b> (Feldbild des Laufs).</li></ul>
+<p><b>Analysekarten</b> (<code class="file">gui/analysis_cards.py</code>, Reihenfolge und Einstellungen aus <code>ANALYSIS_GROUPS</code> in
+<code class="file">femm/settings.py</code>): Im Schritt Analyses ist jede Analyse eine Karte mit eigenem Symbol und eigener Farbe
+(<code class="file">gui/analysis_style.py</code>: ↻ Rotor Rotation, ∘ Open Circuit, <i>ψ</i> Flux Maps,
+T Torque–Speed, <i>η</i> Efficiency Map, <img src="../math/7ec939e6afae5e82.png" width="8" height="33" style="vertical-align: middle"> Drive-Cycle Losses, D Demagnetisation – mit dem kritischen Strom Ic als Option,
+<i>σ</i> Mechanics, S Simulation Model). Dieselben Symbole und Farben kennzeichnen die Diagramme, Feldansichten, Tabellenabschnitte und die
+Results-Tabs. Eine Karte besteht aus</p>
+<ul><li>dem Symbol im <b>Fortschrittsring</b>: leer, solange die Analyse nicht läuft; gestrichelt, wenn sie im Lauf wartet; während des Laufs der gelöste
+        Anteil in der Farbe der Analyse (ein drehender Bogen, solange der Anteil unbekannt ist); voller grüner Ring mit Häkchen, wenn sie für die aktuellen
+        Eingaben fertig ist. Zwischen den Meldungen des Lösers schätzt <code>RunEstimate</code> den Fortschritt aus der Zeit je Lösung und der Instanzenzahl,
+        damit der Ring weiterläuft; er läuft nie einer Meldung voraus;</li>
+<li>dem Häkchen mit dem Titel und – nur wenn angehakt – einer Zusammenfassung, was die Analyse mit ihren Einstellungen löst und wie viele Lösungen
+        das sind (die ausführliche Fassung als Tooltip);</li>
+<li>dem Status (<b class="ui">Queued</b>, <b class="ui">Running</b>, <b class="ui">Complete</b>), einem eigenen <b class="ui">Run</b>, das nur diese Analyse rechnet
+        (die anderen Häkchen bleiben, wie sie sind; bei den Lastprofilverlusten mit dem Wirkungsgradkennfeld), und <b class="ui">Results ›</b>, sobald sie fertig
+        ist, das ihre Ergebnisse zeigt;</li>
+<li>den Einstellungen, zugeklappt: Ein Klick auf die Karte öffnet sie und schließt die zuvor offene, der Pfeil hält eine Karte offen. Jede Option hat
+        eine „?“-Hilfe, oben in der offenen Karte steht, was die Analyse tut.</li></ul>
+<p>Über den Karten nennt der Kopf die FEMM-Lösungen der angehakten Analysen mit Zeitschätzung und wie viele fertig sind (Kapitel&nbsp;<a href="200_plan.html#ch-plan">22</a>). Unter
+den Karten sammelt das <b class="ui">Log</b> jede Meldung der Statuszeile mit Uhrzeit in der Farbe ihrer Art (Erfolg grün, Warnung gelb, Fehler rot,
+Fortschritt eines Laufs in einer sich aktualisierenden Zeile); zugeklappt (beim Start) zeigt es die letzte Meldung, <b class="ui">Copy</b> und
+<b class="ui">Clear</b> kopieren bzw. leeren es. Der Einzelpunkt hat keine eigene Karte mehr – die Rotation liefert Drehmoment, Flussverkettungen und Feldbild
+bei mehr Lagen und zeichnet die Luftspaltinduktion ihrer ersten Lage; Skripte rechnen ihn weiterhin (<code>run_static</code>).
+<b class="ui">Drive-cycle losses</b> hakt das Wirkungsgradkennfeld mit an (ausgegraut), weil die Verluste aus ihm stammen. Die AC-Wicklungsverluste haben keine
+eigene Karte: Ihre Methode steht im Windings-Schritt und gilt für Rotation, Leerlauf und Verlustkennfeld (Kapitel&nbsp;<a href="135_ac.html#ch-ac">13</a>).
+Eine eigene Verlustanalyse gibt es nicht: Die Verluste gehören zur Rotation und werden nur bei einer Rotation über die volle
+elektrische Periode (360°, <b class="ui">Rotation range</b> › <b class="ui">Full electrical period</b>) berechnet; die Rotationskarte weist darauf hin.</p>
+<a name="s-030_gui-2"></a><h2 id="s-030_gui-2">3.2&nbsp;&nbsp;Bedienelemente</h2>
+<dl>
+<dt><b>Topologieauswahl</b></dt><dd>Erster Schritt: Bauform und Rotorfamilie (EESM, PMSM, SynRM, PMa-SynRM) als Knöpfe mit Schemaskizze,
+  dann der genaue Rotortyp aus einer Liste (PMSM gegliedert in SPM und IPM). Ein Wechsel der Bauform behält den Rotortyp, ein Wechsel
+  der Familie stellt den dort zuletzt gewählten Typ wieder ein. Der eingestellte Stator bleibt beim Topologiewechsel erhalten,
+  der neue Rotor wird in den Luftspalt skaliert.
+  Liegen bereits Ergebnisse vor, fragt das Programm vor dem Wechsel nach, weil die Ergebnisse der alten Maschine verworfen werden.</dd>
+<dt><b>Geometrieeingaben</b></dt><dd>Alle Geometrieeingaben tragen eine einheitliche Beschriftung „Gruppe: Name Symbol [Einheit]“ und stehen in
+  fester Reihenfolge (Anzahlen, Radien, Bögen, Details; Barrierenlagen gruppiert). Die aktive Länge <i>L</i><sub><i>Fe</i></sub> steht beim Stator,
+  die Polpaarzahl als erste Rotorzeile. Die Vorschau aktualisiert sich bei jeder Eingabe. Mit <b class="ui">Scale the whole machine with the stator
+  outer radius R_out</b> skaliert eine Änderung von <i>R</i><sub><i>out</i></sub> alle Längen von Stator und Rotor mit demselben Faktor.</dd>
+<dt><b>Hilfe-Knöpfe</b></dt><dd>Parameter mit Erläuterung tragen ein kleines „?“. Beim Überfahren erscheint der Text als Tooltip, ein Klick pinnt ihn.</dd>
+<dt><b>Bemaßungs-Overlay</b></dt><dd>Beim Überfahren oder Bearbeiten eines Geometrieparameters zeichnet der Querschnitt das zugehörige Maß
+  (Maßlinie, Radius, Winkel, Kontur oder hervorgehobene Fläche) mit aktuellem Wert. Statormaße beziehen sich auf Nut&nbsp;1, Rotormaße auf den ersten Pol
+  (Abb.&nbsp;<a href="030_gui.html#fig-dims">2</a>). Abschaltbar unter <b class="ui">Display</b>.</dd>
+<dt><b>Material-Hervorhebung</b></dt><dd>Im Materials-Tab wird das überfahrene oder bearbeitete Bauteil im Querschnitt hervorgehoben: alles andere wird abgeblendet, das Bauteil umrandet und beschriftet.</dd>
+<dt><b>Spulen-Hervorhebung</b></dt><dd>Im Operating-Point-Schritt hebt der Querschnitt die Spulen der Wicklung hervor, deren Strom gerade bearbeitet
+  wird. Die Erregerspulenseiten sind mit F+ / F− beschriftet (Strom aus der bzw. in die Ebene; die gegen den Uhrzeigersinn liegende Seite
+  eines Nordpols führt + <i>J</i>).</dd>
+<dt><b>Theme</b></dt><dd>Hell oder dunkel über die Sonne-/Mond-Knöpfe unter <b class="ui">Display</b> (ohne gespeicherte Wahl folgt das Programm dem System). Die Wahl wird
+  gespeichert (QSettings), Diagramme, Tabellen und HTML-Ansichten folgen ihr: Die sichtbaren Elemente werden sofort umgestellt, verdeckte im Leerlauf bzw.
+  bevor sie gezeigt werden. Alle Seiten haben einen Kopf mit Titel und einer Zeile Erläuterung, Gruppen sind Karten mit ihrem Titel.</dd>
+<dt><b>Live-Informationen</b></dt><dd>Windings-, Operating-Point- und Solver-Schritt zeigen sofort, ohne Lösung, Windungszahlen, Stromdichten, Leiterquerschnitt,
+  Widerstände, Modellsektor und Netzgrößen (je Wicklung eine einzeilige Zusammenfassung, die volle Tabelle hinter <b class="ui">Details</b>).
+  Der Analyses-Schritt zeigt die Zahl der FEMM-Lösungen und eine Zeitschätzung.</dd>
+</dl>
+<a name="fig-dims"></a><div class="figure" id="fig-dims"><img src="figures/dim_stator_hs2.png" width="32%"><img src="figures/dim_ipmsm_alpha.png" width="32%"><img src="figures/dim_eesm_pole.png" width="32%"><p class="caption"><b>Abbildung 2:</b> Bemaßungs-Overlay: Nuttiefe <i>H</i><sub><i>s</i>2</sub> (Stator), V-Winkel <i>α</i><sub><i>V</i></sub> (IPMSM), Polschaftbreite (EESM).</p></div>
+<a name="s-030_gui-3"></a><h2 id="s-030_gui-3">3.3&nbsp;&nbsp;Typischer Arbeitsablauf</h2>
+<ol><li><b>Topologie</b> im ersten Schritt wählen.</li><li><b>Geometrie</b>: Stator (mit aktiver Länge) und Rotor einstellen. Die Vorschau aktualisiert sich live.
+        <b>Nut-/Polkombination</b> bei Bedarf in Geometry › Pole Slot Combination Matrix wählen (Zelle anklicken, <b class="ui">Apply to Machine</b>);
+        Spulenweite in der Winding-Ansicht prüfen.</li><li><b>Wicklung</b> im Windings-Schritt: Windungen je Spule, Parallelzweige, Stern/Dreieck, Füllfaktor, Strangwiderstand; bei EESM Erregerwindungen und Füllfaktor.</li><li><b>Materialien</b> festlegen (Blech, Magnet, Leiter, Welle, Eisenverlustdaten, mechanische Daten).</li><li><b>Betriebspunkt</b>: Antriebsgrenzen <i>Î</i><sub><i>max</i></sub>, <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> (EESM/HESM), <i>U</i><sub><i>dc</i></sub>, <i>n</i><sub><i>max</i></sub>; Einzelbetriebspunkt mit Drehzahl,
+        Strangstrom <i>Î</i> oder Stromdichte im Leiter <i>Ĵ</i><sub><i>Cu</i></sub> (Scheitelwerte), Stromwinkel <i>γ</i>, bei EESM <i>I</i><sub><i>f</i></sub>;
+        Wicklungs- und Magnettemperaturen; bei Bedarf ein Lastprofil.</li><li><b>Analysen</b> auswählen; bei Bedarf unter <b>Solver</b> Modellausdehnung, Netzqualität und parallele Prozesse anpassen,
+        unter <b>Calibration</b> Faktoren auf die Materialdaten setzen; mit <b class="ui">Run Analyses</b> alle angehakten oder mit <b class="ui">Run</b> einer
+        Karte eine einzelne Analyse starten. Der Lauf erfolgt im Hintergrund mit Fortschrittsringen, Statuszeile und Log; <b class="ui">■ Stop</b> bricht
+        ab. Nach dem FEMM-Lauf werden die Wirkungsgradkennfelder in einem eigenen Thread berechnet und danach die Verluste entlang des Lastprofils;
+        erst dann ist der Lauf fertig (Kapitel&nbsp;<a href="140_eff.html#ch-eff">14</a>).</li><li><b>Ergebnisse</b> in den Results-Tabs betrachten, Verlustdaten, Drehzahl, <i>U</i><sub><i>dc</i></sub>, Schaltung, Strategien live variieren,
+        mit <b class="ui">Export CSV…</b>, <b class="ui">Export Excel…</b>, <b class="ui">Export Figure…</b> und <b class="ui">Export All Plots…</b> sichern, das Projekt mit <b class="ui">Save</b> speichern.</li></ol>
+<p><b>Ergebnisse sammeln sich über mehrere Läufe, nichts wird doppelt gerechnet.</b> Werden später weitere Analysen gerechnet
+(z.&#8239;B. zuerst ein Einzelpunkt, danach die Flusskennfelder), ergänzen sie die angezeigten Ergebnisse. Jede Analyse, deren Ergebnis für
+die aktuellen Eingaben und ihre eigenen Einstellungen vorliegt (Rotations- und Leerlaufbereich und Lagen, Gitter, Auflösung und Rotorlage der Kennfelder,
+Auflösung, <i>γ</i><sub><i>min</i></sub> und <i>α</i> des Verlustkennfelds, Mechaniknetz und Blechdichte), ist im Analyses-Tab mit vollem grünem Ring und
+<b class="ui">Complete</b> markiert (statt <b class="ui">Run</b> dann <b class="ui">Results ›</b>) und wird beim nächsten Lauf übersprungen; gerechnet werden nur neue oder geänderte Analysen. Der Analyses-Tab
+zeigt, was noch zu rechnen ist und was bereits erledigt ist. Eine geänderte Einstellung einer Analyse entfernt ihre Markierung.
+Grundlage ist ein Fingerabdruck aller Eingaben, die die FEMM-Ergebnisse beeinflussen: Topologie, Geometrie, Wicklung (Nut-/Polzahl,
+Spulenweite, Windungen, Parallelzweige, Füllfaktoren), Erregung, Modellmaterialien einschließlich Stapelfaktor, Magnettemperatur,
+Sättigungs- und Remanenzkalibrierung, Schrägung und FEMM-Modelleinstellungen (Ausdehnung, aktive Länge, Rotorlage, Netz, Genauigkeit).
+Ändert sich eine davon, gehören die Ergebnisse nicht mehr zu den Eingaben: Sie bleiben sichtbar, aber alle Ergebnis-Reiter werden ausgegraut (Hinweis in der Statuszeile); kehren die Eingaben zurück, gelten sie wieder, der nächste Lauf ersetzt sie.
+<b>Veraltete Ergebnisse werden nie als aktuell gezeigt</b> (<code>core.current_results</code>): Jeder Ergebnisteil wird vor dem Anzeigen gegen
+seinen vollständigen Fingerabdruck und seine Ströme (Einzelbetriebspunkt bzw. Antriebsgrenzen) geprüft. Teile, deren eigene Eingaben oder
+Einstellungen sich geändert haben – etwa die Mechanikeingaben der Fliehkraftrechnung (Bandage, Übermaß, Netz, E-Modul, Magnetverbindung,
+Keildaten), <i>R</i><sub><i>s</i></sub>, <i>U</i><sub><i>dc</i></sub> und Flussgrundlage des Kurzschlusses der Entmagnetisierungsprüfung, die Eingaben der Wirkungsgradkennfelder bis
+<b class="ui">Run Analyses</b> sie neu berechnet (und mit ihnen die Verluste entlang des Lastprofils) –, zählen nicht mehr als aktuell;
+ein Hinweis <b class="ui">Stale – re-run: …</b> über der Tabelle und in der Statuszeile nennt sie. Kehren die Eingaben zurück, gelten sie wieder.
+<b>Veraltete Ergebnisse ausgegraut:</b> Die Ergebnis-Reiter, die einen veralteten Teil zeigen (Data Table, die Diagramm-Reiter seiner Analyse,
+Fields, Efficiency, Load Profile …), behalten ihren Inhalt, werden aber halbtransparent überdeckt; mittig stehen zwei Knöpfe:
+<b class="ui">Reset Settings</b> (grau) stellt alle Eingaben so her, wie sie beim Entstehen der Ergebnisse waren (Ansicht, Farben und gewählte
+Diagramme bleiben) – Overlay und Hinweis verschwinden; <b class="ui">Run Simulation</b> (blau) startet den Lauf wie <b class="ui">Run Analyses</b>
+und rechnet die veralteten Teile neu. Live ausgewertete Eingaben (unten) grauen nichts aus. Die Eingaben der Ergebnisse werden beim Lauf
+festgehalten und mit dem Projekt gespeichert (Abschnitt <code>result_inputs</code>), sodass <b class="ui">Reset Settings</b> auch nach dem Öffnen wirkt.
+Eingaben, die live aus den FEMM-Daten ausgewertet werden, behalten die Ergebnisse: Eisenverlustdaten (ohne Stapelfaktor), Leiterwerkstoff,
+Streckgrenze, Strangwiderstand und Wicklungstemperaturen, die Verlust- und Widerstandskalibrierung, Drehzahl, <i>U</i><sub><i>dc</i></sub>, <i>n</i><sub><i>max</i></sub>, Stern/Dreieck
+und die Auswerteeinstellungen im Analyses-Tab (Strategien, …). Ändert sich eine Eingabe während eines Laufs, wird dieser Lauf verworfen.
+Ergebnisse eines Projekts, dessen Eingaben diese Version anders liest (durch Datenbanksorten ersetzte Materialien, ungerade Leiterzahl je Nut
+einer Zweischichtwicklung) oder dessen Löser sich seitdem geändert hat, werden ebenfalls nicht verwendet (Warnung).</p>
+<p>Der FEMM-Lauf läuft in einem <code>QThread</code> (<code>StudyWorker</code>). Nach Ende berechnet das Hauptfenster
+die abgeleiteten Größen und übergibt alles an das Ergebnispanel. Die Statuszeile meldet Laufzeit, Instanzenzahl und Kernergebnisse
+(Drehmoment, mittleres Drehmoment, MTPA-Drehmoment, <i>η</i><sub>max&#8239;</sub>).</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="015_modelle.html">‹ zurück: 2&nbsp;&nbsp;Modellübersicht: welches Modell hinter welchem Ergebnis steht</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="040_geo.html">weiter ›: 4&nbsp;&nbsp;Geometrie</a></td></tr></table></body></html>

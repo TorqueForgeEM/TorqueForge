@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "id": "pps-gf40",
+ "name": "PPS GF40",
+ "trade_name": "Polyphenylene sulfide, 40 % glass fibre",
+ "manufacturer": "Typical values",
+ "category": "insulating",
+ "family": "High-performance thermoplastic",
+ "density": 1650.0,
+ "youngs_modulus_gpa": 14.7,
+ "poisson": 0.37,
+ "strength_mpa": 190.0,
+ "strength_kind": "tensile",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.3,
+ "max_temperature_c": 220.0,
+ "source": {
+  "document": "Typical data sheet values of PPS GF40 (ISO 527, 23 °C)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Injection moulded, values along the flow; continuous use temperature about 200 … 240 °C."
+  ]
+ }
+}

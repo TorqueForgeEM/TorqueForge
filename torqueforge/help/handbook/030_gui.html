@@ -1,0 +1,181 @@
+<html><head><meta charset="utf-8"><title>User interface and workflow</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="015_modelle.html">‹ previous: 2&nbsp;&nbsp;Model overview: which model is behind which result</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="040_geo.html">next ›: 4&nbsp;&nbsp;Geometry</a></td></tr></table><a name="ch-gui"></a><h1 id="ch-gui">3&nbsp;&nbsp;User interface and workflow</h1>
+<a name="s-030_gui-1"></a><h2 id="s-030_gui-1">3.1&nbsp;&nbsp;Window layout</h2>
+<p>The main window is split in two. The inputs are on the left, the views on the right. At the top left are the logo and the project buttons
+<b class="ui">New</b> (Ctrl+N, empty model with the default settings), <b class="ui">Open</b> (Ctrl+O, project <code class="file">.tqf</code> or Python model script <code class="file">.py</code>),
+<b class="ui">Save</b> (Ctrl+S) and <b class="ui">Save as…</b> (Ctrl+Shift+S, also as a Python or MATLAB script, Chapters&nbsp;<a href="180_project.html#ch-project">20</a> and&nbsp;<a href="190_api.html#ch-api">21</a>).
+At program start and on <b class="ui">New</b>, an IPMSM with a single V layer is set.</p>
+<p>The inputs are arranged as a <b>step bar</b>: the design is worked through from left to right; steps already visited
+are filled blue, the current one orange; <b class="ui">Back</b>/<b class="ui">Next</b> below the page move one step. On the right of the bar,
+set apart, are the settings Calibration, FEMM and Display.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Step</b></th><th><b>Content</b></th><th><b>associated view</b></th></tr>
+<tr><td>1 Topology</td><td>arrangement (inner rotor, outer rotor, double rotor) and rotor family as buttons with a schematic sketch, then the rotor type; for the double rotor the stator design</td><td>Cross-Section</td></tr>
+<tr><td>2 Geometry</td><td>sub-tabs Stator (with active length), Rotor and Pole Slot Combination Matrix</td><td>Cross-Section</td></tr>
+<tr><td>3 Windings</td><td>turns per coil, parallel paths, connection (star/delta), copper fill factor, phase resistance; EESM: field turns per pole, fill factor</td><td>Winding</td></tr>
+<tr><td>4 Materials</td><td>all parts with material, iron loss data, mechanical data</td><td>Cross-Section</td></tr>
+<tr><td>5 Operating Point</td><td>four groups: <b class="ui">Drive Limits</b> (<i>Î</i><sub><i>max</i></sub> or <i>Ĵ</i><sub><i>Cu</i>,<i>max</i></sub>, <i>I</i><sub><i>f</i>,<i>min</i></sub>, <i>I</i><sub><i>f</i>,<i>max</i></sub> or <i>J</i><sub><i>f</i>,<i>Cu</i>,<i>max</i></sub>, <i>U</i><sub><i>dc</i></sub>, <i>n</i><sub><i>max</i></sub>; Chapter&nbsp;<a href="060_exc.html#ch-exc">6</a>), <b class="ui">Single Operating Point</b> (speed, phase current <i>or</i> current density, current angle; EESM/HESM: field current), <b class="ui">Drive Temperatures</b> (windings, magnets), <b class="ui">Load Profile</b> (Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>)</td><td>Cross-Section, Load Profile</td></tr>
+<tr><td>6 Analyses</td><td>one card per analysis with check box, progress ring, its own <b class="ui">Run</b> and its settings; below it the <b class="ui">Log</b>, at the bottom left <b class="ui">Run Analyses</b></td><td>Results</td></tr>
+<tr><td>Calibration</td><td>factors on the material data (Section&nbsp;<a href="060_exc.html#sec-cal">6.7</a>)</td><td>B–H Curves</td></tr>
+<tr><td>Solver</td><td>model extent, rotor position, mesh, solver, solver window, parallel processes</td><td>Cross-Section</td></tr>
+<tr><td>Display</td><td>theme (sun/moon buttons), view (sector/360°), display options, part and phase colours, rotation animation</td><td>Cross-Section</td></tr>
+</table>
+<p><b>Tab synchronisation:</b> When the step changes, the associated right-hand view is selected (table above, <code>VIEW_FOR_TAB</code>).
+The right-hand tabs remain freely switchable.</p>
+<p>The right-hand side contains</p>
+<ul><li><b class="ui">Cross-Section</b>: cross-section (sector or full machine, toggle button at the top right) with legend, optionally seed points, grid,
+        phase colours and magnetisation arrows; stator and rotor can be hidden (Display); <b class="ui">Reset Defaults</b>, <b class="ui">Export Figure</b>, <b class="ui">Export Geometry…</b> (JSON or DXF),</li><li><b class="ui">Winding</b>: sub-tabs <b class="ui">Analysis</b> (coil pitch, phase belt layout, spectrum, slot star), <b class="ui">Connection</b> (interconnection),
+        <b class="ui">Winding Diagram</b> (developed winding diagram), <b class="ui">Stator View</b> and <b class="ui">Slot Fill</b> (conductors in the slot),</li><li><b class="ui">B–H Curves</b>: B–H curves of the laminations or demagnetisation lines of the magnets with preview (Section&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>),</li><li><b class="ui">Load Profile</b>: the load profile of the Operating Point step (drive cycle or speed and torque over time)
+        and its operating points as a speed-torque map (Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>); visible as soon as the load profile
+        is ticked (also without <b class="ui">Drive-cycle losses</b>),</li><li><b class="ui">Results</b>: up to ten sub-tabs: <b class="ui">Data Table</b> (one section per analysis, selectable, or all), <b class="ui">Fields</b> | <b class="ui">Single OP</b> (plots of the
+        single operating point: single position, rotation, open circuit, losses), <b class="ui">Flux Maps</b>, <b class="ui">Torque–Speed</b>, <b class="ui">Efficiency</b>
+        (after a loss map run), <b class="ui">Load Profile</b>, <b class="ui">Demagnetisation</b> (only with demagnetisation results:
+        <b class="ui">Cases</b> – the table sections of the check and of the critical current, which are also in <b class="ui">Data Table</b>; <b class="ui">Graphs</b>
+        – demagnetised fraction over the current, short-circuit waveform, critical current over the temperature, maps) and
+        <b class="ui">Mechanics</b> (centrifugal stress over the speed) and <b class="ui">Simulation Model</b> (tables of the Simulink model,
+        Chapter&nbsp;<a href="165_sim.html#ch-sim">18</a>); the tabs of the analyses appear as soon as they have results. <b class="ui">Show 2D Fields ›</b> above a plot
+        jumps to the field view of the analysis it comes from (in TorqueForge 3D <b class="ui">Show 3D Fields ›</b> to the same view on the 3D model).
+        <b class="ui">Fields</b> contains all field views, named after the tab of their analysis (<b class="ui">Single OP – Rotation</b>,
+        <b class="ui">Flux Maps – Field</b>, <b class="ui">Demagnetisation – &lt;case&gt;</b> per load case with <i>H</i><sub><i>d</i></sub>/<i>H</i><sub><i>k</i></sub> as default, <i>H</i><sub><i>d</i></sub> and the
+        field quantities of its solution, <b class="ui">Mechanics – Von Mises Stress</b>, …; with step skew a menu of the slice).
+        After each run the view jumps directly to <b class="ui">Fields</b> (field plot of the run).</li></ul>
+<p><b>Analysis cards</b> (<code class="file">gui/analysis_cards.py</code>, order and settings from <code>ANALYSIS_GROUPS</code> in
+<code class="file">femm/settings.py</code>): In the Analyses step each analysis is a card with its own symbol and its own colour
+(<code class="file">gui/analysis_style.py</code>: ↻ Rotor Rotation, ∘ Open Circuit, <i>ψ</i> Flux Maps,
+T Torque–Speed, <i>η</i> Efficiency Map, <img src="../math/7ec939e6afae5e82.png" width="8" height="33" style="vertical-align: middle"> Drive-Cycle Losses, D Demagnetisation – with the critical current Ic as an option,
+<i>σ</i> Mechanics, S Simulation Model). The same symbols and colours mark the plots, field views, table sections and the
+Results tabs. A card consists of</p>
+<ul><li>the symbol in the <b>progress ring</b>: empty while the analysis is not running; dashed when it is waiting in the run; during the run the solved
+        fraction in the colour of the analysis (a rotating arc while the fraction is unknown); full green ring with a check mark when it is finished for the current
+        inputs. Between the messages of the solver, <code>RunEstimate</code> estimates the progress from the time per solution and the number of instances,
+        so that the ring keeps moving; it never runs ahead of a message;</li>
+<li>the check box with the title and – only when ticked – a summary of what the analysis solves with its settings and how many solutions
+        that is (the detailed version as a tooltip);</li>
+<li>the status (<b class="ui">Queued</b>, <b class="ui">Running</b>, <b class="ui">Complete</b>), its own <b class="ui">Run</b>, which computes only this analysis
+        (the other check boxes stay as they are; for the load-profile losses together with the efficiency map), and <b class="ui">Results ›</b> once it is finished,
+        which shows its results;</li>
+<li>the settings, collapsed: a click on the card opens it and closes the one opened before, the arrow keeps a card open. Every option has
+        a “?” help; at the top of the open card is what the analysis does.</li></ul>
+<p>Above the cards the header names the FEMM solutions of the ticked analyses with a time estimate and how many are finished (Chapter&nbsp;<a href="200_plan.html#ch-plan">22</a>). Below
+the cards the <b class="ui">Log</b> collects every message of the status line with its time, in the colour of its kind (success green, warning yellow, error red,
+progress of a run in a line that updates itself); collapsed (at start-up) it shows the last message, <b class="ui">Copy</b> and
+<b class="ui">Clear</b> copy or clear it. The single point no longer has its own card – the rotation delivers torque, flux linkages and field plot
+with more positions and draws the air-gap flux density of its first position; scripts still compute it (<code>run_static</code>).
+<b class="ui">Drive-cycle losses</b> also ticks the efficiency map (grayed out), because the losses come from it. The AC winding losses have no
+card of their own: their method is set in the Windings step and applies to rotation, open circuit and loss map (Chapter&nbsp;<a href="135_ac.html#ch-ac">13</a>).
+There is no separate loss analysis: the losses belong to the rotation and are computed only for a rotation over the full
+electrical period (360°, <b class="ui">Rotation range</b> › <b class="ui">Full electrical period</b>); the rotation card points this out.</p>
+<a name="s-030_gui-2"></a><h2 id="s-030_gui-2">3.2&nbsp;&nbsp;Controls</h2>
+<dl>
+<dt><b>Topology selection</b></dt><dd>First step: arrangement and rotor family (EESM, PMSM, SynRM, PMa-SynRM) as buttons with a schematic sketch,
+  then the exact rotor type from a list (PMSM divided into SPM and IPM). Changing the arrangement keeps the rotor type, changing
+  the family restores the type last chosen there. The stator set up is kept when the topology changes;
+  the new rotor is scaled into the air gap.
+  If results already exist, the program asks before the change, because the results of the old machine are discarded.</dd>
+<dt><b>Geometry inputs</b></dt><dd>All geometry inputs carry a uniform label “Group: Name Symbol [unit]” and are in a
+  fixed order (counts, radii, arcs, details; barrier layers grouped). The active length <i>L</i><sub><i>Fe</i></sub> is with the stator,
+  the number of pole pairs is the first rotor row. The preview updates with every input. With <b class="ui">Scale the whole machine with the stator
+  outer radius R_out</b>, a change of <i>R</i><sub><i>out</i></sub> scales all lengths of stator and rotor by the same factor.</dd>
+<dt><b>Help buttons</b></dt><dd>Parameters with an explanation carry a small “?”. On hover the text appears as a tooltip; a click pins it.</dd>
+<dt><b>Dimension overlay</b></dt><dd>When a geometry parameter is hovered or edited, the cross-section draws the associated dimension
+  (dimension line, radius, angle, outline or highlighted area) with its current value. Stator dimensions refer to slot&nbsp;1, rotor dimensions to the first pole
+  (Fig.&nbsp;<a href="030_gui.html#fig-dims">2</a>). Can be switched off under <b class="ui">Display</b>.</dd>
+<dt><b>Material highlighting</b></dt><dd>In the Materials tab the hovered or edited part is highlighted in the cross-section: everything else is dimmed, the part is outlined and labelled.</dd>
+<dt><b>Coil highlighting</b></dt><dd>In the Operating Point step the cross-section highlights the coils of the winding whose current is being
+  edited. The field coil sides are labelled F+ / F− (current out of or into the plane; the counterclockwise side
+  of a north pole carries + <i>J</i>).</dd>
+<dt><b>Theme</b></dt><dd>Light or dark via the sun/moon buttons under <b class="ui">Display</b> (without a saved choice the program follows the system). The choice is
+  saved (QSettings); plots, tables and HTML views follow it: the visible elements are switched immediately, hidden ones when idle or
+  before they are shown. All pages have a header with a title and a line of explanation; groups are cards with their title.</dd>
+<dt><b>Live information</b></dt><dd>The Windings, Operating Point and Solver steps show immediately, without a solution, numbers of turns, current densities, conductor cross-section,
+  resistances, model sector and mesh sizes (a one-line summary per winding, the full table behind <b class="ui">Details</b>).
+  The Analyses step shows the number of FEMM solutions and a time estimate.</dd>
+</dl>
+<a name="fig-dims"></a><div class="figure" id="fig-dims"><img src="figures/dim_stator_hs2.png" width="32%"><img src="figures/dim_ipmsm_alpha.png" width="32%"><img src="figures/dim_eesm_pole.png" width="32%"><p class="caption"><b>Figure 2:</b> Dimension overlay: slot depth <i>H</i><sub><i>s</i>2</sub> (stator), V angle <i>α</i><sub><i>V</i></sub> (IPMSM), pole shank width (EESM).</p></div>
+<a name="s-030_gui-3"></a><h2 id="s-030_gui-3">3.3&nbsp;&nbsp;Typical workflow</h2>
+<ol><li>Choose the <b>topology</b> in the first step.</li><li><b>Geometry</b>: set up the stator (with active length) and the rotor. The preview updates live.
+        If needed, choose the <b>slot/pole combination</b> in Geometry › Pole Slot Combination Matrix (click a cell, <b class="ui">Apply to Machine</b>);
+        check the coil pitch in the Winding view.</li><li><b>Winding</b> in the Windings step: turns per coil, parallel paths, star/delta, fill factor, phase resistance; for EESM field turns and fill factor.</li><li>Define the <b>materials</b> (lamination, magnet, conductor, shaft, iron loss data, mechanical data).</li><li><b>Operating point</b>: drive limits <i>Î</i><sub><i>max</i></sub>, <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub> (EESM/HESM), <i>U</i><sub><i>dc</i></sub>, <i>n</i><sub><i>max</i></sub>; single operating point with speed,
+        phase current <i>Î</i> or current density in the conductor <i>Ĵ</i><sub><i>Cu</i></sub> (peak values), current angle <i>γ</i>, for EESM <i>I</i><sub><i>f</i></sub>;
+        winding and magnet temperatures; if needed a load profile.</li><li>Select the <b>analyses</b>; if needed adjust model extent, mesh quality and parallel processes under <b>Solver</b>,
+        set factors on the material data under <b>Calibration</b>; start all ticked analyses with <b class="ui">Run Analyses</b> or a single analysis with <b class="ui">Run</b> of a
+        card. The run takes place in the background with progress rings, status line and log; <b class="ui">■ Stop</b> aborts
+        it. After the FEMM run the efficiency maps are computed in a separate thread and then the losses along the load profile;
+        only then is the run finished (Chapter&nbsp;<a href="140_eff.html#ch-eff">14</a>).</li><li>View the <b>results</b> in the Results tabs, vary loss data, speed, <i>U</i><sub><i>dc</i></sub>, connection and strategies live,
+        save them with <b class="ui">Export CSV…</b>, <b class="ui">Export Excel…</b>, <b class="ui">Export Figure…</b> and <b class="ui">Export All Plots…</b>, save the project with <b class="ui">Save</b>.</li></ol>
+<p><b>Results accumulate over several runs; nothing is computed twice.</b> If further analyses are computed later
+(e.g. first a single point, then the flux maps), they add to the displayed results. Every analysis whose result exists for
+the current inputs and its own settings (rotation and open-circuit range and positions, grid, resolution and rotor position of the maps,
+resolution, <i>γ</i><sub><i>min</i></sub> and <i>α</i> of the loss map, mechanics mesh and lamination density) is marked in the Analyses tab with a full green ring and
+<b class="ui">Complete</b> (then <b class="ui">Results ›</b> instead of <b class="ui">Run</b>) and is skipped in the next run; only new or changed analyses are computed. The Analyses tab
+shows what remains to be computed and what is already done. A changed setting of an analysis removes its mark.
+The basis is a fingerprint of all inputs that affect the FEMM results: topology, geometry, winding (numbers of slots/poles,
+coil pitch, turns, parallel paths, fill factors), excitation, model materials including stacking factor, magnet temperature,
+saturation and remanence calibration, skew and FEMM model settings (extent, active length, rotor position, mesh, precision).
+If one of them changes, the results no longer belong to the inputs: they stay visible, but every result tab is greyed out (note in the status line); if the inputs return, they are current again, the next run replaces them.
+<b>Outdated results are never shown as current</b> (<code>core.current_results</code>): every result part is checked before display against
+its complete fingerprint and its currents (single operating point or drive limits). Parts whose own inputs or
+settings have changed – such as the mechanics inputs of the centrifugal computation (sleeve, interference, mesh, Young's modulus, magnet bonding,
+wedge data), <i>R</i><sub><i>s</i></sub>, <i>U</i><sub><i>dc</i></sub> and flux basis of the short circuit of the demagnetisation check, the inputs of the efficiency maps until
+<b class="ui">Run Analyses</b> recomputes them (and with them the losses along the load profile) – no longer count as current;
+a note <b class="ui">Stale – re-run: …</b> above the table and in the status line names them. If the inputs return, they are current again.
+<b>Stale results greyed out:</b> the result tabs that show a stale part (Data Table, the graph tabs of its analysis,
+Fields, Efficiency, Load Profile …) keep their content but are covered semi-transparently; two buttons sit in the middle:
+<b class="ui">Reset Settings</b> (grey) restores every input to the values the results were computed with (view, colours and chosen
+graphs stay) – overlay and note disappear; <b class="ui">Run Simulation</b> (blue) starts the run as <b class="ui">Run Analyses</b> does
+and recomputes the stale parts. Inputs evaluated live (below) grey out nothing. The inputs of the results are recorded with the run
+and saved with the project (section <code>result_inputs</code>), so <b class="ui">Reset Settings</b> also works after opening it.
+Inputs that are evaluated live from the FEMM data keep the results: iron loss data (without stacking factor), conductor material,
+yield strength, phase resistance and winding temperatures, the loss and resistance calibration, speed, <i>U</i><sub><i>dc</i></sub>, <i>n</i><sub><i>max</i></sub>, star/delta
+and the evaluation settings in the Analyses tab (strategies, …). If an input changes during a run, that run is discarded.
+Results of a project whose inputs this version reads differently (materials replaced by database grades, odd number of conductors per slot
+in a double-layer winding) or whose solver has changed since then are not used either (warning).</p>
+<p>The FEMM run runs in a <code>QThread</code> (<code>StudyWorker</code>). When it ends, the main window computes
+the derived quantities and passes everything to the results panel. The status line reports run time, number of instances and key results
+(torque, mean torque, MTPA torque, <i>η</i><sub>max&#8239;</sub>).</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="015_modelle.html">‹ previous: 2&nbsp;&nbsp;Model overview: which model is behind which result</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="040_geo.html">next ›: 4&nbsp;&nbsp;Geometry</a></td></tr></table></body></html>

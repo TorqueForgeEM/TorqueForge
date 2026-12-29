@@ -1,0 +1,138 @@
+<h1 id="ch-static">Single point, rotation and losses</h1>
+<h2>Single point (static solution)</h2>
+<p>One magnetostatic solution at the start position and the set current. Results: torque, <span class="m">\psi_A,\psi_B,\psi_C</span>, maximum radial
+air-gap flux density, number of elements, field plot <span class="m">|B|</span> with geometry outlines and air-gap flux density <span class="m">B_r(\vartheta)</span>, <span class="m">B_t(\vartheta)</span>.
+The single position no longer has a card in the user interface; scripts compute it with
+<code>run(&quot;static&quot;)</code>. The first position of a rotation also contains the air-gap flux density (<code>results.rotation.base</code>); without
+a single position the user interface draws it as the plot <b class="ui">Rotation: Air-Gap Flux Density (First Position)</b>.</p>
+<div class="figure" id="fig-auto6"><img src="figures/field_static.png" width="58%"><img src="figures/airgap.png" width="80%"><p class="caption">IPMSM at <span class="m">\hat I=100</span>&#8239;A, <span class="m">\gamma=30^\circ</span>: field plot with outlines and air-gap flux density.</p></div>
+<h2>Rotation (multistatic)</h2>
+<p>The rotor is turned over <span class="m">60^\circ</span> el. (1/6 period) or <span class="m">360^\circ</span> el. (full period), the currents rotate synchronously with it.
+With <span class="m">n_{60}</span> positions per <span class="m">60^\circ</span> (default 12; the default is raised to at least 4 positions per slot pitch, <span class="m">4Q/p</span> per period,
+e.g. for <span class="m">Q/p&gt;18</span> – with a note; own values are kept), <span class="m">N = \operatorname{round}(n_{60}\,\Delta/60^\circ)</span>; position <span class="m">k</span>:</p>
+<div class="eq">\vartheta_{m,k} = \vartheta_{m,0} + \frac{\Delta_k}{p},\qquad \varphi_k = \varphi_0 + \Delta_k,\qquad \Delta_k = k\,\frac{\Delta}{N}</div>
+<p>(end point excluded, the sequence is periodic). Results: torque waveform, mean value, ripple (peak-to-peak absolute and relative),
+<span class="m">\psi_{abc}</span>, <span class="m">\psi_d,\psi_q</span>, <span class="m">i_d,i_q</span> per position, induced voltage, animatable field plot.</p>
+<p><b>Losses only with full rotation:</b> over the full period the rotation additionally delivers the losses (copper of stator and
+field winding, iron, magnets, sleeve, wedges; Sections&nbsp;{ref:sec-iron} and&nbsp;{ref:sec-losstable}). A 1/6 rotation suffices for torque
+and flux linkages, but not for losses. For machines without half-wave symmetry (consequent pole) the full period is turned anyway.</p>
+<p><b>Period reconstruction</b> from 1/6: for machines with alternating poles, stepping on by <span class="m">60^\circ</span> el. gives</p>
+<div class="eq">A(\theta+60^\circ) = -B(\theta),\quad B(\theta+60^\circ) = -C(\theta),\quad C(\theta+60^\circ) = -A(\theta),</div>
+<p>so the full period is assembled from six segments (checked against full periods on 48/8 and 12/10).
+Consequent-pole machines do not have this half-wave symmetry and are always turned over the full period.</p>
+<p><b>Induced voltage</b> at the speed <span class="m">n</span> of the operating point: <span class="m">e = \frac{\dd\psi}{\dd t} = \omega\frac{\dd\psi}{\dd\theta}</span>, computed as the
+exact spectral derivative of the periodic signal (harmonic <span class="m">n</span>: <span class="m">e_n = n\omega\psi_n</span>; a central difference would damp it by
+<span class="m">\sin(n\delta)/(n\delta)</span>); phase peak as fundamental amplitude (FFT), plus the line-to-line voltage according to the connection
+(star <span class="m">e_A-e_B</span>, delta Section&nbsp;{ref:sec-connection}).</p>
+<p><b>Field voltage</b> (EESM, all poles in series): <span class="m">u_f = R_f I_f + \dd\psi_f/\dd t</span> (also as a spectral derivative) with the estimated field resistance and the voltage
+induced by the stator field during rotation (field flux linkage from the groups of the field coils). The Operating-Point step shows
+<span class="m">R_f</span>, <span class="m">U_f = R_fI_f</span> and <span class="m">P_f</span>.</p>
+<p><b>Field view</b>: interactive at one or all rotor positions, quantity selectable: <span class="m">|B|</span>, <span class="m">|H|</span> (in magnets including the coercive field), <span class="m">A_z</span> or
+<span class="m">J_z</span> (non-zero only in stator and field coils); in addition iron loss density, centrifugal stress and deformation. A <b>click</b> shows the
+value of the element with region and position, for <span class="m">|B|</span> and <span class="m">|H|</span> with radial and tangential component. <span class="m">A_z</span> and <span class="m">J_z</span> use a blue–red scale symmetric
+about zero and change sign in the periodically continued copy of an antiperiodic sector.
+The <b>colour scale</b> below the image can be adjusted with its handles or via the limit values; <b class="ui">Auto</b> resets it (remembered per quantity);
+values above the upper limit appear light reddish-white. The rotation uses one colour scale for all positions (99.8th percentile of <span class="m">|B|</span>, at most 2.4&#8239;T).
+<b>Mean and maximum flux density</b>: in <b class="ui">Field – Rotation</b> and <b class="ui">Field – Open Circuit</b> the quantity menu additionally offers
+<b class="ui">Mean |B|</b> and <b class="ui">Max |B| – over One Electrical Period</b>: per element the time average <span class="m">\overline{|B|} = \frac{1}{N}\sum_k |B_k|</span>
+(the utilisation of the iron) or the largest <span class="m">|B|_{max} = \max_k |B_k|</span> (how far it goes into saturation) over one electrical period,
+stator and rotor each in their own reference frame (the rotor elements rotate with it), drawn in the first position – without animation; the button and
+position slider are then hidden. The click also shows the other value in each case. Both need a rotation over the full period;
+<code class="file">flux_density_period_rotation.csv</code> (or <code class="file">_open_circuit</code>) contains both values per element with group, region (stator teeth,
+stator yoke, rotor iron), centroid and area.
+<b>Fields of the map analyses</b>: Flux Map, current angle sweep (Torque–Speed), Loss Map (efficiency map) and
+demagnetisation by themselves keep only integral quantities. While they compute, some characteristic solutions additionally keep their field
+– without an extra solution; <span class="m">B</span> and <span class="m">A_z</span> are read before FEMM continues: open circuit, the largest torque up to the current limit <span class="m">\hat I_{max}</span>
+(MTPA at <span class="m">\hat I_{max}</span>), the largest torque of the whole map (if it extends beyond <span class="m">\hat I_{max}</span>) and the strongest field weakening (most negative <span class="m">i_d</span>),
+for the EESM at the highest field current (HESM: at the strongest excitation, the end of the range that reinforces the magnets); the demagnetisation keeps every load case (open circuit, overcurrent, q-axis, short circuit, user-defined operating point) in its
+first rotor position. They appear as <b class="ui">Field – Flux Map</b>, <b class="ui">Field – Current Angle Sweep</b>, <b class="ui">Field – Loss Map</b> and
+<b class="ui">Field – Demagnetisation</b> (the latter in the tab <b class="ui">Demagnetisation</b> › <b class="ui">Field</b>) with a third menu for the solution (currents and torque in the name) and the same quantities as a single position
+(<span class="m">H</span> follows from <span class="m">B</span> as in the rotation); a map averaged over the rotation or a loss map point shows its first position. A
+loss map point is a rotation over the full period: it additionally offers <b class="ui">Mean |B|</b> and <b class="ui">Max |B|</b> over the period. All
+analyses of a run share one mesh (that of the single position, if computed); the project file grows by about 0.2&#8239;MB per solution.
+<b>Field lines</b> (number adjustable) are contour lines of <span class="m">A_z</span>; the node values are recovered exactly from the element means
+(first-order elements, normal equations factorised once per mesh). The animation updates the image in place; the rotor
+stays in the sector (periodic continuation) or turns out of it with its actual angle (Display › <b class="ui">Rotation animation</b>, display only).
+When the position slider is dragged, the plot is redrawn after a short pause or on release.</p>
+<div class="figure" id="fig-auto7"><img src="figures/rotation.png"><p class="caption">Rotation over a full period: torque, flux linkages, induced voltage.</p></div>
+<h2 id="sec-oc">Open circuit</h2>
+<p>The open circuit is an analysis of its own: the same multistatic rotation <i>without</i> stator current; for the EESM only the field winding carries
+its current <span class="m">I_f</span>. Range 1/6 or full period (default: full, so that the harmonics of the induced voltage are exact), own
+number of positions (default 24 per <span class="m">60^\circ</span> el., to resolve the cogging torque). Results:</p>
+<ul><li>cogging torque (peak-to-peak, minimum/maximum),</li><li>open-circuit flux linkage <span class="m">\psi_0</span>,</li><li>open-circuit voltage at the operating speed (phase and line-to-line according to the connection), voltage constant <span class="m">k_e</span> (line-to-line, RMS, per 1000&#8239;min<span class="m">^{-1}</span>),
+        THD of the phase voltage and the largest harmonics with spectrum,</li><li>for the EESM the field voltage,</li><li>an animated open-circuit field view (<b class="ui">Field – Open Circuit</b>, all four field quantities as well as <span class="m">|B|</span> averaged and maximum over the period).</li></ul>
+<p>It is solved once, is kept as long as the inputs stay the same, and carries the symbol <span class="m">\circ</span> in analyses, plots, table and field views.</p>
+<div class="figure" id="fig-auto8"><img src="figures/open_circuit.png"><p class="caption">Open circuit of the example IPMSM over a full period: cogging torque, open-circuit voltage and its harmonic spectrum.</p></div>
+<h2 id="sec-iron">Iron losses</h2>
+<h3>Loss model</h3>
+<p>For every iron element, <span class="m">B_x(t)</span> and <span class="m">B_y(t)</span> are Fourier-decomposed over one electrical period (<span class="m">N</span> positions). Peak amplitude of the <span class="m">k</span>-th harmonic:</p>
+<div class="eq">B_k = \sqrt{|\hat B_{x,k}|^2 + |\hat B_{y,k}|^2},\qquad \hat B_{\cdot,k} = \frac{2}{N}\,\mathrm{FFT}_k,</div>
+<p>DC component zero, Nyquist bin halved. <span class="m">B</span> here is the flux density in the steel: FEMM delivers the average over steel and insulation,
+therefore <span class="m">B_k</span> is divided by the stacking factor <span class="m">k_s</span> of the lamination. Each harmonic with frequency <span class="m">f_k = k f_1</span> contributes according to Bertotti:</p>
+<div class="eq">p = k_{Fe}\sum_k\Big[k_h f_k B_k^{\alpha} + k_c (f_k B_k)^2 + k_e (f_k B_k)^{1.5}\Big]\quad[\mathrm{W/kg}],</div>
+<p>with the loss factor <span class="m">k_{Fe}</span> of the calibration (Section&nbsp;{ref:sec-cal}, per lamination, default 1).</p>
+<p><b>Coefficients</b> (per lamination, stator and rotor separately, Section&nbsp;{ref:sec-lam}). Grades of the material database, default
+<i>coefficients over <span class="m">B</span></i>: <span class="m">k_h(B)</span>, <span class="m">k_c(B)</span>, <span class="m">k_e(B)</span> as tables over <span class="m">B</span> (nodes every 0.1&#8239;T, linear in between),
+fitted in one least-squares problem to <i>all</i> losses <span class="m">P(B,f)</span> (relative error, <span class="m">B \ge 0.05</span>&#8239;T up to the highest
+data point) with smoothing (second differences over <span class="m">B</span>) and the constraints <span class="m">k \ge 0</span> and <span class="m">k_x(B)\,B^{n_x}</span> increasing (every component
+grows with <span class="m">B</span>). Each harmonic uses the coefficients at its <span class="m">B_k</span>. Error over all grades: rms <span class="m">\le 2</span>&#8239;%, max <span class="m">\le 4</span>&#8239;%. <b>Extrapolation</b>: above the highest <span class="m">B</span> of the data of a frequency
+(1.8&#8239;T at 50&#8239;Hz, 1.6&#8239;T at 0.4–1&#8239;kHz) the coefficients continue their trend; outside the table they stay
+constant. Optionally <i>constant</i> <span class="m">k_h</span>, <span class="m">\alpha</span>, <span class="m">k_c</span>, <span class="m">k_e</span>, fitted only for <span class="m">0.05 \le B \le 1.5</span>&#8239;T (CoFe 2&#8239;T; above that up to about 20&#8239;% off), also with the classical <span class="m">k_c</span> (below). The data sheets additionally list a
+Steinmetz fit <span class="m">P = k f^a B^b</span>. Linear <span class="m">\mu_r</span> / Custom from the entered data:</p>
+<div class="eq align">k_c &amp;= \frac{\pi^2\sigma d^2}{6\rho},\\
+k_h &amp;= \frac{P_{ref} - k_c (f_{ref}B_{ref})^2 - k_e (f_{ref}B_{ref})^{1.5}}{f_{ref}B_{ref}^{\alpha}} .</div>
+<p><span class="m">k_c</span> is the classical eddy-current formula (sheet thickness <span class="m">d</span>, conductivity <span class="m">\sigma</span>, density <span class="m">\rho</span>), <span class="m">k_h</span> is fitted to the reference point <span class="m">P_{ref}</span>.</p>
+<p><span class="m">k_e</span> is optional there (default 0; then the excess part at the reference point is contained in <span class="m">k_h</span>), <span class="m">\alpha</span> default 2
+(Section&nbsp;{ref:sec-lam}). The Materials tab shows <span class="m">k_h</span>, <span class="m">k_c</span>
+and a table of the specific losses at 1.0/1.5&#8239;T and 50/200/400/1000&#8239;Hz.</p>
+<h3 id="sec-iron-time">Time domain (transient Bertotti model)</h3>
+<p>In the <b class="ui">Loss Models</b> tab (Section&nbsp;{ref:sec-lossmodels}) an evaluation in the time domain can be chosen instead of the superposition per harmonic
+(<b class="ui">Iron-loss evaluation</b>). The same three terms are then formed from <span class="m">B(t)</span> directly, for a fundamental of 1&#8239;Hz; since the field over the
+electrical angle does not depend on the speed, they scale with <span class="m">f_1</span>, <span class="m">f_1^2</span>, <span class="m">f_1^{1.5}</span> as above, and one rotation still serves every speed:</p>
+<div class="eq align">p_c &amp;= k_c\,\frac{\langle |\dot{\vec B}|^2\rangle}{2\pi^2},\qquad
+p_e = k_e\,\frac{\langle |\dot{\vec B}|^{1.5}\rangle}{C_e},\qquad C_e = (2\pi)^{1.5}\,\frac{\Gamma(1.25)}{\sqrt{\pi}\,\Gamma(1.75)} \approx 8.76 .</div>
+<p><span class="m">\dot{\vec B}</span> is formed spectrally (derivative via the FFT, exact for the band-limited field; rotor elements with a fractional <span class="m">Q/p</span>: differences inside the period).
+By Parseval the eddy-current term equals the sum over the harmonics; the excess term is nonlinear in <span class="m">\dot B</span> and is averaged correctly in the time domain
+(the sum <span class="m">\sum_k (f_k B_k)^{1.5}</span> overestimates it for many small harmonics). Hysteresis depends on the reversal points of <span class="m">B(t)</span>, not on its spectrum.
+It is evaluated along the principal axes of each element's B locus (eigenvectors of the covariance of <span class="m">(B_x, B_y)</span>: independent of the coordinate system; an alternating field has one axis, a circular rotating field two equal ones):</p>
+<ul>
+<li><b>Rainflow</b>: the reversal points are counted into closed loops (rainflow after ASTM E1049, the period started at its maximum); each loop of range <span class="m">\Delta B_i</span> costs the energy of a
+sinusoidal loop of its amplitude: <span class="m">p_h = k_h f_1 \sum_i (\Delta B_i/2)^{\alpha}</span>.</li>
+<li><b>Lavers</b>: the major loop with the minor-loop correction of Lavers et&nbsp;al. (1978): <span class="m">p_h = k_h f_1 \hat B^{\alpha}\,\big(1 + \tfrac{k_L}{\hat B}\sum_i \Delta B_i\big)</span>,
+<span class="m">\hat B</span> half the peak-to-peak value, <span class="m">\Delta B_i</span> the peak-to-peak ranges of the minor loops, <span class="m">k_L \approx 0.6 \ldots 0.7</span> (default 0.65).
+<span class="m">\sum_i \Delta B_i</span> follows from the total variation over the period: <span class="m">(\mathrm{TV} - 2(B_{max}-B_{min}))/2</span>.</li>
+</ul>
+<p>For a sinusoidal <span class="m">B</span> all three evaluations give the same loss, so the loss data of the laminations apply unchanged. Differences come from slot harmonics
+(small minor loops, which the harmonic superposition weights with <span class="m">f_k</span>) and from rotating fields (circular rotating field: hysteresis <span class="m">2\hat B^{\alpha}</span> instead of
+<span class="m">(\sqrt2\,\hat B)^{\alpha}</span>). Assumptions: the coefficients over <span class="m">B</span> are taken at the loop amplitude (hysteresis) and at the peak <span class="m">|B|</span> of the element
+(eddy current, excess); a DC bias of the loops (rotor) is not corrected; rotational hysteresis, which falls again in saturation, is not captured. Rainflow takes about 1&#8239;s per
+30&#8239;000 iron elements and 144 positions (also per map point), Lavers hardly any time. The single-point losses follow the choice live; the efficiency map stores its loss integrals with the evaluation
+and is re-run after a change (maps with the harmonic evaluation stay valid).</p>
+<h3>Evaluation</h3>
+<p>Mass per element <span class="m">m = A\,L\,k_s\,\rho</span> (stacking factor <span class="m">k_s</span>, default 0.97), sums times <span class="m">n_{rep}</span> for the whole machine.
+Split into stator teeth (<span class="m">r&lt;R_{in}+h_s</span>), stator yoke (<span class="m">r\ge R_{in}+h_s</span>) and rotor, and into hysteresis, eddy current and excess.
+In addition the loss density per element (field view <b class="ui">Iron loss density</b>) and the iron masses.
+Warnings: if <span class="m">Q/p</span> is not an integer, the rotor field does not repeat within one electrical period, and the rotor loss is an estimate.
+With fewer than 4 positions per slot pitch (<span class="m">4Q/p</span> per period) the slot harmonics are under-resolved: they alias to lower orders, and
+magnet and rotor iron losses become far too small (SPMSM 54/6 at 24 positions: <span class="m">-88</span>&#8239;% magnet losses).</p>
+<p>Speed and loss data act live: the field of a magnetostatic rotation does not depend on the speed.</p>
+<h3 id="sec-losstable">Loss table</h3>
+<p>The table section <b class="ui">Losses (full rotation)</b> (Results › <b class="ui">Table</b>) summarises all losses of the full rotation at the operating point:
+<b class="ui">Total losses</b> (copper + iron + magnets + sleeve + wedges, where present), <b class="ui">Total copper loss</b> (for machines with a field winding)
+with the rows <b class="ui">Stator copper loss (DC)</b> <span class="m">P_{Cu} = R_s\,\overline{i_a^2+i_b^2+i_c^2}</span> (mean over the positions, for sinusoidal currents
+<span class="m">\tfrac32R_s\hat I^2</span>) and <b class="ui">Rotor copper loss (field winding, DC)</b> <span class="m">P_f = c\,i_f^2</span> (EESM, HESM; Chapter&nbsp;{ref:ch-cu}), then the iron losses
+by region and component and the eddy-current losses of magnets, sleeve and wedges. If the resistance cannot be determined or
+the stator current is specified as a current density, the corresponding copper row is missing (note in the table).</p>
+<h3 id="sec-wedgeloss">Eddy-current losses of the rotor wedges (EESM)</h3>
+<p>Slot wedges of the cylindrical (non-salient) rotors and pole separators of the salient-pole rotors made of metal (aluminium, CuBe, CuCrZr, stainless steel, titanium) carry
+eddy currents (<code class="file">femm/wedge.py</code>). Every wedge is a bar insulated from its neighbours without short-circuit rings: its currents flow
+along the stack and close via its ends; its net current is zero. This is the model of an unsegmented magnet piece
+(<code class="file">femm/magnet_losses.py</code>):</p>
+<div class="eq">J = -\sigma\Big(\frac{\partial A}{\partial t} - C_k(t)\Big),\qquad C_k = \frac{1}{S_k}\int_{S_k}\frac{\partial A}{\partial t}\,\dd S ,</div>
+<p>evaluated over the full period of the rotation (rotor frame) and with the end correction of the width modes over the stack length. In the sector model
+the two halves of a pole separator cut at the sector edges are assembled into one wedge (antiperiodic with
+sign change). The loss is <span class="m">\propto\sigma</span> and <span class="m">\propto f_1^2</span>; for this the loss map stores the material-independent integrals per
+wedge, so that material and factor <span class="m">k_{WD}</span> act live. Insulating and magnetic wedges (iron powder in epoxy) have no losses.
+Field reaction of the eddy currents neglected: for thick wedges of highly conductive metal and high frequencies (current loops wider
+than the skin depth) the loss is overestimated (note in the result).</p>
+<div class="figure" id="fig-auto9"><img src="figures/loss_breakdown.png" width="85%"><p class="caption">Iron losses of the example IPMSM at 3000&#8239;min<span class="m">^{-1}</span> (M330-50A): by region and component.</p></div>

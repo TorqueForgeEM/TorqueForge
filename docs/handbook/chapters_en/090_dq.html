@@ -1,0 +1,18 @@
+<h1 id="ch-dq">dq coordinates and conventions</h1>
+<p><b>Axis of phase A</b>: the direction of positive flux linkage of phase A follows from the conductor phasor:</p>
+<div class="eq">\theta_A = \arg\Big(\sum_{s}\sum_{c\in s,\;c\in A}\sigma_c\,e^{\,j p (s+\frac12)\frac{2\pi}{Q}}\Big) - 90^\circ ,</div>
+<p>a coil with its positive side at <span class="m">\vartheta_1</span> links flux that lies <span class="m">90^\circ</span> el. behind the conductor phasor (FEMM sign convention, checked on the SPMSM).</p>
+<p><b>d-axis</b>: centre of the first rotor pole. Its position, seen from the phase A axis, at mechanical rotor position <span class="m">\vartheta_{m}</span> is</p>
+<div class="eq">\theta = p\,\vartheta_m + 90^\circ - \theta_A .</div>
+<p><b>Park transformation</b> (amplitude-invariant):</p>
+<div class="eq align">x_d &amp;= \tfrac23\big(x_a\cos\theta + x_b\cos(\theta-120^\circ) + x_c\cos(\theta+120^\circ)\big),\\
+x_q &amp;= -\tfrac23\big(x_a\sin\theta + x_b\sin(\theta-120^\circ) + x_c\sin(\theta+120^\circ)\big).</div>
+<p><b>Current vector</b>: amplitude <span class="m">\hat I</span> and angle <span class="m">\gamma</span> from the q-axis,</p>
+<div class="eq">i_d = -\hat I\sin\gamma,\qquad i_q = \hat I\cos\gamma .</div>
+<p><span class="m">\gamma&gt;0</span> means field weakening (<span class="m">i_d&lt;0</span>), <span class="m">\gamma&lt;0</span> field strengthening.</p>
+<p><b>Torque from the fluxes</b>:</p>
+<div class="eq">T = \tfrac32\,p\,(\psi_d i_q - \psi_q i_d).</div>
+<p><b>Voltage</b> (fundamental, steady state, electrical angular frequency <span class="m">\omega = 2\pi n p/60</span>):</p>
+<div class="eq">v_d = R_s i_d - \omega\psi_q,\qquad v_q = R_s i_q + \omega\psi_d,\qquad v = \sqrt{v_d^2+v_q^2}\le v_{max} = \frac{U_{dc}}{\sqrt3}.</div>
+<p>The voltage limit corresponds to the peak of the phase voltage with space vector modulation (SVPWM).
+<b>Power factor</b>: <span class="m">\cos\varphi = \cos\big(\operatorname{atan2}(v_q,v_d)-\operatorname{atan2}(i_q,i_d)\big)</span>.</p>

@@ -1,0 +1,76 @@
+<html><head><meta charset="utf-8"><title>Analysis plan and solution counts</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="190_api.html">‹ previous: 21&nbsp;&nbsp;Scripting interface (Python, MATLAB)</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="080_solve.html">next ›: 23&nbsp;&nbsp;Solving and parallelisation</a></td></tr></table><a name="ch-plan"></a><h1 id="ch-plan">22&nbsp;&nbsp;Analysis plan and solution counts</h1>
+<p><code>analysis_plan</code> (<code class="file">femm/settings.py</code>) resolves the selection of the Analyses tab with all its dependencies:</p>
+<ul><li>The losses come from the rotation over the full period.</li><li><b class="ui">Drive-cycle losses</b> ticks the efficiency map; it solves nothing itself (Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>).</li><li>The positions per period of the rotation (Standard) and of the loss map (presets Medium and Accurate) are raised to the slot harmonics (at least 4
+        and 8 per slot pitch, respectively, Section&nbsp;<a href="100_static.html#sec-iron">9.4</a>); the plan states this as a note; with the preset Fast it warns that the rotor losses are underestimated.</li><li>The preset <b class="ui">Ultra fast</b> solves <code>em_flux_positions</code> positions per point over 60° el. (without the
+        sixth-period symmetry over 360°), not halved and not raised, without loss integrals and without AC map
+        (<code>em_flux_only</code>; Section&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>).</li><li>With <i>Adaptive</i>, the flux and loss maps get the additional levels and the probes that place them (<code>adaptive.probe_count</code>,
+        Section&nbsp;<a href="110_fluxmap.html#sec-adaptive">10.1.1</a>).</li><li>The torque-speed methods Medium and Accurate generate their own flux maps (coarse polar grid, <i>k</i> = 1; fixed or 1/6 rotation with 6 positions, respectively),
+        unless <b class="ui">Flux map generation</b> is ticked; otherwise the characteristic uses those maps, and no angle sweep is computed.</li><li>Consequent-pole machines always rotate over the full period (no half-wave symmetry); this also applies to the open circuit.</li><li>With a field winding (EESM, HESM) the field levels over <i>i</i><sub><i>f</i></sub>/<i>I</i><sub><i>f</i>,<i>max</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>/<i>I</i><sub><i>f</i>,<i>max</i></sub>…1 are added; with
+        <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0 they keep their level spacing, <i>i</i><sub><i>f</i></sub> = 0 is a level (<code>field_fractions</code>). The fast angle sweep
+        of the torque-speed characteristic is computed for a HESM and for <i>I</i><sub><i>f</i>,<i>min</i></sub> ≠ 0 per field level at a spacing of <img src="../math/fbe46e5613c127c9.png" width="42" height="17" style="vertical-align: middle">.</li><li>Generator operation (<b class="ui">Motor and generator</b>) extends the angles of the loss map up to 180°−<i>γ</i><sub><i>min</i></sub>.</li><li>Half-wave-symmetric machines solve only half of the positions over a full period (even number of positions), Section&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a>.</li><li>Demagnetisation check and critical current are separate parts (Chapter&nbsp;<a href="155_demag.html#ch-demag">16</a>): the critical current is an option of the check card
+        and runs only with the check ticked; both share load cases, tolerance and positions.</li><li>The simulation model solves its own <i>i</i><sub><i>d</i></sub>×<i>i</i><sub><i>q</i></sub> maps (Chapter&nbsp;<a href="165_sim.html#ch-sim">18</a>), the AC winding losses their own field solutions
+        or an evaluation per part (Chapter&nbsp;<a href="135_ac.html#ch-ac">13</a>).</li><li>The mechanics counts as one additional solution (rotor mesh in its own FEMM session); it is not counted for the number of parallel instances.</li></ul>
+<p>Number of solutions (<code>solutions</code> of the plan, the sum of its <code>counts</code>):</p>
+<p class="eq" align="center"><img src="../math/4a618c6219170d96.png" width="628" height="17"><br><img src="../math/4ec63e40ae6e3ff4.png" width="198" height="16"></p>
+<p>with <i>N</i><sub><i>rot</i></sub> = round(<i>n</i><sub>60</sub>Δ/60), <i>N</i><sub><i>oc</i></sub> = round(<i>n</i><sub>60,<i>oc</i></sub>Δ<sub><i>oc</i></sub>/60),
+<i>N</i><sub><i>map</i></sub> = <i>n</i><sub><i>d</i></sub><i>n</i><sub><i>q</i></sub>&#8239;<i>n</i><sub><i>f</i></sub>&#8239;<i>n</i><sub><i>pos</i></sub> (Cartesian, <i>n</i><sub><i>d</i></sub> including <i>i</i><sub><i>d</i></sub> = 0) or ((<i>n</i><sub><i>I</i></sub>−1)<i>n</i><sub><i>γ</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i></sub>&#8239;<i>n</i><sub><i>pos</i></sub> (polar),
+<i>n</i><sub><i>pos</i></sub> = 1 at a fixed rotor position, otherwise round(<i>n</i><sub>60,<i>map</i></sub>Δ<sub><i>map</i></sub>/60),
+<i>N</i><sub><i>sweep</i></sub> = (<i>n</i><sub><i>γ</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i>,<i>ts</i></sub> (fast angle sweep, <i>n</i><sub><i>f</i>,<i>ts</i></sub> field levels, otherwise 1),
+<i>N</i><sub><i>em</i></sub> = ((<i>n</i><sub><i>I</i>,<i>em</i></sub>−1)&#8239;<i>n</i><sub><i>γ</i>,<i>em</i></sub> + 1)&#8239;<i>n</i><sub><i>f</i>,<i>em</i></sub>&#8239;<i>N</i><sub><i>pos</i></sub> with the levels including the part-load and adaptive additional levels
+(Table&nbsp;<a href="140_eff.html#tab-eff-presets">5</a>), <i>N</i><sub><i>demag</i></sub>, <i>N</i><sub><i>crit</i></sub>, <i>N</i><sub><i>dmap</i></sub>, <i>N</i><sub><i>scmap</i></sub> the solutions of
+the demagnetisation check, the critical current and their maps (estimate, Chapter&nbsp;<a href="155_demag.html#ch-demag">16</a>), <i>N</i><sub><i>sim</i></sub> those of the simulation model,
+<i>N</i><sub><i>probe</i></sub> the probes of adaptive levels, <i>N</i><sub><i>AC</i></sub> those of the AC losses and <i>N</i><sub><i>sk</i></sub> the number of
+skew steps (Section&nbsp;<a href="070_femm.html#sec-skew">7.9</a>; 1 without skew); over a full period with half-wave symmetry, <i>N</i><sub><i>rot</i></sub>, <i>N</i><sub><i>oc</i></sub>, <i>n</i><sub><i>pos</i></sub>
+and <i>N</i><sub><i>pos</i></sub> (except with Ultra fast) count half.
+Every analysis is a separate part of the run with its own number of solutions; parts already solved are skipped.
+The head of the Analyses tab states <i>N</i> of the ticked analyses with a time estimate and the number of instances
+(<code>_update_analyses_head</code>); every ticked card shows in its summary what it solves with its settings, and its own
+number of solutions (<code>_update_card_summaries</code>; the load-profile losses without solutions of their own), and during the run the solved share
+(Chapter&nbsp;<a href="030_gui.html#ch-gui">3</a>).</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="190_api.html">‹ previous: 21&nbsp;&nbsp;Scripting interface (Python, MATLAB)</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="080_solve.html">next ›: 23&nbsp;&nbsp;Solving and parallelisation</a></td></tr></table></body></html>

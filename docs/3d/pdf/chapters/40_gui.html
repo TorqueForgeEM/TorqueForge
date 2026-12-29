@@ -1,0 +1,70 @@
+<h1>The GUI: machine classes and 3D views</h1>
+
+<p><code>TorqueForge.bat</code> (or <code>uv run --group 3d python -m torqueforge3d.gui</code>) starts the normal
+TorqueForge window (with the extension <code>Flux3dExtension</code>); all steps, analyses and results
+of the radial-flux machines work as in the 2D program. At the top of the <b>Topology</b> step a switch selects the
+machine class: <b>Radial Flux</b> (the TorqueForge workflow), <b>Axial Flux</b> (chapter {ch:60_axial_flux}) or
+<b>Transverse Flux</b> (chapter {ch:65_transverse_flux}). The steps stay the same in every class; the axial- and
+transverse-flux classes bring their own Topology page, Stator and Rotor forms in the Geometry step, a model card in
+the Analyses step and their views on the right, and share the TorqueForge tabs Windings, Materials, Operating Point,
+Calibration, FEMM and Display.</p>
+
+<h2>Radial-flux machines: the view "3D Model"</h2>
+<p>For the radial-flux machines a view <b>3D Model</b> sits next to the Cross-Section: an interactive OpenGL model
+(pyqtgraph; left drag: rotate, wheel: zoom, middle drag or Ctrl + left drag: pan) of the current machine. It follows
+every input and Display › show stator / rotor with a short delay (edits are coalesced) and is built only while it is
+shown. The view is for looking at the machine: the GUI runs <b>no 3D simulation</b> of the radial-flux machines – they
+are solved with FEMM as in the 2D program, and the 3D FEM of chapter {ch:50_fem} runs from Python and the command line
+(<code>python -m torqueforge3d … --solve</code>, appendix {ch:90_appendix_running}). The rotor has the length of the
+stator: the inputs rotor overhang and axial rotor offset are not offered in the GUI for now (the 3D model and the 3D
+FEM take them in scripts and on the command line).</p>
+<ul>
+<li>A bar above the view switches between <b>One sector</b> (the smallest symmetric sector, the modelled part) and
+<b>Full machine</b>, and the <b>Components</b> menu hides components – stator core, the coils of every phase, field
+winding, rotor core, magnets, shaft, wedges, sleeve – one by one or by kind (e.g. all coils).</li>
+<li>A control bar holds the <b>Opacity</b> check box, which opens four sliders (stator, coils, rotor, magnets;
+10–100 %), and the <b>Explode rotor</b> slider (0–100 %).</li>
+<li>Magnets are drawn in red (the half their north pole lies in) and green (south half), as in the cross-section. A
+step-skewed rotor (Geometry › Active Length) is drawn as its axial segments, each turned by its angle.</li>
+</ul>
+
+<h2>Opacity, exploded view and magnet segments</h2>
+<p>Exploding first moves the rotor axially out of the stator (both rotors of a double-rotor machine to opposite sides),
+then shaft and sleeve slide out axially, magnets and field coils move radially towards the air gap, and magnet segments
+spread apart. The surface mesh (<code>torqueforge3d.surface</code>) groups its triangles into <i>units</i> that move as
+one; while the slider is dragged only the translations of these units change, so the view stays fluid even for a full
+machine with segmented magnets.</p>
+<p><b>Segmented magnets</b> are drawn with the segments set in Materials › Permanent magnets ("Segments across the
+magnet width", "Segments along the stack") – the same inputs that the magnet-loss model uses. The segmentation is for
+display only: the layout, the CAD model and the FEM model keep whole magnets.</p>
+
+<p>The same surface mesh can be rendered without OpenGL; {fig:mpl-explode} shows the matplotlib rendering used on the
+title page (an SPMSM with 2 × 3 magnet segments; the 10 mm rotor overhang was set in a script).</p>
+<div class="figure" id="fig-mpl-explode"><img src="figures/viewer_exploded_matplotlib.png" width="92%">
+<p class="caption">Surface mesh of the viewer (<code>surface_mesh</code>, <code>explode_offsets</code>) rendered with
+matplotlib: SPMSM with 10 mm overhang, translucent stator and coils, assembled (left) and exploded (right).</p></div>
+
+<h2>STEP export</h2>
+<p><b>Export Geometry…</b> in the Geometry step asks for the format: JSON, DXF (radial flux: the cross-section) or
+<b>STEP</b>, the 3D CAD model of the current machine – radial flux: the model with the rotor as long as the stator;
+axial flux: the layered model at the current rotor position. Options: the whole machine or the modelled sector, with or
+without the air regions (chapter {ch:30_model3d}). The transverse-flux machines have no STEP export yet.</p>
+
+<h2>Axial- and transverse-flux machines</h2>
+<p>In these classes the Analyses step shows the model card of the class (axial flux: 2.5D slices, 3D model, hybrid or
+both; transverse flux: the 3D mesh settings), the cards <b>Single position</b>, <b>Rotor rotation</b> and <b>Open
+circuit</b>, and the TorqueForge cards <b>Flux map generation</b>, <b>Torque–speed envelope</b> and <b>Demagnetisation
+check of the magnets</b> (<code>torqueforge3d/analyses3d.py</code>, <code>docs/3d/ANALYSES3D.md</code>). The analyses
+that need iron losses (efficiency map, losses along a load profile) are not offered; the centrifugal stresses of the
+rotor are available from Python only. The 3D solutions run in a separate process that <b>Stop</b> terminates (with the
+processes of parallel rotor positions); the 2.5D slices of the axial-flux machines run as FEMM processes. The Results
+view has the Table, Graphs and Field tabs of the radial-flux machines; the Field tab shows a 3D solution on the body
+surfaces and on cuts. The details are in chapters {ch:60_axial_flux} and {ch:65_transverse_flux}.</p>
+
+<h2>Project file</h2>
+<p>The settings of the radial-flux 3D view – sector or full machine, hidden components, opacities and explosion – are
+stored in the project file under the key <code>view3d</code> (<code>Flux3dExtension.view3d_settings</code>) and restored on
+loading; missing keys take their defaults, and the 3D FEM settings of earlier versions are ignored. The axial- and
+transverse-flux inputs, view settings and result summaries are stored under the keys <code>afm</code> and
+<code>tfm</code>. The 2D TorqueForge does not use these keys but keeps them when it opens and saves a radial-flux
+project; an axial- or transverse-flux project is refused by the 2D window with the hint to open it in TorqueForge 3D.</p>

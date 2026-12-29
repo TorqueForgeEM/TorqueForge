@@ -1,0 +1,67 @@
+<html><head><meta charset="utf-8"><title>Copper Losses</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="120_ts.html">‹ previous: 11&nbsp;&nbsp;Torque-Speed Curve</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="135_ac.html">next ›: 13&nbsp;&nbsp;AC Winding Losses</a></td></tr></table><a name="ch-cu"></a><h1 id="ch-cu">12&nbsp;&nbsp;Copper Losses</h1>
+<a name="s-130_cu-1"></a><h2 id="s-130_cu-1">12.1&nbsp;&nbsp;Phase resistance</h2>
+<p>Estimated from the winding geometry (or specified manually). Mean turn length</p>
+<p class="eq" align="center"><img src="../math/8fbc16498681f216.png" width="465" height="22"></p>
+<p>with end-winding factor <i>k</i><sub><i>ew</i></sub> (default 1.6 ≈ <i>π</i>/2 for semicircular end windings). Conductor cross-section per turn
+<i>A</i><sub><i>w</i></sub> = <i>k</i><sub><i>Cu</i></sub><i>A</i><sub><i>side</i></sub>/(<i>N</i><sub><i>slot</i></sub>/2). With all <i>N</i><sub><i>tot</i></sub> = <i>n</i><sub><i>c</i>,<i>Ph</i></sub><i>N</i><sub><i>c</i></sub> turns of a phase, divided into <i>a</i> parallel paths:</p>
+<p class="eq" align="center"><img src="../math/64ee0b8f164a22f3.png" width="341" height="24"></p>
+<p>Copper: <i>ρ</i><sub>20</sub> = 1.72·10<sup>−8</sup>&#8239;Ωm, <i>α</i><sub><i>T</i></sub> = 0.00393/K; aluminum: 2.82·10<sup>−8</sup>&#8239;Ωm, 0.00403/K.
+Winding temperature default 100&#8239;°C (Operating Point, separately per winding). The estimated value is multiplied by the calibration factor <i>k</i><sub><i>R</i></sub>
+(Section&nbsp;<a href="060_exc.html#sec-cal">6.7</a>); a manually specified <i>R</i><sub><i>s</i></sub> (Windings › <b class="ui">Phase resistance R_s</b>) applies unchanged. Phase copper losses (amplitude-invariant dq quantities):</p>
+<p class="eq" align="center"><img src="../math/8f1194c3b2e7e12c.png" width="158" height="24"></p>
+<a name="s-130_cu-2"></a><h2 id="s-130_cu-2">12.2&nbsp;&nbsp;Field winding</h2>
+<p>All 2<i>p</i> poles in series, <i>N</i><sub><i>f</i></sub> turns per pole, fill factor <i>k</i><sub><i>Cu</i>,<i>f</i></sub>, coil area of one pole side <i>A</i><sub><i>f</i></sub>:</p>
+<p class="eq" align="center"><img src="../math/49bb86bea486544b.png" width="220" height="29"></p>
+<p>Turn length: salient pole (rectangular around the pole body, coil centre) <i>l</i><sub><i>f</i></sub> = 2<i>L</i> + <i>k</i><sub><i>ew</i>,<i>f</i></sub>·2(<i>b</i><sub><i>p</i></sub> + 2<i>c</i>) with coil width <i>c</i> and pole-body width <i>b</i><sub><i>p</i></sub>;
+cylindrical rotor (concentric coils around the pole head, mean width at half the slot depth) <img src="../math/d5a11845215fbe54.png" width="192" height="18" style="vertical-align: middle">.
+The end-winding factor of the field winding <i>k</i><sub><i>ew</i>,<i>f</i></sub> (default 1, the geometric turn) scales the part beyond 2<i>L</i>,
+e.g. to reproduce a measured <i>R</i><sub><i>f</i></sub> or the overhang of a real coil.
+With current-density input: <i>P</i><sub><i>f</i></sub> = <i>c</i>&#8239;<i>J</i><sub><i>f</i></sub><sup>2</sup> with <i>c</i> = <i>ρ</i>&#8239;<i>A</i><sub><i>f</i></sub>&#8239;<i>l</i><sub><i>f</i></sub>&#8239;2<i>p</i>/<i>k</i><sub><i>Cu</i>,<i>f</i></sub>. <i>ρ</i>(<i>T</i>) applies at the temperature of the field winding,
+<i>R</i><sub><i>f</i></sub> is calibrated with <i>k</i><sub><i>Rf</i></sub>.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="120_ts.html">‹ previous: 11&nbsp;&nbsp;Torque-Speed Curve</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="135_ac.html">next ›: 13&nbsp;&nbsp;AC Winding Losses</a></td></tr></table></body></html>

@@ -1,0 +1,99 @@
+<html><head><meta charset="utf-8"><title>Lösen und Parallelisierung</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="200_plan.html">‹ zurück: 22&nbsp;&nbsp;Analyseplan und Lösungsanzahlen</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="210_verif.html">weiter ›: 24&nbsp;&nbsp;Verifikation</a></td></tr></table><a name="ch-solve"></a><h1 id="ch-solve">23&nbsp;&nbsp;Lösen und Parallelisierung</h1>
+<a name="s-080_solve-1"></a><h2 id="s-080_solve-1">23.1&nbsp;&nbsp;Studien, Jobs und Batches</h2>
+<p>Eine <code>FemmStudy</code> zeichnet das Modell einmal in eine FEMM-Sitzung. Alle Analysen werden als <i>Jobs</i> formuliert (<code>_Job</code>):
+Rotorlage [° mech.], Phasenwinkel [° el.], Skalierung der Stromamplitude, Skalierung des Erregerstroms und Extraktionsart
+(<code>tp</code>: Drehmoment und <i>ψ</i><sub><i>abc</i></sub>; <code>tpb</code>: zusätzlich (<i>B</i><sub><i>x</i></sub>,<i>B</i><sub><i>y</i></sub>) je Element; <code>full</code>: vollständiges Ergebnis mit Netz und Luftspaltfeld).
+Pro Job werden nur geändert:</p>
+<ol><li>AGE-Innenwinkel (Rotorlage),</li><li>Stromdichten aller Spulenmaterialien (<i>J</i> = <i>σ</i>&#8239;<i>Ĵ</i>&#8239;<i>k</i>cos&#8239;(<i>φ</i>−120°<i>m</i>)) und Erregermaterialien (±<i>J</i><sub><i>f</i></sub>·<i>k</i><sub><i>f</i></sub>),</li></ol>
+<p>dann <code>mi_analyze</code> und <code>mi_loadsolution</code>. Ein Lauf (<code>run_study</code>) sammelt die Jobs <i>aller</i> gewählten Analysen
+in einem Batch (<code>execute</code>), damit zwischen den Analysen keine Instanz untätig wartet. Jede Analyse liefert dazu eine <code>assemble</code>-Funktion,
+die ihre Ergebnisse aus dem flachen Ergebnisvektor zusammensetzt.</p>
+<a name="s-080_solve-2"></a><h2 id="s-080_solve-2">23.2&nbsp;&nbsp;Parallele FEMM-Instanzen</h2>
+<ul><li>Instanz 0 ist die Hauptsitzung und wird sofort geöffnet. Die übrigen Instanzen starten in eigenen Threads und zeichnen das Modell selbst.
+        Sie steigen in die Arbeit ein, sobald sie bereit sind (etwa 0,3&#8239;s).</li><li>Alle Instanzen ziehen Jobs aus <i>einer</i> gemeinsamen Warteschlange; schnellere lösen einfach mehr.</li><li>Anzahl automatisch: min&#8239;(20,&#8197;CPU-Kerne−1), höchstens so viele wie Lösungen; manuell einstellbar
+        (FEMM › <b class="ui">Parallel solutions</b>). Mit „Show solver window“ ist nur die erste Instanz sichtbar.</li><li>Jede Hilfsinstanz löst in eine eigene Datei<br> <code class="file">&lt;stem&gt;_&lt;pid&gt;_&lt;uid&gt;_&lt;k&gt;.fem</code>, die beim Schließen gelöscht wird.</li><li>Das Netz ist in allen Instanzen identisch (gleiche Geometrie, deterministischer Vernetzer). Für Rotationen wird das geprüft (gleiche Elementzahl).</li><li><b>Gruppen-Reduktion</b>: Jobs mit derselben <code>reduce</code>-Funktion bilden eine Gruppe. Sobald der letzte Job einer Gruppe gelöst ist,
+        werden ihre Ergebnisse im Worker-Thread zu einem kleinen Ergebnis reduziert (z.&#8239;B. Verlustintegrale eines Verlustkennfeld-Punktes)
+        und die großen <i>B</i>-Felder freigegeben. Der Speicher bleibt dadurch klein.</li><li><b>Schnelles Parsen</b>: Große numerische Antworten<br> (<code>mo_getallb</code>, <code>mo_getallnodes</code>, <code>mo_getallelements</code>) werden
+        direkt vom Socket gelesen und mit numpy zerlegt (<code>fast_table</code>), statt jede Zahl in Python auszuwerten.
+        Das hält den GIL frei, sodass die Instanzen tatsächlich parallel arbeiten.</li><li>Fortschritt und Restzeit: <img src="../math/82877f309c38c1e1.png" width="93" height="17" style="vertical-align: middle"> nach <i>k</i> von <i>N</i> Lösungen; <b class="ui">Stop</b> beendet alle Instanzen.</li></ul>
+<p>Gemessen: 66 Lösungen in 3,6&#8239;s statt 27,4&#8239;s (Faktor 7,5), bitgleich zur Einzelinstanz. Ein vollständiger Analyselauf der
+IPMSM mit V-Lage dauert mit Halbperiode und <i>H</i>/<i>J</i> aus <i>B</i> (Abschnitte&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a> und&nbsp;<a href="080_solve.html#sec-extract">23.5</a>) 17&#8239;s statt zuvor 51&#8239;s
+(eine Instanz: 135&#8239;s statt 278&#8239;s).</p>
+<a name="sec-ownsolver"></a><h2 id="sec-ownsolver">23.3&nbsp;&nbsp;Eigener Feldlöser</h2>
+<p>FEMM › <b class="ui">Field solver</b> wählt, wer die 2D-Feldprobleme löst: der eingebaute Löser von TorqueForge
+(Voreinstellung) oder FEMM&#8239;5.
+Beide erhalten dasselbe Modell und dasselbe Netz, mit gleichen Elementen, B–H-Kurven und Luftspaltelement. Der eingebaute Löser arbeitet
+in Threads statt in eigenen Prozessen und braucht keine FEMM-Installation, aber einen Prozessor mit AVX2.</p>
+<p>Er löst das nichtlineare System mit dem Newton-Verfahren und einer direkten Zerlegung, bis das Residuum unter 10<sup>−9</sup> der
+Erregung liegt. FEMM bricht mit seiner Standardgenauigkeit 10<sup>−8</sup> früher ab. Drehmoment und Flussverkettung stimmen trotzdem auf
+etwa 10<sup>−6</sup> überein, die Flussdichte <i>einzelner kleiner Elemente</i> kann um bis zu 0,2&#8239;T abweichen. Mit
+FEMM-Genauigkeit 10<sup>−12</sup> verschwinden diese Unterschiede (unter 0,1&#8239;mT).</p>
+<a name="sec-halfwave"></a><h2 id="sec-halfwave">23.4&nbsp;&nbsp;Halbwellensymmetrie</h2>
+<p>Wiederholt sich die Maschine mit umgekehrtem Vorzeichen nach jeder Polteilung (wechselnde Pole, ganzzahlige Nutenzahl je Pol, Wicklung
+jedes Pols das Negative des vorigen; <code>model.half_wave</code>), so ist das Feld eine halbe elektrische Periode später in jedem Statorelement
+das Negative und in jedem Rotorelement (im Rotorsystem) dasselbe. Für Rotationen über eine volle Periode – Eisenverluste, Leerlauf,
+Verlustkennfeld, über die volle Periode gemittelte Flusskennfelder – wird dann nur die erste Hälfte der Lagen gelöst (bei gerader
+Lagenzahl), die zweite folgt exakt: Statorfeld negiert, Rotorfeld wiederholt. Das halbiert diese Lösungen und wurde an 15 Maschinentypen
+gegen die volle Periode geprüft.</p>
+<table class="note" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Mehrere TorqueForge-Prozesse</p><p>Die Hauptinstanz löst in <code>%TEMP%/torqueforge/</code><code class="file">torqueforge_model_&lt;pid&gt;.fem</code>, das Mechanikmodell in
+<code class="file">torqueforge_mech_&lt;pid&gt;.fem</code>, die Hilfsinstanzen in eigene Dateien. Alle Namen enthalten die Prozess-ID, sodass mehrere
+gleichzeitig laufende TorqueForge-Programme oder Skripte denselben Arbeitsordner nutzen können.</p></td></tr></table>
+<a name="sec-extract"></a><h2 id="sec-extract">23.5&nbsp;&nbsp;Extraktion</h2>
+<p><b>Drehmoment</b>: <img src="../math/61191725049a2ece.png" width="196" height="14" style="vertical-align: middle"> (Maxwell-Spannung im AGE, ganze Maschine).</p>
+<p><b>Flussverkettung</b> je Strang aus dem mittleren Vektorpotential der Spulenseiten:</p>
+<p class="eq" align="center"><img src="../math/8327d336881edb3a.png" width="256" height="38"></p>
+<p>mit <i>n</i><sub><i>rep</i></sub> Sektorwiederholungen, <i>N</i><sub><i>side</i></sub> = <i>N</i><sub><i>slot</i></sub>/2 Windungen je Spulenseite (1 bei Stromdichte-Erregung) und <i>a</i> Parallelzweigen.
+<code>mo_blockintegral(1)</code> liefert <img src="../math/ca18fe83f75d3f8f.png" width="42" height="33" style="vertical-align: middle"> inklusive Paketlänge.</p>
+<p><b>Vollergebnis</b> (<code>full</code>): zusätzlich Luftspaltinduktion <i>B</i><sub><i>r</i></sub>, <i>B</i><sub><i>t</i></sub> entlang des AGE (mindestens 91 Winkel), Knoten,
+Dreieckselemente, Gruppen, Flächen, Schwerpunkte, (<i>B</i><sub><i>x</i></sub>,<i>B</i><sub><i>y</i></sub>) und <i>A</i><sub><i>z</i></sub> je Element.</p>
+<p><b><i>H</i> und <i>J</i></b>: In der ersten Lage kommen <i>H</i> und <i>J</i> aus FEMM am Schwerpunkt jedes Elements (Punktabfragen blockweise über den
+Sitzungssocket, etwa 0,3&#8239;s; Elementwerte ohne FEMM-Glättung, konsistent mit <i>B</i>). In den weiteren Lagen einer Rotation wäre das etwa so
+teuer wie die Lösung selbst; dort ist <i>J</i><sub><i>z</i></sub> die Quellstromdichte der Spulen, und <i>H</i> folgt aus <i>B</i> (Stahl: die paketgemittelte B–H-Kurve,
+übrige Gebiete: <i>μ</i><sub><i>r</i></sub> und Koerzitivfeld der ersten Lage). Im Stahl liegt das innerhalb 0,8&#8239;% von FEMM, sonst exakt.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="200_plan.html">‹ zurück: 22&nbsp;&nbsp;Analyseplan und Lösungsanzahlen</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="210_verif.html">weiter ›: 24&nbsp;&nbsp;Verifikation</a></td></tr></table></body></html>

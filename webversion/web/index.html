@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TorqueForge in the browser – feasibility test</title><style>
+:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:0 0 4px}p{margin:.4em 0}.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+select,button{font:inherit;padding:10px 14px;min-height:44px}#status{min-height:1.5em}.err{color:#c33;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid #8884;padding:4px 8px;vertical-align:top}
+td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}</style></head><body>
+<h1>TorqueForge in the Browser</h1><p>Feasibility test. Everything is computed on this device; no results are uploaded.</p>
+<div class="row"><select id="m" aria-label="Machine"><option value="ipmsm_v">IPMSM (Single V)</option><option value="eesm">EESM</option></select>
+<select id="a" aria-label="Analysis"><option value="static">Single position</option><option value="rotation">Rotation</option><option value="open_circuit">No load</option><option value="flux_map">Flux map</option><option value="mechanics">Mechanics</option><option value="efficiency_map">Efficiency map</option></select>
+<select id="p" aria-label="Threads"></select>
+<button id="go" disabled>Run</button></div><p id="status" role="status">Starting …</p><p id="info"></p>
+<div class="scroll"><table id="t"></table></div><script>
+const $=(i)=>document.getElementById(i),w=new Worker('worker.js',{type:'module'});let last;
+const N=Math.max(1,Math.min(8,Math.floor((navigator.hardwareConcurrency||4)/2)));
+const solverReady=(async()=>{const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);return r},files={},code=await(await get('tfcore_box.js')).text();
+ await Promise.all(['tfcore.js','tfcore.wasm'].map(async f=>{const r=await get(f);files[f]=f.endsWith('.js')?await r.text():new Uint8Array(await r.arrayBuffer())}));
+ return Promise.all(Array.from({length:N},()=>new Promise((ok,bad)=>{const x=new Worker('solver_worker.js'),ctrl=new SharedArrayBuffer(64),data=new SharedArrayBuffer(24<<20);
+  (window.solverWorkers??=[]).push(x);x.onerror=()=>bad(Error('Solver not started'));
+  x.onmessage=e=>e.data==='ready'?ok({ctrl,data}):bad(Error(e.data));x.postMessage({files,code,ctrl,data})})))})();
+solverReady.catch(e=>{$('status').className='err';$('status').textContent=String(e)});
+w.onerror=(e)=>{$('status').className='err';$('status').textContent='Error: '+(e.message||'worker not started')};
+w.onmessage=({data:d})=>{if(d.type==='lines')solverReady.then(f=>w.postMessage({pool:f}));if(d.type==='status')$('status').textContent=d.text;
+ if(d.type==='ready'){for(let i=d.count;i;i--)$('p').add(new Option(i+(i>1?' Threads':' Thread'),i));$('go').disabled=false;$('status').textContent='Ready after '+d.seconds.toFixed(1)+' s'}
+ if(d.type==='error'){$('status').className='err';$('status').textContent=d.text;$('go').disabled=false}
+ if(d.type==='result'){last=d;fetch($('m').value+'_'+$('a').value,{method:'POST',body:JSON.stringify(d)}).catch(()=>{});$('go').disabled=false;$('status').textContent='Done in '+d.seconds.toFixed(1)+' s';
+  $('info').textContent=d.solves+' solutions, total solver time '+d.solver.toFixed(1)+' s, memory about '+d.memory.toFixed(0)+' MB';
+  $('t').replaceChildren(...d.rows.map(r=>{const e=document.createElement('tr');for(const c of r){const x=document.createElement('td');x.textContent=c;e.append(x)}return e}))}};
+$('go').onclick=()=>{$('go').disabled=true;$('status').className='';$('status').textContent='Computing …';w.postMessage({machine:$('m').value,analyses:[$('a').value],processes:+$('p').value})};
+</script></body></html>

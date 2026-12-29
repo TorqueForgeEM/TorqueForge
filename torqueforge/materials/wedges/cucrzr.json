@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "cucrzr",
+ "name": "CuCrZr (CW106C)",
+ "trade_name": "Copper-chromium-zirconium CuCr1Zr, precipitation hardened",
+ "manufacturer": "Typical values",
+ "category": "metal",
+ "family": "Copper alloy",
+ "density": 8900.0,
+ "youngs_modulus_gpa": 125.0,
+ "poisson": 0.3,
+ "strength_mpa": 300.0,
+ "strength_kind": "yield",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": 0.0233,
+ "conductivity_ms_m": 42.918,
+ "thermal_conductivity": 320.0,
+ "max_temperature_c": 300.0,
+ "source": {
+  "document": "EN 12163 / 12167 CW106C (R420); alloy data sheets (physical properties)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "High conductivity (≈ 43 MS/m, 75 % IACS) with moderate strength: wedges that also act as damper bars.",
+   "R_p0.2 ≈ 300 MPa (precipitation hardened, temper dependent)."
+  ]
+ }
+}

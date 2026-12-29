@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "peek-gf30",
+ "name": "PEEK GF30",
+ "trade_name": "Polyether ether ketone, 30 % glass fibre",
+ "manufacturer": "Typical values",
+ "category": "insulating",
+ "family": "High-performance thermoplastic",
+ "density": 1510.0,
+ "youngs_modulus_gpa": 11.0,
+ "poisson": 0.4,
+ "strength_mpa": 155.0,
+ "strength_kind": "tensile",
+ "mu_r": 1.0,
+ "resistivity_uohm_m": null,
+ "conductivity_ms_m": 0.0,
+ "thermal_conductivity": 0.43,
+ "max_temperature_c": 260.0,
+ "source": {
+  "document": "Typical data sheet values of PEEK GF30 (ISO 527, 23 °C)",
+  "kind": "typical values",
+  "url": "",
+  "notes": [
+   "Injection moulded: the modulus and strength depend on the fibre orientation (values along the flow).",
+   "Continuous use temperature about 240 … 260 °C."
+  ]
+ }
+}

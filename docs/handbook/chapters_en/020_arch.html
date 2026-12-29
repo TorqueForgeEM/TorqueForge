@@ -1,0 +1,59 @@
+<h1 id="ch-arch">Software architecture</h1>
+<h2>Modules</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Module</b></th><th><b>Task</b></th></tr>
+<tr><td><code class="file">core.py</code></td><td>GUI-free session logic (completing and checking inputs, couplings, runs, derived quantities), shared by the user interface and the scripting API</td></tr>
+<tr><td><code class="file">api.py</code>, <code class="file">naming.py</code>, <code class="file">scripting.py</code></td><td>scripting interface <code>Model</code>/<code>Results</code>, public input names, export as a <code class="file">.py</code>/<code class="file">.m</code> script and script mode</td></tr>
+<tr><td><code class="file">project.py</code></td><td>project files <code class="file">.tqf</code> (inputs and results, format version, checksum)</td></tr>
+<tr><td><code class="file">geometry/catalog.py</code></td><td>machine types (<code>MachineType</code>), parameter definitions (<code>Param</code>), default values, topology tree</td></tr>
+<tr><td><code class="file">geometry/shapes.py</code></td><td>polygon operations based on shapely (union, difference, rotation, mirroring, interior point)</td></tr>
+<tr><td><code class="file">geometry/stator.py</code></td><td>slot dimensioning and slotted stator</td></tr>
+<tr><td><code class="file">geometry/rotors/*.py</code></td><td>rotor constructions: <code class="file">eesm.py</code>, <code class="file">pm.py</code>, <code class="file">synrm.py</code>, <code class="file">extra.py</code>, <code class="file">common.py</code>; <code class="file">outer.py</code> for outer rotors</td></tr>
+<tr><td><code class="file">geometry/machine.py</code></td><td>assembly of stator + rotor + air gap (<code>generate_machine</code>)</td></tr>
+<tr><td><code class="file">winding.py</code></td><td>winding layout, winding factors, harmonics, parallel paths, numbers of turns</td></tr>
+<tr><td><code class="file">dimensions.py</code></td><td>dimension overlay: which length/angle a parameter controls</td></tr>
+<tr><td><code class="file">plotting.py</code>, <code class="file">winding_plots.py</code></td><td>cross-section and winding diagrams</td></tr>
+<tr><td><code class="file">femm/sketch.py</code></td><td>FEMM-independent 2D sketch (nodes, segments, arcs, block labels), topology check</td></tr>
+<tr><td><code class="file">femm/locate.py</code></td><td>search for the FEMM installation (<code>FEMM_DIR</code>, registry, default folder)</td></tr>
+<tr><td><code class="file">femm/materials.py</code></td><td>lamination grades (B–H curve and loss data), magnets, temperature and calibration of the material data</td></tr>
+<tr><td><code class="file">dxf_import.py</code>, <code class="file">dxf_export.py</code>, <code class="file">gui/dxf_dialog.py</code></td><td>rotor/stator from a DXF drawing, cross-section as DXF</td></tr>
+<tr><td><code class="file">loadprofile/</code></td><td>load profiles: drive cycles (<code class="file">cycles/</code>), vehicle model, duty types, import, losses along the profile</td></tr>
+<tr><td><code class="file">femm/skew.py</code></td><td>rotor step skew as a multi-slice model</td></tr>
+<tr><td><code class="file">femm/magnet_losses.py</code>, <code class="file">femm/sleeve.py</code>, <code class="file">femm/wedge.py</code></td><td>eddy-current losses in magnets, sleeve and rotor wedges</td></tr>
+<tr><td><code class="file">femm/demag.py</code>, <code class="file">femm/short_circuit.py</code></td><td>demagnetisation check, three-phase short circuit</td></tr>
+<tr><td><code class="file">xlsx.py</code></td><td>Excel workbook of the export (without a third-party library)</td></tr>
+<tr><td><code class="file">femm/model.py</code></td><td>building the FEMM model: symmetry, half-wave symmetry, mesh sizes, stator, rotor, coils, materials</td></tr>
+<tr><td><code class="file">femm/runner.py</code></td><td>FEMM sessions, jobs, parallelisation, result extraction, rotation, open circuit</td></tr>
+<tr><td><code class="file">femm/analysis.py</code></td><td>Park transformation, period reconstruction, induced voltage</td></tr>
+<tr><td><code class="file">femm/fluxmap.py</code></td><td>flux maps, MTPA, inductances, torque-speed characteristic</td></tr>
+<tr><td><code class="file">femm/losses.py</code></td><td>iron losses (Bertotti per harmonic), loss integrals</td></tr>
+<tr><td><code class="file">femm/copper.py</code></td><td>phase and field resistance, copper losses</td></tr>
+<tr><td><code class="file">femm/efficiency.py</code></td><td>loss maps, efficiency maps, operating strategies</td></tr>
+<tr><td><code class="file">femm/mechanics.py</code></td><td>rotor mechanics: sector mesh via FEMM, plane stress, centrifugal force, cyclic symmetry</td></tr>
+<tr><td><code class="file">femm/settings.py</code></td><td>parameters of the tabs Windings/Operating Point/Materials/Analyses/Calibration/FEMM, analysis plan</td></tr>
+<tr><td><code class="file">femm/report.py</code></td><td>result table (sections, quantities, units), CSV export</td></tr>
+<tr><td><code class="file">femm/plots.py</code></td><td>result plots (field, maps, characteristics, efficiency)</td></tr>
+<tr><td><code class="file">gui/app.py</code></td><td>main window, steps, live computations, start of the FEMM runs, opening/saving projects</td></tr>
+<tr><td><code class="file">gui/step_bar.py</code>, <code class="file">gui/topology_selector.py</code></td><td>step bar with Back/Next; topology selection with schematic buttons</td></tr>
+<tr><td><code class="file">gui/results_panel.py</code></td><td>results (table, plots, field, efficiency), background worker, CSV and image export</td></tr>
+<tr><td><code class="file">gui/field_view.py</code>, <code class="file">gui/bh_viewer.py</code></td><td>interactive field view (<span class="m">|B|</span>, <span class="m">|H|</span>, <span class="m">A_z</span>, <span class="m">J_z</span>, field lines, colour scale); B–H view</td></tr>
+<tr><td><code class="file">gui/winding_panel.py</code></td><td>winding view (analysis, connection, winding diagram, stator view) and the page of the winding factor matrix (in the Geometry tab)</td></tr>
+<tr><td><code class="file">gui/widgets.py</code></td><td>generic parameter form, help buttons</td></tr>
+<tr><td><code class="file">gui/theme.py</code>, <code class="file">gui/analysis_style.py</code></td><td>light/dark colour scheme, stylesheet, Matplotlib settings; symbol and colour per analysis</td></tr>
+</table>
+<h2>Data flow</h2>
+<p>Figure&nbsp;{ref:fig-dataflow} in Chapter&nbsp;{ref:ch-models} shows the data flow from the inputs to the results.</p>
+<p>The key point is the separation between <i>FEMM raw data</i> (<code>StudyResult</code>: field solutions, maps, loss integrals)
+and <i>derived quantities</i>. Iron losses, torque-speed characteristic and efficiency maps are recomputed from the raw data
+without a new FEMM run as soon as speed, loss data, DC-link voltage, connection (star/delta),
+resistance, winding temperatures, the loss and resistance calibration or the operating strategy change. Each derived quantity
+is cached by its FEMM result and its own inputs; the user interface redraws only the parts whose
+results have changed.</p>
+<p>The session logic (completing inputs, couplings, validity, run, derived quantities) lives GUI-free in
+<code class="file">core.py</code>. The user interface and the scripting API share it and therefore compute identically.</p>
+<h2>Parameter definitions</h2>
+<p>All inputs are described as <code>Param</code> objects: key, label, default value, type (<code>float</code>, <code>int</code>,
+<code>choice</code>, <code>bool</code>), choice list, limits, step size, visibility function and help text. The user interface
+generates its forms (<code>ParamForm</code>) generically from these definitions. A new parameter or a new machine type
+therefore appears automatically in the user interface. The visibility function receives the current values of the form
+(and the machine type as <code>type_id</code>), so that e.g. excitation parameters are visible only for EESM.</p>

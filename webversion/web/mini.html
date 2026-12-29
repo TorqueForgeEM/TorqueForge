@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorqueForge</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="mini.css">
+<script src="charts.js" defer></script><script src="ui.js" defer></script><script src="ui_fields.js" defer></script><script src="mini.js" defer></script></head>
+<body class="closed" data-pane="drawing" data-stage="drawing" data-look="canvas">
+<main id="stage"><div id="cols">
+  <section id="drawing" aria-label="Cross-section"><svg id="svg" role="img" aria-label="Cross-section of the machine"></svg><div id="hover" hidden></div><ul id="legend" hidden></ul></section>
+  <section id="results" aria-label="Results"></section>
+  <section id="fields" class="none" aria-label="Field pictures">
+    <div id="f-box"><canvas id="f-canvas"></canvas><div id="f-marks"></div><div id="f-tip" hidden></div><div id="f-empty" class="empty"></div></div>
+    <div class="picks"><select id="f-view" aria-label="Field" hidden></select><select id="f-quantity" aria-label="Quantity" hidden></select><select id="f-point" aria-label="Solution" hidden></select><select id="f-slice" aria-label="Skew slice" hidden></select>
+      <span id="f-linesbox"><label title="Flux lines"><input type="checkbox" id="f-lines" aria-label="Flux lines"><i data-icon="lines"></i></label><input id="f-count" inputmode="numeric" aria-label="Number of flux lines" title="Number of flux lines"></span><button id="f-save" data-icon="save" data-tip="Save picture"></button></div>
+    <p id="f-title" hidden></p>
+    <div id="f-play" hidden><button id="f-run">Animate</button><input type="range" id="f-pos" min="0" aria-label="Rotor position"><span id="f-postext"></span></div>
+    <div id="f-range"><span id="f-unit"></span><input id="f-min" inputmode="decimal" aria-label="Lower colour limit"><div id="f-scale"><canvas id="f-ramp" width="256" height="1"></canvas><i id="f-lo"></i><i id="f-hi"></i></div><input id="f-max" inputmode="decimal" aria-label="Upper colour limit"><button id="f-auto" data-icon="fit" data-tip="Automatic colour range"></button></div>
+  </section>
+  <section id="plots" aria-label="Plots"><nav id="p-list" aria-label="List of plots" hidden></nav>
+    <div class="sheet"><div class="picks"><select id="p-select" aria-label="Plot"></select><button data-kind="png" data-icon="save" data-tip="Save as PNG"></button><button data-kind="svg" data-icon="vector" data-tip="Save as SVG"></button></div><div id="p-box"><img id="p-img" alt="" hidden><p id="p-note" hidden></p></div></div></section>
+</div></main>
+<header>
+  <img src="icon.svg" alt="TorqueForge" width="26" height="26"><button id="machine" title="Change the machine"></button><div id="alert" role="alert" hidden></div>
+  <nav id="tools" aria-label="Project">
+    <button id="undo" data-icon="undo" data-tip="Undo (Ctrl+Z)" disabled></button><button id="redo" data-icon="redo" data-tip="Redo (Ctrl+Y)" disabled></button><hr>
+    <button id="new" data-icon="new" data-tip="New machine"></button><button id="open" data-icon="open" data-tip="Open project (Ctrl+O)"></button><button id="save" data-icon="save" data-tip="Save project (Ctrl+S)"></button><hr>
+    <button id="search" data-icon="search" data-tip="Search (Ctrl+K)"></button><button id="help" data-icon="help" data-tip="Explanations on / off"></button><button id="theme"></button><button id="look" data-tip="Another layout"></button><a id="full" href="app.html" data-icon="full" data-tip="Complete version"></a></nav>
+  <input type="file" id="file" accept=".tqf" hidden>
+</header>
+<nav id="rail" aria-label="Inputs"></nav>
+<section id="panel" aria-label="Inputs"><div id="panel-head"></div><div id="form"></div></section>
+<footer id="dock">
+  <div id="stages" role="group" aria-label="View"><button data-s="drawing" data-icon="drawing" data-tip="Cross-section"></button><button data-s="results" data-icon="results" data-tip="Results"></button><button data-s="fields" data-icon="field" data-tip="Field pictures"></button><button data-s="plots" data-icon="plots" data-tip="Plots"></button></div>
+  <div id="views" role="group" aria-label="Section"><button data-v="pole" data-icon="pole" data-tip="One pole"></button><button data-v="full" data-icon="ring" data-tip="Full machine"></button></div>
+  <button id="fit" data-icon="fit" data-tip="Fit to the window"></button>
+  <span id="plan" role="status"></span>
+  <button id="run" data-icon="run" data-tip="Run (F5)" disabled></button><button id="stop" data-icon="stop" data-tip="Stop" hidden></button>
+  <div id="progress" hidden><div><i></i></div><span></span></div>
+</footer>
+<nav id="tabs" hidden></nav><div id="tipbox" hidden></div>
+<dialog id="palette" aria-label="Search"><input id="query" placeholder="Search" autocomplete="off" aria-label="Search"><ul id="hits" role="listbox"></ul></dialog>
+</body></html>

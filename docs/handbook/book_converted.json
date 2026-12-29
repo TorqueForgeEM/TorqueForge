@@ -1,0 +1,127 @@
+[
+ {
+  "file": "010_einfuehrung",
+  "title": "Einführung",
+  "appendix": false
+ },
+ {
+  "file": "020_arch",
+  "title": "Softwarearchitektur",
+  "appendix": false
+ },
+ {
+  "file": "030_gui",
+  "title": "Bedienoberfläche und Arbeitsablauf",
+  "appendix": false
+ },
+ {
+  "file": "040_geo",
+  "title": "Geometrie",
+  "appendix": false
+ },
+ {
+  "file": "050_wdg",
+  "title": "Wicklung",
+  "appendix": false
+ },
+ {
+  "file": "060_exc",
+  "title": "Betriebspunkt, Materialien und Kalibrierung",
+  "appendix": false
+ },
+ {
+  "file": "070_femm",
+  "title": "Das FEMM-Modell",
+  "appendix": false
+ },
+ {
+  "file": "080_solve",
+  "title": "Lösen und Parallelisierung",
+  "appendix": false
+ },
+ {
+  "file": "090_dq",
+  "title": "dq-Koordinaten und Konventionen",
+  "appendix": false
+ },
+ {
+  "file": "100_static",
+  "title": "Einzelpunkt, Rotation und Verluste",
+  "appendix": false
+ },
+ {
+  "file": "110_fluxmap",
+  "title": "Flusskennfelder",
+  "appendix": false
+ },
+ {
+  "file": "120_ts",
+  "title": "Drehmoment-Drehzahl-Kennlinie",
+  "appendix": false
+ },
+ {
+  "file": "130_cu",
+  "title": "Kupferverluste",
+  "appendix": false
+ },
+ {
+  "file": "140_eff",
+  "title": "Verlust- und Wirkungsgradkennfelder",
+  "appendix": false
+ },
+ {
+  "file": "150_lp",
+  "title": "Lastprofil, Fahrzyklen und Verluste entlang des Profils",
+  "appendix": false
+ },
+ {
+  "file": "160_mech",
+  "title": "Rotormechanik: Fliehkraft",
+  "appendix": false
+ },
+ {
+  "file": "170_results",
+  "title": "Ergebnisse und Export",
+  "appendix": false
+ },
+ {
+  "file": "180_project",
+  "title": "Projektdateien",
+  "appendix": false
+ },
+ {
+  "file": "190_api",
+  "title": "Skript-Schnittstelle (Python, MATLAB)",
+  "appendix": false
+ },
+ {
+  "file": "200_plan",
+  "title": "Analyseplan und Lösungsanzahlen",
+  "appendix": false
+ },
+ {
+  "file": "210_verif",
+  "title": "Verifikation",
+  "appendix": false
+ },
+ {
+  "file": "220_limits",
+  "title": "Annahmen und Grenzen",
+  "appendix": false
+ },
+ {
+  "file": "230_3d",
+  "title": "TorqueForge 3D",
+  "appendix": false
+ },
+ {
+  "file": "240_parameterreferenz",
+  "title": "Parameterreferenz",
+  "appendix": true
+ },
+ {
+  "file": "250_symbolverzeichnis",
+  "title": "Symbolverzeichnis",
+  "appendix": true
+ }
+]

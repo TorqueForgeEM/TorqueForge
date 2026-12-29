@@ -1,0 +1,3037 @@
+{
+ "created": "2026-12-22T20:46:13",
+ "git": {
+  "commit": "db7aadd99f03b68a475826580400200294c615f3",
+  "branch": "main",
+  "dirty": false
+ },
+ "machine": {
+  "cpu": "Intel(R) Core(TM) i7-14700",
+  "cores_logical": 28,
+  "ram_gb": 32.0,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16"
+ },
+ "femm_processes": 8,
+ "settle_s": 0.6,
+ "import_api_s": 0.570890299975872,
+ "models": {
+  "ipmsm_v": {
+   "about": "Inner-rotor IPM, single V (default geometry): the most used path – maps, efficiency, mechanics",
+   "type_id": "ipmsm_v",
+   "analyses": [
+    "static",
+    "rotation",
+    "open_circuit",
+    "flux_map",
+    "efficiency_map",
+    "mechanics"
+   ],
+   "core": {
+    "default_inputs_s": 0.0034543999936431646,
+    "api_model_s": 0.0020965998992323875,
+    "femm_model_s": 0.03948050003964454,
+    "analysis_plan_s": 0.0012271000305190682,
+    "check_s": 0.014441899955272675,
+    "machine_geometry_full_s": 0.026370399980805814
+   },
+   "compute": {
+    "runs": [
+     {
+      "analysis": "static",
+      "wall_s": 1.2304659000365064,
+      "femm_elapsed_s": 1.1475012000882998,
+      "instances": 1,
+      "progress_messages": 3
+     },
+     {
+      "analysis": "rotation",
+      "wall_s": 4.090905199991539,
+      "femm_elapsed_s": 3.9497373999329284,
+      "instances": 8,
+      "progress_messages": 38
+     },
+     {
+      "analysis": "open_circuit",
+      "wall_s": 7.348849200061522,
+      "femm_elapsed_s": 7.206234099925496,
+      "instances": 8,
+      "progress_messages": 74
+     },
+     {
+      "analysis": "flux_map",
+      "wall_s": 5.970177500043064,
+      "femm_elapsed_s": 5.829986700089648,
+      "instances": 8,
+      "progress_messages": 55
+     },
+     {
+      "analysis": "efficiency_map",
+      "wall_s": 159.9181191000389,
+      "femm_elapsed_s": 158.88207009993494,
+      "instances": 8,
+      "progress_messages": 1658
+     },
+     {
+      "analysis": "mechanics",
+      "wall_s": 8.731746200006455,
+      "femm_elapsed_s": 8.35047080006916,
+      "instances": 1,
+      "progress_messages": 2
+     }
+    ],
+    "total_wall_s": 187.29026310017798,
+    "derived_first_access_s": 0.19692539994139224,
+    "project_save_s": 5.069536799914204,
+    "project_load_s": 0.9821893000043929,
+    "project_load_results_s": 1.200237000011839,
+    "project_size_mb": 147.60154
+   },
+   "inputs": {
+    "type_id": "ipmsm_v",
+    "coil_span": 9,
+    "materials": {
+     "stator_lamination": {
+      "stator_steel": "m330-35a",
+      "stator_loss_model": "bertotti_b",
+      "stator_mu_r": 4000.0,
+      "stator_bh": "m330-35a",
+      "stator_thickness": 0.5,
+      "stator_conductivity": 2.27,
+      "stator_density": 7650.0,
+      "stator_p_ref": 3.3,
+      "stator_b_ref": 1.5,
+      "stator_f_ref": 50.0,
+      "stator_stacking": 0.97,
+      "stator_alpha": 2.0,
+      "stator_k_e": 0.0
+     },
+     "stator_winding": {
+      "winding_conductor": "copper"
+     },
+     "rotor_lamination": {
+      "rotor_steel": "m330-35a",
+      "rotor_loss_model": "bertotti_b",
+      "rotor_mu_r": 4000.0,
+      "rotor_bh": "m330-35a",
+      "rotor_thickness": 0.5,
+      "rotor_conductivity": 2.27,
+      "rotor_density": 7650.0,
+      "rotor_p_ref": 3.3,
+      "rotor_b_ref": 1.5,
+      "rotor_f_ref": 50.0,
+      "rotor_stacking": 0.97,
+      "rotor_alpha": 2.0,
+      "rotor_k_e": 0.0,
+      "mech_yield": 350.0,
+      "mech_E_iron": 200.0
+     },
+     "magnets": {
+      "magnet": "n42",
+      "magnet_br": 1.25,
+      "magnet_mu_r": 1.05,
+      "magnet_alpha_br": -0.12,
+      "magnet_hcj": 955.0,
+      "magnet_alpha_hcj": -0.6,
+      "magnet_knee": 0.9,
+      "magnet_sigma": 0.67,
+      "magnet_seg_width": 1,
+      "magnet_seg_axial": 1,
+      "magnetization": "parallel",
+      "mech_magnet": "load"
+     },
+     "field_winding": {
+      "field_conductor": "copper"
+     },
+     "rotor_sleeve": {
+      "sleeve_material": "cfrp",
+      "sleeve_sigma": 0.5,
+      "sleeve_rho": 4500.0,
+      "sleeve_E": 110.0,
+      "sleeve_nu": 0.3,
+      "sleeve_strength": 800.0,
+      "sleeve_kind": "metal",
+      "sleeve_interference": 0.0
+     },
+     "shaft": {
+      "shaft": "Air",
+      "mech_shaft": "free",
+      "mech_shaft_interference": 0.01,
+      "mech_shaft_yield": 300.0
+     },
+     "rotor_wedges": {
+      "wedge_material": "epgc-203",
+      "wedge_mu_r": 1.0,
+      "wedge_sigma": 0.0,
+      "wedge_rho": 1900.0,
+      "wedge_E": 20.0,
+      "wedge_nu": 0.3,
+      "wedge_strength": 200.0
+     }
+    },
+    "stator": {
+     "slot_type": "parallel_tooth",
+     "slot_bottom": "straight",
+     "R_out": 115.0,
+     "R_in": 73.0,
+     "air_gap": 1.0,
+     "gap_drive": "air_gap",
+     "Zp": 3,
+     "N_slot": 54,
+     "stack_length": 100.0,
+     "skew_steps": 1,
+     "skew_angle": 0.0,
+     "B_s0": 2.2,
+     "H_s0": 1.0,
+     "H_s1": 1.5,
+     "H_s2": 22.0,
+     "tooth_width": 4.246,
+     "B_s2": 8.0,
+     "R": 0.0
+    },
+    "rotor": {
+     "r_in": 35.0,
+     "r_bore": 0.0,
+     "r_out": 72.0,
+     "alpha_v": 125.0,
+     "w_m": 24.0,
+     "h_m": 5.0,
+     "r_apex": 52.0,
+     "w_web": 2.0,
+     "w_bridge": 1.5,
+     "pocket_shape": "standard",
+     "l_pocket": 32.0,
+     "l_barrier": 7.0,
+     "l_barrier_in": 1.5,
+     "r_fillet": 0.0,
+     "sleeve": false,
+     "sleeve_thickness": 0.5
+    },
+    "winding": {
+     "turns_per_coil": 10,
+     "conductor_shape": "round",
+     "strands": 1,
+     "parallel_paths": 1,
+     "connection": "star",
+     "cu_fill": 0.45,
+     "slot_liner": 0.25,
+     "wire_enamel": 0.045,
+     "field_turns": 100,
+     "cu_fill_field": 0.6,
+     "ac_method": "off",
+     "ac_map_freqs": 16,
+     "ac_calibration": "off",
+     "ac_source": "femm",
+     "ac_paths": "equivalent",
+     "ac_strands": "transposed",
+     "ac_samples": 96,
+     "ac_per_delta": 2.0,
+     "ac_mesh_order": 13.0
+    },
+    "resistance": {
+     "rs_mode": "estimate",
+     "r_phase": 0.05,
+     "cu_end_factor": 1.6,
+     "cu_end_factor_field": 1.0
+    },
+    "excitation": {
+     "current_drive": "current",
+     "current_peak": 50.0,
+     "J_cu": 8.67351168543435,
+     "angle_ref": "dq",
+     "current_angle": 0.0,
+     "phase_angle": 0.0,
+     "current_waveform": "sine",
+     "waveform_conduction": 120.0,
+     "waveform_flat_top": 60.0,
+     "current_max": 200.0,
+     "current_max_drive": "current",
+     "J_cu_max": 34.6940467417374,
+     "cu_temp": 100.0
+    },
+    "field": {
+     "field_current_drive": "current",
+     "field_current": 10.0,
+     "J_f_cu": 0.0,
+     "field_current_max": 10.0,
+     "field_current_max_drive": "current",
+     "J_f_cu_max": 0.0,
+     "field_current_min": 0.0,
+     "cu_temp_field": 100.0
+    },
+    "temperature": {
+     "cu_temp": 100.0,
+     "magnet_temp": 20.0,
+     "cu_temp_field": 100.0
+    },
+    "operating": {
+     "speed_rpm": 3000.0,
+     "u_dc": 400.0,
+     "n_max": 10000.0
+    },
+    "load_profile": {
+     "lp_on": false,
+     "lp_source": "cycle",
+     "lp_cycle": "nedc",
+     "lp_repeat": 1,
+     "lp_mass": 1800.0,
+     "lp_lambda": 0.04,
+     "lp_cr": 0.009,
+     "lp_cw": 0.28,
+     "lp_area": 2.3,
+     "lp_rho": 1.2,
+     "lp_grade": 0.0,
+     "lp_wheel": 0.33,
+     "lp_ratio": 9.0,
+     "lp_eta_gear": 0.97,
+     "lp_machines": 1,
+     "lp_duty": "S1",
+     "lp_speed": 3000.0,
+     "lp_torque": 100.0,
+     "lp_duration": 3600.0,
+     "lp_on_time": 1800.0,
+     "lp_rest": 1800.0,
+     "lp_period": 600.0,
+     "lp_ratio_on": 40.0,
+     "lp_periods": 3,
+     "lp_dt": 1.0
+    },
+    "cooling": {
+     "th_ambient": 40.0,
+     "th_jacket": true,
+     "th_air": "natural",
+     "th_oil": false,
+     "th_shaft_cool": false,
+     "th_j_fluid": "wg50",
+     "th_j_flow": 8.0,
+     "th_j_inlet": 65.0,
+     "th_j_layout": "spiral",
+     "th_j_channels": 8,
+     "th_j_width": 10.0,
+     "th_j_height": 6.0,
+     "th_j_wall": 3.0,
+     "th_h_material": "aluminium",
+     "th_k_housing": 0.0,
+     "th_fin_count": 0,
+     "th_fin_height": 15.0,
+     "th_fin_thick": 3.0,
+     "th_air_speed": 8.0,
+     "th_emissivity": 0.9,
+     "th_oil_fluid": "oil",
+     "th_oil_flow": 2.0,
+     "th_oil_inlet": 70.0,
+     "th_oil_h": 1000.0,
+     "th_oil_wet": 0.5,
+     "th_s_fluid": "wg50",
+     "th_s_flow": 4.0,
+     "th_s_inlet": 65.0,
+     "th_s_bore": 0.0,
+     "th_impreg": "vpi",
+     "th_k_impreg": 0.0,
+     "th_goodness": 0.0,
+     "th_k_liner": 0.15,
+     "th_gap_liner": 0.02,
+     "th_ew_overhang": 0.0,
+     "th_ew_surface": 1.0,
+     "th_k_lam": 28.0,
+     "th_k_interlam": 0.07,
+     "th_gap_housing": 0.03,
+     "th_gap_shaft": 0.01,
+     "th_gap_magnet": 0.05,
+     "th_k_bond": 0.25,
+     "th_k_magnet": 0.0,
+     "th_gap_bearing": 0.2,
+     "th_gap_factor": 1.0,
+     "th_es_model": "schubert",
+     "th_es_k1": 15.0,
+     "th_es_k2": 0.45,
+     "th_es_k3": 0.65,
+     "th_es_vfactor": 1.0,
+     "th_es_f_ew": 1.0,
+     "th_es_f_field": 1.0,
+     "th_es_f_rotor": 1.0,
+     "th_es_f_frame": 1.0,
+     "th_p_bearing": 0.0,
+     "th_p_windage": 0.0,
+     "th_n_ref": 10000.0,
+     "th_lim_winding": 180.0,
+     "th_lim_field": 180.0,
+     "th_lim_magnet": 0.0,
+     "th_h_thick": 15.0,
+     "th_h_overhang": 0.0,
+     "th_endcap": 12.0,
+     "th_ec_rings": 4,
+     "th_b_d_de": 0.0,
+     "th_b_od_de": 0.0,
+     "th_b_w_de": 0.0,
+     "th_b_same": true,
+     "th_b_d_nde": 0.0,
+     "th_b_od_nde": 0.0,
+     "th_b_w_nde": 0.0
+    },
+    "analyses": {
+     "run_static": true,
+     "run_rotation": true,
+     "rotation_span": "full",
+     "steps_per_60": 12,
+     "run_open_circuit": true,
+     "oc_span": "full",
+     "oc_steps_per_60": 24,
+     "run_fluxmap": true,
+     "run_torque_speed": false,
+     "torque_speed_method": "fast",
+     "ts_strategy": "mtpa",
+     "ts_gamma_min": 0.0,
+     "ts_gamma_max": 90.0,
+     "ts_gamma_steps": 10,
+     "map_rotor": "fixed",
+     "map_steps_per_60": 6,
+     "map_grid": "polar",
+     "map_resolution": "fast",
+     "map_spacing": "even",
+     "map_add_i": 1,
+     "map_add_f": 2,
+     "map_nd": 9,
+     "map_nq": 7,
+     "map_ni": 6,
+     "map_ng": 13,
+     "map_nf": 5,
+     "map_range": 1.0,
+     "run_effmap": true,
+     "em_resolution": "standard",
+     "em_flux_positions": 1,
+     "em_spacing": "even",
+     "em_ni": 5,
+     "em_ng": 8,
+     "em_nf": 3,
+     "em_add_i": 1,
+     "em_add_f": 2,
+     "em_positions": 24,
+     "em_gamma_min": -30.0,
+     "em_mtpa": true,
+     "em_weighted": false,
+     "em_k_rotor": 2.0,
+     "em_me": true,
+     "em_cf": false,
+     "em_operation": "motor",
+     "run_cycle_losses": false,
+     "cl_strategy": "me",
+     "run_demag": false,
+     "demag_tol": 1.0,
+     "demag_oc": true,
+     "demag_k_oc": 2.0,
+     "demag_sc": true,
+     "demag_sc_method": "auto",
+     "demag_k_sc": 2.0,
+     "demag_prefault": "mtpa",
+     "demag_pre_current": 50.0,
+     "demag_pre_gamma": 30.0,
+     "demag_sc_speed_mode": "base",
+     "demag_sc_speed": 3000.0,
+     "demag_own": false,
+     "demag_own_current": 100.0,
+     "demag_own_gamma": 90.0,
+     "demag_map": false,
+     "demag_map_k": 3.0,
+     "demag_map_ni": 7,
+     "demag_map_ng": 13,
+     "demag_scmap": false,
+     "demag_scmap_strategy": "me",
+     "demag_scmap_ns": 12,
+     "demag_scmap_nt": 8,
+     "demag_positions": 6,
+     "run_demag_crit": false,
+     "run_mech": true,
+     "mech_mesh": "normal",
+     "mech_rotor": "inner",
+     "mech_overspeed": 1.2,
+     "run_simmodel": false,
+     "sim_fund_dl": true,
+     "sim_fund_if": false,
+     "sim_harm_dl": false,
+     "sim_harm_if": false,
+     "sim_rotor": "period",
+     "sim_steps_per_60": 6,
+     "sim_nd": 15,
+     "sim_nq": 8,
+     "sim_range": 1.5,
+     "sim_mirror": true,
+     "sim_nf": 5,
+     "sim_range_f": 1.0,
+     "sim_refine": 4,
+     "sim_refine_th": 4,
+     "sim_npsi": 40,
+     "sim_inv_pca": false,
+     "sim_matlab": true,
+     "run_thermal": false,
+     "th_model": "hybrid",
+     "th_slices": 4,
+     "th_coupling": "standard",
+     "th_full_dt": 40.0,
+     "th_op": true,
+     "th_s1": true,
+     "th_peak": true,
+     "th_peak_speed": 0.0,
+     "th_cycle": true,
+     "th_t0": 40.0
+    },
+    "calibration": {
+     "cal_bh_stator": 1.0,
+     "cal_fe_stator": 1.0,
+     "cal_bh_rotor": 1.0,
+     "cal_fe_rotor": 1.0,
+     "cal_br": 1.0,
+     "cal_pm": 1.0,
+     "cal_sl": 1.0,
+     "cal_wd": 1.0,
+     "cal_rs": 1.0,
+     "cal_ac": 1.0,
+     "cal_rf": 1.0
+    },
+    "losses": {
+     "iron_loss_method": "harmonic",
+     "lavers_k": 0.65,
+     "fw_model": "off",
+     "fw_bearings": 2,
+     "fw_bearing_d": 0.0,
+     "fw_f0": 1.0,
+     "fw_nu": 20.0,
+     "fw_windage_k": 1.0,
+     "fw_table": []
+    },
+    "femm": {
+     "extent": "sector",
+     "rotor_angle": 0.0,
+     "mesh": "normal",
+     "precision": "1e-8",
+     "min_angle": 30.0,
+     "run_mode": "headless",
+     "instances_mode": "manual",
+     "instances": 8
+    },
+    "display": {},
+    "done": {
+     "static": "('static', ())",
+     "currents:static": "[('current_peak', 50.0), ('current_angle', 0.0), ('phase_angle', 0.0), ('angle_ref', 'dq'), ('field_current', 10.0)]",
+     "rotation": "('rotation', (360.0, 12))",
+     "currents:rotation": "[('current_peak', 50.0), ('current_angle', 0.0), ('phase_angle', 0.0), ('angle_ref', 'dq'), ('field_current', 10.0)]",
+     "open_circuit": "('open_circuit', (360.0, 24))",
+     "currents:open_circuit": "[('field_current', 10.0)]",
+     "fluxmap": "('fluxmap', ('polar', ((0.0, 0.25, 0.5, 0.75, 1.0), (-90.0, -75.0, -60.0, -45.0, -30.0, -15.0, 0.0, 15.0, 30.0, 45.0, 60.0, 75.0, 90.0)), None, 0.0, 1))",
+     "currents:fluxmap": "[('current_max', 200.0), ('field_current_max', 10.0)]",
+     "effmap": "('effmap', ((0.0, 0.083333333, 0.166666667, 0.333333333, 0.666666667, 1.0), (-30.0, -15.0, 0.0, 15.0, 30.0, 45.0, 60.0, 75.0, 90.0), None, 72, (1.78, 1.78)))",
+     "currents:effmap": "[('current_max', 200.0), ('field_current_max', 10.0)]",
+     "mechanics": "('mechanics', ('normal', 'inner', 7650.0, 7600.0, (1600.0, 140.0, 0.3, 0.0), (1900.0, 24.0, 0.2), 'copper', 200.0, 'load', 'free', 0.0), 'v2')",
+     "currents:mechanics": "[]"
+    }
+   },
+   "results": [
+    [
+     "Model",
+     "Machine type",
+     "IPMSM (Single V)",
+     ""
+    ],
+    [
+     "Model",
+     "Slots / poles",
+     "54 / 6",
+     ""
+    ],
+    [
+     "Model",
+     "Modelled section",
+     "60° sector, antiperiodic (9 slots, 1 pole, ×6)",
+     ""
+    ],
+    [
+     "Model",
+     "Stack length",
+     "100",
+     "mm"
+    ],
+    [
+     "Model",
+     "Rotor position",
+     "0",
+     "° mech."
+    ],
+    [
+     "Model",
+     "Phase current Î (single operating point)",
+     "50.0",
+     "A"
+    ],
+    [
+     "Model",
+     "Maximum phase current Î_max (drive limit: maps)",
+     "200",
+     "A"
+    ],
+    [
+     "Model",
+     "Turns per coil / per slot",
+     "10.0 / 10.0",
+     ""
+    ],
+    [
+     "Model",
+     "Parallel paths a",
+     "1",
+     ""
+    ],
+    [
+     "Model",
+     "Series turns per phase N_s",
+     "90.0",
+     ""
+    ],
+    [
+     "Model",
+     "Conductor current density Ĵ_Cu = Ĵ_coil / k_Cu (peak / rms)",
+     "8.67 / 6.13",
+     "A/mm²"
+    ],
+    [
+     "Model",
+     "Coil-side current density Ĵ_coil (homogenised over the coil side, peak)",
+     "3.90",
+     "A/mm²"
+    ],
+    [
+     "Model",
+     "Current angle γ (from the q-axis)",
+     "0",
+     "° el."
+    ],
+    [
+     "Model",
+     "Current phase angle φ (vs. phase A, at this rotor position)",
+     "-100",
+     "° el."
+    ],
+    [
+     "Model",
+     "Total run time",
+     "8.35",
+     "s"
+    ],
+    [
+     "Machine Constants",
+     "Phase resistance R_s (stator winding temperature)",
+     "173",
+     "mΩ"
+    ],
+    [
+     "Machine Constants",
+     "PM flux linkage ψ_PM – fundamental, peak (open circuit)",
+     "0.318",
+     "Wb"
+    ],
+    [
+     "Machine Constants",
+     "Back-EMF constant k_E (line-to-line rms per 1000 rpm, star)",
+     "122",
+     "V/krpm"
+    ],
+    [
+     "Machine Constants",
+     "Back-EMF constant k_E = p·ψ (phase peak per mechanical rad/s)",
+     "0.953",
+     "V·s/rad"
+    ],
+    [
+     "Machine Constants",
+     "L_d / L_q at MTPA, Î_max = 200 A (flux maps)",
+     "2.65 / 4.46",
+     "mH"
+    ],
+    [
+     "Machine Constants",
+     "Saliency ratio L_q / L_d",
+     "1.68",
+     ""
+    ],
+    [
+     "Machine Constants",
+     "Torque constant k_T = T / I_rms (operating point, rotation)",
+     "1.83",
+     "Nm/A"
+    ],
+    [
+     "Machine Constants",
+     "Motor constant k_M = T / √P_Cu (DC copper losses)",
+     "2.54",
+     "Nm/√W"
+    ],
+    [
+     "Machine Constants",
+     "Stator lamination",
+     "13.0",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Stator winding (copper, incl. end windings)",
+     "6.79",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Rotor lamination",
+     "7.99",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Magnets",
+     "1.09",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Total active mass",
+     "28.9",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Torque per active mass (operating point, rotation)",
+     "2.24",
+     "Nm/kg"
+    ],
+    [
+     "Machine Constants",
+     "Rotor inertia J (active length, without shaft)",
+     "290",
+     "kg·cm²"
+    ],
+    [
+     "Single position",
+     "Torque",
+     "62.7",
+     "Nm"
+    ],
+    [
+     "Single position",
+     "Flux linkage ψ_A",
+     "-0.341",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "Flux linkage ψ_B",
+     "-0.0907",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "Flux linkage ψ_C",
+     "0.459",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "ψ_d / ψ_q",
+     "0.290 / 0.374",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "Air-gap B_r (max)",
+     "1.30",
+     "T"
+    ],
+    [
+     "Single position",
+     "Mesh elements",
+     "24404",
+     ""
+    ],
+    [
+     "Rotation",
+     "Range / positions",
+     "full period / 72",
+     ""
+    ],
+    [
+     "Rotation",
+     "Mean torque",
+     "64.7",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Torque ripple (pk-pk)",
+     "10.2",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Torque ripple (pk-pk / mean)",
+     "15.7",
+     "%"
+    ],
+    [
+     "Rotation",
+     "Torque min / max",
+     "59.4 / 69.5",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Mean torque, virtual work (Σ∮ i·dψ per period)",
+     "64.6",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Loss torque P_Fe+eddy / Ω (iron, magnets, sleeve, wedges)",
+     "0.945",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Mean shaft torque (mean torque − loss torque)",
+     "63.7",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "ψ_d / ψ_q (mean)",
+     "0.287 / 0.374",
+     "Wb"
+    ],
+    [
+     "Rotation",
+     "i_d / i_q",
+     "0 / 50.0",
+     "A"
+    ],
+    [
+     "Rotation",
+     "Connection of the phase windings",
+     "Star (Y)",
+     ""
+    ],
+    [
+     "Rotation",
+     "Induced voltage at 3000 rpm, phase winding (fundamental, peak / rms)",
+     "444 / 314",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Induced voltage, phase winding (peak of the waveform, with harmonics)",
+     "439",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Induced voltage, line-to-line (fundamental, peak / rms)",
+     "770 / 544",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Voltage limit Û (U_dc/√3, phase winding peak, U_dc = 400 V)",
+     "231",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Caution",
+     "The induced voltage alone (444 V fundamental) exceeds the voltage limit Û = 231 V: the inverter cannot drive this operating point at 3000 rpm (the terminal voltage is higher still by R·I). Lower the speed, weaken the field (larger current angle γ) or reduce the turns.",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Range / positions",
+     "full period / 144",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Excitation",
+     "magnets only (stator currents zero)",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Cogging torque (pk-pk)",
+     "0.912",
+     "Nm"
+    ],
+    [
+     "Open circuit (no load)",
+     "Cogging torque min / max",
+     "-0.459 / 0.453",
+     "Nm"
+    ],
+    [
+     "Open circuit (no load)",
+     "Mean torque (should be ≈ 0)",
+     "0.000139",
+     "Nm"
+    ],
+    [
+     "Open circuit (no load)",
+     "No-load flux linkage ψ_0 (fundamental, peak)",
+     "0.318",
+     "Wb"
+    ],
+    [
+     "Open circuit (no load)",
+     "Connection of the phase windings",
+     "Star (Y)",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF at 3000 rpm, phase winding (fundamental, peak / rms)",
+     "299 / 212",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF, phase winding (waveform with harmonics, peak / true rms)",
+     "272 / 213",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF, line-to-line (fundamental, peak / rms)",
+     "519 / 367",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF, line-to-line (waveform with harmonics, peak / true rms)",
+     "543 / 367",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF constant k_e (line-to-line rms per 1000 rpm)",
+     "122",
+     "V/krpm"
+    ],
+    [
+     "Open circuit (no load)",
+     "THD of the phase back-EMF",
+     "12.6",
+     "%"
+    ],
+    [
+     "Open circuit (no load)",
+     "Largest harmonics (order: % of fundamental)",
+     "3: 11.8, 9: 2.3, 17: 2.2",
+     ""
+    ],
+    [
+     "Losses (full rotation)",
+     "Speed / frequency",
+     "3000 / 150",
+     "rpm / Hz"
+    ],
+    [
+     "Losses (full rotation)",
+     "Total losses copper + iron + magnets",
+     "945",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Stator copper loss (DC)",
+     "648",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Total iron loss",
+     "296",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Iron-loss evaluation",
+     "harmonic superposition",
+     ""
+    ],
+    [
+     "Losses (full rotation)",
+     "  Stator teeth",
+     "130",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Stator yoke",
+     "155",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Rotor",
+     "11.7",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Hysteresis",
+     "118",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Eddy current",
+     "123",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Excess",
+     "56.1",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Iron mass stator / rotor",
+     "13.0 / 8.00",
+     "kg"
+    ],
+    [
+     "Losses (full rotation)",
+     "Magnet eddy-current losses",
+     "0.474",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  without end correction (2D, infinitely long segments)",
+     "0.554",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  per magnet (highest)",
+     "0.0405",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  mean loss density",
+     "3.29",
+     "kW/m³"
+    ],
+    [
+     "Losses (full rotation)",
+     "Magnets (whole machine) / volume",
+     "12 / 144",
+     "– / cm³"
+    ],
+    [
+     "Losses (full rotation)",
+     "Conductivity σ (× k_PM)",
+     "0.667",
+     "MS/m"
+    ],
+    [
+     "Losses (full rotation)",
+     "Segments across the width × along the stack",
+     "1 × 1",
+     ""
+    ],
+    [
+     "Losses (full rotation)",
+     "Segment width b / length l",
+     "24.0 / 100",
+     "mm"
+    ],
+    [
+     "Losses (full rotation)",
+     "End correction k_ax",
+     "0.849 … 0.861",
+     ""
+    ],
+    [
+     "Losses (full rotation)",
+     "Dominant harmonic: order / frequency / skin depth δ",
+     "18 / 2700 / 11.7",
+     "– / Hz / mm"
+    ],
+    [
+     "Losses (full rotation)",
+     "  width of its eddy-current loops (valid while ≲ δ)",
+     "23.0",
+     "mm"
+    ],
+    [
+     "Losses (full rotation)",
+     "Note",
+     "The eddy-current loops (23.0 mm wide) exceed the skin depth δ = 11.7 mm of the dominant harmonic (order 18, 2700 Hz): the eddy currents weaken the field there, which this resistance-limited model neglects – the magnet loss is overestimated. More segments across the width reduce the error.",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Rotor position",
+     "0",
+     "° mech."
+    ],
+    [
+     "Flux maps",
+     "Grid",
+     "polar Î × γ 5 × 13 (Î = 0 … 200 A, γ = -90 … 90°)",
+     ""
+    ],
+    [
+     "Flux maps",
+     "FEMM time (share of the run's wall-clock time)",
+     "5.54",
+     "s"
+    ],
+    [
+     "Flux maps",
+     "No-load flux ψ_d0 (magnets / field)",
+     "0.318",
+     "Wb"
+    ],
+    [
+     "Flux maps",
+     "Cogging torque at this position",
+     "0.00912",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "Î = 50.0 A: MTPA angle γ",
+     "32.1",
+     "° el."
+    ],
+    [
+     "Flux maps",
+     "Î = 50.0 A: MTPA torque",
+     "82.7",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "Î = 50.0 A: torque per peak current T / Î at MTPA",
+     "1.65",
+     "Nm/A"
+    ],
+    [
+     "Flux maps",
+     "Î = 50.0 A: L_d / L_q at MTPA",
+     "3.41 / 8.58",
+     "mH"
+    ],
+    [
+     "Flux maps",
+     "Î = 50.0 A: saliency L_q/L_d",
+     "2.52",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 50.0 A: power factor at MTPA (R = 0)",
+     "0.880",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 100 A: MTPA angle γ",
+     "47.2",
+     "° el."
+    ],
+    [
+     "Flux maps",
+     "Î = 100 A: MTPA torque",
+     "162",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "Î = 100 A: torque per peak current T / Î at MTPA",
+     "1.62",
+     "Nm/A"
+    ],
+    [
+     "Flux maps",
+     "Î = 100 A: L_d / L_q at MTPA",
+     "3.30 / 6.84",
+     "mH"
+    ],
+    [
+     "Flux maps",
+     "Î = 100 A: saliency L_q/L_d",
+     "2.07",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 100 A: power factor at MTPA (R = 0)",
+     "0.774",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 150 A: MTPA angle γ",
+     "53.5",
+     "° el."
+    ],
+    [
+     "Flux maps",
+     "Î = 150 A: MTPA torque",
+     "220",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "Î = 150 A: torque per peak current T / Î at MTPA",
+     "1.47",
+     "Nm/A"
+    ],
+    [
+     "Flux maps",
+     "Î = 150 A: L_d / L_q at MTPA",
+     "3.00 / 5.49",
+     "mH"
+    ],
+    [
+     "Flux maps",
+     "Î = 150 A: saliency L_q/L_d",
+     "1.83",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 150 A: power factor at MTPA (R = 0)",
+     "0.649",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 200 A: MTPA angle γ",
+     "56.9",
+     "° el."
+    ],
+    [
+     "Flux maps",
+     "Î = 200 A: MTPA torque",
+     "261",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "Î = 200 A: torque per peak current T / Î at MTPA",
+     "1.31",
+     "Nm/A"
+    ],
+    [
+     "Flux maps",
+     "Î = 200 A: L_d / L_q at MTPA",
+     "2.65 / 4.46",
+     "mH"
+    ],
+    [
+     "Flux maps",
+     "Î = 200 A: saliency L_q/L_d",
+     "1.68",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Î = 200 A: power factor at MTPA (R = 0)",
+     "0.546",
+     ""
+    ],
+    [
+     "Flux maps",
+     "Characteristic current ψ_d0/L_d",
+     "93.7",
+     "A"
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Grid",
+     "polar Î × γ 6 × 9, 72 positions/period",
+     ""
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "FEMM solutions (36 of 72 positions per period solved, the rest by symmetry)",
+     "1656",
+     ""
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "FEMM time (share of the run's wall-clock time)",
+     "159",
+     "s"
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Hysteresis exponent α stator / rotor (fixed by the run)",
+     "1.78 / 1.78",
+     ""
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Iron-loss evaluation (fixed by the run)",
+     "harmonic superposition",
+     ""
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "No load: iron loss at 1000 rpm (hyst. / eddy / excess)",
+     "20.1 / 4.96 / 6.69",
+     "W"
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Î_max, γ = 0: iron loss at 1000 rpm (hyst. / eddy / excess)",
+     "59.2 / 24.3 / 19.7",
+     "W"
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Magnet loss at 1000 rpm: no load / Î_max, γ = 0",
+     "0.000401 / 0.969",
+     "W"
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Current angles γ",
+     "-30.0 … 90.0",
+     "° el."
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Mean torque at Î_max, γ = 0 (over the period)",
+     "154",
+     "Nm"
+    ],
+    [
+     "Loss maps (efficiency map basis)",
+     "Torque ripple at Î_max, γ = 0 (peak-to-peak)",
+     "19.3",
+     "Nm"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Peak efficiency",
+     "97.1",
+     "%"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "  at speed / torque",
+     "2250 / 27.4",
+     "rpm / Nm"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Maximum torque (lowest speed)",
+     "271",
+     "Nm"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Maximum power",
+     "35.1",
+     "kW"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "  at speed",
+     "1375",
+     "rpm"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Phase resistance R_s",
+     "173",
+     "mΩ"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Voltage limit (U_dc/√3, phase winding peak, star)",
+     "231",
+     "V"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Current limit Î_max (phase winding) / line current",
+     "200 / 200",
+     "A"
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Strategy: minimum copper losses (= minimum current)",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Iron losses from one multistatic period per current point, scaled with speed: hysteresis ∝ n, eddy current ∝ n², excess ∝ n^1.5 (field independent of speed).",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Efficiency and losses include stator copper (DC), field copper and iron losses and the eddy-current losses in the magnets; torque = air-gap torque. Not included: AC copper losses (skin and proximity effect), PWM harmonics and mechanical losses – the efficiency is overestimated, most at high speed.",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Magnet eddy-current losses ∝ n² (resistance limited, field reaction neglected): σ = 0.6667 MS/m, 1 segment(s) across the width × 1 along the stack (segment length 100.0 mm, end correction k_ax).",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Operating points on the exact grid torques (iso-torque interpolation on a polar and a Cartesian i_d × i_q grid), current angle γ = -30 … 90°.",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Torque limit of this map: the largest period-mean air-gap torque of the loss-map points within Î_max and the voltage limit – the reference for the maximum torque; the drive-cycle losses use it. The torque–speed estimate (Analyses) rests on fewer data (one rotor position; fast method: the current angle at Î_max only, partial load interpolated) and can differ by a few %.",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "72 rotor positions per electrical period = 4 per slot pitch (Q/p = 18): the first slot harmonic is resolved; 8 per slot pitch (Accurate) also resolve the second – the magnet losses may still be a few % low.",
+     ""
+    ],
+    [
+     "Efficiency map – MTPA – minimum copper losses",
+     "Note",
+     "Hysteresis exponent α = 1.78 is fixed by the FEMM run (re-run after changing it).",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Peak efficiency",
+     "97.1",
+     "%"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "  at speed / torque",
+     "2250 / 27.4",
+     "rpm / Nm"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Maximum torque (lowest speed)",
+     "271",
+     "Nm"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Maximum power",
+     "35.1",
+     "kW"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "  at speed",
+     "1375",
+     "rpm"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Phase resistance R_s",
+     "173",
+     "mΩ"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Voltage limit (U_dc/√3, phase winding peak, star)",
+     "231",
+     "V"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Current limit Î_max (phase winding) / line current",
+     "200 / 200",
+     "A"
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Strategy: minimum total losses",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Iron losses from one multistatic period per current point, scaled with speed: hysteresis ∝ n, eddy current ∝ n², excess ∝ n^1.5 (field independent of speed).",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Efficiency and losses include stator copper (DC), field copper and iron losses and the eddy-current losses in the magnets; torque = air-gap torque. Not included: AC copper losses (skin and proximity effect), PWM harmonics and mechanical losses – the efficiency is overestimated, most at high speed.",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Magnet eddy-current losses ∝ n² (resistance limited, field reaction neglected): σ = 0.6667 MS/m, 1 segment(s) across the width × 1 along the stack (segment length 100.0 mm, end correction k_ax).",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Operating points on the exact grid torques (iso-torque interpolation on a polar and a Cartesian i_d × i_q grid), current angle γ = -30 … 90°.",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Torque limit of this map: the largest period-mean air-gap torque of the loss-map points within Î_max and the voltage limit – the reference for the maximum torque; the drive-cycle losses use it. The torque–speed estimate (Analyses) rests on fewer data (one rotor position; fast method: the current angle at Î_max only, partial load interpolated) and can differ by a few %.",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "72 rotor positions per electrical period = 4 per slot pitch (Q/p = 18): the first slot harmonic is resolved; 8 per slot pitch (Accurate) also resolve the second – the magnet losses may still be a few % low.",
+     ""
+    ],
+    [
+     "Efficiency map – Maximum efficiency",
+     "Note",
+     "Hysteresis exponent α = 1.78 is fixed by the FEMM run (re-run after changing it).",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Caution",
+     "Lamination: safety factor 0.96 < 1 – the peak stress exceeds the yield strength; it yields at 11788 rpm.",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Evaluation speed (overspeed × n_max)",
+     "12000",
+     "rpm"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Model",
+     "60° sector, cyclic symmetry, 303043 elements (h = 0.125 mm)",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Shaft–hub joint",
+     "No shaft – non-magnetic ('Air'), free bore",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Max. von Mises – Rotor lamination",
+     "363",
+     "MPa"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "  at radius",
+     "70.5",
+     "mm"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Max. von Mises – Magnets",
+     "4.92",
+     "MPa"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Lamination: yield strength",
+     "350",
+     "MPa"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Lamination: safety factor (yield / max. stress)",
+     "0.965",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Lamination: speed at which it yields",
+     "11788",
+     "rpm"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Radial growth of the rotor surface (max / mean)",
+     "20.5 / 17.6",
+     "µm"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "  in % of the mechanical air gap (rotor surface to stator)",
+     "2.05",
+     "%"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Rotor mass of the mechanical model (stack length)",
+     "9.34",
+     "kg"
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "  of which",
+     "rotor lamination 8.24 kg, magnets 1.09 kg",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Note",
+     "The mechanical rotor mass counts the lamination without its stacking factor and includes the shaft (if modelled) and the sleeve – it differs from the mass table of the machine.",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Note",
+     "Peak stresses: von Mises stress averaged over a disc of 0.1 mm radius around each element. Sharp corners of the drawing are singular in the elastic solution – the stress of the single corner element grows with every mesh refinement; the averaged peak does not depend on the mesh. Real corners have a radius: draw it to get the actual notch stress. Safety factors and failure speeds refer to the yield or tensile strength only (no notch, fatigue or burst assessment).",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Note",
+     "Shaft: non-magnetic ('Air') with a free bore – no shaft in the mechanical model; the lamination is solved with a free bore (the shaft holds nothing).",
+     ""
+    ],
+    [
+     "Mechanics – centrifugal load",
+     "Note",
+     "2D plane stress, linear elastic; parts bonded where they touch (shaft: see the joint); stresses ∝ n² plus the pre-stress of interference fits; no temperature (thermal expansion) in the mechanics. Sharp corners give mesh-dependent peaks – refine the mechanical mesh to check them.",
+     ""
+    ]
+   ],
+   "gui": {
+    "window_start_s": 0.6905609999084845,
+    "open_project_with_results_s": 3.0092257000505924,
+    "edits": [
+     {
+      "form": "stator_form",
+      "key": "R_out",
+      "from": 115.0,
+      "to": 120.75,
+      "wall_s": 0.18787419993896037,
+      "cpu_s": 0.140625
+     },
+     {
+      "form": "stator_form",
+      "key": "air_gap",
+      "from": 1.0,
+      "to": 1.2,
+      "wall_s": 0.203659399994649,
+      "cpu_s": 0.109375
+     },
+     {
+      "form": "winding_form",
+      "key": "turns_per_coil",
+      "from": 10,
+      "to": 15,
+      "wall_s": 0.021630900097079575,
+      "cpu_s": 0.015625
+     }
+    ],
+    "show_results_tab_s": 0.02098549995571375,
+    "results_subtabs": [
+     {
+      "tab": "Data Table",
+      "s": 1.6200006939470768e-05
+     },
+     {
+      "tab": "Fields",
+      "s": 0.11814899987075478
+     },
+     {
+      "tab": "Single OP",
+      "s": 0.07480239996220917
+     },
+     {
+      "tab": "Flux Maps",
+      "s": 0.13358419993892312
+     },
+     {
+      "tab": "Torque–Speed",
+      "s": 0.11859840014949441
+     },
+     {
+      "tab": "Efficiency",
+      "s": 0.15099760005250573
+     },
+     {
+      "tab": "Load Profile",
+      "s": 0.026275599957443774
+     },
+     {
+      "tab": "Demagnetisation",
+      "s": 0.01338759995996952
+     },
+     {
+      "tab": "Mechanics",
+      "s": 0.12487139995209873
+     },
+     {
+      "tab": "Thermal",
+      "s": 0.018710599979385734
+     },
+     {
+      "tab": "Simulation Model",
+      "s": 0.016908499994315207
+     }
+    ],
+    "switch_topology_s": {
+     "to": "spmsm",
+     "s": 0.7462075999937952
+    }
+   }
+  },
+  "eesm": {
+   "about": "Electrically excited synchronous machine: field winding, field-current dimension of the maps",
+   "type_id": "eesm",
+   "analyses": [
+    "static",
+    "rotation",
+    "open_circuit",
+    "flux_map"
+   ],
+   "core": {
+    "default_inputs_s": 0.01077569997869432,
+    "api_model_s": 0.026748500065878034,
+    "femm_model_s": 0.03846870001871139,
+    "analysis_plan_s": 0.0008663000771775842,
+    "check_s": 0.027264799922704697,
+    "machine_geometry_full_s": 0.047344300081022084
+   },
+   "compute": {
+    "runs": [
+     {
+      "analysis": "static",
+      "wall_s": 1.8450795999960974,
+      "femm_elapsed_s": 1.7122961999848485,
+      "instances": 1,
+      "progress_messages": 3
+     },
+     {
+      "analysis": "rotation",
+      "wall_s": 7.164746599970385,
+      "femm_elapsed_s": 6.944892099942081,
+      "instances": 8,
+      "progress_messages": 38
+     },
+     {
+      "analysis": "open_circuit",
+      "wall_s": 10.884976900066249,
+      "femm_elapsed_s": 10.669221699936315,
+      "instances": 8,
+      "progress_messages": 74
+     },
+     {
+      "analysis": "flux_map",
+      "wall_s": 42.500025500077754,
+      "femm_elapsed_s": 42.28025740000885,
+      "instances": 8,
+      "progress_messages": 267
+     }
+    ],
+    "total_wall_s": 62.394828600110486,
+    "derived_first_access_s": 0.14811619999818504,
+    "project_save_s": 7.837519499938935,
+    "project_load_s": 1.3482911000028253,
+    "project_load_results_s": 0.15172159997746348,
+    "project_size_mb": 227.293357
+   },
+   "inputs": {
+    "type_id": "eesm",
+    "coil_span": 9,
+    "materials": {
+     "stator_lamination": {
+      "stator_steel": "m330-35a",
+      "stator_loss_model": "bertotti_b",
+      "stator_mu_r": 4000.0,
+      "stator_bh": "m330-35a",
+      "stator_thickness": 0.5,
+      "stator_conductivity": 2.27,
+      "stator_density": 7650.0,
+      "stator_p_ref": 3.3,
+      "stator_b_ref": 1.5,
+      "stator_f_ref": 50.0,
+      "stator_stacking": 0.97,
+      "stator_alpha": 2.0,
+      "stator_k_e": 0.0
+     },
+     "stator_winding": {
+      "winding_conductor": "copper"
+     },
+     "rotor_lamination": {
+      "rotor_steel": "m330-35a",
+      "rotor_loss_model": "bertotti_b",
+      "rotor_mu_r": 4000.0,
+      "rotor_bh": "m330-35a",
+      "rotor_thickness": 0.5,
+      "rotor_conductivity": 2.27,
+      "rotor_density": 7650.0,
+      "rotor_p_ref": 3.3,
+      "rotor_b_ref": 1.5,
+      "rotor_f_ref": 50.0,
+      "rotor_stacking": 0.97,
+      "rotor_alpha": 2.0,
+      "rotor_k_e": 0.0,
+      "mech_yield": 350.0,
+      "mech_E_iron": 200.0
+     },
+     "magnets": {
+      "magnet": "n42",
+      "magnet_br": 1.25,
+      "magnet_mu_r": 1.05,
+      "magnet_alpha_br": -0.12,
+      "magnet_hcj": 955.0,
+      "magnet_alpha_hcj": -0.6,
+      "magnet_knee": 0.9,
+      "magnet_sigma": 0.67,
+      "magnet_seg_width": 1,
+      "magnet_seg_axial": 1,
+      "magnetization": "parallel",
+      "mech_magnet": "load"
+     },
+     "field_winding": {
+      "field_conductor": "copper"
+     },
+     "rotor_sleeve": {
+      "sleeve_material": "cfrp",
+      "sleeve_sigma": 0.5,
+      "sleeve_rho": 4500.0,
+      "sleeve_E": 110.0,
+      "sleeve_nu": 0.3,
+      "sleeve_strength": 800.0,
+      "sleeve_kind": "metal",
+      "sleeve_interference": 0.0
+     },
+     "shaft": {
+      "shaft": "Air",
+      "mech_shaft": "free",
+      "mech_shaft_interference": 0.01,
+      "mech_shaft_yield": 300.0
+     },
+     "rotor_wedges": {
+      "wedge_material": "epgc-203",
+      "wedge_mu_r": 1.0,
+      "wedge_sigma": 0.0,
+      "wedge_rho": 1900.0,
+      "wedge_E": 20.0,
+      "wedge_nu": 0.3,
+      "wedge_strength": 200.0
+     }
+    },
+    "stator": {
+     "slot_type": "parallel_tooth",
+     "slot_bottom": "straight",
+     "R_out": 130.0,
+     "R_in": 87.5,
+     "air_gap": 1.0,
+     "gap_drive": "air_gap",
+     "Zp": 3,
+     "N_slot": 54,
+     "stack_length": 100.0,
+     "skew_steps": 1,
+     "skew_angle": 0.0,
+     "B_s0": 2.5,
+     "H_s0": 1.2,
+     "H_s1": 1.8,
+     "H_s2": 25.0,
+     "tooth_width": 5.09,
+     "B_s2": 8.0,
+     "R": 0.0
+    },
+    "rotor": {
+     "r_in": 30.0,
+     "r_bore": 0.0,
+     "r_out": 86.5,
+     "pole_shoe_type": "curved",
+     "alpha_pu": 0.7,
+     "hps_s": 2.0,
+     "hps_c": 1.25,
+     "pole_width": 30.0,
+     "pole_depth": 30.5,
+     "pole_tip_width": 10.0,
+     "pole_tip_depth": 4.0,
+     "pole_angle": 0.0,
+     "r_pole_tip": 0.0,
+     "r_pole_root": 0.0,
+     "coil_width": 10.0,
+     "coil_depth": 28.0,
+     "coil_clipping_mode": "trapezoid",
+     "seperator_low": 0.1,
+     "seperator_up": 0.9,
+     "sleeve": false,
+     "sleeve_thickness": 0.5
+    },
+    "winding": {
+     "turns_per_coil": 10,
+     "conductor_shape": "round",
+     "strands": 1,
+     "parallel_paths": 1,
+     "connection": "star",
+     "cu_fill": 0.45,
+     "slot_liner": 0.25,
+     "wire_enamel": 0.045,
+     "field_turns": 100,
+     "cu_fill_field": 0.6,
+     "ac_method": "off",
+     "ac_map_freqs": 16,
+     "ac_calibration": "off",
+     "ac_source": "femm",
+     "ac_paths": "equivalent",
+     "ac_strands": "transposed",
+     "ac_samples": 96,
+     "ac_per_delta": 2.0,
+     "ac_mesh_order": 13.0
+    },
+    "resistance": {
+     "rs_mode": "estimate",
+     "r_phase": 0.05,
+     "cu_end_factor": 1.6,
+     "cu_end_factor_field": 1.0
+    },
+    "excitation": {
+     "current_drive": "current",
+     "current_peak": 50.0,
+     "J_cu": 6.4416834975490715,
+     "angle_ref": "dq",
+     "current_angle": 0.0,
+     "phase_angle": 0.0,
+     "current_waveform": "sine",
+     "waveform_conduction": 120.0,
+     "waveform_flat_top": 60.0,
+     "current_max": 200.0,
+     "current_max_drive": "current",
+     "J_cu_max": 25.766733990196286,
+     "cu_temp": 100.0
+    },
+    "field": {
+     "field_current_drive": "current",
+     "field_current": 10.0,
+     "J_f_cu": 5.95238095238095,
+     "field_current_max": 10.0,
+     "field_current_max_drive": "current",
+     "J_f_cu_max": 5.95238095238095,
+     "field_current_min": 0.0,
+     "cu_temp_field": 100.0
+    },
+    "temperature": {
+     "cu_temp": 100.0,
+     "magnet_temp": 20.0,
+     "cu_temp_field": 100.0
+    },
+    "operating": {
+     "speed_rpm": 3000.0,
+     "u_dc": 400.0,
+     "n_max": 10000.0
+    },
+    "load_profile": {
+     "lp_on": false,
+     "lp_source": "cycle",
+     "lp_cycle": "nedc",
+     "lp_repeat": 1,
+     "lp_mass": 1800.0,
+     "lp_lambda": 0.04,
+     "lp_cr": 0.009,
+     "lp_cw": 0.28,
+     "lp_area": 2.3,
+     "lp_rho": 1.2,
+     "lp_grade": 0.0,
+     "lp_wheel": 0.33,
+     "lp_ratio": 9.0,
+     "lp_eta_gear": 0.97,
+     "lp_machines": 1,
+     "lp_duty": "S1",
+     "lp_speed": 3000.0,
+     "lp_torque": 100.0,
+     "lp_duration": 3600.0,
+     "lp_on_time": 1800.0,
+     "lp_rest": 1800.0,
+     "lp_period": 600.0,
+     "lp_ratio_on": 40.0,
+     "lp_periods": 3,
+     "lp_dt": 1.0
+    },
+    "cooling": {
+     "th_ambient": 40.0,
+     "th_jacket": true,
+     "th_air": "natural",
+     "th_oil": false,
+     "th_shaft_cool": false,
+     "th_j_fluid": "wg50",
+     "th_j_flow": 8.0,
+     "th_j_inlet": 65.0,
+     "th_j_layout": "spiral",
+     "th_j_channels": 8,
+     "th_j_width": 10.0,
+     "th_j_height": 6.0,
+     "th_j_wall": 3.0,
+     "th_h_material": "aluminium",
+     "th_k_housing": 0.0,
+     "th_fin_count": 0,
+     "th_fin_height": 15.0,
+     "th_fin_thick": 3.0,
+     "th_air_speed": 8.0,
+     "th_emissivity": 0.9,
+     "th_oil_fluid": "oil",
+     "th_oil_flow": 2.0,
+     "th_oil_inlet": 70.0,
+     "th_oil_h": 1000.0,
+     "th_oil_wet": 0.5,
+     "th_s_fluid": "wg50",
+     "th_s_flow": 4.0,
+     "th_s_inlet": 65.0,
+     "th_s_bore": 0.0,
+     "th_impreg": "vpi",
+     "th_k_impreg": 0.0,
+     "th_goodness": 0.0,
+     "th_k_liner": 0.15,
+     "th_gap_liner": 0.02,
+     "th_ew_overhang": 0.0,
+     "th_ew_surface": 1.0,
+     "th_k_lam": 28.0,
+     "th_k_interlam": 0.07,
+     "th_gap_housing": 0.03,
+     "th_gap_shaft": 0.01,
+     "th_gap_magnet": 0.05,
+     "th_k_bond": 0.25,
+     "th_k_magnet": 0.0,
+     "th_gap_bearing": 0.2,
+     "th_gap_factor": 1.0,
+     "th_es_model": "schubert",
+     "th_es_k1": 15.0,
+     "th_es_k2": 0.45,
+     "th_es_k3": 0.65,
+     "th_es_vfactor": 1.0,
+     "th_es_f_ew": 1.0,
+     "th_es_f_field": 1.0,
+     "th_es_f_rotor": 1.0,
+     "th_es_f_frame": 1.0,
+     "th_p_bearing": 0.0,
+     "th_p_windage": 0.0,
+     "th_n_ref": 10000.0,
+     "th_lim_winding": 180.0,
+     "th_lim_field": 180.0,
+     "th_lim_magnet": 0.0,
+     "th_h_thick": 15.0,
+     "th_h_overhang": 0.0,
+     "th_endcap": 12.0,
+     "th_ec_rings": 4,
+     "th_b_d_de": 0.0,
+     "th_b_od_de": 0.0,
+     "th_b_w_de": 0.0,
+     "th_b_same": true,
+     "th_b_d_nde": 0.0,
+     "th_b_od_nde": 0.0,
+     "th_b_w_nde": 0.0
+    },
+    "analyses": {
+     "run_static": true,
+     "run_rotation": true,
+     "rotation_span": "full",
+     "steps_per_60": 12,
+     "run_open_circuit": true,
+     "oc_span": "full",
+     "oc_steps_per_60": 24,
+     "run_fluxmap": true,
+     "run_torque_speed": false,
+     "torque_speed_method": "fast",
+     "ts_strategy": "mtpa",
+     "ts_gamma_min": 0.0,
+     "ts_gamma_max": 90.0,
+     "ts_gamma_steps": 10,
+     "map_rotor": "fixed",
+     "map_steps_per_60": 6,
+     "map_grid": "polar",
+     "map_resolution": "fast",
+     "map_spacing": "even",
+     "map_add_i": 1,
+     "map_add_f": 2,
+     "map_nd": 9,
+     "map_nq": 7,
+     "map_ni": 6,
+     "map_ng": 13,
+     "map_nf": 5,
+     "map_range": 1.0,
+     "run_effmap": false,
+     "em_resolution": "standard",
+     "em_flux_positions": 1,
+     "em_spacing": "even",
+     "em_ni": 5,
+     "em_ng": 8,
+     "em_nf": 3,
+     "em_add_i": 1,
+     "em_add_f": 2,
+     "em_positions": 24,
+     "em_gamma_min": -30.0,
+     "em_mtpa": true,
+     "em_weighted": false,
+     "em_k_rotor": 2.0,
+     "em_me": true,
+     "em_cf": false,
+     "em_operation": "motor",
+     "run_cycle_losses": false,
+     "cl_strategy": "me",
+     "run_demag": false,
+     "demag_tol": 1.0,
+     "demag_oc": true,
+     "demag_k_oc": 2.0,
+     "demag_sc": true,
+     "demag_sc_method": "auto",
+     "demag_k_sc": 2.0,
+     "demag_prefault": "mtpa",
+     "demag_pre_current": 50.0,
+     "demag_pre_gamma": 30.0,
+     "demag_sc_speed_mode": "base",
+     "demag_sc_speed": 3000.0,
+     "demag_own": false,
+     "demag_own_current": 100.0,
+     "demag_own_gamma": 90.0,
+     "demag_map": false,
+     "demag_map_k": 3.0,
+     "demag_map_ni": 7,
+     "demag_map_ng": 13,
+     "demag_scmap": false,
+     "demag_scmap_strategy": "me",
+     "demag_scmap_ns": 12,
+     "demag_scmap_nt": 8,
+     "demag_positions": 6,
+     "run_demag_crit": false,
+     "run_mech": false,
+     "mech_mesh": "normal",
+     "mech_rotor": "inner",
+     "mech_overspeed": 1.2,
+     "run_simmodel": false,
+     "sim_fund_dl": true,
+     "sim_fund_if": false,
+     "sim_harm_dl": false,
+     "sim_harm_if": false,
+     "sim_rotor": "period",
+     "sim_steps_per_60": 6,
+     "sim_nd": 15,
+     "sim_nq": 8,
+     "sim_range": 1.5,
+     "sim_mirror": true,
+     "sim_nf": 5,
+     "sim_range_f": 1.0,
+     "sim_refine": 4,
+     "sim_refine_th": 4,
+     "sim_npsi": 40,
+     "sim_inv_pca": false,
+     "sim_matlab": true,
+     "run_thermal": false,
+     "th_model": "hybrid",
+     "th_slices": 4,
+     "th_coupling": "standard",
+     "th_full_dt": 40.0,
+     "th_op": true,
+     "th_s1": true,
+     "th_peak": true,
+     "th_peak_speed": 0.0,
+     "th_cycle": true,
+     "th_t0": 40.0
+    },
+    "calibration": {
+     "cal_bh_stator": 1.0,
+     "cal_fe_stator": 1.0,
+     "cal_bh_rotor": 1.0,
+     "cal_fe_rotor": 1.0,
+     "cal_br": 1.0,
+     "cal_pm": 1.0,
+     "cal_sl": 1.0,
+     "cal_wd": 1.0,
+     "cal_rs": 1.0,
+     "cal_ac": 1.0,
+     "cal_rf": 1.0
+    },
+    "losses": {
+     "iron_loss_method": "harmonic",
+     "lavers_k": 0.65,
+     "fw_model": "off",
+     "fw_bearings": 2,
+     "fw_bearing_d": 0.0,
+     "fw_f0": 1.0,
+     "fw_nu": 20.0,
+     "fw_windage_k": 1.0,
+     "fw_table": []
+    },
+    "femm": {
+     "extent": "sector",
+     "rotor_angle": 0.0,
+     "mesh": "normal",
+     "precision": "1e-8",
+     "min_angle": 30.0,
+     "run_mode": "headless",
+     "instances_mode": "manual",
+     "instances": 8
+    },
+    "display": {},
+    "done": {
+     "static": "('static', ())",
+     "currents:static": "[('current_peak', 50.0), ('current_angle', 0.0), ('phase_angle', 0.0), ('angle_ref', 'dq'), ('field_current', 10.0)]",
+     "rotation": "('rotation', (360.0, 12))",
+     "currents:rotation": "[('current_peak', 50.0), ('current_angle', 0.0), ('phase_angle', 0.0), ('angle_ref', 'dq'), ('field_current', 10.0)]",
+     "open_circuit": "('open_circuit', (360.0, 24))",
+     "currents:open_circuit": "[('field_current', 10.0)]",
+     "fluxmap": "('fluxmap', ('polar', ((0.0, 0.25, 0.5, 0.75, 1.0), (-90.0, -75.0, -60.0, -45.0, -30.0, -15.0, 0.0, 15.0, 30.0, 45.0, 60.0, 75.0, 90.0)), (0.0, 0.25, 0.5, 0.75, 1.0), 0.0, 1))",
+     "currents:fluxmap": "[('current_max', 200.0), ('field_current_max', 10.0)]"
+    }
+   },
+   "results": [
+    [
+     "Model",
+     "Machine type",
+     "EESM",
+     ""
+    ],
+    [
+     "Model",
+     "Slots / poles",
+     "54 / 6",
+     ""
+    ],
+    [
+     "Model",
+     "Modelled section",
+     "60° sector, antiperiodic (9 slots, 1 pole, ×6)",
+     ""
+    ],
+    [
+     "Model",
+     "Stack length",
+     "100",
+     "mm"
+    ],
+    [
+     "Model",
+     "Rotor position",
+     "0",
+     "° mech."
+    ],
+    [
+     "Model",
+     "Phase current Î (single operating point)",
+     "50.0",
+     "A"
+    ],
+    [
+     "Model",
+     "Maximum phase current Î_max (drive limit: maps)",
+     "200",
+     "A"
+    ],
+    [
+     "Model",
+     "Turns per coil / per slot",
+     "10.0 / 10.0",
+     ""
+    ],
+    [
+     "Model",
+     "Parallel paths a",
+     "1",
+     ""
+    ],
+    [
+     "Model",
+     "Series turns per phase N_s",
+     "90.0",
+     ""
+    ],
+    [
+     "Model",
+     "Conductor current density Ĵ_Cu = Ĵ_coil / k_Cu (peak / rms)",
+     "6.44 / 4.55",
+     "A/mm²"
+    ],
+    [
+     "Model",
+     "Coil-side current density Ĵ_coil (homogenised over the coil side, peak)",
+     "2.90",
+     "A/mm²"
+    ],
+    [
+     "Model",
+     "Current angle γ (from the q-axis)",
+     "0",
+     "° el."
+    ],
+    [
+     "Model",
+     "Current phase angle φ (vs. phase A, at this rotor position)",
+     "-100",
+     "° el."
+    ],
+    [
+     "Model",
+     "Field current I_f / I_f,max (drive limit: maps)",
+     "10.0 / 10.0",
+     "A"
+    ],
+    [
+     "Model",
+     "Field conductor current density J_f,Cu = J_f,coil / k_Cu,f (DC)",
+     "5.95",
+     "A/mm²"
+    ],
+    [
+     "Model",
+     "Field coil-side current density J_f,coil (homogenised over the coil side, DC)",
+     "3.57",
+     "A/mm²"
+    ],
+    [
+     "Model",
+     "Field ampere-turns per pole",
+     "1000",
+     "A"
+    ],
+    [
+     "Model",
+     "Total run time",
+     "42.3",
+     "s"
+    ],
+    [
+     "Machine Constants",
+     "Phase resistance R_s (stator winding temperature)",
+     "143",
+     "mΩ"
+    ],
+    [
+     "Machine Constants",
+     "Field winding resistance R_f (all poles in series)",
+     "2.42",
+     "Ω"
+    ],
+    [
+     "Machine Constants",
+     "Field flux linkage ψ_f (at I_f = 10 A) – fundamental, peak (open circuit)",
+     "0.404",
+     "Wb"
+    ],
+    [
+     "Machine Constants",
+     "Back-EMF constant k_E (line-to-line rms per 1000 rpm, star)",
+     "155",
+     "V/krpm"
+    ],
+    [
+     "Machine Constants",
+     "Back-EMF constant k_E = p·ψ (phase peak per mechanical rad/s)",
+     "1.21",
+     "V·s/rad"
+    ],
+    [
+     "Machine Constants",
+     "L_d / L_q at MTPA, Î_max = 200 A (flux maps)",
+     "2.74 / 2.00",
+     "mH"
+    ],
+    [
+     "Machine Constants",
+     "Saliency ratio L_q / L_d",
+     "0.729",
+     ""
+    ],
+    [
+     "Machine Constants",
+     "Torque constant k_T = T / I_rms (operating point, rotation)",
+     "2.25",
+     "Nm/A"
+    ],
+    [
+     "Machine Constants",
+     "Motor constant k_M = T / √P_Cu (DC copper losses)",
+     "3.44",
+     "Nm/√W"
+    ],
+    [
+     "Machine Constants",
+     "Stator lamination",
+     "14.2",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Stator winding (copper, incl. end windings)",
+     "10.2",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Rotor lamination",
+     "9.29",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Field winding (copper, incl. end windings)",
+     "2.69",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Pole separators / wedges",
+     "0.473",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Total active mass",
+     "36.9",
+     "kg"
+    ],
+    [
+     "Machine Constants",
+     "Torque per active mass (operating point, rotation)",
+     "2.16",
+     "Nm/kg"
+    ],
+    [
+     "Machine Constants",
+     "Rotor inertia J (active length, without shaft)",
+     "489",
+     "kg·cm²"
+    ],
+    [
+     "Single position",
+     "Torque",
+     "85.7",
+     "Nm"
+    ],
+    [
+     "Single position",
+     "Flux linkage ψ_A",
+     "-0.364",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "Flux linkage ψ_B",
+     "0.0875",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "Flux linkage ψ_C",
+     "0.337",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "ψ_d / ψ_q",
+     "0.353 / 0.208",
+     "Wb"
+    ],
+    [
+     "Single position",
+     "Air-gap B_r (max)",
+     "1.21",
+     "T"
+    ],
+    [
+     "Single position",
+     "Mesh elements",
+     "45374",
+     ""
+    ],
+    [
+     "Rotation",
+     "Range / positions",
+     "full period / 72",
+     ""
+    ],
+    [
+     "Rotation",
+     "Mean torque",
+     "79.6",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Torque ripple (pk-pk)",
+     "10.2",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Torque ripple (pk-pk / mean)",
+     "12.8",
+     "%"
+    ],
+    [
+     "Rotation",
+     "Torque min / max",
+     "75.5 / 85.7",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Mean torque, virtual work (Σ∮ i·dψ per period)",
+     "79.5",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Loss torque P_Fe+eddy / Ω (iron, magnets, sleeve, wedges)",
+     "0.966",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "Mean shaft torque (mean torque − loss torque)",
+     "78.6",
+     "Nm"
+    ],
+    [
+     "Rotation",
+     "ψ_d / ψ_q (mean)",
+     "0.354 / 0.204",
+     "Wb"
+    ],
+    [
+     "Rotation",
+     "i_d / i_q",
+     "0 / 50.0",
+     "A"
+    ],
+    [
+     "Rotation",
+     "Connection of the phase windings",
+     "Star (Y)",
+     ""
+    ],
+    [
+     "Rotation",
+     "Induced voltage at 3000 rpm, phase winding (fundamental, peak / rms)",
+     "385 / 272",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Induced voltage, phase winding (peak of the waveform, with harmonics)",
+     "455",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Induced voltage, line-to-line (fundamental, peak / rms)",
+     "667 / 472",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Voltage limit Û (U_dc/√3, phase winding peak, U_dc = 400 V)",
+     "231",
+     "V"
+    ],
+    [
+     "Rotation",
+     "Caution",
+     "The induced voltage alone (385 V fundamental) exceeds the voltage limit Û = 231 V: the inverter cannot drive this operating point at 3000 rpm (the terminal voltage is higher still by R·I). Lower the speed, weaken the field (larger current angle γ) or reduce the turns.",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Range / positions",
+     "full period / 144",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Excitation",
+     "field current only, I_f = 10.0 A (stator currents zero)",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Cogging torque (pk-pk)",
+     "1.26",
+     "Nm"
+    ],
+    [
+     "Open circuit (no load)",
+     "Cogging torque min / max",
+     "-0.627 / 0.635",
+     "Nm"
+    ],
+    [
+     "Open circuit (no load)",
+     "Mean torque (should be ≈ 0)",
+     "-0.0000465",
+     "Nm"
+    ],
+    [
+     "Open circuit (no load)",
+     "No-load flux linkage ψ_0 (fundamental, peak)",
+     "0.404",
+     "Wb"
+    ],
+    [
+     "Open circuit (no load)",
+     "Connection of the phase windings",
+     "Star (Y)",
+     ""
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF at 3000 rpm, phase winding (fundamental, peak / rms)",
+     "381 / 269",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF, phase winding (waveform with harmonics, peak / true rms)",
+     "381 / 269",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF, line-to-line (fundamental, peak / rms)",
+     "659 / 466",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF, line-to-line (waveform with harmonics, peak / true rms)",
+     "675 / 466",
+     "V"
+    ],
+    [
+     "Open circuit (no load)",
+     "Back-EMF constant k_e (line-to-line rms per 1000 rpm)",
+     "155",
+     "V/krpm"
+    ],
+    [
+     "Open circuit (no load)",
+     "THD of the phase back-EMF",
+     "3.32",
+     "%"
+    ],
+    [
+     "Open circuit (no load)",
+     "Largest harmonics (order: % of fundamental)",
+     "3: 1.9, 5: 1.5, 15: 1.5",
+     ""
+    ],
+    [
+     "Losses (full rotation)",
+     "Speed / frequency",
+     "3000 / 150",
+     "rpm / Hz"
+    ],
+    [
+     "Losses (full rotation)",
+     "Total losses copper + iron",
+     "1082",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Total copper loss",
+     "778",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Stator copper loss (DC)",
+     "536",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Rotor copper loss (field winding, DC)",
+     "242",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Total iron loss",
+     "303",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Iron-loss evaluation",
+     "harmonic superposition",
+     ""
+    ],
+    [
+     "Losses (full rotation)",
+     "  Stator teeth",
+     "136",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Stator yoke",
+     "158",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Rotor",
+     "9.42",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Hysteresis",
+     "122",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Eddy current",
+     "112",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "  Excess",
+     "68.9",
+     "W"
+    ],
+    [
+     "Losses (full rotation)",
+     "Iron mass stator / rotor",
+     "14.2 / 9.29",
+     "kg"
+    ],
+    [
+     "Flux maps",
+     "Rotor position",
+     "0",
+     "° mech."
+    ],
+    [
+     "Flux maps",
+     "Grid",
+     "polar Î × γ 5 × 13 (Î = 0 … 200 A, γ = -90 … 90°) × 5 field levels (i_f = 0 … 10 A)",
+     ""
+    ],
+    [
+     "Flux maps",
+     "FEMM time (share of the run's wall-clock time)",
+     "210",
+     "s"
+    ],
+    [
+     "Flux maps",
+     "i_f = 0 A: no-load flux ψ_d0",
+     "0",
+     "Wb"
+    ],
+    [
+     "Flux maps",
+     "i_f = 0 A: MTPA torque at Î_max (γ = -38.3°)",
+     "96.7",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "i_f = 2.50 A: no-load flux ψ_d0",
+     "0.132",
+     "Wb"
+    ],
+    [
+     "Flux maps",
+     "i_f = 2.50 A: MTPA torque at Î_max (γ = -33.3°)",
+     "120",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "i_f = 5.00 A: no-load flux ψ_d0",
+     "0.265",
+     "Wb"
+    ],
+    [
+     "Flux maps",
+     "i_f = 5.00 A: MTPA torque at Î_max (γ = -31.7°)",
+     "143",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "i_f = 7.50 A: no-load flux ψ_d0",
+     "0.368",
+     "Wb"
+    ],
+    [
+     "Flux maps",
+     "i_f = 7.50 A: MTPA torque at Î_max (γ = -30.9°)",
+     "164",
+     "Nm"
+    ],
+    [
+     "Flux maps",
+     "i_f = 10.0 A: no-load flux ψ_d0",
+     "0.403",
+     "Wb"
+    ],
+    [
+     "Flux maps",
+     "i_f = 10.0 A: MTPA torque at Î_max (γ = -29.9°)",
+     "181",
+     "Nm"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "No-load flux ψ_d0 (magnets / field)",
+     "0.403",
+     "Wb"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Cogging torque at this position",
+     "-0.00717",
+     "Nm"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 50.0 A: MTPA angle γ",
+     "-3.25",
+     "° el."
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 50.0 A: MTPA torque",
+     "79.7",
+     "Nm"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 50.0 A: torque per peak current T / Î at MTPA",
+     "1.59",
+     "Nm/A"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 50.0 A: L_d / L_q at MTPA",
+     "4.62 / 4.09",
+     "mH"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 50.0 A: saliency L_q/L_d",
+     "0.885",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 50.0 A: power factor at MTPA (R = 0)",
+     "0.846",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 100 A: MTPA angle γ",
+     "-17.5",
+     "° el."
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 100 A: MTPA torque",
+     "126",
+     "Nm"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 100 A: torque per peak current T / Î at MTPA",
+     "1.26",
+     "Nm/A"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 100 A: L_d / L_q at MTPA",
+     "4.73 / 3.08",
+     "mH"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 100 A: saliency L_q/L_d",
+     "0.651",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 100 A: power factor at MTPA (R = 0)",
+     "0.580",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 150 A: MTPA angle γ",
+     "-24.7",
+     "° el."
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 150 A: MTPA torque",
+     "154",
+     "Nm"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 150 A: torque per peak current T / Î at MTPA",
+     "1.03",
+     "Nm/A"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 150 A: L_d / L_q at MTPA",
+     "3.51 / 2.45",
+     "mH"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 150 A: saliency L_q/L_d",
+     "0.697",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 150 A: power factor at MTPA (R = 0)",
+     "0.437",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 200 A: MTPA angle γ",
+     "-29.9",
+     "° el."
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 200 A: MTPA torque",
+     "181",
+     "Nm"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 200 A: torque per peak current T / Î at MTPA",
+     "0.907",
+     "Nm/A"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 200 A: L_d / L_q at MTPA",
+     "2.74 / 2.00",
+     "mH"
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 200 A: saliency L_q/L_d",
+     "0.729",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Î = 200 A: power factor at MTPA (R = 0)",
+     "0.365",
+     ""
+    ],
+    [
+     "Flux maps at i_f = 10.0 A (maximum)",
+     "Characteristic current ψ_d0/L_d",
+     "84.4",
+     "A"
+    ]
+   ],
+   "gui": {
+    "window_start_s": 0.6711486000567675,
+    "open_project_with_results_s": 2.606313900090754,
+    "edits": [
+     {
+      "form": "stator_form",
+      "key": "R_out",
+      "from": 130.0,
+      "to": 136.5,
+      "wall_s": 0.37779820000287145,
+      "cpu_s": 0.171875
+     },
+     {
+      "form": "rotor_form",
+      "key": "r_in",
+      "from": 30.0,
+      "to": 31.5,
+      "wall_s": 0.261898500029929,
+      "cpu_s": 0.1875
+     }
+    ],
+    "show_results_tab_s": 0.016075100051239133,
+    "results_subtabs": [
+     {
+      "tab": "Data Table",
+      "s": 1.580000389367342e-05
+     },
+     {
+      "tab": "Fields",
+      "s": 0.1880998999113217
+     },
+     {
+      "tab": "Single OP",
+      "s": 0.1250496000284329
+     },
+     {
+      "tab": "Flux Maps",
+      "s": 0.1141469000140205
+     },
+     {
+      "tab": "Torque–Speed",
+      "s": 0.12544510001316667
+     },
+     {
+      "tab": "Efficiency",
+      "s": 0.01361320004798472
+     },
+     {
+      "tab": "Load Profile",
+      "s": 0.025489699910394847
+     },
+     {
+      "tab": "Demagnetisation",
+      "s": 0.013990300009027123
+     },
+     {
+      "tab": "Mechanics",
+      "s": 0.017145599937066436
+     },
+     {
+      "tab": "Thermal",
+      "s": 0.014301299932412803
+     },
+     {
+      "tab": "Simulation Model",
+      "s": 0.01543550007045269
+     }
+    ],
+    "switch_topology_s": {
+     "to": "spmsm",
+     "s": 0.7435414000647143
+    }
+   }
+  }
+ }
+}

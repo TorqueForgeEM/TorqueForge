@@ -1,0 +1,131 @@
+/* The looks of the controls where the program's style sheet says nothing (Qt's Fusion style). The sheet itself comes from the
+   program and always wins over this layer. */
+@property --mh { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --mw { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@layer base {
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--win, #121826); }
+  #desk, #meas { font: var(--font, 12px "Segoe UI", system-ui, "Noto Sans", sans-serif); color: var(--text, #ddd); }
+  #desk { position: fixed; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; cursor: default; }
+  #desk *, #meas * { box-sizing: border-box; }
+  #meas { position: fixed; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }
+  #meas > div { position: absolute; }
+  .q { position: absolute; margin: 0; outline: none; }
+  .q.hid { display: none; }
+  .win { position: absolute; }
+  .win > .q { left: 0; top: 0; }
+  .win.dlg { background: var(--win); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 40px #0008; overflow: hidden; }
+  .win.dlg > .bar { height: 30px; display: flex; align-items: center; padding-left: 10px; background: var(--btn); cursor: default; touch-action: none; }
+  .win.dlg > .bar b { flex: 1; font-weight: normal; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .win.dlg > .bar button { all: unset; width: 44px; height: 30px; text-align: center; font-size: 15px; }
+  .win.dlg > .bar button:hover { background: #c42b1c; color: #fff; }
+  .win.dlg > .body { position: relative; overflow: hidden; background: var(--win); }
+  .win.dlg > .grip { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; }
+  .veil { position: absolute; inset: 0; background: #0000; }
+  .pop { filter: drop-shadow(0 3px 8px #0006); }
+  .paint { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .k-label { display: flex; overflow: hidden; }
+  .k-label > .tx { flex: 0 0 auto; max-width: 100%; }
+  .k-label > .tx.wr { flex: 0 1 100%; white-space: pre-wrap; overflow-wrap: break-word; }
+  .k-label > .tx.no { white-space: pre; }
+  .k-label > .tx.rich.wr { white-space: normal; }
+  .k-label > .tx.rich.no { white-space: nowrap; }
+  .sel, .sel * { -webkit-user-select: text; user-select: text; cursor: text; }
+  ::selection { background: #2A86D8; color: #fff; }
+  .rich p { margin: 12px 0; } .rich p:first-child { margin-top: 0; } .rich p:last-child { margin-bottom: 0; }
+  .rich ul, .rich ol { margin: 6px 0; padding-left: 28px; } .rich a { color: var(--link); cursor: pointer; } .rich table { border-spacing: 2px; } .rich table[cellspacing="0"] { border-spacing: 0; } .rich table[cellspacing="1"] { border-spacing: 1px; } .rich td:not([cellpadding] *), .rich th:not([cellpadding] *) { padding: 0; } .rich sub, .rich sup { line-height: 0; }
+  .rich img { max-width: 100%; } .rich b, .rich strong, .rich th { font-weight: 700; }
+  .k-button { display: flex; align-items: center; justify-content: center; gap: 4px; white-space: pre; overflow: hidden; background: var(--btn); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+  .k-button img, .k-button .ic { flex: none; }
+  .k-button.QToolButton { border-color: transparent; background: transparent; padding: 0 3px; }
+  .k-button.QToolButton:not(.raise) { background: linear-gradient(var(--tb0), var(--tb1)); border-color: var(--edge); border-radius: 2px; }
+  .k-button.QToolButton:not(.raise):hover:not(.checked) { background: linear-gradient(var(--tb0), var(--tb0)); filter: brightness(1.04); }
+  .k-button.QToolButton.raise:hover { background: var(--btn); border-color: var(--line); }
+  .k-button.QToolButton.checked { background: var(--tbc); border-color: var(--edge); }
+  .k-button.disabled, .disabled .k-button { opacity: 1; }
+  .k-button.flat { background: transparent; border-color: transparent; }
+  .k-button.under { flex-direction: column; gap: 0; }
+  .k-button.beside { justify-content: flex-start; }
+  .k-button .arr { font-size: 7px; opacity: .7; }
+  .k-button:not(.disabled):active { filter: brightness(.93); }
+  .q:focus-visible { outline: 1px solid var(--hi); outline-offset: -1px; }
+  .k-check, .k-radio { display: flex; align-items: center; gap: 6px; white-space: pre; }
+  .x-indicator { box-sizing: content-box !important; flex: none; }
+  .k-check.part .x-indicator { box-shadow: inset 0 0 0 4px var(--base), inset 0 0 0 9px var(--hi); }
+
+  .k-group > .x-title { position: absolute; white-space: nowrap; display: flex; gap: 6px; }
+  .k-line, .k-spin, .k-combo { display: flex; align-items: center; }
+  .k-line input, .k-spin input, .k-combo input { all: unset; flex: 1; min-width: 0; width: 0; height: 100%; font: inherit; color: inherit; cursor: text; -webkit-user-select: text; user-select: text; } .k-spin input { padding-right: 2px; box-sizing: border-box; }
+  .k-line input { padding: 0 2px; }
+  input::placeholder, textarea::placeholder { color: var(--ph); opacity: 1; }
+  .k-line .clr { flex: none; width: 16px; text-align: center; color: var(--ph); cursor: default; }
+  .k-spin.disabled, .k-line.disabled, .k-combo.disabled, .disabled .k-spin, .disabled .k-line, .disabled .k-combo { opacity: 1; }
+  .x-up-button, .x-down-button { position: absolute; right: 0; height: 50%; display: flex; align-items: center; justify-content: center; }
+  .x-up-button { top: 0; padding-top: 2px; } .x-down-button { bottom: 0; padding-bottom: 2px; }
+  .k-spin.nb .x-up-button, .k-spin.nb .x-down-button { display: none; }
+  .k-combo > .tx { flex: 1; margin-right: 22px; overflow: hidden; white-space: pre; display: flex; gap: 4px; align-items: center; }
+  .k-combo > .arr { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 15px; display: flex; align-items: center; justify-content: center; }
+  .k-combo > .arr > i { width: 14px; height: 14px; flex: none; }
+  .drop { position: absolute; overflow: auto; border-radius: 0; box-shadow: 0 4px 14px #0006; }
+  .drop > div { height: 25px; line-height: 25px; padding: 0 6px 0 7px; white-space: pre; display: flex; gap: 5px; align-items: center; }
+  .drop > div.sep { height: 5px; border-top: 1px solid var(--line); margin-top: 4px; }
+  .drop > div.cur { background: var(--sel-bg, var(--hi)); color: var(--sel-fg, #fff) !important; }
+  .drop > div.off { opacity: .5; }
+  .k-slider { touch-action: none; }
+  .k-slider > div { position: absolute; box-sizing: content-box; }
+  .k-slider .x-handle { height: 16px; margin: 0 !important; }
+  .k-slider .tick { width: 1px; height: 4px; background: var(--ph); }
+  .k-slider.disabled { opacity: 1; }
+  .k-progress { background: var(--base); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+  .k-progress > .x-chunk { position: absolute; left: 0; top: 0; bottom: 0; background: var(--hi); }
+  .k-progress > .tx { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .k-progress.run > .x-chunk { width: 30% !important; animation: run 1.4s linear infinite; }
+  @keyframes run { from { left: -30%; } to { left: 100%; } }
+  .rich table[width="100%"] td:first-child:not([colspan]) { white-space: nowrap; } /* (Qt lets the values wrap first) */
+  .k-scroll, .k-text, .k-table, .k-list, .k-tree { overflow: hidden; }
+  .sc { position: absolute; inset: 0; overflow: auto; }
+  .sc::-webkit-scrollbar { width: 10px; height: 10px; } .sc::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 5px; } .sc::-webkit-scrollbar-corner { background: transparent; }
+  .sc > .q { position: absolute; }
+  .k-tabbar { overflow: hidden; }
+  .k-tabbar > .x-tab { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; white-space: pre; gap: 4px; }
+  .k-tabbar > .x-tab.off { opacity: .5; }
+  .k-tabbar > .mv { position: absolute; right: 0; top: 2px; bottom: 2px; display: flex; background: var(--win); }
+  .k-tabbar > .mv span { width: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--btn); border-radius: 3px; font-size: 9px; }
+  .k-tabs > .x-pane { position: absolute; left: 0; right: 0; bottom: 0; }
+  .handle { position: absolute; touch-action: none; }
+  .handle.h { cursor: ew-resize; } .handle.v { cursor: ns-resize; }
+  .handle::after { content: ""; position: absolute; opacity: .7; background: radial-gradient(circle, var(--ph) 0.7px, transparent 1px); background-size: 3px 3px; }
+  .handle.h::after { left: 0; right: 0; top: calc(50% - 9px); height: 18px; } .handle.v::after { top: 0; bottom: 0; left: calc(50% - 9px); width: 18px; }
+  .k-text > .sc > .doc { padding: 4px; min-height: 100%; cursor: text; -webkit-user-select: text; user-select: text; overflow-wrap: break-word; }
+  .k-text .doc.plain { white-space: pre-wrap; } .k-text.nowrap .doc { white-space: pre; width: max-content; min-width: 100%; }
+  .k-text textarea { all: unset; position: absolute; inset: 0; padding: 4px; font: inherit; color: inherit; white-space: pre-wrap; overflow: auto; -webkit-user-select: text; user-select: text; }
+  .k-table table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 0; }
+  .k-table td, .k-table th { padding: 0 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; font-weight: inherit; text-align: left; }
+  .k-table.ww td { white-space: pre-line; }
+  .k-table.grid td { border-right: 1px solid var(--grid, var(--line)); border-bottom: 1px solid var(--grid, var(--line)); }
+  .k-table thead tr { height: 29px; } .k-table thead th { position: sticky; top: 0; z-index: 2; white-space: pre-line; } .k-table tbody th { position: sticky; left: 0; z-index: 1; } .k-table { isolation: isolate; }
+  .k-table .rz { position: absolute; right: 0; top: 0; bottom: 0; width: 6px; cursor: col-resize; touch-action: none; }
+  .k-table tr.alt td, .k-list .row.alt { background: var(--alt); }
+  .k-table td.on, .row.on { background: var(--sel-bg, var(--hi)) !important; color: var(--sel-fg, #fff) !important; }
+  .k-table td input { all: unset; box-sizing: border-box; width: 100%; font: inherit; background: var(--base); color: var(--text); -webkit-user-select: text; user-select: text; }
+  .bx { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--ph); border-radius: 3px; margin-right: 5px; vertical-align: -2px; background: var(--base); }
+  .bx.on { background: var(--hi); box-shadow: inset 0 0 0 2px var(--base); }
+  .k-table td.own, .k-list .row.own { padding: 0; background: none !important; border: 0; min-height: 0; } .own > canvas { display: block; }
+  .k-list .row, .k-tree .row { min-height: 16px; line-height: 16px; padding: 0 4px; white-space: pre; display: flex; align-items: center; gap: 4px; }
+  .k-tree .fold { width: 14px; flex: none; text-align: center; font-size: 9px; }
+  .menu { position: absolute; background: var(--win); border: 1px solid var(--line); border-radius: 4px; padding: 3px; box-shadow: 0 6px 20px #0007; max-height: 100vh; overflow: auto; }
+  .menu > div { display: flex; align-items: center; min-height: 17px; padding: 4px 22px 4px 6px; white-space: pre; border-radius: 3px; position: relative; }
+  .menu > div > i { position: absolute; left: 4px; font-style: normal; } .menu > div > span { margin-left: var(--ind); } .menu > div > kbd { font: inherit; margin-left: auto; padding-left: 24px; opacity: .75; }
+  .menu > div.on { background: var(--hi); color: var(--hitext); } .menu > hr { border: 0; height: 1px; background: var(--line); margin: 4px 2px; }
+  .bare > :not(canvas) { visibility: hidden; }
+  .menu > div.sub::after { content: "\25B8"; position: absolute; right: 7px; }
+  #tip { position: fixed; z-index: 99999; pointer-events: none; max-width: 560px; white-space: pre; font: var(--font, 12px "Segoe UI", system-ui, sans-serif); } #tip.rich { white-space: normal; }
+  .k-toolbar { display: block; } .k-toolbar > .act { position: absolute; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 3px; }
+  .k-toolbar > .act:hover, .k-toolbar > .act.on { background: var(--btn); border-color: var(--line); } .k-toolbar > .act.off { opacity: .4; } .k-toolbar > .sep { position: absolute; border-left: 1px solid var(--line); }
+  .k-gl canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .k-color input { all: unset; width: 100%; height: 26px; }
+  #busy { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); z-index: 99998; padding: 5px 14px; border-radius: 14px; background: var(--btn); color: var(--text); border: 1px solid var(--hi); font: 12px "Segoe UI", system-ui, sans-serif; opacity: 0; transition: opacity .15s; pointer-events: none; }
+  #busy.on { opacity: 1; }
+  #start { position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #121826; color: #E3E9F2; font: 14px "Segoe UI", system-ui, sans-serif; }
+  #start img { width: 72px; } #start .p { width: 260px; height: 4px; background: #2C3850; border-radius: 2px; overflow: hidden; } #start .p i { display: block; height: 100%; width: 0; background: #F7931E; transition: width .4s; }
+  #start pre { max-width: 80vw; max-height: 40vh; overflow: auto; font-size: 11px; color: #FF9C9C; }
+}

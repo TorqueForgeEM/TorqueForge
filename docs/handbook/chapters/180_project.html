@@ -1,0 +1,65 @@
+<h1 id="ch-project">Projektdateien</h1>
+<p><b class="ui">Open</b>/<b class="ui">Save</b>/<b class="ui">Save as…</b> speichern die ganze Sitzung in einer Projektdatei <code class="file">*.tqf</code>: alle Eingaben,
+Anzeigeoptionen und – sofern sie zu den aktuellen Eingaben gehören – alle Ergebnisse, auch die Wirkungsgradkennfelder und die Verluste entlang
+des Lastprofils. Ein wieder geöffnetes Projekt zeigt sie sofort, ohne neu zu lösen. Speichern und Öffnen laufen in einem eigenen Thread, solange
+ein Fenster mit drehendem Bogen den Vorgang anzeigt (<code>run_busy</code> in <code class="file">gui/widgets.py</code>); während eines FEMM-Laufs
+wird nicht gespeichert.</p>
+<h2>Aufbau der Datei</h2>
+<p>Binär, little endian (<code class="file">project.py</code>, <code>save</code>/<code>load</code>):</p>
+<ol><li>12-Byte-Kennung <code>TORQUEFORGE</code> und das Steuerzeichen <code>0x1A</code>;</li>
+<li>Formatversion (u16, derzeit 2) und Länge des Manifests (u32);</li>
+<li>Manifest: zlib-komprimiertes JSON mit Formatversion, Programmversion, Zeitstempel und den Eingaben (nur einfache Daten: Zahlen,
+        Texte, Listen, Wörterbücher – lesbar für jede spätere Version);</li>
+<li>Länge des Ergebnisblocks (u32, 0: keine Ergebnisse) und der Ergebnisblock: ein zlib-komprimiertes JSON, das den Objektbaum beschreibt,
+        und ein NumPy-<code>.npz</code>-Archiv mit allen Feldern (gelesen mit <code>allow_pickle=False</code>); ein Feld, das mehrere Ergebnisse teilen,
+        steht nur einmal darin;</li>
+<li>CRC32-Prüfsumme über alles davor.</li></ol>
+<p>Ergebnisse werden nur aus einer festen Liste von TorqueForge-Klassen (<code>RESULT_CLASSES</code>) aufgebaut, indem deren Attribute gesetzt werden –
+kein Konstruktor und keine in der Datei genannte Funktion wird aufgerufen, eine fremde Datei kann also keinen Code ausführen. Format&nbsp;1
+(Ergebnisse als Pickle) wird mit einem Unpickler gelesen, der nur diese Klassen und die Rekonstruktionsfunktionen von NumPy annimmt. Gespeichert
+wird atomar: Die Datei wird unter einem temporären Namen geschrieben und erst am Ende umbenannt; scheitert das Schreiben (z.&#8239;B. schreibgeschützt),
+bleibt die alte Datei unverändert.</p>
+<h2 id="sec-project-content">Inhalt</h2>
+<p class="tcaption" id="tab-project-content">Was eine Projektdatei speichert (<code>MainWindow._collect_inputs</code> in <code class="file">gui/app.py</code>,
+<code>StudyResult</code> in <code class="file">femm/runner.py</code>).</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Abschnitt</th><th>Inhalt</th></tr>
+<tr><td><code>type_id</code></td><td>Maschinentyp (Topologie und Rotortyp)</td></tr>
+<tr><td><code>stator</code>, <code>rotor</code>, <code>coil_span</code></td><td>Geometrie von Stator (mit aktiver Länge) und Rotor, Spulenweite</td></tr>
+<tr><td><code>winding</code>, <code>resistance</code></td><td>Wicklung (Windungen, Parallelzweige, Schaltung, Füllfaktoren, Leiter); Strangwiderstand (geschätzt oder fest), Wickelkopffaktoren <span class="m">k_{ew}</span>, <span class="m">k_{ew,f}</span></td></tr>
+<tr><td><code>excitation</code>, <code>field</code></td><td>Ströme des Einzelbetriebspunkts und die Antriebsgrenzen <span class="m">\hat I_{max}</span>, <span class="m">I_{f,min}</span>, <span class="m">I_{f,max}</span> mit ihren Stromdichten und welche Größe treibend ist</td></tr>
+<tr><td><code>temperature</code>, <code>operating</code></td><td>Wicklungs- und Magnettemperaturen; Drehzahl, <span class="m">U_{dc}</span>, <span class="m">n_{max}</span></td></tr>
+<tr><td><code>materials</code>, <code>calibration</code></td><td>Werkstoffe aller Bauteile mit Verlust- und Mechanikdaten; Kalibrierfaktoren</td></tr>
+<tr><td><code>femm</code>, <code>analyses</code></td><td>Solver-Einstellungen (Ausdehnung, Netz, Löser, Instanzen); jede Analysekarte mit ihren Einstellungen (Presets, Strategien, …)</td></tr>
+<tr><td><code>load_profile</code>, <code>load_data</code></td><td>Einstellungen des Lastprofils; importierter Fahrzyklus bzw. importiertes Lastprofil mit Pfad (die Daten selbst)</td></tr>
+<tr><td><code>dxf</code></td><td>importierte DXF-Kontur von Rotor bzw. Stator (Abschnitt&nbsp;{ref:sec-dxf})</td></tr>
+<tr><td><code>display</code></td><td>Ansicht (Sektor/360°), Farben, Anzeigeoptionen, gewählte Diagramme und Lastprofil-Plots der Ergebnisse</td></tr>
+<tr><td><code>done</code></td><td>Fingerabdruck jeder gespeicherten Analyse (leer, wenn die Ergebnisse nicht zu den Eingaben gehören)</td></tr>
+<tr><td>weitere Abschnitte</td><td>Abschnitte, die TorqueForge nicht selbst liest (z.&#8239;B. <code>afm</code>, <code>tfm</code>, <code>view3d</code> von TorqueForge 3D), unverändert</td></tr>
+<tr><td>Ergebnisblock: FEMM-Ergebnisse</td><td>Modell, Einzellage, Rotation, Leerlauf, Fluss- und Winkel-Sweep-Kennfelder, Verlustkennfeld (<code>LossMapResult</code>),
+Entmagnetisierungsprüfung, kritischer Strom und ihre Karten (Kapitel&nbsp;{ref:ch-demag}), Mechanik, Kennfelder des Simulationsmodells (Kapitel&nbsp;{ref:ch-sim}),
+AC-Verluste von Rotation, Leerlauf und Verlustkennfeld (Kapitel&nbsp;{ref:ch-ac}), Laufzeit und Instanzenzahl</td></tr>
+<tr><td>Ergebnisblock: <code>derived</code></td><td>die gezeigten Wirkungsgradkennfelder (<code>EfficiencyMap</code> je Strategie mit ihren Hinweisen) und die Verluste entlang des
+Lastprofils (<code>ProfileResult</code>), jeweils mit den Eingaben, aus denen sie berechnet wurden</td></tr>
+</table>
+<p>Nicht gespeichert werden die Größen, die live aus den FEMM-Daten folgen (Eisen- und Magnetverluste, Drehmoment-Drehzahl-Kennlinie, Mechanik- und
+Entmagnetisierungsauswertung): Sie werden beim Öffnen aus den gespeicherten FEMM-Ergebnissen neu ausgewertet. Die Wirkungsgradkennfelder werden beim Öffnen aus
+<code>derived</code> übernommen, wenn ihre gespeicherten Eingaben (<span class="m">U_{dc}</span>, <span class="m">R_s</span>, Erregerkupfer, Werkstoffe, <span class="m">n_{max}</span>,
+Strategien, <span class="m">k_R</span>, Schaltung, ob AC-Verluste vorliegen) mit den aktuellen übereinstimmen, sonst im Hintergrund aus dem gespeicherten
+Verlustkennfeld neu berechnet; die Lastprofilverluste ebenso, wenn sie mit den übernommenen Kennfeldern berechnet wurden
+(<code>_stored_derived</code>, <code>_derived_snapshot</code>). Lässt sich ein abgeleitetes Ergebnis nicht speichern, wird es weggelassen und beim
+Öffnen neu berechnet. Als Python- oder MATLAB-Skript (<b class="ui">Save as…</b>, Kapitel&nbsp;{ref:ch-api}) werden nur die Eingaben geschrieben;
+<code>Model.save</code> der Skript-Schnittstelle schreibt Eingaben und FEMM-Ergebnisse, aber kein <code>derived</code> – die Oberfläche rechnet die
+Kennfelder eines solchen Projekts beim Öffnen im Hintergrund.</p>
+<h2>Öffnen</h2>
+<p>Dateien eines anderen Formats werden abgewiesen; unbekannte Eingaben werden übersprungen, neue erhalten ihre
+Standardwerte. Die Ergebnisse werden <i>nicht</i> übernommen, mit Warnung, wenn</p>
+<ul><li>die Prüfsumme nicht stimmt: Die Eingaben werden aus ihrem (eigens zlib-geprüften) Block gerettet, die Ergebnisse verworfen;</li>
+<li>sich die Ergebnisse nicht wiederherstellen lassen (z.&#8239;B. geänderte Klassen einer anderen Version) – die Eingaben werden trotzdem geladen.</li></ul>
+<p>Sorten, die nicht in der Materialdatenbank stehen, werden durch die Standardsorten ersetzt und genannt. Ein Axial- oder Transversalflussprojekt weist
+das 2D-Fenster mit dem Hinweis ab, es in TorqueForge 3D zu öffnen; die Datei bleibt unverändert.</p>
+<h2>Speichern</h2>
+<p>Ungespeicherte Änderungen markiert ein „*“ im Fenstertitel; Schließen, Öffnen und Neu fragen dann nach (Save / Discard / Cancel). Wurde die Datei seit
+dem Öffnen oder Speichern von einem anderen Programm oder Fenster geändert, oder ist das Modell nach einem Topologiewechsel ein anderer
+Maschinentyp als das gespeicherte, fragt <b class="ui">Save</b> zuerst (Save As… / Overwrite / Cancel). Ein Projekt auf der Kommandozeile bzw. per
+Doppelklick (Dateizuordnung) wird beim Start geöffnet.</p>

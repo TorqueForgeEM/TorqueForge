@@ -1,0 +1,99 @@
+<html><head><meta charset="utf-8"><title>Solving and parallelisation</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="200_plan.html">‹ previous: 22&nbsp;&nbsp;Analysis plan and solution counts</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="210_verif.html">next ›: 24&nbsp;&nbsp;Verification</a></td></tr></table><a name="ch-solve"></a><h1 id="ch-solve">23&nbsp;&nbsp;Solving and parallelisation</h1>
+<a name="s-080_solve-1"></a><h2 id="s-080_solve-1">23.1&nbsp;&nbsp;Studies, jobs and batches</h2>
+<p>A <code>FemmStudy</code> draws the model once into a FEMM session. All analyses are formulated as <i>jobs</i> (<code>_Job</code>):
+rotor position [° mech.], phase angle [° el.], scaling of the current amplitude, scaling of the field current and extraction type
+(<code>tp</code>: torque and <i>ψ</i><sub><i>abc</i></sub>; <code>tpb</code>: additionally (<i>B</i><sub><i>x</i></sub>,<i>B</i><sub><i>y</i></sub>) per element; <code>full</code>: complete result with mesh and air-gap field).
+Per job only the following are changed:</p>
+<ol><li>AGE inner angle (rotor position),</li><li>current densities of all coil materials (<i>J</i> = <i>σ</i>&#8239;<i>Ĵ</i>&#8239;<i>k</i>cos&#8239;(<i>φ</i>−120°<i>m</i>)) and field materials (±<i>J</i><sub><i>f</i></sub>·<i>k</i><sub><i>f</i></sub>),</li></ol>
+<p>then <code>mi_analyze</code> and <code>mi_loadsolution</code>. A run (<code>run_study</code>) collects the jobs of <i>all</i> selected analyses
+in one batch (<code>execute</code>), so that no instance waits idle between the analyses. For this, every analysis provides an <code>assemble</code> function
+that assembles its results from the flat result vector.</p>
+<a name="s-080_solve-2"></a><h2 id="s-080_solve-2">23.2&nbsp;&nbsp;Parallel FEMM instances</h2>
+<ul><li>Instance 0 is the main session and is opened immediately. The other instances start in their own threads and draw the model themselves.
+        They join the work as soon as they are ready (about 0.3&#8239;s).</li><li>All instances take jobs from <i>one</i> shared queue; faster ones simply solve more.</li><li>Number automatic: min&#8239;(20,&#8197;CPU cores−1), at most as many as solutions; can be set manually
+        (FEMM › <b class="ui">Parallel solutions</b>). With “Show solver window” only the first instance is visible.</li><li>Each helper instance solves into its own file<br> <code class="file">&lt;stem&gt;_&lt;pid&gt;_&lt;uid&gt;_&lt;k&gt;.fem</code>, which is deleted on closing.</li><li>The mesh is identical in all instances (same geometry, deterministic mesher). For rotations this is checked (same number of elements).</li><li><b>Group reduction</b>: jobs with the same <code>reduce</code> function form a group. As soon as the last job of a group is solved,
+        its results are reduced in the worker thread to a small result (e.g. the loss integrals of a loss map point)
+        and the large <i>B</i> fields are released. This keeps the memory small.</li><li><b>Fast parsing</b>: large numerical responses<br> (<code>mo_getallb</code>, <code>mo_getallnodes</code>, <code>mo_getallelements</code>) are
+        read directly from the socket and split with numpy (<code>fast_table</code>) instead of evaluating every number in Python.
+        This keeps the GIL free, so the instances really work in parallel.</li><li>Progress and remaining time: <img src="../math/82877f309c38c1e1.png" width="93" height="17" style="vertical-align: middle"> after <i>k</i> of <i>N</i> solutions; <b class="ui">Stop</b> ends all instances.</li></ul>
+<p>Measured: 66 solutions in 3.6&#8239;s instead of 27.4&#8239;s (factor 7.5), bit-identical to the single instance. A complete analysis run of the
+IPMSM with V layout takes 17&#8239;s instead of the former 51&#8239;s with half period and <i>H</i>/<i>J</i> from <i>B</i> (Sections&nbsp;<a href="080_solve.html#sec-halfwave">23.4</a> and&nbsp;<a href="080_solve.html#sec-extract">23.5</a>)
+(one instance: 135&#8239;s instead of 278&#8239;s).</p>
+<a name="sec-ownsolver"></a><h2 id="sec-ownsolver">23.3&nbsp;&nbsp;Built-in field solver</h2>
+<p>FEMM › <b class="ui">Field solver</b> chooses what solves the 2D field problems: TorqueForge's built-in solver
+(default) or FEMM&#8239;5. Both get
+the same model and the same mesh, with the same elements, B–H curves and air-gap element. The built-in solver works in threads instead of
+separate processes and needs no FEMM installation, but a processor with AVX2.</p>
+<p>It solves the nonlinear system with Newton's method and a direct factorisation until the residual is below 10<sup>−9</sup> of the
+excitation. FEMM stops earlier with its default precision of 10<sup>−8</sup>. Torque and flux linkage still agree to about
+10<sup>−6</sup>; the flux density of <i>single small elements</i> can differ by up to 0.2&#8239;T. With a FEMM precision of
+10<sup>−12</sup> these differences vanish (below 0.1&#8239;mT).</p>
+<a name="sec-halfwave"></a><h2 id="sec-halfwave">23.4&nbsp;&nbsp;Half-wave symmetry</h2>
+<p>If the machine repeats with the opposite sign after every pole pitch (alternating poles, integer number of slots per pole, winding of
+each pole the negative of the previous one; <code>model.half_wave</code>), the field half an electrical period later is the negative in every stator element
+and the same in every rotor element (in the rotor frame). For rotations over a full period – iron losses, open circuit,
+loss map, flux maps averaged over the full period – only the first half of the positions is then solved (for an even
+number of positions); the second follows exactly: stator field negated, rotor field repeated. This halves these solutions and was checked on 15 machine types
+against the full period.</p>
+<table class="note" width="100%" cellspacing="0" cellpadding="7"><tr><td><p class="boxtitle">Several TorqueForge processes</p><p>The main instance solves in <code>%TEMP%/torqueforge/</code><code class="file">torqueforge_model_&lt;pid&gt;.fem</code>, the mechanics model in
+<code class="file">torqueforge_mech_&lt;pid&gt;.fem</code>, the helper instances in their own files. All names contain the process ID, so several
+TorqueForge programs or scripts running at the same time can use the same working folder.</p></td></tr></table>
+<a name="sec-extract"></a><h2 id="sec-extract">23.5&nbsp;&nbsp;Extraction</h2>
+<p><b>Torque</b>: <img src="../math/61191725049a2ece.png" width="196" height="14" style="vertical-align: middle"> (Maxwell stress in the AGE, whole machine).</p>
+<p><b>Flux linkage</b> per phase from the mean vector potential of the coil sides:</p>
+<p class="eq" align="center"><img src="../math/8327d336881edb3a.png" width="256" height="38"></p>
+<p>with <i>n</i><sub><i>rep</i></sub> sector repetitions, <i>N</i><sub><i>side</i></sub> = <i>N</i><sub><i>slot</i></sub>/2 turns per coil side (1 for current-density excitation) and <i>a</i> parallel paths.
+<code>mo_blockintegral(1)</code> delivers <img src="../math/ca18fe83f75d3f8f.png" width="42" height="33" style="vertical-align: middle"> including the stack length.</p>
+<p><b>Full result</b> (<code>full</code>): additionally the air-gap flux density <i>B</i><sub><i>r</i></sub>, <i>B</i><sub><i>t</i></sub> along the AGE (at least 91 angles), nodes,
+triangular elements, groups, areas, centroids, (<i>B</i><sub><i>x</i></sub>,<i>B</i><sub><i>y</i></sub>) and <i>A</i><sub><i>z</i></sub> per element.</p>
+<p><b><i>H</i> and <i>J</i></b>: in the first position, <i>H</i> and <i>J</i> come from FEMM at the centroid of every element (point queries in blocks over the
+session socket, about 0.3&#8239;s; element values without FEMM smoothing, consistent with <i>B</i>). In the further positions of a rotation this would be about as
+expensive as the solution itself; there <i>J</i><sub><i>z</i></sub> is the source current density of the coils, and <i>H</i> follows from <i>B</i> (steel: the stack-averaged B–H curve,
+other regions: <i>μ</i><sub><i>r</i></sub> and coercive field of the first position). In the steel this is within 0.8&#8239;% of FEMM, elsewhere exact.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="200_plan.html">‹ previous: 22&nbsp;&nbsp;Analysis plan and solution counts</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="210_verif.html">next ›: 24&nbsp;&nbsp;Verification</a></td></tr></table></body></html>

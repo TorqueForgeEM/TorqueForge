@@ -1,0 +1,202 @@
+{
+ "eesm": {
+  "sector": {
+   "airgap": 68.326012,
+   "stator slot_air": 17.910864,
+   "stator wedge": 46.575436,
+   "stator coil_left": 582.275042,
+   "stator coil_right": 582.275042,
+   "stator iron": 2400.951361,
+   "rotor shaft": 353.410406,
+   "rotor iron": 1545.337787,
+   "rotor coil_left": 224.0,
+   "rotor coil_right": 224.0,
+   "rotor separator_left": 163.653581,
+   "rotor separator_right": 163.653581,
+   "rotor air": 264.180048
+  },
+  "full": {
+   "airgap": 546.60937,
+   "stator slot_air": 143.286911,
+   "stator wedge": 372.603484,
+   "stator coil_left": 4658.200337,
+   "stator coil_right": 4658.200337,
+   "stator iron": 19202.539407,
+   "rotor shaft": 2827.289843,
+   "rotor iron": 12362.700951,
+   "rotor coil_left": 1792.000202,
+   "rotor coil_right": 1792.000202,
+   "rotor separator_left": 1309.22861,
+   "rotor separator_right": 1309.22861,
+   "rotor air": 2113.440349
+  }
+ },
+ "eesm_non_salient": {
+  "sector": {
+   "airgap": 68.326012,
+   "stator slot_air": 17.910864,
+   "stator wedge": 46.575436,
+   "stator coil_left": 582.275042,
+   "stator coil_right": 582.275042,
+   "stator iron": 2400.951361,
+   "rotor shaft": 481.03083,
+   "rotor coil": 352.0,
+   "rotor wedge": 22.5,
+   "rotor air": 12.0,
+   "rotor iron": 2074.617709
+  },
+  "full": {
+   "airgap": 546.60937,
+   "stator slot_air": 143.286911,
+   "stator wedge": 372.603484,
+   "stator coil_left": 4658.200337,
+   "stator coil_right": 4658.200337,
+   "stator iron": 19202.539407,
+   "rotor shaft": 3848.255619,
+   "rotor coil": 2816.0,
+   "rotor wedge": 180.0,
+   "rotor air": 96.0,
+   "rotor iron": 16596.996187
+  }
+ },
+ "ipmsm_double_v": {
+  "sector": {
+   "airgap": 56.938343,
+   "stator slot_air": 13.12719,
+   "stator wedge": 32.894159,
+   "stator coil_left": 432.416767,
+   "stator coil_right": 432.416767,
+   "stator iron": 2189.876685,
+   "rotor shaft": 481.03083,
+   "rotor magnets_north": 121.0,
+   "rotor magnets_south": 121.0,
+   "rotor barriers": 63.997614,
+   "rotor iron": 1248.615492
+  },
+  "full": {
+   "airgap": 455.507808,
+   "stator slot_air": 105.017521,
+   "stator wedge": 263.153269,
+   "stator coil_left": 3459.334136,
+   "stator coil_right": 3459.334136,
+   "stator iron": 17514.836741,
+   "rotor shaft": 3848.255619,
+   "rotor magnets_north": 968.0,
+   "rotor magnets_south": 968.0,
+   "rotor barriers": 511.980915,
+   "rotor iron": 9988.952961
+  }
+ },
+ "ipmsm_spoke": {
+  "sector": {
+   "airgap": 56.938343,
+   "stator slot_air": 13.12719,
+   "stator wedge": 32.894159,
+   "stator coil_left": 432.416767,
+   "stator coil_right": 432.416767,
+   "stator iron": 2189.876685,
+   "rotor shaft": 481.03083,
+   "rotor magnets_north": 180.0,
+   "rotor magnets_south": 0.0,
+   "rotor barriers": 1.196787,
+   "rotor iron": 1373.416319
+  },
+  "full": {
+   "airgap": 455.507808,
+   "stator slot_air": 105.017521,
+   "stator wedge": 263.153269,
+   "stator coil_left": 3459.334136,
+   "stator coil_right": 3459.334136,
+   "stator iron": 17514.836741,
+   "rotor shaft": 3848.255619,
+   "rotor magnets_north": 720.0,
+   "rotor magnets_south": 720.0,
+   "rotor barriers": 9.574867,
+   "rotor iron": 10987.359009
+  }
+ },
+ "ipmsm_v": {
+  "sector": {
+   "airgap": 56.938343,
+   "stator slot_air": 13.12719,
+   "stator wedge": 32.894159,
+   "stator coil_left": 432.416767,
+   "stator coil_right": 432.416767,
+   "stator iron": 2189.876685,
+   "rotor shaft": 481.03083,
+   "rotor magnets_north": 90.0,
+   "rotor magnets_south": 90.0,
+   "rotor barriers": 42.5,
+   "rotor iron": 1332.113106
+  },
+  "full": {
+   "airgap": 455.507808,
+   "stator slot_air": 105.017521,
+   "stator wedge": 263.153269,
+   "stator coil_left": 3459.334136,
+   "stator coil_right": 3459.334136,
+   "stator iron": 17514.836741,
+   "rotor shaft": 3848.255619,
+   "rotor magnets_north": 720.0,
+   "rotor magnets_south": 720.0,
+   "rotor barriers": 340.0,
+   "rotor iron": 10656.933875
+  }
+ },
+ "spmsm": {
+  "sector": {
+   "airgap": 56.938343,
+   "stator slot_air": 13.12719,
+   "stator wedge": 32.894159,
+   "stator coil_left": 432.416767,
+   "stator coil_right": 432.416767,
+   "stator iron": 2189.876685,
+   "rotor shaft": 481.03083,
+   "rotor magnets_north": 91.440787,
+   "rotor magnets_south": 88.86499,
+   "rotor inter_magnet_air": 0.0,
+   "rotor iron": 1334.606906
+  },
+  "full": {
+   "airgap": 455.507808,
+   "stator slot_air": 105.017521,
+   "stator wedge": 263.153269,
+   "stator coil_left": 3459.334136,
+   "stator coil_right": 3459.334136,
+   "stator iron": 17514.836741,
+   "rotor shaft": 3848.255619,
+   "rotor magnets_north": 721.223109,
+   "rotor magnets_south": 721.223109,
+   "rotor inter_magnet_air": 316.667158,
+   "rotor iron": 10676.852409
+  }
+ },
+ "synrm": {
+  "sector": {
+   "airgap": 102.881818,
+   "stator slot_air": 17.909242,
+   "stator wedge": 55.390178,
+   "stator coil_left": 716.015299,
+   "stator coil_right": 716.015299,
+   "stator iron": 4576.755575,
+   "rotor shaft": 397.587178,
+   "rotor iron": 2329.653494,
+   "rotor barriers": 590.894294,
+   "rotor barrier_layer_1": 236.212121,
+   "rotor barrier_layer_2": 354.682174
+  },
+  "full": {
+   "airgap": 411.527744,
+   "stator slot_air": 71.63697,
+   "stator wedge": 221.560712,
+   "stator coil_left": 2864.061198,
+   "stator coil_right": 2864.061198,
+   "stator iron": 18302.379587,
+   "rotor shaft": 1590.350537,
+   "rotor iron": 9318.627381,
+   "rotor barriers": 2363.577178,
+   "rotor barrier_layer_1": 944.848483,
+   "rotor barrier_layer_2": 1418.728695
+  }
+ }
+}

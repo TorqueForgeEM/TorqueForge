@@ -1,0 +1,15 @@
+<h1 id="ch-3d">TorqueForge 3D</h1>
+<p><code>uv run --group 3d python -m torqueforge3d.gui</code> or <code class="file">TorqueForge.bat</code> starts the TorqueForge window with the package
+<code class="file">torqueforge3d</code> (dependency group <code>3d</code>); <code>uv run torqueforge</code> starts the 2D window without it. The Windows installer contains
+both parts. TorqueForge 3D adds:</p>
+<ul><li>for the radial-flux machines a <b class="ui">3D Model</b> view (skew, magnet segments, exploded view, cuts; for display only, in the
+        material colours – solving is done with FEMM as in this handbook) and the geometry export as STEP;</li><li>in <b class="ui">Results</b> › <b class="ui">Fields</b> the switch <b class="ui">2D</b> | <b class="ui">3D</b>: every field view of the results on the 3D model, with the same
+        menus as on the cross-section. The field of the cross-section holds along the whole active length (2D model; with skew that of the chosen slice on
+        every segment), the rotor stands at its position; parts beyond the active length are grey. <b class="ui">Thermal – Cross-Section Temperature</b>
+        shows the 3D temperature field of the thermal model (slices along the axis, end windings, housing, end caps, bearings and coolant from the
+        nodes of the network). Colouring by field or temperature exists only here, not in <b class="ui">3D Model</b>;</li><li>the machine classes <b>Axial Flux</b> (AFM: single stator/rotor, double rotor, double stator, multi-stack; 2.5D slices with
+        FEMM, 3D FE model with NGSolve or a combination) and <b>Transverse Flux</b> (TFM: UI, U, claw-pole, Z, E core and
+        toothed disks; 3D FE model with NGSolve) with single position, rotation, open circuit, flux maps, torque-speed characteristic and
+        demagnetisation check. Losses there are copper losses only (no iron and eddy-current losses), so for them there is
+        no efficiency map, no load-profile losses and (for now) no rotor mechanics in the user interface.</li></ul>
+<p>Documentation: <code class="file">docs/3d/README.md</code>, <code class="file">AFM.md</code>, <code class="file">TFM.md</code>, <code class="file">ANALYSES3D.md</code>.</p>

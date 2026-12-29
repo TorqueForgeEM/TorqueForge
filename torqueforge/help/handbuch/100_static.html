@@ -1,0 +1,183 @@
+<html><head><meta charset="utf-8"><title>Einzelpunkt, Rotation und Verluste</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="090_dq.html">‹ zurück: 8&nbsp;&nbsp;dq-Koordinaten und Konventionen</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="110_fluxmap.html">weiter ›: 10&nbsp;&nbsp;Flusskennfelder</a></td></tr></table><a name="ch-static"></a><h1 id="ch-static">9&nbsp;&nbsp;Einzelpunkt, Rotation und Verluste</h1>
+<a name="s-100_static-1"></a><h2 id="s-100_static-1">9.1&nbsp;&nbsp;Einzelpunkt (statische Lösung)</h2>
+<p>Eine magnetostatische Lösung bei Startlage und eingestelltem Strom. Ergebnisse: Drehmoment, <i>ψ</i><sub><i>A</i></sub>,<i>ψ</i><sub><i>B</i></sub>,<i>ψ</i><sub><i>C</i></sub>, maximale radiale
+Luftspaltinduktion, Elementzahl, Feldbild |<i>B</i>| mit Geometrieumrissen und Luftspaltinduktion <i>B</i><sub><i>r</i></sub>(<i>ϑ</i>), <i>B</i><sub><i>t</i></sub>(<i>ϑ</i>).
+Die Einzellage hat in der Oberfläche keine Karte mehr; Skripte rechnen sie mit
+<code>run(&quot;static&quot;)</code>. Die erste Lage einer Rotation enthält ebenfalls die Luftspaltinduktion (<code>results.rotation.base</code>); ohne
+Einzellage zeichnet die Oberfläche sie als Diagramm <b class="ui">Rotation: Air-Gap Flux Density (First Position)</b>.</p>
+<a name="fig-auto6"></a><div class="figure" id="fig-auto6"><img src="figures/field_static.png" width="58%"><img src="figures/airgap.png" width="80%"><p class="caption"><b>Abbildung 8:</b> IPMSM bei <i>Î</i> = 100&#8239;A, <i>γ</i> = 30°: Feldbild mit Umrissen und Luftspaltinduktion.</p></div>
+<a name="s-100_static-2"></a><h2 id="s-100_static-2">9.2&nbsp;&nbsp;Rotation (multistatisch)</h2>
+<p>Der Rotor wird über 60° el. (1/6 Periode) oder 360° el. (volle Periode) gedreht, die Ströme laufen synchron mit.
+Mit <i>n</i><sub>60</sub> Positionen je 60° (Standard 12; der Standard wird auf mindestens 4 Lagen je Nutteilung, 4<i>Q</i>/<i>p</i> je Periode, angehoben,
+z.&#8239;B. bei <i>Q</i>/<i>p</i> &gt; 18 – mit Hinweis; eigene Werte bleiben) ist <i>N</i> = round(<i>n</i><sub>60</sub>&#8239;Δ/60°); Lage <i>k</i>:</p>
+<p class="eq" align="center"><img src="../math/6c3fc35473a36eba.png" width="336" height="21"></p>
+<p>(Endpunkt ausgeschlossen, die Folge ist periodisch). Ergebnisse: Drehmomentverlauf, Mittelwert, Welligkeit (Spitze-Spitze absolut und relativ),
+<i>ψ</i><sub><i>abc</i></sub>, <i>ψ</i><sub><i>d</i></sub>,<i>ψ</i><sub><i>q</i></sub>, <i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub> je Lage, induzierte Spannung, animierbares Feldbild.</p>
+<p><b>Verluste nur bei voller Rotation:</b> Über die volle Periode liefert die Rotation zusätzlich die Verluste (Kupfer von Stator und
+Erregerwicklung, Eisen, Magnete, Bandage, Keile; Abschnitte&nbsp;<a href="100_static.html#sec-iron">9.4</a> und&nbsp;<a href="100_static.html#sec-losstable">9.4.4</a>). Eine 1/6-Rotation genügt für Drehmoment
+und Flussverkettungen, für Verluste reicht sie nicht. Bei Maschinen ohne Halbwellensymmetrie (Folgepol) wird ohnehin die volle Periode gedreht.</p>
+<p><b>Periodenrekonstruktion</b> aus 1/6: Bei Maschinen mit alternierenden Polen gilt beim Weiterschalten um 60° el.</p>
+<p class="eq" align="center"><img src="../math/f24a82578a3b8ede.png" width="460" height="16"></p>
+<p>damit setzt sich die volle Periode aus sechs Segmenten zusammen (an 48/8 und 12/10 gegen volle Perioden geprüft).
+Folgepolmaschinen haben diese Halbwellensymmetrie nicht und werden immer über die volle Periode gedreht.</p>
+<p><b>Induzierte Spannung</b> bei der Drehzahl <i>n</i> des Betriebspunkts: <img src="../math/f135eb5c12967aba.png" width="76" height="20" style="vertical-align: middle">, berechnet als
+exakte Spektralableitung des periodischen Signals (Harmonische <i>n</i>: <i>e</i><sub><i>n</i></sub> = <i>n</i><i>ω</i><i>ψ</i><sub><i>n</i></sub>; eine zentrale Differenz würde sie um
+sin&#8239;(<i>n</i><i>δ</i>)/(<i>n</i><i>δ</i>) dämpfen); Strangscheitel als Grundwellenamplitude (FFT), dazu die verkettete Spannung nach der Schaltung
+(Stern <i>e</i><sub><i>A</i></sub>−<i>e</i><sub><i>B</i></sub>, Dreieck Abschnitt&nbsp;<a href="050_wdg.html#sec-connection">5.5</a>).</p>
+<p><b>Erregerspannung</b> (EESM, alle Pole in Reihe): <i>u</i><sub><i>f</i></sub> = <i>R</i><sub><i>f</i></sub><i>I</i><sub><i>f</i></sub> + d<i>ψ</i><sub><i>f</i></sub>/d<i>t</i> (ebenfalls als Spektralableitung) mit dem geschätzten Erregerwiderstand und der vom
+Statorfeld beim Drehen induzierten Spannung (Erregerflussverkettung aus den Gruppen der Erregerspulen). Der Operating-Point-Schritt zeigt
+<i>R</i><sub><i>f</i></sub>, <i>U</i><sub><i>f</i></sub> = <i>R</i><sub><i>f</i></sub><i>I</i><sub><i>f</i></sub> und <i>P</i><sub><i>f</i></sub>.</p>
+<p><b>Feldansicht</b>: interaktiv bei einer oder allen Rotorlagen, Größe wählbar: |<i>B</i>|, |<i>H</i>| (in Magneten einschließlich Koerzitivfeld), <i>A</i><sub><i>z</i></sub> oder
+<i>J</i><sub><i>z</i></sub> (nur in Stator- und Erregerspulen ungleich null); dazu Eisenverlustdichte, Fliehkraftspannung und Verformung. Ein <b>Klick</b> zeigt den
+Wert des Elements mit Gebiet und Lage, bei |<i>B</i>| und |<i>H</i>| mit Radial- und Tangentialkomponente. <i>A</i><sub><i>z</i></sub> und <i>J</i><sub><i>z</i></sub> verwenden eine zu null
+symmetrische Blau-Rot-Skala und wechseln in der periodisch fortgesetzten Kopie eines antiperiodischen Sektors das Vorzeichen.
+Die <b>Farbskala</b> unter dem Bild ist an ihren Griffen oder über die Grenzwerte einstellbar, <b class="ui">Auto</b> stellt sie zurück (je Größe gemerkt);
+Werte über der oberen Grenze erscheinen hell rötlich-weiß. Die Rotation verwendet eine Farbskala für alle Lagen (99,8-Perzentil von |<i>B</i>|, höchstens 2,4&#8239;T).
+<b>Mittlere und größte Flussdichte</b>: In <b class="ui">Field – Rotation</b> und <b class="ui">Field – Open Circuit</b> bietet das Größenmenü zusätzlich
+<b class="ui">Mean |B|</b> und <b class="ui">Max |B| – over One Electrical Period</b>: je Element den zeitlichen Mittelwert <img src="../math/9420e2292629ff1e.png" width="88" height="30" style="vertical-align: middle">
+(die Ausnutzung des Eisens) bzw. das größte |<i>B</i>|<sub><i>max</i></sub> = max&#8239;<sub><i>k</i></sub>|<i>B</i><sub><i>k</i></sub>| (wie weit es in die Sättigung kommt) über eine elektrische Periode,
+Stator und Rotor jeweils im eigenen Bezugssystem (die Rotorelemente drehen mit), gezeichnet in der ersten Lage – ohne Animation, Knopf und
+Lagenregler sind dann ausgeblendet. Der Klick zeigt jeweils auch den anderen Wert. Beides braucht eine Rotation über die volle Periode;
+<code class="file">flux_density_period_rotation.csv</code> (bzw. <code class="file">_open_circuit</code>) enthält beide Werte je Element mit Gruppe, Gebiet (Statorzähne,
+Statorjoch, Rotoreisen), Schwerpunkt und Fläche.
+<b>Felder der Kennfeld-Analysen</b>: Flux Map, Stromwinkel-Sweep (Torque–Speed), Loss Map (Wirkungsgradkennfeld) und
+Entmagnetisierung behalten von sich aus nur integrale Größen. Während sie rechnen, bewahren einige charakteristische Lösungen zusätzlich ihr Feld
+– ohne eine Lösung mehr, <i>B</i> und <i>A</i><sub><i>z</i></sub> werden gelesen, bevor FEMM weiterrechnet: Leerlauf, das größte Moment bis zur Stromgrenze <i>Î</i><sub><i>max</i></sub>
+(MTPA bei <i>Î</i><sub><i>max</i></sub>), das größte Moment der ganzen Map (falls sie über <i>Î</i><sub><i>max</i></sub> reicht) und die stärkste Feldschwächung (negativstes <i>i</i><sub><i>d</i></sub>),
+beim EESM beim höchsten Erregerstrom (HESM: bei der stärksten Erregung, dem Ende des Bereichs, das die Magnete verstärkt); die Entmagnetisierung behält jeden Lastfall (Leerlauf, Überstrom, q-Achse, Kurzschluss, benutzerdefinierter Betriebspunkt) in seiner
+ersten Rotorlage. Sie erscheinen als <b class="ui">Field – Flux Map</b>, <b class="ui">Field – Current Angle Sweep</b>, <b class="ui">Field – Loss Map</b> und
+<b class="ui">Field – Demagnetisation</b> (dieses im Tab <b class="ui">Demagnetisation</b> › <b class="ui">Field</b>) mit einem dritten Menü für die Lösung (Ströme und Moment im Namen) und denselben Größen wie eine Einzellage
+(<i>H</i> folgt aus <i>B</i> wie in der Rotation); eine über die Drehung gemittelte Map oder ein Loss-Map-Punkt zeigt seine erste Lage. Ein
+Loss-Map-Punkt ist eine Rotation über die volle Periode: er bietet zusätzlich <b class="ui">Mean |B|</b> und <b class="ui">Max |B|</b> über die Periode. Alle
+Analysen eines Laufs teilen ein Netz (das der Einzellage, falls gerechnet); die Projektdatei wächst um rund 0,2&#8239;MB je Lösung.
+<b>Feldlinien</b> (Anzahl einstellbar) sind Höhenlinien von <i>A</i><sub><i>z</i></sub>; die Knotenwerte werden aus den Elementmitteln exakt zurückgewonnen
+(Elemente erster Ordnung, Normalgleichungen einmal je Netz faktorisiert). Die Animation aktualisiert das Bild an Ort und Stelle; der Rotor
+bleibt im Sektor (periodische Fortsetzung) oder dreht sich mit seinem tatsächlichen Winkel heraus (Display › <b class="ui">Rotation animation</b>, nur Anzeige).
+Beim Ziehen des Lageschiebers wird nach einer kurzen Pause bzw. beim Loslassen neu gezeichnet.</p>
+<a name="fig-auto7"></a><div class="figure" id="fig-auto7"><img src="figures/rotation.png"><p class="caption"><b>Abbildung 9:</b> Rotation über eine volle Periode: Drehmoment, Flussverkettungen, induzierte Spannung.</p></div>
+<a name="sec-oc"></a><h2 id="sec-oc">9.3&nbsp;&nbsp;Leerlauf</h2>
+<p>Der Leerlauf ist eine eigene Analyse: dieselbe multistatische Rotation <i>ohne</i> Statorstrom; bei der EESM führt nur die Erregerwicklung
+ihren Strom <i>I</i><sub><i>f</i></sub>. Bereich 1/6 oder volle Periode (Standard: voll, damit die Oberschwingungen der induzierten Spannung exakt sind), eigene
+Lagenzahl (Standard 24 je 60° el., um das Rastmoment aufzulösen). Ergebnisse:</p>
+<ul><li>Rastmoment (Spitze-Spitze, Minimum/Maximum),</li><li>Leerlauf-Flussverkettung <i>ψ</i><sub>0</sub>,</li><li>Leerlaufspannung bei der Betriebsdrehzahl (Strang und verkettet nach Schaltung), Spannungskonstante <i>k</i><sub><i>e</i></sub> (verkettet, effektiv, je 1000&#8239;min<sup>−1</sup>),
+        THD der Strangspannung und die größten Harmonischen mit Spektrum,</li><li>bei der EESM die Erregerspannung,</li><li>eine animierte Leerlauf-Feldansicht (<b class="ui">Field – Open Circuit</b>, alle vier Feldgrößen sowie |<i>B</i>| gemittelt und maximal über die Periode).</li></ul>
+<p>Er wird einmal gelöst, bleibt erhalten, solange die Eingaben gleich bleiben, und trägt in Analysen, Diagrammen, Tabelle und Feldansichten das Symbol ∘.</p>
+<a name="fig-auto8"></a><div class="figure" id="fig-auto8"><img src="figures/open_circuit.png"><p class="caption"><b>Abbildung 10:</b> Leerlauf der Beispiel-IPMSM über eine volle Periode: Rastmoment, Leerlaufspannung und ihr Oberschwingungsspektrum.</p></div>
+<a name="sec-iron"></a><h2 id="sec-iron">9.4&nbsp;&nbsp;Eisenverluste</h2>
+<a name="s-100_static-5"></a><h3 id="s-100_static-5">9.4.1&nbsp;&nbsp;Verlustmodell</h3>
+<p>Für jedes Eisenelement werden <i>B</i><sub><i>x</i></sub>(<i>t</i>) und <i>B</i><sub><i>y</i></sub>(<i>t</i>) über eine elektrische Periode (<i>N</i> Lagen) Fourier-zerlegt. Scheitelamplitude der <i>k</i>-ten Harmonischen:</p>
+<p class="eq" align="center"><img src="../math/9f05193bbf4937da.png" width="302" height="26"></p>
+<p>Gleichanteil null, Nyquist-Bin halbiert. <i>B</i> ist dabei die Induktion im Stahl: FEMM liefert das Mittel über Stahl und Isolation,
+deshalb wird <i>B</i><sub><i>k</i></sub> durch den Stapelfaktor <i>k</i><sub><i>s</i></sub> des Blechs geteilt. Jede Harmonische mit Frequenz <i>f</i><sub><i>k</i></sub> = <i>k</i><i>f</i><sub>1</sub> trägt nach Bertotti bei:</p>
+<p class="eq" align="center"><img src="../math/d1a346bf4699c889.png" width="370" height="33"></p>
+<p>mit dem Verlustfaktor <i>k</i><sub><i>Fe</i></sub> der Kalibrierung (Abschnitt&nbsp;<a href="060_exc.html#sec-cal">6.7</a>, je Blech, Standard 1).</p>
+<p><b>Koeffizienten</b> (je Blech, Stator und Rotor getrennt, Abschnitt&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>). Sorten der Materialdatenbank, Vorgabe
+<i>Koeffizienten über <i>B</i></i>: <i>k</i><sub><i>h</i></sub>(<i>B</i>), <i>k</i><sub><i>c</i></sub>(<i>B</i>), <i>k</i><sub><i>e</i></sub>(<i>B</i>) als Tabellen über <i>B</i> (Stützstellen 0,1&#8239;T, linear dazwischen),
+in einem Ausgleichsproblem an <i>alle</i> Verluste <i>P</i>(<i>B</i>,<i>f</i>) angepasst (relativer Fehler, <i>B</i> ≥ 0,05&#8239;T bis zum höchsten
+Datenpunkt) mit Glättung (zweite Differenzen über <i>B</i>) und den Nebenbedingungen <i>k</i> ≥ 0 und <i>k</i><sub><i>x</i></sub>(<i>B</i>)&#8239;<i>B</i><sup><i>n</i><sub><i>x</i></sub></sup> steigend (jeder Anteil
+wächst mit <i>B</i>). Jede Harmonische nutzt die Koeffizienten bei ihrem <i>B</i><sub><i>k</i></sub>. Fehler über alle Sorten: rms ≤ 2&#8239;%, max ≤ 4&#8239;%. <b>Extrapolation</b>: oberhalb des höchsten <i>B</i> der Daten einer Frequenz
+(1,8&#8239;T bei 50&#8239;Hz, 1,6&#8239;T bei 0,4–1&#8239;kHz) setzen die Koeffizienten ihren Trend fort, außerhalb der Tabelle bleiben sie
+konstant. Wahlweise <i>konstante</i> <i>k</i><sub><i>h</i></sub>, <i>α</i>, <i>k</i><sub><i>c</i></sub>, <i>k</i><sub><i>e</i></sub>, angepasst nur für 0,05 ≤ <i>B</i> ≤ 1,5&#8239;T (CoFe 2&#8239;T; darüber bis etwa 20&#8239;% Abweichung), auch mit klassischem <i>k</i><sub><i>c</i></sub> (unten). Die Datenblätter listen zusätzlich einen
+Steinmetz-Fit <i>P</i> = <i>k</i><i>f</i><sup><i>a</i></sup><i>B</i><sup><i>b</i></sup>. Linear <i>μ</i><sub><i>r</i></sub> / Custom aus den eingegebenen Daten:</p>
+<p class="eq" align="center"><img src="../math/9d6d36a31ced4c08.png" width="70" height="24"><br><img src="../math/423b67d246c9451a.png" width="209" height="29"></p>
+<p><i>k</i><sub><i>c</i></sub> ist die klassische Wirbelstromformel (Blechdicke <i>d</i>, Leitfähigkeit <i>σ</i>, Dichte <i>ρ</i>), <i>k</i><sub><i>h</i></sub> wird an den Referenzpunkt <i>P</i><sub><i>ref</i></sub> angepasst.</p>
+<p><i>k</i><sub><i>e</i></sub> ist dort optional (Standard 0; dann steckt der Excess-Anteil im Referenzpunkt in <i>k</i><sub><i>h</i></sub>), <i>α</i> Standard 2
+(Abschnitt&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>). Der Materials-Tab zeigt <i>k</i><sub><i>h</i></sub>, <i>k</i><sub><i>c</i></sub>
+und eine Tabelle der spezifischen Verluste bei 1,0/1,5&#8239;T und 50/200/400/1000&#8239;Hz.</p>
+<a name="sec-iron-time"></a><h3 id="sec-iron-time">9.4.2&nbsp;&nbsp;Zeitbereich (transientes Bertotti-Modell)</h3>
+<p>Im Tab <b class="ui">Loss Models</b> (Abschnitt&nbsp;<a href="060_exc.html#sec-lossmodels">6.6</a>) lässt sich statt der Überlagerung je Harmonischer eine Auswertung im Zeitbereich wählen
+(<b class="ui">Iron-loss evaluation</b>). Dieselben drei Anteile werden dann direkt aus <i>B</i>(<i>t</i>) gebildet, für eine Grundfrequenz von 1&#8239;Hz; da das Feld über dem
+elektrischen Winkel nicht von der Drehzahl abhängt, skalieren sie wie oben mit <i>f</i><sub>1</sub>, <i>f</i><sub>1</sub><sup>2</sup>, <i>f</i><sub>1</sub><sup>1,5</sup>, und eine Rotation genügt weiterhin für alle Drehzahlen:</p>
+<p class="eq" align="center"><img src="../math/2d58f97278e366e7.png" width="426" height="30"></p>
+<p><img src="../math/f47778dd2e332024.png" width="10" height="18" style="vertical-align: middle"> wird spektral gebildet (Ableitung über die FFT, exakt für das bandbegrenzte Feld; Rotorelemente mit nicht ganzzahligem <i>Q</i>/<i>p</i>: Differenzen innerhalb der Periode).
+Der Wirbelstromanteil ist nach Parseval identisch mit der Summe über die Harmonischen; der Excess-Anteil ist nichtlinear in <i>Ḃ</i> und wird im Zeitbereich physikalisch richtig gemittelt
+(die Summe <img src="../math/22d5b75b939d7901.png" width="73" height="30" style="vertical-align: middle"> überschätzt ihn bei vielen kleinen Harmonischen). Die Hysterese hängt an den Umkehrpunkten von <i>B</i>(<i>t</i>), nicht an seinem Spektrum.
+Sie wird entlang der Hauptachsen der Ortskurve jedes Elements ausgewertet (Eigenvektoren der Kovarianz von (<i>B</i><sub><i>x</i></sub>,<i>B</i><sub><i>y</i></sub>): unabhängig vom Koordinatensystem; ein Wechselfeld hat eine Achse, ein Kreisdrehfeld zwei gleiche):</p>
+<ul>
+<li><b>Rainflow</b>: Die Umkehrpunkte werden zu geschlossenen Schleifen gezählt (Rainflow nach ASTM E1049, die Periode an ihrem Maximum begonnen); jede Schleife mit Hub Δ<i>B</i><sub><i>i</i></sub> kostet die Energie einer
+sinusförmigen Schleife ihrer Amplitude: <img src="../math/1887caabd10306fa.png" width="134" height="29" style="vertical-align: middle">.</li>
+<li><b>Lavers</b>: die Hauptschleife mit der Nebenschleifenkorrektur nach Lavers et&nbsp;al. (1978): <img src="../math/6272ef6d0796e9cc.png" width="169" height="29" style="vertical-align: middle">,
+<i>B̂</i> der halbe Spitze-Spitze-Wert, Δ<i>B</i><sub><i>i</i></sub> die Spitze-Spitze-Hübe der Nebenschleifen, <i>k</i><sub><i>L</i></sub> ≈ 0,6…0,7 (Vorgabe 0,65).
+<img src="../math/1b01f74c564b54cc.png" width="45" height="29" style="vertical-align: middle"> folgt aus der Totalvariation über die Periode: (TV−2(<i>B</i><sub><i>max</i></sub>−<i>B</i><sub><i>min</i></sub>))/2.</li>
+</ul>
+<p>Für sinusförmiges <i>B</i> liefern alle drei Auswertungen denselben Verlust; die Verlustdaten der Bleche gelten also unverändert. Unterschiede entstehen durch Nutharmonische
+(kleine Nebenschleifen, die die harmonische Überlagerung mit <i>f</i><sub><i>k</i></sub> gewichtet) und durch Drehfelder (Kreisdrehfeld: Hysterese 2<i>B̂</i><sup><i>α</i></sup> statt
+<img src="../math/50c5dc3e8fbe4ed9.png" width="53" height="18" style="vertical-align: middle">). Annahmen: Die Koeffizienten über <i>B</i> gelten bei der Schleifenamplitude (Hysterese) bzw. beim Spitzenwert |<i>B</i>| des Elements
+(Wirbelstrom, Excess); ein Gleichanteil der Schleifen (Rotor) wird nicht korrigiert; Drehhysterese, die in der Sättigung wieder abnimmt, ist nicht erfasst. Rainflow kostet etwa 1&#8239;s je
+30&#8239;000 Eisenelemente und 144 Lagen (auch je Kennfeldpunkt), Lavers kaum Zeit. Die Einzelpunkt-Verluste folgen der Wahl live; das Wirkungsgradkennfeld speichert seine Verlustintegrale mit der Auswertung
+und wird nach einer Änderung neu gerechnet (Kennfelder mit der harmonischen Auswertung bleiben gültig).</p>
+<a name="s-100_static-7"></a><h3 id="s-100_static-7">9.4.3&nbsp;&nbsp;Auswertung</h3>
+<p>Masse je Element <i>m</i> = <i>A</i>&#8239;<i>L</i>&#8239;<i>k</i><sub><i>s</i></sub>&#8239;<i>ρ</i> (Stapelfaktor <i>k</i><sub><i>s</i></sub>, Standard 0,97), Summen mal <i>n</i><sub><i>rep</i></sub> für die ganze Maschine.
+Aufteilung in Statorzähne (<i>r</i> &lt; <i>R</i><sub><i>in</i></sub> + <i>h</i><sub><i>s</i></sub>), Statorjoch (<i>r</i> ≥ <i>R</i><sub><i>in</i></sub> + <i>h</i><sub><i>s</i></sub>) und Rotor sowie in Hysterese, Wirbelstrom und Excess.
+Zusätzlich die Verlustdichte je Element (Feldansicht <b class="ui">Iron loss density</b>) und die Eisenmassen.
+Warnungen: Ist <i>Q</i>/<i>p</i> nicht ganzzahlig, wiederholt sich das Rotorfeld nicht innerhalb einer elektrischen Periode, und der Rotorverlust ist eine Schätzung.
+Bei weniger als 4 Lagen je Nutteilung (4<i>Q</i>/<i>p</i> je Periode) sind die Nutharmonischen unteraufgelöst: Sie falten auf niedrigere Ordnungen, und
+Magnet- und Rotoreisenverluste werden viel zu klein (SPMSM 54/6 bei 24 Lagen: −88&#8239;% Magnetverluste).</p>
+<p>Drehzahl und Verlustdaten wirken live: Das Feld einer magnetostatischen Rotation hängt nicht von der Drehzahl ab.</p>
+<a name="sec-losstable"></a><h3 id="sec-losstable">9.4.4&nbsp;&nbsp;Verlusttabelle</h3>
+<p>Der Tabellenabschnitt <b class="ui">Losses (full rotation)</b> (Results › <b class="ui">Table</b>) fasst alle Verluste der vollen Rotation beim Betriebspunkt zusammen:
+<b class="ui">Total losses</b> (Kupfer + Eisen + Magnete + Bandage + Keile, soweit vorhanden), <b class="ui">Total copper loss</b> (bei Maschinen mit Erregerwicklung)
+mit den Zeilen <b class="ui">Stator copper loss (DC)</b> <img src="../math/2c18d89b422e1ee9.png" width="129" height="21" style="vertical-align: middle"> (Mittel über die Lagen, bei sinusförmigen Strömen
+<img src="../math/b8cf9c9ff786c771.png" width="36" height="22" style="vertical-align: middle">) und <b class="ui">Rotor copper loss (field winding, DC)</b> <i>P</i><sub><i>f</i></sub> = <i>c</i>&#8239;<i>i</i><sub><i>f</i></sub><sup>2</sup> (EESM, HESM; Kapitel&nbsp;<a href="130_cu.html#ch-cu">12</a>), danach die Eisenverluste
+nach Bereichen und Komponenten sowie die Wirbelstromverluste von Magneten, Bandage und Keilen. Ist der Widerstand nicht bestimmbar oder wird
+der Statorstrom als Stromdichte vorgegeben, fehlt die betreffende Kupferzeile (Hinweis in der Tabelle).</p>
+<a name="sec-wedgeloss"></a><h3 id="sec-wedgeloss">9.4.5&nbsp;&nbsp;Wirbelstromverluste der Rotorkeile (EESM)</h3>
+<p>Nutkeile der Vollpolläufer und Polseparatoren der Schenkelpolläufer aus Metall (Aluminium, CuBe, CuCrZr, Edelstahl, Titan) führen
+Wirbelströme (<code class="file">femm/wedge.py</code>). Jeder Keil ist ein gegen seine Nachbarn isolierter Stab ohne Kurzschlussringe: Seine Ströme fließen
+längs des Pakets und schließen sich über seine Enden, sein Nettostrom ist null. Das ist das Modell eines unsegmentierten Magnetstücks
+(<code class="file">femm/magnet_losses.py</code>):</p>
+<p class="eq" align="center"><img src="../math/a5eb156dcf45a69d.png" width="278" height="37"></p>
+<p>ausgewertet über die volle Periode der Rotation (Rotorsystem) und mit der Endkorrektur der Breitenmoden über die Paketlänge. Im Sektormodell
+werden die beiden Hälften eines an den Sektorkanten geschnittenen Polseparators zu einem Keil zusammengesetzt (antiperiodisch mit
+Vorzeichenwechsel). Der Verlust ist ∝ <i>σ</i> und ∝ <i>f</i><sub>1</sub><sup>2</sup>; das Verlustkennfeld speichert dazu die materialunabhängigen Integrale je
+Keil, damit Werkstoff und Faktor <i>k</i><sub><i>WD</i></sub> live wirken. Isolierende und magnetische Keile (Eisenpulver in Epoxid) haben keine Verluste.
+Feldrückwirkung der Wirbelströme vernachlässigt: Bei dicken Keilen aus gut leitendem Metall und hohen Frequenzen (Stromschleifen breiter
+als die Eindringtiefe) ist der Verlust überschätzt (Hinweis im Ergebnis).</p>
+<a name="fig-auto9"></a><div class="figure" id="fig-auto9"><img src="figures/loss_breakdown.png" width="85%"><p class="caption"><b>Abbildung 11:</b> Eisenverluste der Beispiel-IPMSM bei 3000&#8239;min<sup>−1</sup> (M330-50A): nach Bereichen und Komponenten.</p></div>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="090_dq.html">‹ zurück: 8&nbsp;&nbsp;dq-Koordinaten und Konventionen</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="110_fluxmap.html">weiter ›: 10&nbsp;&nbsp;Flusskennfelder</a></td></tr></table></body></html>

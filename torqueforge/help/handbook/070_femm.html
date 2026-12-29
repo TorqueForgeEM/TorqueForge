@@ -1,0 +1,142 @@
+<html><head><meta charset="utf-8"><title>The FEMM model</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="060_exc.html">‹ previous: 6&nbsp;&nbsp;Operating point, materials and calibration</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="090_dq.html">next ›: 8&nbsp;&nbsp;dq coordinates and conventions</a></td></tr></table><a name="ch-femm"></a><h1 id="ch-femm">7&nbsp;&nbsp;The FEMM model</h1>
+<a name="sec-sym"></a><h2 id="sec-sym">7.1&nbsp;&nbsp;Symmetry</h2>
+<p>Only the smallest symmetric sector is drawn (<code>model_symmetry</code>). With <i>t</i> = gcd&#8239;(<i>Q</i>,<i>p</i>):</p>
+<ul><li>If <i>Q</i>/<i>t</i> is even (and the rotor antiperiodic), half a period repeats with the opposite sign:
+  sector 180°/<i>t</i> with <i>antiperiodic</i> boundaries, <i>Q</i>/(2<i>t</i>) slots, <i>p</i>/<i>t</i> poles, 2<i>t</i> repetitions.</li><li>otherwise sector 360°/<i>t</i> with <i>periodic</i> boundaries (<i>t</i> repetitions); for <i>t</i> = 1 the full machine.</li></ul>
+<p>Consequent-pole rotors are not antiperiodic: there only whole pole pairs repeat. Alternatively the full machine can be selected.
+Example <i>Q</i> = 48, 2<i>p</i> = 8: <i>t</i> = 4, <i>Q</i>/<i>t</i> = 12 even, so a 45° sector with 6 slots and 1 pole, antiperiodic, ×8.</p>
+<a name="s-070_femm-2"></a><h2 id="s-070_femm-2">7.2&nbsp;&nbsp;Air-gap element</h2>
+<p>Rotor and stator are coupled via an <i>Air-Gap Element</i> (AGE) between two arcs at <i>r</i><sub><i>out</i></sub> + <i>δ</i>/3 (rotor side) and
+<i>r</i><sub><i>out</i></sub> + 2<i>δ</i>/3 (stator side). The rotor position is the inner angle of the AGE (<code>mi_modifyboundprop(AGE, 10, angle)</code>).
+A rotation therefore requires no redrawing and no remeshing. The torque follows from the air-gap field
+(<code>mo_gapintegral(AGE, 0)</code>, already referred to the whole machine). AGE format: 6 (periodic) or 7 (antiperiodic).
+In the full machine the ring between the AGE arcs is not meshed (<code>&lt;No Mesh&gt;</code>).</p>
+<p>Outer rotor: the rotor lies outside the AGE; its position is the <i>outer angle</i>, set with
+<code>mi_modifyboundprop(AGE, 11, angle)</code>; since <code>mo_gapintegral</code> delivers the torque on the inner part,
+the rotor torque is its reaction (−1). The rotor is a ring from the AGE arc to its outer radius (A0 boundary), the
+stator ends on the inside at <i>R</i><sub><i>in</i></sub> (A0). Double rotor: two AGEs (<code>AGE</code>, <code>AGE2</code>), torque
+<i>T</i> = <i>T</i><sub><i>AGE</i></sub>−<i>T</i><sub><i>AGE</i>2</sub> (gap integrals), the coil sides of the outer slots have their own materials
+(<code>Coil A+ o</code>, …), groups (20…25) and current densities (same ampere-turns, own area); the
+flux linkage sums both sides, each divided by its own coil side area. Two field windings
+(EESM double rotor) are in series (<code>Field +/-</code>, <code>Field o+/o-</code>). For the iron losses the stator yoke is the
+region between the slot bottoms (<code>FemmModel.yoke_band</code>).</p>
+<a name="s-070_femm-3"></a><h2 id="s-070_femm-3">7.3&nbsp;&nbsp;Sketch and topology check</h2>
+<p>The model is first described as a FEMM-independent <code>Sketch</code>: nodes (merged within a tolerance),
+line segments, arcs (split into pieces ≤ 90°, with a maximum segment angle), block labels (material, mesh size, magnetisation direction, group).
+<code>finalize</code> splits segments and arcs at nodes lying on them and removes duplicates.
+<code>region_report</code> checks the topology before every solve: all edges are polygonised, and every closed region must carry exactly one label.
+Reported are regions without a label, regions with several labels and labels outside every region.
+If there are problems, the run aborts with an error message before FEMM is started.
+<code>pair_periodic</code> names the segments on the two sector boundaries in pairs for the (anti)periodic boundary conditions.</p>
+<a name="s-070_femm-4"></a><h2 id="s-070_femm-4">7.4&nbsp;&nbsp;Mesh sizes</h2>
+<p><code>mesh_sizes</code> derives the element sizes from the geometry. With the quality factor <i>s</i>
+(coarse 1.0 · normal 1.6 · fine 2.5 · very fine 4.0):</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Region</th><th>Element size</th></tr>
+<tr><td>Air gap</td><td><i>δ</i>/(2<i>s</i>)</td></tr>
+<tr><td>Magnet</td><td><i>h</i><sub><i>m</i></sub>/(2<i>s</i>)</td></tr>
+<tr><td>Iron</td><td><i>b</i><sub><i>z</i></sub>/(1.5<i>s</i>)</td></tr>
+<tr><td>Coil</td><td>min&#8239;(<i>B</i><sub><i>s</i>1</sub>,<i>H</i><sub><i>s</i>2</sub>)/(2<i>s</i>)</td></tr>
+<tr><td>Shaft</td><td>3× iron</td></tr>
+<tr><td>AGE arc</td><td><i>δ</i>/(2<i>s</i><i>R</i><sub><i>in</i></sub>) in degrees</td></tr>
+<tr><td>Other arcs</td><td>max&#8239;(AGE,&#8239;0.25°)</td></tr>
+</table>
+<p>With “Automatic” the mesher chooses all sizes itself. Air regions in the rotor get</p>
+<p class="eq" align="center"><img src="../math/33e085508c195d6c.png" width="218" height="17"></p>
+<p>with the mean thickness <i>t</i> = 2<i>A</i>/<i>U</i> of the region (area <i>A</i>, perimeter <i>U</i>); regions at the air gap get the air-gap size.</p>
+<a name="s-070_femm-5"></a><h2 id="s-070_femm-5">7.5&nbsp;&nbsp;Stator model</h2>
+<p>For every slot of the sector the contour lines are drawn from the slot profile (opening, wedge, coil space, dividing line between the coil sides,
+exact arcs where there is a corner radius). The tooth tips are exact arcs on <i>R</i><sub><i>in</i></sub> between the openings, the outer edge an arc on <i>R</i><sub><i>out</i></sub>
+with boundary condition <i>A</i> = 0 (<code>A0</code>). Labels: wedge (air), stator iron in the yoke at (<i>R</i><sub><i>out</i></sub> + <i>R</i><sub><i>in</i></sub> + <i>h</i><sub><i>s</i></sub>)/2, one coil side per half slot.</p>
+<a name="s-070_femm-6"></a><h2 id="s-070_femm-6">7.6&nbsp;&nbsp;Rotor model</h2>
+<p><b>SPMSM</b> is drawn directly from the parameters with exact arcs (magnet surfaces lie on circles).</p>
+<p><b>All other rotors</b> are created from the preview geometry (<code>_draw_generic_rotor</code>):</p>
+<ol><li>Create the rotor for the number of poles of the sector; assign roles: <code>iron</code> → rotor iron, <code>shaft</code> → shaft,
+        <code>magnets_*</code> → magnet, <code>coil*</code> → field coil, <code>wedge</code>, <code>separator_*</code> → wedge (material
+        <code>Wedge</code>, group 31; touching pieces, e.g. the two halves of a pole separator in the full model, are one wedge,
+        their outlines are in <code>FemmModel.wedge_pieces</code>). Everything else in the rotor becomes air
+        (barriers, insulation, slot openings, pole gaps, rotor-side air gap).</li><li>Clean the polygons (<code>_clean</code>): remove collinear points and zero-width spikes from Boolean operations;
+        discard pieces below 0.05&#8239;mm<sup>2</sup> (slivers between arcs discretised differently).</li><li>Remaining air = rotor region up to the AGE arc minus solids, computed on a snap grid of 10<sup>−7</sup>&#8239;mm.
+        Otherwise corners from different Boolean operations would form zero-width channels connecting separate air pockets.</li><li>Edges approximating circles with <i>r</i><sub><i>in</i></sub>, <i>r</i><sub><i>out</i></sub> or <i>r</i><sub><i>Fe</i></sub> are replaced by exact arcs (corners first pulled onto the circle);
+        edges on the sector boundaries are dropped (the model draws there itself).</li><li>Labels: iron, shaft, air (one per pocket, also for pockets connected only via a neck of zero width),
+        magnet with magnetisation direction, field coil with sign.</li></ol>
+<a name="s-070_femm-7"></a><h2 id="s-070_femm-7">7.7&nbsp;&nbsp;Element groups and boundary conditions</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Group</th><th>Content</th></tr>
+<tr><td>1</td><td>Rotor: air, shaft, field coils, AGE inner arc</td></tr>
+<tr><td>2</td><td>Stator: wedges, air, AGE outer arc</td></tr>
+<tr><td>3</td><td>Stator iron</td></tr>
+<tr><td>4</td><td>Rotor iron</td></tr>
+<tr><td>5</td><td>Magnets</td></tr>
+<tr><td>10 + 2<i>k</i> + {0,1}</td><td>Coil sides of phase <i>k</i> ∈ {0,1,2}, positive/negative</td></tr>
+</table>
+<p>Groups 1, 4 and 5 move with the rotor; for display their nodes are rotated by the rotor position.
+Boundary conditions: <code>A0</code> (format 0) outside, sector boundaries format 4 (periodic) or 5 (antiperiodic), AGE format 6/7.</p>
+<a name="s-070_femm-8"></a><h2 id="s-070_femm-8">7.8&nbsp;&nbsp;Materials in FEMM</h2>
+<p>Library materials are fetched with <code>mi_getmaterial</code> and renamed so that several roles can use the same library entry
+(e.g. “Stator iron” and “Rotor iron”). The laminations get the stacking factor as lamination fill and the B–H curve calibrated with <i>k</i><sub><i>H</i></sub>,
+the magnets <i>B</i><sub><i>r</i></sub> and <i>H</i><sub><i>c</i></sub> at magnet temperature and with <i>k</i><sub><i>Br</i></sub> (Sections&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>–<a href="060_exc.html#sec-cal">6.7</a>). Coil materials <code>Coil A+</code> … <code>Coil C-</code> and <code>Field +</code>/<code>Field -</code> are linear materials
+(<i>μ</i><sub><i>r</i></sub> = 1) with source current density <i>J</i> in A/mm<sup>2</sup>; between the solutions only <i>J</i> is changed.</p>
+<a name="sec-skew"></a><h2 id="sec-skew">7.9&nbsp;&nbsp;Rotor step skew (multi-slice model)</h2>
+<p>Geometry › <b class="ui">Active Length – Stator and Rotor</b>: number of steps <i>N</i><sub><i>sk</i></sub> (<code>skew_steps</code>, 1 = unskewed) and skew angle <i>θ</i><sub><i>sk</i></sub>
+(<code>skew_angle</code>, ° mech.), for every rotor type (<code class="file">femm/skew.py</code>). The rotor consists of <i>N</i><sub><i>sk</i></sub> axial segments of equal length;
+segment <i>k</i> is rotated by</p>
+<p class="eq" align="center"><img src="../math/1366c3e8d53696e1.png" width="257" height="24"></p>
+<p>symmetric about the unskewed position – the step approximation of a continuous skew by <i>θ</i><sub><i>sk</i></sub> (one slot pitch 360°/<i>Q</i> cancels the
+slot harmonics, one cogging period 360°/lcm(<i>Q</i>,2<i>p</i>) the fundamental of the cogging torque). Every analysis solves one 2D slice per
+segment (same stator currents, rotor rotated by <i>θ</i><sub><i>k</i></sub>, full stack length; one batch): torque and flux linkages are the
+means of the slices per position, flux maps and current angle sweep average <i>ψ</i><sub><i>d</i></sub>, <i>ψ</i><sub><i>q</i></sub> (in the frame of the unskewed rotor) and
+torque per point, the losses are the mean of the losses of the slices, the loss maps average their loss integrals, the
+demagnetisation check takes the positions of all slices. This is exact for a step skew in the 2D model (no skew factor;
+axial flux between the segments not modelled). The number of solutions multiplies by <i>N</i><sub><i>sk</i></sub> (Chapter&nbsp;<a href="200_plan.html#ch-plan">22</a>). The magnets
+are split into the segments (their axial segmentation follows the steps or a multiple of them), the field plots show the
+middle slice. A warning appears if the step <i>θ</i><sub><i>sk</i></sub>/<i>N</i><sub><i>sk</i></sub> is an integer multiple of the cogging period or of the
+slot pitch (then every segment sees the same cogging torque). Example (IPMSM, 54 slots, 3 steps over one slot pitch): cogging torque
+0.91 → 0.06&#8239;Nm, ripple 4.1 → 1.9&#8239;Nm, mean torque −0.5&#8239;%.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="060_exc.html">‹ previous: 6&nbsp;&nbsp;Operating point, materials and calibration</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="090_dq.html">next ›: 8&nbsp;&nbsp;dq coordinates and conventions</a></td></tr></table></body></html>

@@ -1,0 +1,101 @@
+<h1>Software architecture</h1>
+
+<p>The 3D extension is an add-on package next to the original one. It imports <code>torqueforge</code> but never
+modifies it; the only shared files that changed are <code>pyproject.toml</code> and <code>uv.lock</code>, which gained
+the optional dependency group <code>3d</code>. {fig:arch} shows the data flow.</p>
+
+<div class="figure" id="fig-arch"><img src="figures/architecture.png" width="100%">
+<p class="caption">Data flow from the 2D model of <code>torqueforge</code> (grey) through the 3D layout, the CAD model and
+the prism mesh to the 3D FE solution, the viewer and the GUI (blue/green: <code>torqueforge3d</code>).</p></div>
+
+<h2>Packages and entry points</h2>
+<ul>
+<li><code>torqueforge/</code> – the 2D software (geometry catalogue, FEMM model and runner, analyses, GUI).
+<code>uv run torqueforge</code> and <code>python -m torqueforge.gui</code> start it without the 3D part.</li>
+<li><code>torqueforge3d/</code> – the 3D extension. <code>TorqueForge.bat</code> (or
+<code>uv run --group 3d python -m torqueforge3d.gui</code>) starts the same main window with the 3D additions:
+<code>torqueforge3d.gui.Flux3dExtension</code>, an extension of the <code>MainWindow</code>, adds the machine
+class switch (radial, axial, transverse flux) in the Topology step, the view 3D Model, the STEP export and the pages and
+views of the axial- and transverse-flux classes (chapter {ch:40_gui}).</li>
+<li><code>python -m torqueforge3d</code> – command line: build, export (PNG, STEP, tetrahedral mesh) and solve the 3D
+model of a radial-flux machine type or of a project file (appendix {ch:90_appendix_running});
+<code>python -m torqueforge3d.afm</code> and <code>python -m torqueforge3d.tfm</code> – the same for the axial- and
+transverse-flux machines.</li>
+<li>Scripting: <code>from torqueforge3d import build_model3d</code> on top of the existing scripting API
+<code>torqueforge.api.Model</code>.</li>
+</ul>
+
+<p class="tcaption" id="tab-modules">Modules of <code>torqueforge3d</code>.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="27%">Module</th><th>Purpose</th></tr>
+<tr><td><code>__init__.py</code></td><td><code>Model3D</code> (2D model + layout, lazy CAD shape, STEP export, preview, summary),
+<code>build_model3d</code>, <code>from_project</code></td></tr>
+<tr><td><code>layout.py</code></td><td>2D cross-section → <code>Region2D</code> (incl. AGE bands); <code>AxialLayout</code>
+(stator/rotor length, offset, end space, half model) → axial slices → <code>Region</code>s. Needs only shapely.</td></tr>
+<tr><td><code>occ.py</code></td><td>OpenCASCADE CAD model via <code>netgen.occ</code>: shared edges (lines, true arcs,
+splines), one named solid per region, conformal glue</td></tr>
+<tr><td><code>rotor_motion.py</code></td><td>rotor position: the rotor regions turned and wrapped into the sector
+(anti-periodic: reversed polarity)</td></tr>
+<tr><td><code>fem/mesh.py</code></td><td>prism mesh: 2D Netgen mesh of the cross-section, periodic sector sides, graded
+z-layers, boundary names, metres</td></tr>
+<tr><td><code>fem/materials.py</code></td><td>FEMM materials → <code>Material3D</code> (B–H curve, calibration,
+stacking factor, H<sub>c</sub>, J, axial reluctivity)</td></tr>
+<tr><td><code>fem/solver.py</code></td><td>H(curl) A-formulation, damped Newton, direct or CG + BDDC solver;
+<code>Solution</code>: torque, flux linkage, field flux linkage, air-gap field</td></tr>
+<tr><td><code>fem/solve2d.py</code></td><td>NGSolve 2D reference solver (A<sub>z</sub> in H1) with the same materials –
+the intermediate step between FEMM and 3D</td></tr>
+<tr><td><code>preview.py</code></td><td>matplotlib picture: 3D view and exact axial section</td></tr>
+<tr><td><code>surface.py</code>, <code>viewer_segments.py</code></td><td>triangle surface for the interactive view: colours,
+categories for the opacity, moving units of the exploded view, magnet segments (display only)</td></tr>
+<tr><td><code>gui.py</code></td><td><code>Flux3dExtension</code>, <code>View3D</code> (pyqtgraph OpenGL), the view
+3D Model of the radial-flux machines (no 3D simulation in the GUI)</td></tr>
+<tr><td><code>viewer_fem.py</code></td><td>a radial-flux 3D FEM run in a separate process (<code>FemClient</code>);
+not used by the current GUI</td></tr>
+<tr><td><code>analyses3d.py</code>, <code>results3d.py</code>, <code>demag_view.py</code></td><td>flux maps, current
+angle sweep, torque–speed and demagnetisation check of the axial- and transverse-flux machines, on the radial-flux
+result classes (the backends in <code>afm/points.py</code>, <code>tfm/points.py</code>, also the centrifugal stresses
+of the rotor); their Results view</td></tr>
+<tr><td><code>afm/</code></td><td>axial-flux machines: <code>params.py</code> (topologies, parameters, checks),
+<code>geometry.py</code> (layer stack, winding, currents), <code>section.py</code>, <code>slices.py</code> (2.5D FEMM
+slices, parallel FEMM pool), <code>fem3d.py</code> (3D NGSolve model), <code>study.py</code> (static, rotation, no
+load), <code>views.py</code>, <code>surface.py</code>, <code>gui_afm.py</code>, <code>worker.py</code> (GUI, 3D in a
+separate process); chapter {ch:60_axial_flux}</td></tr>
+<tr><td><code>tfm/</code></td><td>transverse-flux machines: <code>params.py</code> (cores, rotors, parameters,
+reference machines), <code>geometry.py</code>, <code>morph.py</code> (exact radial profiles), <code>fem3d.py</code>
+(3D NGSolve model), <code>axisym.py</code> (axisymmetric 2D check), <code>study.py</code> (static, rotation, no load),
+<code>points.py</code>, <code>views.py</code>, <code>surface.py</code>, <code>field3d.py</code>,
+<code>gui_tfm.py</code>, <code>worker.py</code>; chapter {ch:65_transverse_flux}</td></tr>
+</table>
+
+<h2>Dependencies and licences</h2>
+<p>The group <code>3d</code> (<code>uv sync --group 3d</code>) adds three packages; the core layout
+(<code>torqueforge3d.layout</code>) needs only shapely, which the 2D tool already uses.</p>
+<p class="tcaption" id="tab-deps">Dependency group <code>3d</code> in <code>pyproject.toml</code>.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th>Package</th><th>Version</th><th>Licence</th><th>Used for</th></tr>
+<tr><td>ngsolve (with netgen)</td><td>≥ 6.2.2608</td><td>LGPL-2.1</td><td>CAD kernel <code>netgen.occ</code>
+(OpenCASCADE), meshing, FE solver</td></tr>
+<tr><td>pyqtgraph</td><td>≥ 0.14.0</td><td>MIT</td><td>OpenGL 3D view in the GUI</td></tr>
+<tr><td>PyOpenGL</td><td>≥ 3.1.10</td><td>BSD</td><td>OpenGL bindings for pyqtgraph</td></tr>
+</table>
+<p>The source code of NGSolve/Netgen is under the LGPL-2.1, but the built package of NGSolve on PyPI also contains parts under
+the GNU GPL (UMFPACK, CHOLMOD). The Windows installer therefore ships an own build of NGSolve without them, and Netgen, as
+replaceable files next to the program; the licence notes are in <code>THIRD_PARTY_NOTICES-3D.txt</code>.</p>
+
+<h2>Interfaces to the 2D package</h2>
+<ul>
+<li><b>Input:</b> <code>FemmModel</code> from <code>torqueforge.api.Model(...).femm_model()</code> or
+<code>torqueforge.femm.build_model(...)</code> (GUI) – sketch with nodes and closed regions, block labels with material,
+group, magnetisation direction and mesh size, the materials as they are sent to FEMM (library B–H curves, μ<sub>r</sub>,
+H<sub>c</sub>, J, stacking factor, calibration), coil sides, turns, parallel paths, air-gap elements (AGE) and the
+symmetry of the modelled sector.</li>
+<li><b>Output:</b> the quantities of the 2D post-processing, evaluated the same way as
+<code>torqueforge.femm.runner._torque_psi</code>: phase flux linkages ψ<sub>A,B,C</sub> of the whole machine, field
+flux linkage ψ<sub>f</sub>, torque, air-gap field B<sub>r</sub>, B<sub>θ</sub>.</li>
+<li><b>GUI:</b> <code>Flux3dExtension</code> (a <code>WindowExtension</code> of <code>torqueforge.gui.extension</code>) wraps a few construction methods
+(<code>_build_topology_tab</code>, <code>_build_geometry_tab</code>, <code>_build_analyses_tab</code>,
+<code>_build_right</code> …) and the project-file hooks
+(<code>_collect_inputs</code>/<code>_apply_inputs</code>), which store the 3D view settings under the key
+<code>view3d</code> and the axial- and transverse-flux machines under <code>afm</code> and <code>tfm</code>. The
+original TorqueForge keeps these keys unread, so radial-flux project files remain exchangeable in both directions.</li>
+</ul>

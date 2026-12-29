@@ -1,0 +1,61 @@
+<html><head><meta charset="utf-8"><title>Verifikation</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="080_solve.html">‹ zurück: 23&nbsp;&nbsp;Lösen und Parallelisierung</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="220_limits.html">weiter ›: 25&nbsp;&nbsp;Annahmen und Grenzen</a></td></tr></table><a name="ch-verif"></a><h1 id="ch-verif">24&nbsp;&nbsp;Verifikation</h1>
+<p>Die Testsuite (<code>uv run pytest</code>, über 1800 Tests einschließlich TorqueForge 3D; FEMM-Tests mit Marker <code>femm</code>) prüft unter anderem:</p>
+<ul><li><b>Geometrie</b>: alle Typen gültig, Saatpunkte im Gebiet, Rotor größer als Bohrung wird abgewiesen, parallele Nut hat konstante Breite;
+        Flächen aller Typen (Sektor und Vollansicht) gegen gespeicherte Referenzwerte (<code class="file">tests/data/geometry_areas.json</code>).</li><li><b>Wicklung</b>: Grundwellen-Wicklungsfaktoren, Symmetrie, Einschichtregel, Zonenplan, Oberwellen <i>q</i> = 2, Spulenweitenauswahl, Matrix, Parallelzweigregeln.</li><li><b>FEMM-Modell</b>: Symmetrie, Segment-/Bogenteilung, saubere Topologie für jeden Rotortyp, Magnetrichtungen, Vollmodell ohne Periodizität,
+        Erregungsgrößen, Materialgruppen, Hervorhebungsregionen.</li><li><b>Mit FEMM</b>: SPMSM-Lösung, Reluktanzmoment der IPMSM, Erregerfluss der EESM; 45°-Sektor und 360°-Modell identisch;
+        1/6-Rotation gleich voller Periode und mittleres Drehmoment gleich 1,5<i>p</i><i>ψ</i><sub><i>d</i></sub><i>i</i><sub><i>q</i></sub> (innerhalb 0,5&#8239;%); Halbperiode gleich voller Periode;
+        parallele Instanzen bitgleich; Abbruch; eindeutige Modelldateien je Prozess; Stapelfaktor als Blechfüllung; Außenläufer und Doppelrotor.</li><li><b>Kennfelder</b>: MTPA, Induktivitäten und <i>I</i><sub><i>ch</i></sub> einer linearen Maschine; Drehmoment-Drehzahl einer linearen IPM; MTPV senkt den Strom;
+        schnelle Methode gleich Kennfeld für lineare Maschinen; polar gleich kartesisch; EESM-Feldkarten; stetiger Strom und Erregerstrom in der Feldschwächung;
+        Dreieck hebt die Spannungsgrenze; Winkelbereich des Sweeps; konstanter Fluss (<i>i</i><sub><i>d</i></sub> = 0, Eckdrehzahl); die in Hilfe, README und
+        Handbuch dokumentierten Lösungszahlen von Flusskennfeld und Verlustkennfeld gleich Analyseplan.</li><li><b>Lastprofil</b>: Fahrzeugmodell, Lastspiele exakt, Stützstellen ohne Betriebspunkt nicht als 0&#8239;W, Import mit Zeilenmeldung.</li><li><b>Schrägung, DXF, Entmagnetisierung</b>: Mehrschnitt gleich Mittel der Schnitte; DXF-Export und -Import ergeben dieselbe Maschine;
+        kritischer Strom durch FEMM-Lösungen eingegrenzt, Kurzschlussspitze gegen Referenz.</li><li><b>Verluste</b>: Material reproduziert <i>P</i><sub><i>ref</i></sub>; pulsierendes vs. Drehfeld; Leerlaufpunkt des Verlustkennfelds gleich klassischer Eisenverlustrechnung (10<sup>−9</sup>);
+        Frequenzskalierung; Strategien (MTPA minimale Kupfer-, ME minimale Gesamtverluste, Gewichtung senkt Rotorverluste, <i>η</i>-Definition, CF hält <i>i</i><sub><i>d</i></sub> = 0);
+        Teillast-Feldschwächung bleibt auf der Spannungsgrenze; Leistung als Ordinate.</li><li><b>Feldansicht</b>: Klickwert, Farbgrenzen je Größe, exakte Knotenwerte aus Elementmitteln, Feldlinien, F+/F−-Beschriftung.</li><li><b>Projekte und API</b>: Ein- und Ausgaben bleiben beim Speichern erhalten, beschädigte, fremde und neuere Dateien werden abgewiesen;
+        jeder Typ übersteht den Weg über ein Python-Skript, Oberfläche und API rechnen gleich, die Referenzdokumentation ist aktuell.</li><li><b>Mechanik</b>: rotierende Scheibe analytisch (Sektor und Vollmodell), <i>n</i><sup>2</sup>-Skalierung, Fließdrehzahl; mit FEMM reale Rotoren (Spannungen, Aufweitung, Masse, keine losen Teile).</li></ul>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="080_solve.html">‹ zurück: 23&nbsp;&nbsp;Lösen und Parallelisierung</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="220_limits.html">weiter ›: 25&nbsp;&nbsp;Annahmen und Grenzen</a></td></tr></table></body></html>

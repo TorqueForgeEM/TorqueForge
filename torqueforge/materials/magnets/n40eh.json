@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "n40eh",
+ "name": "N40EH",
+ "manufacturer": "Generic sintered NdFeB",
+ "material": "NdFeB",
+ "family": "Sintered NdFeB",
+ "temperature_class": "EH",
+ "variant": "",
+ "br_t": 1.3,
+ "bhmax_kj_m3": 318,
+ "hcj_ka_m": 2388,
+ "hcb_ka_m": 930.0,
+ "mu_r": 1.05,
+ "alpha_br": -0.12,
+ "alpha_hcj": -0.47,
+ "tw_max_c": 200,
+ "density": 7550,
+ "resistivity_perp_uohm_m": 1.5,
+ "resistivity_par_uohm_m": 1.3,
+ "conductivity_ms_m": 0.6667,
+ "curie_c": 310,
+ "flexural_strength_mpa": 250,
+ "hardness_hv": 600,
+ "source": {
+  "kind": "generic, calculated typical values",
+  "notes": [
+   "Generic grade: typical values without guarantee, calculated and not taken from a test series. Not a manufacturer's data sheet – the delivered material can differ; use its certificate for the final design.",
+   "B_r and (BH)max from the grade number, H_cJ, H_cB and the temperature coefficients typical of the temperature class."
+  ]
+ }
+}

@@ -1,0 +1,194 @@
+<h1 id="ch-ac">AC-Wicklungsverluste</h1>
+<p>Die Kupferverluste aus Kapitel&nbsp;{ref:ch-cu} setzen eine gleichmäßige Stromdichte im Leiter voraus (DC-Verlust
+<span class="m">3R_sI_{rms}^2</span>). Bei hoher Frequenz verdrängen die Wirbelströme im Leiter den Strom – die Verluste steigen über diesen Wert.
+Mit der Option <b class="ui">AC winding losses</b> (Windings-Tab, Gruppe <b class="ui">AC Winding Losses</b>) zerlegt TorqueForge jede Nut in ihre
+einzelnen Leiter und berechnet den Mehrverlust des Aktivteils mit einer von vier Methoden A, B, B+, C. Die Rechnung liegt im Paket
+<code class="file">torqueforge_transient</code> (<code class="file">ac_winding.py</code>, <code class="file">ac_losses.py</code>,
+<code class="file">ac_femm.py</code>, <code class="file">ac_multistatic.py</code>, <code class="file">study.py</code>/<code class="file">solver.py</code>);
+das Maschinenfeld kommt standardmäßig aus den FEMM-Lösungen der jeweiligen Analyse (multistatisch, 2D), innerhalb der Nut löst ein eigener
+2D-FE-Löser (lineare Dreiecke in <span class="m">A_z</span>, Netgen-Netz).</p>
+
+<h2 id="sec-ac-phys">Skin- und Proximity-Effekt</h2>
+<p>Ein Wechselfeld im Leiter induziert Wirbelströme, die sich dem eingeprägten Strom überlagern. Das eigene Feld des Leiters drängt den Strom an seinen
+Rand (<b>Skin-Effekt</b>), das Nutstreufeld der Nachbarleiter und das in die Nutöffnung eintretende Luftspaltfeld erzeugen zusätzliche Wirbelströme
+(<b>Proximity-Effekt</b>); am stärksten trifft es die Leiter an der Nutöffnung. Maß ist die Eindringtiefe
+(<code class="file">ac_winding.skin_depth</code>)</p>
+<div class="eq" id="eq-ac-delta">\delta = \sqrt{\frac{2}{\omega\mu_0\sigma}},\qquad \omega = 2\pi f .</div>
+<p>Ist der Leiter dünn gegen <span class="m">\delta</span>, wachsen die Wirbelstromverluste mit <span class="m">f^2</span>; erreicht seine Höhe die Eindringtiefe,
+begrenzt das Feld der Wirbelströme sich selbst und der Anstieg wird flacher. Der DC-Verlust kennt keine Frequenz und unterschätzt deshalb bei hoher
+Drehzahl, bei Hairpins (hohe, massive Leiter) und bei parallelen Drähten oder Zweigen, zwischen denen Kreisströme fließen. Die Ergebnisse geben
+(<code class="file">ac_losses.AcResult</code>)</p>
+<div class="eq align" id="eq-ac-kac">P_{AC} &amp;= \frac{1}{T}\int_T\int_{\mathrm{Leiter}}\frac{J^2}{\sigma}\,dA\,dt\cdot L\,N_{sek},\\
+P_{DC} &amp;= \sum_j L\,N_{sek}\,\frac{\overline{i_j^2}}{\sigma A_j},\qquad k_{AC} = \frac{P_{AC}}{P_{DC}},\qquad \Delta P_{AC} = P_{AC}-P_{DC}</div>
+<p>mit Blechpaketlänge <span class="m">L</span>, Sektoranzahl <span class="m">N_{sek}</span> (ganze Maschine), Leiterfläche <span class="m">A_j</span> und dem Strom
+<span class="m">i_j</span>, den Leiter <span class="m">j</span> bei gleichmäßiger Aufteilung trägt. Beides gilt für den <b>Aktivteil</b> (2D). In die Verlustbilanz geht
+nur der Mehrverlust <span class="m">\Delta P_{AC}</span> ein: Die Statorkupferverluste werden zum DC-Wert der Widerstandsschätzung (Wickelköpfe eingeschlossen,
+Kapitel&nbsp;{ref:ch-cu}) plus <span class="m">\Delta P_{AC}</span> (<code class="file">core.add_ac_losses</code>). Die Wickelköpfe tragen weiter nur DC.</p>
+
+<h2 id="sec-ac-wdg">Die aufgelösten Leiter</h2>
+<p><code class="file">ac_winding.py</code> ersetzt die homogenisierten Spulenseiten des FEMM-Modells durch die Leiter, so wie sie die Slot-Fill-Ansicht des
+Windings-Tabs zeichnet (<code class="file">torqueforge.slot_fill</code>): <b>Hairpins</b> (eine radiale Spalte von Rechtecken, nur bei parallelflankigen
+Nuten) oder <b>Runddraht</b> (Kreise auf einem Sechseckgitter). Leiterfläche <span class="m">A_{Cu} = k_{Cu}A_{Nut}/N_{Nut}</span>, je Teilleiter geteilt durch die
+Zahl paralleler Drähte; <span class="m">\sigma</span> bei der Wicklungstemperatur (<code class="file">conductor_sigma</code>, Standard 100&#8239;°C). Jeder Leiter
+führt <span class="m">f_j\,i_p</span> mit dem Strom <span class="m">i_p</span> seines Zweigs und <span class="m">f_j = \pm1/n_{Draht}</span>. Zwei Einstellungen legen die
+Verschaltung fest:</p>
+<ul>
+<li><b class="ui">Parallel path currents</b> (nur bei <span class="m">a&gt;1</span>): <b class="ui">Equal path currents</b> – jeder Zweig führt <span class="m">I/a</span>
+(untere Grenze); <b class="ui">Paths by radial position</b> – Zweig <span class="m">p</span> nimmt die Lagen <span class="m">pN/a\ldots</span> jeder Spulenseite, die
+Zweigströme folgen aus der Masche mit dem Wickelkopfwiderstand der <span class="m">R_s</span>-Schätzung: Kreisströme einer unsymmetrischen Verschaltung.</li>
+<li><b class="ui">Strand currents (strands in hand)</b> (Runddraht): <b class="ui">Transposed</b> – gleiche Drahtströme (ideale Verdrillung, untere Grenze);
+<b class="ui">Bundled</b> – die Drähte einer Windung liegen als kompaktes Bündel zusammen und sind an den Enden unverdrillt parallel: die unterschiedlichen
+Spannungen an ihren Orten treiben Kreisströme im Bündel (obere Grenze).</li>
+</ul>
+<p>Das Netz löst in den Leitern die Eindringtiefe bei der <b class="ui">Mesh: skin depth at harmonic order</b>-fachen (Standard 13) Grundfrequenz der höchsten
+gerechneten Drehzahl mit <b class="ui">Mesh: elements per skin depth</b> (Standard 2) Elementen auf, mindestens 3 Elemente über den Leiter
+(<code class="file">ac_winding.resolve_slots</code>).</p>
+
+<h2 id="sec-ac-field">Die Feldquelle</h2>
+<p>A und B brauchen das Feld der Maschine <i>ohne</i> Leiterwirbelströme über eine elektrische Periode. Bei im Rotor festem Stromvektor ist das eine Folge
+magnetostatischer Lösungen, die nicht von der Drehzahl abhängt – die Drehzahl setzt nur die Zeitskala <span class="m">t = \theta_{el}/\omega_1</span>
+(<code class="file">ac_multistatic.WindingField.at</code>). Zwei Quellen (<b class="ui">Field of A and B</b>):</p>
+<ul>
+<li><b class="ui">From this analysis' FEMM solutions</b> (Standard, <code class="file">ac_femm.py</code>): FEMMs <span class="m">A_z</span> auf dem <b>Umriss</b> jedes
+Nut-Teilmodells (Nut mit Öffnung und Keil: Eisenwände, Bohrung, Sektorkanten) in jeder Rotorlage der Rotation, des Leerlaufs bzw. jedes Verlustkennfeldpunkts,
+aus FEMMs Elementwerten (exakt auf seinen linearen Dreiecken); das Nutinnere wird mit den gezeichneten Leitern neu gelöst (linear, <span class="m">\nu_0</span>,
+ein Poisson-Problem je Nut, eine LU-Zerlegung für alle Lagen). Keine weiteren FEMM-Schritte. Voraussetzung: volle elektrische Periode; mit weniger
+als 4 Lagen je Nutteilung warnt das Programm (<code class="file">_resolution_note</code>), weil höhere Harmonische auf niedrigere falten. Ist die Rotation
+kürzer als eine Periode, rechnet TorqueForge einen eigenen Feldlauf (<code class="file">core.ac_from_femm</code>).</li>
+<li><b class="ui">Own field run with the conductors drawn (Netgen)</b> (<code class="file">ac_multistatic.field_run</code>): eine eigene 2D-FE-Lösung der ganzen
+Maschine mit den Leitern, <b class="ui">Rotor positions per period (own runs)</b> Lagen (Standard 96, Harmonische bis zur 47.), bei Halbwellensymmetrie
+die halbe Periode; im Kennfeld je Punkt ein Lauf. Unabhängig von FEMMs Netz und Lagen.</li>
+</ul>
+<p>B, B+ und C lösen die Nuten anschließend als <b>Teilmodell mit freien Eisenwänden</b>: Die Feldänderung <span class="m">\delta A</span> durch die
+Wirbelströme hat auf den Eisenwänden die natürliche Randbedingung <span class="m">H_t = 0</span> (<span class="m">\mu_{Fe}\to\infty</span>, der Nutstreufluss schließt sich
+über das Eisen) und ist an der Bohrung null (<code class="file">ac_losses.py</code>, Moduldokumentation).</p>
+
+<h2 id="sec-ac-methods">Die Methoden</h2>
+<h3>A – Resistance-limited (hybrid)</h3>
+<p>Jeder Leiter trägt seinen Strom gleichmäßig; aus dem Feld dieses Laufs folgt je Leiter die nur durch den Widerstand begrenzte Wirbelstromdichte
+<span class="m">J = -\sigma(\partial A/\partial t - \overline{\partial A/\partial t}_j)</span> (Mittel über den Leiter bzw. über das Bündel). Mit den Harmonischen
+<span class="m">A_k</span> über den elektrischen Winkel (<code class="file">ac_multistatic._evaluate</code>):</p>
+<div class="eq" id="eq-ac-a">\Delta P_{AC,A} = L\,N_{sek}\sum_{k}\tfrac12\,\sigma\,(k\omega_1)^2\sum_j\int_j \left|A_k-\bar A_{k,j}\right|^2 dA \;=\; s_A\,f_1^2 .</div>
+<p>Exakt im Grenzfall dünner Leiter, ohne Rückwirkung der Wirbelströme auf das Feld: zu hoch, wenn die Leiter in die Größenordnung von <span class="m">\delta</span>
+kommen (obere Schranke), keine Kreisströme zwischen Zweigen. <span class="m">s_A</span> hängt nicht von der Drehzahl ab: eine Feldlösung gilt für jede Drehzahl,
+<span class="m">\Delta P_{AC}\propto n^2</span>.</p>
+<h3>B – Slot eddy-current model (submodel)</h3>
+<p>Dasselbe Feld, dann jede Nut mit ihrer Öffnung für sich im Frequenzbereich, je Harmonischer <span class="m">k</span> exakt mit der Masche der Zweige
+(<code class="file">ac_losses.submodel</code>, <code class="file">SlotSolver</code>). <span class="m">A = A_g + \delta A</span>, <span class="m">A_g</span> das Feld des Laufs
+(Quellen <span class="m">F_g</span>), Unbekannte <span class="m">\delta A</span> und je Leiter <span class="m">w_j</span> (Spannung je Meter <span class="m">j\omega w_j</span>),
+<span class="m">J = -j\omega\sigma(A-w_j)</span>:</p>
+<div class="eq align" id="eq-ac-b">(K + j\omega\sigma M)\,\delta A - j\omega\, m\, w &amp;= -F_g - j\omega\sigma M A_g,\\
+-j\omega\, m^T\delta A + j\omega\,\mathrm{diag}(\sigma A_j)\, w &amp;= I + j\omega\, m^T A_g,\qquad m_j = \sigma\int_j\lambda\,dA</div>
+<p>(<span class="m">K</span> Luftsteifigkeit der Nut, <span class="m">M</span> Massenmatrix der Leiter, <span class="m">\lambda</span> Formfunktionen). Komplex symmetrisch,
+eine dünnbesetzte LU je Nut und Frequenz <span class="m">k f_1</span> (einige tausend Unbekannte, Millisekunden). Verlust je Harmonischer
+<span class="m">\tfrac12\sigma(k\omega_1)^2\int|A-w_j|^2dA</span>. B erfasst die Rückwirkung der Leiter- und Kreisströme innerhalb der Nut; das Feld außerhalb bleibt das des
+Laufs (<span class="m">\delta A</span> erreicht Eisen und Luftspalt nicht). Aus einer Feldlösung folgt B für jede Drehzahl durch Neulösen der Nuten.</p>
+<h3>B+ – Coupled slot model (iterated)</h3>
+<p>B, dann wird der Maschinenlauf mit den Leiterstromdichten der Teilmodelle als Quellen wiederholt, bis sich der Verlust um weniger als 0,1&#8239;% ändert
+(<code class="file">ac_losses.iterated</code>, Relaxation nach Aitken/Irons–Tuck, Newton-Warmstart, höchstens 8 Iterationen). Im Fixpunkt trägt der Lauf die
+Wirbelströme schon, <span class="m">\delta A\to0</span>: die gekoppelte Lösung, zeitlich exakt. Braucht eigene Läufe (<code class="file">study.run_rotation</code>,
+Rotorwirbelströme aus) und gilt nur bei einer Drehzahl.</p>
+<h3>C – Transient reference</h3>
+<p>Zeitschrittrechnung (BDF2) mit Wirbelströmen in jedem Leiter; eine Nebenbedingung je Leiter erzwingt seinen Strom, die Masche der Zweige wird exakt
+eliminiert (Woodbury, <code class="file">solver.py</code>, <code class="file">circuit.py</code>). Mindestens 240 Schritte je Periode
+(<code class="file">study.COPPER_STEPS_PER_PERIOD</code>), Lauf bis zum eingeschwungenen Zustand. Keine Annahme außer 2D; Fehler ist der Zeitschritt
+(konvergiert mit <span class="m">\Delta t^2</span> gegen B+). Nur bei einer Drehzahl; als Referenz gedacht.</p>
+
+<p class="tcaption" id="tab-ac-methods">Die vier Methoden im Vergleich (<code class="file">settings.AC_METHOD_CHOICES</code>, <code class="file">ac_losses.py</code>; Kosten aus den Hilfetexten)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Methode (GUI)</th><th>Modell</th><th>Feldquelle</th><th>Frequenzabhängigkeit</th><th>Kosten</th><th>Einsatz</th></tr>
+<tr><td>A – Resistance-limited</td><td>widerstandsbegrenzte Wirbelströme, keine Rückwirkung, keine Kreisströme zwischen Zweigen</td><td>FEMM oder eigener Feldlauf</td><td>exakt <span class="m">\propto f_1^2</span> aus einer Feldlösung</td><td>am schnellsten (Bruchteile einer Sekunde je Auswertung)</td><td>dünne Leiter, obere Schranke</td></tr>
+<tr><td>B – Slot eddy-current model</td><td>Nut-Teilmodell im Frequenzbereich, Rückwirkung und Masche in der Nut</td><td>FEMM oder eigener Feldlauf</td><td>je Frequenz neu gelöst, aus einer Feldlösung</td><td>fast wie A (ms je Nut und Harmonischer)</td><td>empfohlen, auch für Kennfelder</td></tr>
+<tr><td>B+ – Coupled slot model</td><td>B mit Rückkopplung ins Maschinenfeld bis zum Fixpunkt</td><td>eigene Läufe</td><td>nur Lauf-Drehzahl</td><td>etwa 4 × B</td><td>Kontrolle, Kalibrierung</td></tr>
+<tr><td>C – Transient reference</td><td>Zeitschrittrechnung mit Leiterwirbelströmen</td><td>eigene Läufe</td><td>nur Lauf-Drehzahl</td><td>etwa 8 × B</td><td>Referenz, Kalibrierung</td></tr>
+</table>
+
+<div class="figure" id="fig-ac-speed"><img src="figures/ac_methods_speed.png" width="85%"><p class="caption">Mehrverlust <span class="m">\Delta P_{AC}</span> des Aktivteils über der Drehzahl, Hairpin-SPMSM
+(48 Nuten, 8 Pole, 10 Hairpins je Nut). Links bei 50&#8239;A: A und B aus <i>einer</i> FEMM-Feldlösung (48 Lagen, <code class="file">Model.run</code>), B+ und C mit eigenem Lauf je
+Drehzahl. Rechts Leerlauf (nur das Magnetfeld in den Nutöffnungen): A folgt exakt <span class="m">n^2</span>, B, B+ und C
+liegen bei 30&#8239;000&#8239;rpm 42&#8239;% darunter.</p></div>
+
+<h2 id="sec-ac-avail">Einstellungen und Verfügbarkeit</h2>
+<p>Eine Einstellung gilt für alle Analysen (<code class="file">settings.ac_settings_of</code>): die Rotation der Karte <b class="ui">Single OP</b> (Betriebspunkt,
+Kapitel&nbsp;{ref:ch-static}), <b class="ui">Open Circuit</b> (Leerlauf) und die <b class="ui">Efficiency Map</b> mit Drehmoment-Drehzahl-Verlusten und
+Lastspielverlusten (Kapitel&nbsp;{ref:ch-lp}). Rotation und Leerlauf nutzen die gewählte Methode; die Kennfelder lösen A oder B – bei B+ und C nehmen sie B,
+weil B+/C nur bei einer Drehzahl rechnen. A und B folgen einer späteren Drehzahländerung des Betriebspunkts ohne neuen Lauf
+(<code class="file">AcOperatingPoint.excess_at</code>: A <span class="m">\propto n^2</span>, B linear in <span class="m">P/n^2</span> zwischen den 16 Drehzahlen bis
+<span class="m">\max(n, n_{max})</span>); B+ und C gelten nur bei der gerechneten Drehzahl, sonst lässt das Programm den Mehrverlust mit einem Hinweis weg.
+Ein geschrägter Rotor wird je Scheibe gerechnet und gemittelt.</p>
+<p class="tcaption" id="tab-ac-settings">Einstellungen der Gruppe AC Winding Losses (<code class="file">torqueforge/femm/settings.py</code>, <code class="file">AC_PARAMS</code>)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>GUI</th><th>Standard</th><th>Wirkung</th></tr>
+<tr><td><b class="ui">AC winding losses</b></td><td>Off</td><td>Methode A, B, B+, C</td></tr>
+<tr><td><b class="ui">Loss maps: frequencies of B (up to n_max)</b></td><td class="num">16</td><td>Frequenzgitter von B im Kennfeld</td></tr>
+<tr><td><b class="ui">Loss maps: calibration</b></td><td>Off</td><td>Korrektur der Kennfelder mit B+ oder C (Abschnitt&nbsp;{ref:sec-ac-map})</td></tr>
+<tr><td><b class="ui">Field of A and B</b></td><td>From this analysis</td><td>Feldquelle (Abschnitt&nbsp;{ref:sec-ac-field})</td></tr>
+<tr><td><b class="ui">Parallel path currents</b>, <b class="ui">Strand currents (strands in hand)</b></td><td>equal / transposed</td><td>Verschaltung (Abschnitt&nbsp;{ref:sec-ac-wdg})</td></tr>
+<tr><td><b class="ui">Rotor positions per period (own runs)</b></td><td class="num">96</td><td>Lagen eigener Läufe (und B+/C)</td></tr>
+<tr><td><b class="ui">Mesh: elements per skin depth</b>, <b class="ui">Mesh: skin depth at harmonic order</b></td><td>2 / 13</td><td>Leiternetz</td></tr>
+</table>
+
+<h2 id="sec-ac-map">AC-Verluste in den Wirkungsgradkennfeldern</h2>
+<p>Für jeden Punkt <span class="m">(\hat I,\gamma[,i_f])</span> des Verlustkennfelds (Kapitel&nbsp;{ref:ch-eff}) speichert TorqueForge den Mehrverlust als
+<span class="m">s = \Delta P_{AC}/f_1^2</span> [W/Hz²] (<code class="file">ac_multistatic.AcMapData</code>). Mit FEMM als Quelle behält das Verlustkennfeld dafür
+<span class="m">A_z</span> auf den Nutumrissen je Punkt und Lage (<code class="file">LossMapResult.slot_edge</code>, float32), <code class="file">femm_map_table</code>
+füllt die Nuten daraus; mit eigener Quelle rechnet <code class="file">map_table</code> einen Feldlauf je Punkt.</p>
+<ul>
+<li><b>A</b>: eine Spalte je Punkt, <span class="m">s_A</span> aus Gl.&nbsp;({ref:eq-ac-a}) – exakt bei jeder Frequenz.</li>
+<li><b>B</b>: <span class="m">M</span> Spalten auf dem Gitter <span class="m">f_{max}/M,\ldots,f_{max}</span> (<span class="m">f_{max}</span> aus <span class="m">n_{max}</span>,
+<span class="m">M</span> = <b class="ui">Loss maps: frequencies of B</b>); dazwischen linear in <span class="m">f_1</span> interpoliert, unterhalb der ersten Spalte deren
+<span class="m">s</span> (<code class="file">AcMapData.weights</code>). Die Nutmatrizen hängen nur von <span class="m">k f_1</span> ab: Die Punkte eines Blocks teilen sich je Nut und
+Frequenz eine LU-Zerlegung (mehrere rechte Seiten, <code class="file">SlotSolver.solve_many</code>), gleiche Werte <span class="m">k f_1</span> verschiedener Spalten
+ebenfalls. Ein Block ist so groß, wie die Feldspektren in 2,5&#8239;GB passen (<code class="file">SPECTRA_BYTES</code>, <code class="file">_block_points</code>);
+die Nuten laufen in Threads (<code class="file">_evaluate</code>).</li>
+</ul>
+<p>Über das Stromgitter wird <span class="m">s</span> wie die Eisenverluste gesplint; im Kennfeld (<code class="file">efficiency.py</code>) ist</p>
+<div class="eq" id="eq-ac-map">p_{cu,ac} = f_1^2\sum_m w_m(f_1)\,s_m\cdot k(f_1,\hat I),\qquad p_{cu} = \tfrac32 R_s\hat I^2 + p_{cu,ac} .</div>
+<p><b>Kalibrierung</b> (<b class="ui">Loss maps: calibration</b>, <code class="file">ac_multistatic.calibrate</code>): B+ oder C und die Kennfeldmethode rechnen
+bei <span class="m">\tfrac13,\tfrac23,1\cdot n_{max}</span> im Leerlauf und mit dem Strom des Operating Point <span class="m">\hat I_{OP}</span> (eigene Läufe, 6 + 6). Die
+Verhältnisse <span class="m">k_0</span> (Leerlauf) und <span class="m">k_1</span> (Last) werden linear in <span class="m">f_1</span> zwischen den Stützstellen und
+<span class="m">k=1</span> bei <span class="m">f_1\to0</span> (dort stimmen alle Methoden überein) interpoliert (<code class="file">AcMapData.factor</code>):</p>
+<div class="eq" id="eq-ac-cal">k(f_1,\hat I) = k_{AC,cal}\left[k_0(f_1) + \left(k_1(f_1)-k_0(f_1)\right)\min\!\left(\hat I/\hat I_{OP},\,1\right)\right].</div>
+<p><span class="m">k_{AC,cal}</span> ist der Faktor <b class="ui">AC losses: factor k_AC,cal</b> im Calibration-Tab (Windings, Standard 1, live,
+Abschnitt&nbsp;{ref:sec-cal}; <code class="file">core.ac_factor</code>): Er multipliziert den Mehrverlust am Betriebspunkt, in den Kennfeldern und im Lastspiel,
+der DC-Anteil bleibt bei <span class="m">k_R</span>. Er ist nicht das Verhältnis <span class="m">k_{AC} = P_{AC}/P_{DC}</span> der Ergebnisse. Am Hairpin-SPMSM liegt
+B+/B bei 1,002–1,003, C/B bei 1,004.</p>
+<p>Das Preset <b class="ui">Ultra fast</b> rechnet nur Flussverkettungen und Moment an einer Lage, ohne Verlustintegrale – und daher auch kein AC-Kennfeld
+(<code class="file">analysis_plan</code>: <code class="file">ac_map</code> nur wenn <code class="file">em_res not in EFFMAP_FLUX_ONLY</code>).</p>
+<p class="tcaption" id="tab-ac-time">Rechenzeit, EESM, Kennfeld Fast, 276 Punkte, 1 PC (AC-Auswertung aus dem FEMM-Verlustkennfeld)</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Methode</th><th>vor der Blockauswertung [s]</th><th>mit Blockauswertung [s]</th><th>Ergebnisse</th></tr>
+<tr><td>B</td><td class="num">1478</td><td class="num">266</td><td>gleich bis <span class="m">6\cdot10^{-14}</span> relativ</td></tr>
+<tr><td>A</td><td class="num">82</td><td class="num">77</td><td>gleich bis <span class="m">6\cdot10^{-14}</span> relativ</td></tr>
+</table>
+
+<h2 id="sec-ac-results">Wo die Ergebnisse erscheinen</h2>
+<ul>
+<li><b>Results-Tab</b>: Tabellenabschnitt <b class="ui">AC winding losses</b> (Betriebspunkt, Leerlauf, Kennfeld: Methode, Feldquelle, <span class="m">P</span>,
+<span class="m">P_{DC}</span>, <span class="m">\Delta P_{AC}</span>, <span class="m">k_{AC}</span>, Verlust je radialer Lage, Kreisstrom, größte Harmonische, Rechenzeit;
+<code class="file">report._ac_rows</code>); in der Verlusttabelle <b class="ui">Stator copper loss (DC + AC)</b> mit DC-Anteil, AC-Mehrverlust und dessen
+Aufteilung in Wirbelstrom und Kreisstrom. Grafiken <b class="ui">AC winding losses: over the speed</b> (Mehrverlust und <span class="m">k_{AC}</span> über der Drehzahl) und
+<b class="ui">AC winding losses: per conductor position</b> (<code class="file">ac_plots.py</code>).</li>
+<li><b>Kennfelder</b>: Größe <b class="ui">Stator copper losses – AC excess (skin, proximity)</b> (<code class="file">p_cu_ac</code>, in <code class="file">p_cu</code> enthalten),
+ebenso im Lastspiel (Kapitel&nbsp;{ref:ch-lp}).</li>
+<li><b>API</b> (<code class="file">docs/scripting/results.md</code>): <code>res.ac_losses</code> (Betriebspunkt) und <code>res.ac_losses_open_circuit</code>
+(<code>AcOperatingPoint</code>: <code>.result.p_active</code>, <code>.result.p_dc_active</code>, <code>.result.k_ac</code>, <code>.excess_at(n)</code>),
+<code>res.ac_losses_map</code> (<code>AcMapData</code>: <code>.s</code>, <code>.freqs</code>, <code>.excess(f1)</code>, <code>.calibration</code>),
+<code>res.iron_losses.copper_ac</code> (Mehrverlust bei der aktuellen Drehzahl, in <code>copper_stator</code> enthalten), <code>copper_ac_method</code>,
+<code>copper_ac_circulating</code> und <code>res.efficiency_maps["me"].data["p_cu_ac"]</code>. Eingabe: <code>set_winding(ac_winding_losses="submodel")</code>.</li>
+</ul>
+
+<div class="assume"><p class="boxtitle">Annahmen und Grenzen</p>
+<ul>
+<li>2D: nur der Aktivteil; die Wickelköpfe tragen DC (<span class="m">R_{end}</span> der Schätzung), Wirbelströme kehren im Unendlichen zurück.</li>
+<li>A und B: das Maschinenfeld ohne Leiterwirbelströme (multistatisch, Rotorwirbelströme aus); B schließt <span class="m">\delta A</span> an den Eisenwänden mit
+<span class="m">\mu_{Fe}\to\infty</span> ab, die Rückwirkung auf Eisen und Luftspalt fehlt (B+ prüft das, typisch 1–4&#8239;%). A ist eine obere Schranke und kennt keine Kreisströme
+zwischen Zweigen.</li>
+<li>Aus FEMM: volle Periode, ≥ 4 Lagen je Nutteilung (sonst Warnung, Fehler bis −11&#8239;% im Leerlauf). Das Preset Fast hält 24 Lagen fest – bei einer 48/8-Maschine
+sind das 2 je Nutteilung.</li>
+<li>Die Harmonischen reichen bis zur halben Lagenzahl; Netzauflösung bis zur 13. Harmonischen der höchsten Drehzahl.</li>
+<li>Kennfeld B: lineare Interpolation zwischen den Frequenzspalten, nur bis <span class="m">n_{max}</span>. Die Kalibrierung ist eine gekennzeichnete Korrektur,
+linear in <span class="m">f_1</span> und <span class="m">\hat I</span>, nicht Teil von A oder B.</li>
+<li>Verdrillt und gebündelt sind Grenzfälle; eine reale Träufelwicklung liegt dazwischen und hängt stark von der tatsächlichen Drahtlage ab.</li>
+<li>Hairpins nur in parallelflankigen Nuten; Spannungsspeisung nur mit C; Erregerstrom (EESM, HESM) konstant; Erregerwicklung ohne AC-Verluste.</li>
+</ul></div>

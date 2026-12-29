@@ -1,0 +1,52 @@
+<h1 id="ch-solve">Solving and parallelisation</h1>
+<h2>Studies, jobs and batches</h2>
+<p>A <code>FemmStudy</code> draws the model once into a FEMM session. All analyses are formulated as <i>jobs</i> (<code>_Job</code>):
+rotor position [° mech.], phase angle [° el.], scaling of the current amplitude, scaling of the field current and extraction type
+(<code>tp</code>: torque and <span class="m">\psi_{abc}</span>; <code>tpb</code>: additionally <span class="m">(B_x,B_y)</span> per element; <code>full</code>: complete result with mesh and air-gap field).
+Per job only the following are changed:</p>
+<ol><li>AGE inner angle (rotor position),</li><li>current densities of all coil materials (<span class="m">J = \sigma\,\hat J\,k\cos(\varphi-120^\circ m)</span>) and field materials (<span class="m">\pm J_f\cdot k_f</span>),</li></ol>
+<p>then <code>mi_analyze</code> and <code>mi_loadsolution</code>. A run (<code>run_study</code>) collects the jobs of <i>all</i> selected analyses
+in one batch (<code>execute</code>), so that no instance waits idle between the analyses. For this, every analysis provides an <code>assemble</code> function
+that assembles its results from the flat result vector.</p>
+<h2>Parallel FEMM instances</h2>
+<ul><li>Instance 0 is the main session and is opened immediately. The other instances start in their own threads and draw the model themselves.
+        They join the work as soon as they are ready (about 0.3&#8239;s).</li><li>All instances take jobs from <i>one</i> shared queue; faster ones simply solve more.</li><li>Number automatic: <span class="m">\min(20,\;\text{CPU cores}-1)</span>, at most as many as solutions; can be set manually
+        (FEMM › <b class="ui">Parallel solutions</b>). With “Show solver window” only the first instance is visible.</li><li>Each helper instance solves into its own file<br> <code class="file">&lt;stem&gt;_&lt;pid&gt;_&lt;uid&gt;_&lt;k&gt;.fem</code>, which is deleted on closing.</li><li>The mesh is identical in all instances (same geometry, deterministic mesher). For rotations this is checked (same number of elements).</li><li><b>Group reduction</b>: jobs with the same <code>reduce</code> function form a group. As soon as the last job of a group is solved,
+        its results are reduced in the worker thread to a small result (e.g. the loss integrals of a loss map point)
+        and the large <span class="m">B</span> fields are released. This keeps the memory small.</li><li><b>Fast parsing</b>: large numerical responses<br> (<code>mo_getallb</code>, <code>mo_getallnodes</code>, <code>mo_getallelements</code>) are
+        read directly from the socket and split with numpy (<code>fast_table</code>) instead of evaluating every number in Python.
+        This keeps the GIL free, so the instances really work in parallel.</li><li>Progress and remaining time: <span class="m">t_{rest} = \frac{t}{k}(N-k)</span> after <span class="m">k</span> of <span class="m">N</span> solutions; <b class="ui">Stop</b> ends all instances.</li></ul>
+<p>Measured: 66 solutions in 3.6&#8239;s instead of 27.4&#8239;s (factor 7.5), bit-identical to the single instance. A complete analysis run of the
+IPMSM with V layout takes 17&#8239;s instead of the former 51&#8239;s with half period and <span class="m">H</span>/<span class="m">J</span> from <span class="m">B</span> (Sections&nbsp;{ref:sec-halfwave} and&nbsp;{ref:sec-extract})
+(one instance: 135&#8239;s instead of 278&#8239;s).</p>
+<h2 id="sec-ownsolver">Built-in field solver</h2>
+<p>FEMM › <b class="ui">Field solver</b> chooses what solves the 2D field problems: TorqueForge's built-in solver
+(default) or FEMM&#8239;5. Both get
+the same model and the same mesh, with the same elements, B–H curves and air-gap element. The built-in solver works in threads instead of
+separate processes and needs no FEMM installation, but a processor with AVX2.</p>
+<p>It solves the nonlinear system with Newton's method and a direct factorisation until the residual is below 10<sup>−9</sup> of the
+excitation. FEMM stops earlier with its default precision of 10<sup>−8</sup>. Torque and flux linkage still agree to about
+10<sup>−6</sup>; the flux density of <i>single small elements</i> can differ by up to 0.2&#8239;T. With a FEMM precision of
+10<sup>−12</sup> these differences vanish (below 0.1&#8239;mT).</p>
+<h2 id="sec-halfwave">Half-wave symmetry</h2>
+<p>If the machine repeats with the opposite sign after every pole pitch (alternating poles, integer number of slots per pole, winding of
+each pole the negative of the previous one; <code>model.half_wave</code>), the field half an electrical period later is the negative in every stator element
+and the same in every rotor element (in the rotor frame). For rotations over a full period – iron losses, open circuit,
+loss map, flux maps averaged over the full period – only the first half of the positions is then solved (for an even
+number of positions); the second follows exactly: stator field negated, rotor field repeated. This halves these solutions and was checked on 15 machine types
+against the full period.</p>
+<div class="note"><p class="boxtitle">Several TorqueForge processes</p><p>The main instance solves in <code>%TEMP%/torqueforge/</code><code class="file">torqueforge_model_&lt;pid&gt;.fem</code>, the mechanics model in
+<code class="file">torqueforge_mech_&lt;pid&gt;.fem</code>, the helper instances in their own files. All names contain the process ID, so several
+TorqueForge programs or scripts running at the same time can use the same working folder.</p></div>
+<h2 id="sec-extract">Extraction</h2>
+<p><b>Torque</b>: <span class="m">T = \operatorname{Re}\,\code{mo_gapintegral(AGE,0)}</span> (Maxwell stress in the AGE, whole machine).</p>
+<p><b>Flux linkage</b> per phase from the mean vector potential of the coil sides:</p>
+<div class="eq">\psi_k = \frac{n_{rep}\,N_{side}}{a\,A_{side}}\left(\int_{V_{k+}}\!A_z\,\dd V-\int_{V_{k-}}\!A_z\,\dd V\right),</div>
+<p>with <span class="m">n_{rep}</span> sector repetitions, <span class="m">N_{side} = N_{slot}/2</span> turns per coil side (1 for current-density excitation) and <span class="m">a</span> parallel paths.
+<code>mo_blockintegral(1)</code> delivers <span class="m">\int A_z\,\dd V</span> including the stack length.</p>
+<p><b>Full result</b> (<code>full</code>): additionally the air-gap flux density <span class="m">B_r</span>, <span class="m">B_t</span> along the AGE (at least 91 angles), nodes,
+triangular elements, groups, areas, centroids, <span class="m">(B_x,B_y)</span> and <span class="m">A_z</span> per element.</p>
+<p><b><span class="m">H</span> and <span class="m">J</span></b>: in the first position, <span class="m">H</span> and <span class="m">J</span> come from FEMM at the centroid of every element (point queries in blocks over the
+session socket, about 0.3&#8239;s; element values without FEMM smoothing, consistent with <span class="m">B</span>). In the further positions of a rotation this would be about as
+expensive as the solution itself; there <span class="m">J_z</span> is the source current density of the coils, and <span class="m">H</span> follows from <span class="m">B</span> (steel: the stack-averaged B–H curve,
+other regions: <span class="m">\mu_r</span> and coercive field of the first position). In the steel this is within 0.8&#8239;% of FEMM, elsewhere exact.</p>

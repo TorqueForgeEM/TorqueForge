@@ -1,0 +1,117 @@
+<html><head><meta charset="utf-8"><title>Building and extending this document</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="90_appendix_running.html">‹ previous: A&nbsp;&nbsp;How to run</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"></td></tr></table><a name="s-95_appendix_document-0"></a><h1 id="s-95_appendix_document-0">Appendix B: Building and extending this document</h1>
+
+<a name="s-95_appendix_document-1"></a><h2 id="s-95_appendix_document-1">B.1&nbsp;&nbsp;Build</h2>
+<p>The PDF is generated from HTML with PySide6 (<code>QTextDocument</code> laid out at 96 dpi and drawn into a 300 dpi
+<code>QPdfWriter</code>) – no additional dependency. From the repository root:</p>
+<table class="code" width="100%" cellspacing="0" cellpadding="6"><tr><td><pre>.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py              # existing figures
+.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py --figures    # remake all figures
+.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py --figures --no-gui --no-fem
+.venv/Scripts/python.exe docs/3d/pdf/build_pdf.py --png 1 3 20 # pages to _check/
+.venv/Scripts/python.exe docs/3d/pdf/make_figures.py --list    # figure names
+.venv/Scripts/python.exe docs/3d/pdf/make_figures.py --only model field</pre></td></tr></table>
+<ul>
+<li><code>make_figures.py</code> writes the PNG figures (150 dpi) to <code>figures/</code>; each figure runs in its own
+try/except and failures are logged in <code>figures/_log.txt</code>. The
+figure <code>field_fem</code> runs a coarse 3D solve (about 30 s; <code>--no-fem</code> skips it).</li>
+<li><code>gui_shots.py</code> took the screenshots of the earlier radial-flux 3D GUI (with its 3D FEM box); that GUI no
+longer exists, so <code>make_figures.py</code> does not run it any more. Screenshots of the real window need an
+interactive Windows session: with <code>QT_QPA_PLATFORM=offscreen</code> the OpenGL view stays empty and the fonts are
+missing (<code>afm_gui_shots.py</code>).</li>
+<li><code>build_pdf.py</code> numbers chapters, sections, figures and tables, builds the table of contents (two layout
+passes for the page numbers), adds header and footer and writes <code>TorqueForge3D_Documentation.pdf</code>. A missing
+image or reference is reported and shown as a red placeholder; the build does not fail.</li>
+</ul>
+
+<a name="s-95_appendix_document-2"></a><h2 id="s-95_appendix_document-2">B.2&nbsp;&nbsp;Files</h2>
+<a name="tab-docfiles"></a><p class="tcaption" id="tab-docfiles"><b>Table 14:</b> Files under <code>docs/3d/pdf/</code>.</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="34%">File</th><th>Content</th></tr>
+<tr><td><code>build_pdf.py</code></td><td>the builder (see above)</td></tr>
+<tr><td><code>make_figures.py</code></td><td>figure generation (also the transverse-flux figures
+<code>tfm_*.png</code>, geometry only)</td></tr>
+<tr><td><code>gui_shots.py</code></td><td>screenshots of the earlier radial-flux 3D GUI (Model View and 3D FEM boxes,
+which no longer exist); not run by <code>make_figures.py</code>, its <code>gui_3d_*.png</code> are not used</td></tr>
+<tr><td><code>afm_gui_shots.py</code></td><td>screenshots of the axial-flux class of the GUI incl. the field picture (real window,
+runs a 2.5D rotation; <code>--no-run</code>: without it)</td></tr>
+<tr><td><code>make_afm_figures.py</code></td><td>figures of the axial-flux chapter (<code>--fem</code>: also the 2.5D
+rotation)</td></tr>
+<tr><td><code>title.html</code></td><td>title page with abstract (<code>{date}</code> is replaced by the build date)</td></tr>
+<tr><td><code>style.css</code></td><td>stylesheet (Qt rich-text CSS subset; px = 1/96 in)</td></tr>
+<tr><td><code>chapters/NN_name.html</code></td><td>one HTML fragment per chapter; <b>every</b> file is included, in name
+order; names starting with <code>9</code> are appendices (A, B, …)</td></tr>
+<tr><td><code>figures/*.png</code></td><td>figures; <code>afm_*.png</code> are reserved for the axial-flux chapter,
+<code>tfm_*.png</code> for the transverse-flux chapter</td></tr>
+</table>
+
+<a name="s-95_appendix_document-3"></a><h2 id="s-95_appendix_document-3">B.3&nbsp;&nbsp;Adding or replacing a chapter (e.g. axial-flux machines)</h2>
+<ol>
+<li>Replace <code>chapters/60_axial_flux.html</code> (or add a new file such as <code>chapters/65_afm_results.html</code>;
+the two-digit prefix sets the position). The file is an HTML fragment – no <code>&lt;html&gt;</code>/<code>&lt;body&gt;</code>
+– that starts with exactly one <code>&lt;h1&gt;Title&lt;/h1&gt;</code>; use <code>&lt;h2&gt;</code> and
+<code>&lt;h3&gt;</code> for sections. Do not number headings, figures or tables yourself.</li>
+<li>Put the figures into <code>figures/afm_*.png</code> (any PNG; about 150 dpi and up to ~1800 px wide works well). They
+are referenced relative to <code>docs/3d/pdf/</code>:
+<table class="code" width="100%" cellspacing="0" cellpadding="6"><tr><td><pre>&lt;div class="figure" id="fig-afm-yokeless"&gt;&lt;img src="figures/afm_yokeless.png" width="80%"&gt;
+&lt;p class="caption"&gt;Yokeless machine, 3D model and multi-slice cut.&lt;/p&gt;&lt;/div&gt;
+
+As shown in &#123;fig:afm-yokeless&#125;, ...            → "As shown in Figure 23, ..."
+&lt;p class="tcaption" id="tab-afm-topologies"&gt;AFM topologies.&lt;/p&gt;
+&lt;table class="data" width="100%" cellpadding="3"&gt; &lt;tr&gt;&lt;th&gt;…&lt;/th&gt;&lt;/tr&gt; … &lt;/table&gt;
+see &#123;tab:afm-topologies&#125;, chapter &#123;ch:60_axial_flux&#125;</pre></td></tr></table>
+<code>width</code> is a percentage of the text width (default 100 %). Figure ids must be unique in the whole document.</li>
+<li>Code: <code>&lt;pre class="code"&gt;…&lt;/pre&gt;</code>; a highlighted box: <code>&lt;div class="note"&gt;…&lt;/div&gt;</code>;
+formulas as text with <code>&lt;sub&gt;</code>/<code>&lt;sup&gt;</code> and Unicode (Qt rich text has no math
+typesetting). Do not nest <code>&lt;div&gt;</code> inside a figure or note.</li>
+<li>In the text, a reference is written with single braces; double braces give the literal text (as in the
+example above).</li>
+<li>Rebuild with <code>build_pdf.py</code> (add <code>--png N</code> to look at page N) and check the console for
+"missing:" lines. If the AFM figures are produced by a script, either add a function to <code>make_figures.py</code> (one
+entry in <code>FIGURES</code>) or keep a separate script that writes <code>figures/afm_*.png</code>.</li>
+</ol>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="90_appendix_running.html">‹ previous: A&nbsp;&nbsp;How to run</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"></td></tr></table></body></html>

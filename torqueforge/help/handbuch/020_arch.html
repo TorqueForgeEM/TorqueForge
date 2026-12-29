@@ -1,0 +1,106 @@
+<html><head><meta charset="utf-8"><title>Softwarearchitektur</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="250_symbolverzeichnis.html">‹ zurück: B&nbsp;&nbsp;Symbolverzeichnis</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"></td></tr></table><a name="ch-arch"></a><h1 id="ch-arch">Anhang C: Softwarearchitektur</h1>
+<a name="s-020_arch-1"></a><h2 id="s-020_arch-1">C.1&nbsp;&nbsp;Module</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Modul</b></th><th><b>Aufgabe</b></th></tr>
+<tr><td><code class="file">core.py</code></td><td>oberflächenfreie Sitzungslogik (Eingaben vervollständigen und prüfen, Kopplungen, Läufe, abgeleitete Größen), gemeinsam für Oberfläche und Skript-API</td></tr>
+<tr><td><code class="file">api.py</code>, <code class="file">naming.py</code>, <code class="file">scripting.py</code></td><td>Skript-Schnittstelle <code>Model</code>/<code>Results</code>, öffentliche Eingabenamen, Export als <code class="file">.py</code>/<code class="file">.m</code>-Skript und Skriptmodus</td></tr>
+<tr><td><code class="file">project.py</code></td><td>Projektdateien <code class="file">.tqf</code> (Eingaben und Ergebnisse, Formatversion, Prüfsumme)</td></tr>
+<tr><td><code class="file">geometry/catalog.py</code></td><td>Maschinentypen (<code>MachineType</code>), Parameterdefinitionen (<code>Param</code>), Standardwerte, Topologiebaum</td></tr>
+<tr><td><code class="file">geometry/shapes.py</code></td><td>Polygonoperationen auf Basis von shapely (Vereinigung, Differenz, Rotation, Spiegelung, Innenpunkt)</td></tr>
+<tr><td><code class="file">geometry/stator.py</code></td><td>Nutbemessung und genuteter Stator</td></tr>
+<tr><td><code class="file">geometry/rotors/*.py</code></td><td>Rotorkonstruktionen: <code class="file">eesm.py</code>, <code class="file">pm.py</code>, <code class="file">synrm.py</code>, <code class="file">extra.py</code>, <code class="file">common.py</code>; <code class="file">outer.py</code> für Außenrotoren</td></tr>
+<tr><td><code class="file">geometry/machine.py</code></td><td>Zusammenbau Stator + Rotor + Luftspalt (<code>generate_machine</code>)</td></tr>
+<tr><td><code class="file">winding.py</code></td><td>Wicklungsschema, Wicklungsfaktoren, Oberwellen, Parallelzweige, Windungszahlen</td></tr>
+<tr><td><code class="file">dimensions.py</code></td><td>Bemaßungs-Overlay: welche Länge/welchen Winkel ein Parameter steuert</td></tr>
+<tr><td><code class="file">plotting.py</code>, <code class="file">winding_plots.py</code></td><td>Querschnitts- und Wicklungsdiagramme</td></tr>
+<tr><td><code class="file">femm/sketch.py</code></td><td>FEMM-unabhängige 2D-Skizze (Knoten, Segmente, Bögen, Blocklabels), Topologieprüfung</td></tr>
+<tr><td><code class="file">femm/locate.py</code></td><td>Suche nach der FEMM-Installation (<code>FEMM_DIR</code>, Registry, Standardordner)</td></tr>
+<tr><td><code class="file">femm/materials.py</code></td><td>Blechsorten (B–H-Kurve und Verlustdaten), Magnete, Temperatur und Kalibrierung der Materialdaten</td></tr>
+<tr><td><code class="file">dxf_import.py</code>, <code class="file">dxf_export.py</code>, <code class="file">gui/dxf_dialog.py</code></td><td>Rotor/Stator aus einer DXF-Zeichnung, Querschnitt als DXF</td></tr>
+<tr><td><code class="file">loadprofile/</code></td><td>Lastprofile: Fahrzyklen (<code class="file">cycles/</code>), Fahrzeugmodell, Lastspiele, Import, Verluste entlang des Profils</td></tr>
+<tr><td><code class="file">femm/skew.py</code></td><td>Rotor-Stufenschrägung als Mehrschnittmodell</td></tr>
+<tr><td><code class="file">femm/magnet_losses.py</code>, <code class="file">femm/sleeve.py</code>, <code class="file">femm/wedge.py</code></td><td>Wirbelstromverluste in Magneten, Bandage und Rotorkeilen</td></tr>
+<tr><td><code class="file">femm/demag.py</code>, <code class="file">femm/short_circuit.py</code></td><td>Entmagnetisierungsprüfung, dreiphasiger Kurzschluss</td></tr>
+<tr><td><code class="file">xlsx.py</code></td><td>Excel-Arbeitsmappe des Exports (ohne Fremdbibliothek)</td></tr>
+<tr><td><code class="file">femm/model.py</code></td><td>Aufbau des FEMM-Modells: Symmetrie, Halbwellensymmetrie, Netzgrößen, Stator, Rotor, Spulen, Materialien</td></tr>
+<tr><td><code class="file">femm/runner.py</code></td><td>FEMM-Sitzungen, Jobs, Parallelisierung, Ergebnis-Extraktion, Rotation, Leerlauf</td></tr>
+<tr><td><code class="file">femm/analysis.py</code></td><td>Park-Transformation, Periodenrekonstruktion, induzierte Spannung</td></tr>
+<tr><td><code class="file">femm/fluxmap.py</code></td><td>Flusskennfelder, MTPA, Induktivitäten, Drehmoment-Drehzahl-Kennlinie</td></tr>
+<tr><td><code class="file">femm/losses.py</code></td><td>Eisenverluste (Bertotti je Harmonischer), Verlustintegrale</td></tr>
+<tr><td><code class="file">femm/copper.py</code></td><td>Strang- und Erregerwiderstand, Kupferverluste</td></tr>
+<tr><td><code class="file">femm/efficiency.py</code></td><td>Verlustkennfelder, Wirkungsgradkennfelder, Betriebsstrategien</td></tr>
+<tr><td><code class="file">femm/mechanics.py</code></td><td>Rotormechanik: Sektornetz über FEMM, ebener Spannungszustand, Fliehkraft, zyklische Symmetrie</td></tr>
+<tr><td><code class="file">femm/settings.py</code></td><td>Parameter der Tabs Windings/Operating Point/Materials/Analyses/Calibration/FEMM, Analyseplan</td></tr>
+<tr><td><code class="file">femm/report.py</code></td><td>Ergebnistabelle (Abschnitte, Größen, Einheiten), CSV-Export</td></tr>
+<tr><td><code class="file">femm/plots.py</code></td><td>Ergebnisdiagramme (Feld, Kennfelder, Kennlinien, Wirkungsgrad)</td></tr>
+<tr><td><code class="file">gui/app.py</code></td><td>Hauptfenster, Schritte, Live-Berechnungen, Start der FEMM-Läufe, Projekte öffnen/speichern</td></tr>
+<tr><td><code class="file">gui/step_bar.py</code>, <code class="file">gui/topology_selector.py</code></td><td>Schrittleiste mit Zurück/Weiter; Topologieauswahl mit schematischen Knöpfen</td></tr>
+<tr><td><code class="file">gui/results_panel.py</code></td><td>Ergebnisse (Tabelle, Grafiken, Feld, Effizienz), Hintergrund-Worker, CSV- und Bildexport</td></tr>
+<tr><td><code class="file">gui/field_view.py</code>, <code class="file">gui/bh_viewer.py</code></td><td>interaktive Feldansicht (|<i>B</i>|, |<i>H</i>|, <i>A</i><sub><i>z</i></sub>, <i>J</i><sub><i>z</i></sub>, Feldlinien, Farbskala); B–H-Ansicht</td></tr>
+<tr><td><code class="file">gui/winding_panel.py</code></td><td>Wicklungsansicht (Analyse, Verschaltung, Wickelschema, Statoransicht) und die Seite der Wicklungsfaktormatrix (im Geometry-Tab)</td></tr>
+<tr><td><code class="file">gui/widgets.py</code></td><td>generisches Parameterformular, Hilfe-Knöpfe</td></tr>
+<tr><td><code class="file">gui/theme.py</code>, <code class="file">gui/analysis_style.py</code></td><td>helles/dunkles Farbschema, Stylesheet, Matplotlib-Einstellungen; Symbol und Farbe je Analyse</td></tr>
+</table>
+<a name="s-020_arch-2"></a><h2 id="s-020_arch-2">C.2&nbsp;&nbsp;Datenfluss</h2>
+<p>Den Datenfluss von den Eingaben bis zu den Ergebnissen zeigt Abbildung&nbsp;<a href="015_modelle.html#fig-dataflow">1</a> in Kapitel&nbsp;<a href="015_modelle.html#ch-models">2</a>.</p>
+<p>Wesentlich ist die Trennung zwischen <i>FEMM-Rohdaten</i> (<code>StudyResult</code>: Feldlösungen, Kennfelder, Verlustintegrale)
+und <i>abgeleiteten Größen</i>. Eisenverluste, Drehmoment-Drehzahl-Kennlinie und Wirkungsgradkennfelder werden aus den Rohdaten
+ohne neuen FEMM-Lauf neu berechnet, sobald sich Drehzahl, Verlustdaten, Zwischenkreisspannung, Schaltung (Stern/Dreieck),
+Widerstand, Wicklungstemperaturen, die Verlust- und Widerstandskalibrierung oder die Betriebsstrategie ändern. Jede abgeleitete Größe
+wird nach ihrem FEMM-Ergebnis und ihren eigenen Eingaben zwischengespeichert; die Oberfläche zeichnet nur die Teile neu, deren
+Ergebnisse sich geändert haben.</p>
+<p>Die Sitzungslogik (Eingaben vervollständigen, Kopplungen, Gültigkeit, Lauf, abgeleitete Größen) liegt oberflächenfrei in
+<code class="file">core.py</code>. Oberfläche und Skript-API nutzen sie gemeinsam und rechnen deshalb identisch.</p>
+<a name="s-020_arch-3"></a><h2 id="s-020_arch-3">C.3&nbsp;&nbsp;Parameterdefinitionen</h2>
+<p>Alle Eingaben sind als <code>Param</code>-Objekte beschrieben: Schlüssel, Beschriftung, Standardwert, Typ (<code>float</code>, <code>int</code>,
+<code>choice</code>, <code>bool</code>), Auswahlliste, Grenzen, Schrittweite, Sichtbarkeitsfunktion und Hilfetext. Die Oberfläche
+erzeugt ihre Formulare (<code>ParamForm</code>) generisch aus diesen Definitionen. Ein neuer Parameter oder ein neuer Maschinentyp
+erscheint daher automatisch in der Oberfläche. Die Sichtbarkeitsfunktion erhält die aktuellen Werte des Formulars
+(und den Maschinentyp als <code>type_id</code>), so dass z.&#8239;B. Erregerparameter nur bei EESM sichtbar sind.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="250_symbolverzeichnis.html">‹ zurück: B&nbsp;&nbsp;Symbolverzeichnis</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"></td></tr></table></body></html>

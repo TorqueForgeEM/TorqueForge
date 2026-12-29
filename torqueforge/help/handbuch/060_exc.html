@@ -1,0 +1,260 @@
+<html><head><meta charset="utf-8"><title>Betriebspunkt, Materialien und Kalibrierung</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="050_wdg.html">‹ zurück: 5&nbsp;&nbsp;Wicklung</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="070_femm.html">weiter ›: 7&nbsp;&nbsp;Das FEMM-Modell</a></td></tr></table><a name="ch-exc"></a><h1 id="ch-exc">6&nbsp;&nbsp;Betriebspunkt, Materialien und Kalibrierung</h1>
+<a name="s-060_exc-1"></a><h2 id="s-060_exc-1">6.1&nbsp;&nbsp;Der Operating-Point-Schritt</h2>
+<p>Die Wicklung (Windungen je Spule <i>N</i><sub><i>c</i></sub>, Parallelzweige <i>a</i>, Kupferfüllfaktor <i>k</i><sub><i>Cu</i></sub>, Strangwiderstand) steht im Windings-Schritt,
+der Betriebspunkt im Operating-Point-Schritt. Dieser hat vier Gruppen:</p>
+<ul><li><b class="ui">Drive Limits</b> – was der Antrieb liefern kann: größter Strangstrom <i>Î</i><sub><i>max</i></sub> (Scheitel, <code>current_max</code>,
+        Vorgabe 200&#8239;A, das Vierfache des Einzelbetriebspunkts), bei EESM und HESM kleinster und größter Erregerstrom <i>I</i><sub><i>f</i>,<i>min</i></sub>
+        (<code>field_current_min</code>, Vorgabe 0) und <i>I</i><sub><i>f</i>,<i>max</i></sub> (<code>field_current_max</code>, Vorgabe 10&#8239;A), Zwischenkreisspannung <i>U</i><sub><i>dc</i></sub> und Höchstdrehzahl <i>n</i><sub><i>max</i></sub>.
+        <b>Diese Grenzen</b>, nicht die Ströme des Einzelbetriebspunkts, bestimmen den Strombereich der Flusskennfelder
+        (0…<i>k</i><i>Î</i><sub><i>max</i></sub>, Erregerstufen <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>), den Stromwinkel-Sweep, die Verlustkennfelder, die Grenzkennlinie von
+        Drehmoment-Drehzahl-Kennlinie und Wirkungsgradkennfeld, die Verluste entlang des Lastprofils, die elektrische Grenze
+        <img src="../math/8e33b9e462158dae.png" width="44" height="20" style="vertical-align: middle"> und den Überstrom der Entmagnetisierungsprüfung. <i>U</i><sub><i>dc</i></sub> ist die Spannungsgrenze von Kennlinie und
+        Kennfeldern, <i>n</i><sub><i>max</i></sub> die Drehzahlachse von Kennlinie und Wirkungsgradkennfeld und die Bewertungsdrehzahl der Mechanik
+        (<i>k</i><sub><i>over</i></sub><i>n</i><sub><i>max</i></sub>). Wie beim Einzelbetriebspunkt stehen die Grenzströme mit ihrer Stromdichte im Leiter da: <i>Ĵ</i><sub><i>Cu</i>,<i>max</i></sub>
+        (<code>J_cu_max</code>) bzw. <i>J</i><sub><i>f</i>,<i>Cu</i>,<i>max</i></sub> (<code>J_f_cu_max</code>). Einer von beiden ist treibend, der andere folgt grau aus dem
+        Leiterquerschnitt; ein Klick auf ihn macht ihn treibend (eine feste Stromdichte bleibt dann auch bei geänderter Windungszahl
+        stehen, und <i>Î</i><sub><i>max</i></sub> folgt). <b class="ui">Details</b> zeigt die Strangspannungsgrenze <i>Û</i> und <img src="../math/3c9317ed31ae6f31.png" width="69" height="20" style="vertical-align: middle">.</li><li><b class="ui">Single Operating Point</b> – Drehzahl <i>n</i> und Ströme des Einzelbetriebspunkts, bei denen Rotation, Einzellage und Leerlauf
+        (Results › <b class="ui">Single OP</b>) gerechnet werden: <b class="ui">Stator winding – 3-phase AC</b> (Strangstrom bzw. Stromdichte, Stromwinkel <i>γ</i>) und
+        <b class="ui">Field winding – DC</b> (EESM/HESM: Erregerstrom bzw. Stromdichte im Erregerleiter). Induzierte Spannungen und Eisenverluste werden bei
+        <i>n</i> ausgewertet, ohne neuen FEMM-Lauf. Liegt der Punkt außerhalb der Antriebsgrenzen (<i>Î</i> &gt; <i>Î</i><sub><i>max</i></sub>, |<i>I</i><sub><i>f</i></sub>| &gt; <i>I</i><sub><i>f</i>,<i>max</i></sub>, <i>n</i> &gt; <i>n</i><sub><i>max</i></sub>),
+        erscheint eine Warnung.</li><li><b class="ui">Drive Temperatures</b> – Temperatur von Stator- und Erregerwicklung (Widerstände) und der Magnete mit den daraus folgenden <i>B</i><sub><i>r</i></sub> und
+        <i>H</i><sub><i>c</i></sub> (Abschnitt&nbsp;<a href="060_exc.html#sec-magtemp">6.5</a>).</li><li><b class="ui">Load Profile</b> – Fahrzyklus mit Fahrzeugmodell, Lastspiel oder importiertes Profil (Kapitel&nbsp;<a href="150_lp.html#ch-lp">15</a>).</li></ul>
+<p>Jeder Wicklungsblock zeigt eine einzeilige Zusammenfassung (Effektivstrom und Stromdichte; Erregung: <i>J</i><sub><i>f</i></sub>, <i>R</i><sub><i>f</i></sub>, <i>U</i><sub><i>f</i></sub>, <i>P</i><sub><i>f</i></sub>),
+die volle Tabelle steht hinter <b class="ui">Details</b>. Warnungen (<code>_update_op_warning</code> in <code class="file">gui/app.py</code>) erscheinen, wenn der Einzelbetriebspunkt
+außerhalb der Antriebsgrenzen liegt (<i>Î</i> &gt; <i>Î</i><sub><i>max</i></sub>, |<i>I</i><sub><i>f</i></sub>| &gt; <i>I</i><sub><i>f</i>,<i>max</i></sub>, <i>I</i><sub><i>f</i></sub> &lt; <i>I</i><sub><i>f</i>,<i>min</i></sub>, <i>n</i> &gt; <i>n</i><sub><i>max</i></sub>), wenn
+<i>I</i><sub><i>f</i>,<i>min</i></sub> außerhalb seiner Grenzen liegt, wenn der Punkt keinen Strom hat und wenn die Erregerspannung |<i>R</i><sub><i>f</i></sub><i>I</i><sub><i>f</i></sub>| beim Erregerstrom
+des Punkts oder beim größten |<i>I</i><sub><i>f</i></sub>| des Bereichs über <i>U</i><sub><i>dc</i></sub> liegt. Für Stromdichten gibt es keine Warnung mehr; die Stromdichten selbst
+stehen in den Tabellen. Ob <i>Î</i><sub><i>max</i></sub> über dem kritischen Strom liegt, sagt die Ergebnistabelle des kritischen Stroms (Kapitel&nbsp;<a href="155_demag.html#ch-demag">16</a>).</p>
+<a name="s-060_exc-2"></a><h2 id="s-060_exc-2">6.2&nbsp;&nbsp;Statorstrom und Stromdichte</h2>
+<p>Für den Stator wird <i>entweder</i> der Strangstrom <i>Î</i> <i>oder</i> die Stromdichte im Leiter <i>Ĵ</i><sub><i>Cu</i></sub> vorgegeben; beide sind <b>Scheitelwerte</b>
+(Effektivwert = Scheitelwert<img src="../math/b514899fa3bfdfe6.png" width="29" height="18" style="vertical-align: middle">) und über den Leiterquerschnitt einer Windung gekoppelt:</p>
+<p class="eq" align="center"><img src="../math/23d6f2cbb6dead5d.png" width="200" height="24"></p>
+<p>Wird <i>Ĵ</i><sub><i>Cu</i></sub> geändert, folgt <i>Î</i> = <i>Ĵ</i><sub><i>Cu</i></sub>&#8239;<i>a</i>&#8239;<i>A</i><sub><i>Cu</i></sub>; ändert sich die Wicklung, bleibt <i>Î</i> erhalten und <i>Ĵ</i><sub><i>Cu</i></sub> wird neu berechnet.</p>
+<p>Im FEMM-Modell ist jede Spulenseite (eine halbe Nut) <i>homogenisiert</i>: Sie trägt eine gleichmäßige Quellstromdichte.
+Eine Spulenseite enthält <i>N</i><sub><i>slot</i></sub>/2 Windungen (für Ein- und Zweischicht gleich), jede Windung führt <i>Î</i>/<i>a</i>:</p>
+<p class="eq" align="center"><img src="../math/0720c8d15518e152.png" width="248" height="24"></p>
+<p>(Das Backend kennt zusätzlich eine reine Stromdichte-Erregung <code>current_density</code>, die die Oberfläche nicht mehr anbietet.)</p>
+<p>Momentanwerte der drei Stränge bei Phasenwinkel <i>φ</i> (B nacheilend):</p>
+<p class="eq" align="center"><img src="../math/c5cba311bad3df2e.png" width="392" height="20"></p>
+<p>Die Spulenseite einer Phase mit Vorzeichen <i>σ</i> erhält <i>J</i> = <i>σ</i>&#8239;<i>Ĵ</i>cos&#8239;(<i>φ</i>−120°<i>k</i>).</p>
+<p><b>Stromwinkel</b>: In der Oberfläche immer <i>γ</i> im Rotorkoordinatensystem (gemessen von der q-Achse). <i>φ</i> relativ zu Phase A
+ist ausgeblendet; Skripte können ihn noch setzen (<code>current_angle_reference=&quot;phase_a&quot;</code>), Projekte mit <i>φ</i> werden beim Öffnen auf
+<i>γ</i> umgerechnet. Die Umrechnung erfolgt mit der d-Achsen-Lage <i>θ</i> aus Kapitel&nbsp;<a href="090_dq.html#ch-dq">8</a>:</p>
+<p class="eq" align="center"><img src="../math/f221606064e708f9.png" width="113" height="16"></p>
+<a name="sec-waveform"></a><h3 id="sec-waveform">6.2.1&nbsp;&nbsp;Stromform des Einzelbetriebspunkts</h3>
+<p>Für den Einzelbetriebspunkt (Einzelposition, Rotation und ihre Kupfer- und AC-Verluste) kann statt der Sinusform eine andere Stromform
+vorgegeben werden: <b class="ui">Current waveform</b> unter <b class="ui">Stator winding – 3-phase AC</b> (<code class="file">waveform.py</code>).
+Phase A führt <i>i</i><sub><i>A</i></sub> = <i>Î</i>&#8239;<i>w</i>(<i>φ</i>), die Phasen B und C dieselbe Form um 120° und 240° später; <i>φ</i> ist wie
+oben der Phasenwinkel der Stromreferenz, also der Winkel, bei dem ein Sinusstrom seinen Scheitel hätte. Der Stromwinkel <i>γ</i>
+verschiebt damit jede Form wie den Sinus; eine zu <i>φ</i> = 0 symmetrische Form behält ihre Grundschwingung bei <i>γ</i>.</p>
+<ul>
+<li><b class="ui">Sinusoidal</b>: <i>w</i> = cos&#8239;<i>φ</i> (Vorgabe).</li>
+<li><b class="ui">Block</b>: <i>w</i> = ±1 über die Leitdauer <i>β</i> (<b class="ui">Conduction width</b>) um 0° bzw. 180°, dazwischen 0;
+an einer Flanke der Mittelwert ½. <i>β</i> = 120° ist die Blockkommutierung eines bürstenlosen Gleichstromantriebs (Grundschwingung
+<img src="../math/ec5b97f90ff9c636.png" width="117" height="18" style="vertical-align: middle">, Effektivwert <img src="../math/2933431ffc4485b7.png" width="44" height="20" style="vertical-align: middle">), <i>β</i> = 180° ein Rechteck.</li>
+<li><b class="ui">Trapezoidal</b>: ±1 über das Dach <i>β</i><sub><i>flat</i></sub>, lineare Flanken bis 0 bei ±<i>β</i>/2.</li>
+<li><b class="ui">Sinusoidal + harmonics</b>: <img src="../math/ab75cde8ca79ad9f.png" width="186" height="28" style="vertical-align: middle"> mit Ordnung <i>n</i>, Amplitude
+<i>a</i><sub><i>n</i></sub> (bezogen auf die Grundschwingung) und Phase <i>φ</i><sub><i>n</i></sub>, z.&#8239;B. die Umrichteroberschwingungen <i>n</i> = 5,7.</li>
+<li><b class="ui">Custom table</b>: Punkte (<i>θ</i>,&#8239;<i>i</i><sub><i>A</i></sub>) in p.u. von <i>Î</i> über eine elektrische Periode, linear interpoliert und
+periodisch fortgesetzt; zwei Punkte mit gleichem <i>θ</i> bilden einen Sprung (an der Sprungstelle der Mittelwert). Mit vier Spalten
+(<i>θ</i>,&#8239;<i>i</i><sub><i>A</i></sub>,&#8239;<i>i</i><sub><i>B</i></sub>,&#8239;<i>i</i><sub><i>C</i></sub>) bekommt jede Phase ihren eigenen Verlauf (z.&#8239;B. unsymmetrische Ströme). Der Editor (<b class="ui">Edit Table…</b>)
+bietet Vorlagen (120°-Block, Rechteck, Trapez, Sechsstufen-Strom, Sinus), CSV-Import und -Export, Einfügen aus einer Tabellenkalkulation und eine Vorschau der drei Ströme.</li>
+</ul>
+<p><i>Î</i> skaliert <i>w</i> unverändert: Bei Block, Trapez und einer auf 1 normierten Tabelle ist es der Scheitelwert, bei
+<b class="ui">Sinusoidal + harmonics</b> die Grundschwingungsamplitude. Unter dem Formular stehen Scheitel, Effektivwert, Grundschwingung (Amplitude und Phase)
+und Klirrfaktor der eingestellten Form; die Warnung zu den Antriebsgrenzen prüft den tatsächlichen Scheitel gegen <i>Î</i><sub><i>max</i></sub>.
+Summieren sich die drei Ströme nicht zu null (z.&#8239;B. Rechteck mit <i>β</i> = 180°, Vielfache von 3 bei den Oberschwingungen),
+weist das Programm darauf hin: Ein Nullsystem kann in Sternschaltung ohne Sternpunktleiter nicht fließen, FEMM prägt die Ströme trotzdem ein.</p>
+<p>Die Kupferverluste der Rotation folgen ohnehin aus den eingeprägten Strömen (<img src="../math/12c87c423e301c72.png" width="90" height="21" style="vertical-align: middle">, <code>copper_losses</code>
+in <code class="file">core.py</code>), der Effektivwert der Form geht damit richtig ein. Symmetrien: Die 1/6-Perioden-Rekonstruktion und die Halbperiode
+der Rotation setzen voraus, dass auch die Stromform sie besitzt (<i>i</i>(<i>φ</i> + 180°) = −<i>i</i>(<i>φ</i>) bzw.
+<i>i</i><sub><i>A</i></sub>(<i>φ</i> + 60°) = −<i>i</i><sub><i>B</i></sub>(<i>φ</i>), ...). Block, Trapez und Oberschwingungen ungerader Ordnung erfüllen das; sonst wird die Rotation über eine volle
+Periode ohne Halbierung gelöst (die Lösungszahl im Analyses-Tab zeigt es). Flusskennfelder, Verlustkennfelder, Wirkungsgradkennfeld, Stromwinkel-Sweep,
+Entmagnetisierungsprüfung, Simulationsmodell und die AC-Verlust-Kennfelder bleiben sinusförmig – die d-q-Beschreibung setzt das voraus. Eine geänderte Stromform
+macht nur Einzelposition, Rotation und die AC-Verluste des Betriebspunkts veraltet. Geprüft mit FEMM an der SPMSM-Vorlage (<code class="file">tests/test_waveform.py</code>):
+die Tabelle des 120°-Blocks liefert dieselben Momente wie die erzeugte Blockform, die eingeprägten Ströme entsprechen <i>Î</i>&#8239;<i>w</i>(<i>φ</i>).</p>
+<p><b>Kupferfüllfaktor</b> <i>k</i><sub><i>Cu</i></sub>: Leiterquerschnitt je Windung <i>A</i><sub><i>Cu</i></sub> = <i>k</i><sub><i>Cu</i></sub><i>A</i><sub><i>slot</i></sub>/<i>N</i><sub><i>slot</i></sub> (mit <i>A</i><sub><i>slot</i></sub> = 2<i>A</i><sub><i>side</i></sub>),
+äquivalenter Drahtdurchmesser <img src="../math/1a62b55736d02035.png" width="84" height="20" style="vertical-align: middle">. Der Windings-Schritt zeigt die Wicklungsdaten, der Operating-Point-Schritt die Ströme und Stromdichten
+(Scheitel und Effektivwert) jeweils als Tabelle.</p>
+<a name="s-060_exc-4"></a><h2 id="s-060_exc-4">6.3&nbsp;&nbsp;Erregerwicklung (EESM, HESM)</h2>
+<p>Die Erregerspule einer Polseite hat die Fläche <i>A</i><sub><i>f</i></sub> (aus der Geometrie). Mit <i>N</i><sub><i>f</i></sub> Windungen je Pol und Erregerstrom <i>I</i><sub><i>f</i></sub>:</p>
+<p class="eq" align="center"><img src="../math/16648cef59b9b8fb.png" width="190" height="17"></p>
+<p><i>N</i><sub><i>f</i></sub> und <i>k</i><sub><i>Cu</i>,<i>f</i></sub> stehen im Windings-Schritt, der Gleichstrom <i>I</i><sub><i>f</i></sub> im Operating-Point-Schritt. Wie beim Stator ist er mit der Stromdichte im
+Erregerleiter <i>J</i><sub><i>f</i>,<i>Cu</i></sub> = <i>I</i><sub><i>f</i></sub>/<i>A</i><sub><i>f</i>,<i>Cu</i></sub>, <i>A</i><sub><i>f</i>,<i>Cu</i></sub> = <i>k</i><sub><i>Cu</i>,<i>f</i></sub><i>A</i><sub><i>f</i></sub>/<i>N</i><sub><i>f</i></sub> gekoppelt: Eine der beiden Größen wird vorgegeben. Die gegen den Uhrzeigersinn liegende Seite eines Nordpols führt + <i>J</i><sub><i>f</i></sub>, die andere −<i>J</i><sub><i>f</i></sub>; bei Südpolen umgekehrt.
+Die über die Spule homogenisierte Stromdichte ist <i>J</i><sub><i>f</i></sub> = <i>k</i><sub><i>Cu</i>,<i>f</i></sub>&#8239;<i>J</i><sub><i>f</i>,<i>Cu</i></sub>. Erregerwiderstand und Kupfermasse folgen aus der mittleren
+Windungslänge mit dem Wickelkopffaktor der Erregerwicklung <i>k</i><sub><i>ew</i>,<i>f</i></sub> (<code>cu_end_factor_field</code>, Vorgabe 1; Windings-Schritt, Kapitel&nbsp;<a href="130_cu.html#ch-cu">12</a>);
+er wird live ausgewertet, die FEMM-Ergebnisse bleiben gültig.</p>
+<p><b>Erregerstrombereich <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>.</b> Unter <b class="ui">Drive Limits</b> steht neben <i>I</i><sub><i>f</i>,<i>max</i></sub> der kleinste
+Erregerstrom <i>I</i><sub><i>f</i>,<i>min</i></sub> (<code>field_current_min</code>, Vorgabe 0). Kennfelder, Strategien, Drehmoment-Drehzahl und
+Entmagnetisierungsprüfung nutzen <i>i</i><sub><i>f</i></sub> = <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>; die Erregerstufen behalten die Stufenweite der Voreinstellung,
+beide Enden und <i>i</i><sub><i>f</i></sub> = 0 (wenn im Bereich) sind Stufen. Für jede Maschine mit Erregerwicklung gilt
+−<i>I</i><sub><i>f</i>,<i>max</i></sub> ≤ <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; <i>I</i><sub><i>f</i>,<i>max</i></sub> (<code>field_range_problem</code> in <code class="file">femm/model.py</code>). Ein positiver Wert ist eine
+Mindesterregung, die der Antrieb hält. Ein negativer Wert braucht einen Vierquadranten-Steller (H-Brücke), der den Erregerstrom umkehren kann:
+<b>EESM</b> – das Rotorfeld kehrt sich um (z.&#8239;B. für ein Simulationsmodell mit inversen Flusskennfeldern über beide Vorzeichen von <i>i</i><sub><i>f</i></sub>,
+Kapitel&nbsp;<a href="165_sim.html#ch-sim">18</a>); <b>HESM</b> – ein negativer Erregerstrom schwächt Magnete in <b class="ui">aiding</b>-Polung (Feldschwächung
+über den Rotor: mehr Moment und Leistung bei hoher Drehzahl), aber die Magnete sind auch dem entmagnetisierenden Ende ausgesetzt (Kapitel&nbsp;<a href="155_demag.html#ch-demag">16</a>). Werte
+außerhalb dieser Grenzen sind benannte Fehler. Die Erregerkupferverluste <i>R</i><sub><i>f</i></sub><i>i</i><sub><i>f</i></sub><sup>2</sup> sind symmetrisch, die Warnung zur Erregerspannung
+prüft das größte |<i>R</i><sub><i>f</i></sub><i>I</i><sub><i>f</i></sub>| gegen <i>U</i><sub><i>dc</i></sub>. Eine Änderung von <i>I</i><sub><i>f</i>,<i>min</i></sub> macht Flusskennfelder, Verlustkennfelder,
+Stromwinkel-Sweep und Entmagnetisierung veraltet, nicht die Rotation.</p>
+<p><b>Magnete und d-Achse der HESM.</b> Die Magnete verstärken die Erregerwicklung bei positivem Erregerstrom; ein negativer
+Erregerstrom (<i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; 0) schwächt sie. Die d-Achse ist die Achse von Erregerwicklung und Magneten, für jeden Erregerstrom
+dieselbe.
+Die 2D-Detailergebnisse (MTPA, Induktivitäten) gelten bei der stärksten Erregung <i>I</i><sub><i>f</i>,<i>max</i></sub>. Überwiegt die
+Erregerwicklung bei negativem Erregerstrom die Magnete, kehrt sich der Leerlauffluss um (<i>ψ</i><sub><i>d</i></sub> &lt; 0): Diese Stufen liefern im
+Motorquadranten kein positives Moment, die Strategien wählen den Erregerstrom aber im ganzen Bereich. Den Leerlauffluss je Stufe
+nennen die Flusskennfelder, den an beiden Enden des Bereichs die Entmagnetisierungsprüfung.</p>
+<a name="s-060_exc-5"></a><h2 id="s-060_exc-5">6.4&nbsp;&nbsp;Materialien</h2>
+<p>Der Materials-Tab listet alle Bauteile der gewählten Maschine (nur vorhandene):</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Bauteil</b></th><th><b>Material und Modell</b></th></tr>
+<tr><td>Stator-/Rotorblech</td><td>je eine Blechsorte: B–H-Kurve <i>und</i> Eisenverlustdaten gekoppelt (Abschnitt&nbsp;<a href="060_exc.html#sec-lam">6.4.1</a>); linear <i>μ</i><sub><i>r</i></sub> oder eigene B–H-Kurve aus der Materialdatenbank</td></tr>
+<tr><td>Statorwicklung</td><td>homogenisiert, <i>μ</i><sub><i>r</i></sub> = 1; Leiter Kupfer oder Aluminium (Widerstand)</td></tr>
+<tr><td>Nutöffnung, Keil</td><td>Luft, <i>μ</i><sub><i>r</i></sub> = 1</td></tr>
+<tr><td>Luftspalt</td><td>Luft; enthält das Luftspaltelement</td></tr>
+<tr><td>Permanentmagnete</td><td>Sorten der Materialdatenbank (unbekannte Sortennamen werden abgewiesen): gesintertes NdFeB (72 Sorten, nach Temperaturklasse N, M, H, SH, UH, EH, AH gegliedert; X/Z: kleineres <i>α</i><sub><i>Br</i></sub>) und gesinterte Hartferrite (25 anisotrope Y-Sorten nach SJ/T 10410, gegliedert in Standard und H/BH mit erhöhter Koerzitivfeldstärke; Isolator, also keine Magnetverluste; <i>α</i><sub><i>HcJ</i></sub> &gt; 0: kritisch bei Kälte – die Prüfung über der Temperatur reicht bis −40&#8239;°C) mit <i>B</i><sub><i>r</i></sub>, <i>μ</i><sub><i>r</i></sub>, <i>H</i><sub><i>cJ</i></sub>, Temperaturkoeffizienten, Leitfähigkeit (Magnetverluste) und Dichte der Sorte (Masse, Trägheit, Mechanik; Datenblatt per <b>Data sheet</b>) oder eigene Werte: <i>H</i><sub><i>c</i></sub> = <i>B</i><sub><i>r</i></sub>/(<i>μ</i><sub>0</sub><i>μ</i><sub><i>r</i></sub>), lineare Entmagnetisierungskennlinie; Segmentierung über Breite und Länge</td></tr>
+<tr><td>Erregerwicklung</td><td>homogenisiert, <i>μ</i><sub><i>r</i></sub> = 1; Leiter Kupfer oder Aluminium</td></tr>
+<tr><td>Welle</td><td>nichtmagnetisch (Luft) oder Stahl 1010; Welle-Nabe-Verbindung (freie Bohrung, Pressverband, verklebt) für die Mechanik (Kapitel&nbsp;<a href="160_mech.html#ch-mech">17</a>)</td></tr>
+<tr><td>Bandage (SPM, wahlweise)</td><td>Werkstoff mit Leitfähigkeit (Bandagenverluste), Dichte, <i>E</i>, <i>ν</i>, Festigkeit und Übermaß</td></tr>
+<tr><td>Rotorkeile, Polseparatoren (EESM)</td><td>ein Werkstoff der Keil-Datenbank (13 Werkstoffe mit typischen Werten, gegliedert in isolierend,
+magnetisch, metallisch; Datenblatt per <b>Data sheet</b>) oder eigene Werte: konstantes <i>μ</i><sub><i>r</i></sub> im FEMM-Modell, Leitfähigkeit für
+die Keilverluste (Abschnitt&nbsp;<a href="100_static.html#sec-wedgeloss">9.4.5</a>), Dichte, <i>E</i>, <i>ν</i> und Festigkeit für die Mechanik</td></tr>
+<tr><td>Barrieren, Lücken, Aussparungen</td><td>Luft</td></tr>
+</table>
+<p>Beim Überfahren oder Ändern eines Materials wird das zugehörige Bauteil im Querschnitt hervorgehoben (<code>MaterialGroup.regions</code>).</p>
+<a name="sec-lam"></a><h3 id="sec-lam">6.4.1&nbsp;&nbsp;Blechsorten: B–H-Kurve und Verlustdaten gekoppelt</h3>
+<p>Stator und Rotor wählen je eine <b>Blechsorte</b> (<code class="file">femm/materials.py</code>). Eine Sorte ist <i>ein</i> Werkstoff: Ihre B–H-Kurve geht in das
+FEMM-Modell, ihre Verlustdaten (Blechdicke <i>d</i>, Leitfähigkeit <i>σ</i>, Dichte <i>ρ</i>, spezifischer Verlust <i>P</i><sub><i>ref</i></sub> bei <i>B</i><sub><i>ref</i></sub>/<i>f</i><sub><i>ref</i></sub>, Stapelfaktor <i>k</i><sub><i>s</i></sub>)
+in die Eisenverluste. Die Materialdatenbank hat 30 generische Sorten (22 nichtkornorientierte Elektrobleche, 8 Kobalt-Eisen-Sorten), jede mit
+berechneter typischer Neukurve und an berechnete typische Verluste angepassten Koeffizienten; Vorgabe ist <code>m330-35a</code> mit dem Verlustmodell
+<i>Bertotti, Koeffizienten über <i>B</i></i> (<code>bertotti_b</code>). Für <i>Linear <i>μ</i><sub><i>r</i></sub></i> und <i>Custom</i> hat jedes Blech zusätzlich
+seinen eigenen Hystereseexponenten <i>α</i> und Excess-Koeffizienten <i>k</i><sub><i>e</i></sub>.</p>
+<p><b>Stapelfaktor</b> <i>k</i><sub><i>s</i></sub> (Eisenanteil des Pakets; die Wahl einer Sorte setzt einen typischen Wert für ihre Blechdicke):
+<i>ein</i> Wert für alles. Er ist die Blechfüllung des FEMM-Stahls,</p>
+<p class="eq" align="center"><img src="../math/c82a32cfe8ce5d64.png" width="204" height="16"></p>
+<p>skaliert die Eisenmasse (<i>k</i><sub><i>s</i></sub><i>ρ</i><i>V</i>), und die Eisenverluste verwenden die Induktion im Stahl <i>B</i>/<i>k</i><sub><i>s</i></sub> statt des Paketmittels, das FEMM liefert.
+Eine Änderung erfordert einen neuen FEMM-Lauf.</p>
+<ul><li><b>Sorten der Materialdatenbank</b> (<code class="file">torqueforge/materials</code>): nichtkornorientierte Elektrobleche
+        (M235-35A … M940-50A, HP-Sorten, dünne NO-Sorten 0,20–0,35&#8239;mm) und Kobalt-Eisen-Legierungen (berechnete typische Werte generischer Sorten). Typische
+        Neukurve (für FEMM in die Sättigung fortgesetzt) und Verlustkoeffizienten, angepasst an die typischen Verluste <i>P</i>(<i>B</i>,<i>f</i>)
+        (50&#8239;Hz … 2&#8239;kHz). <b>Data sheet</b> öffnet das Datenblatt der Sorte (Kenndaten, Datenbasis, B–H-Kurve,
+        Verlustkurven mit Fit, alle Koeffizienten). <b>Loss model</b>: Bertotti mit Koeffizienten über <i>B</i>, angepasst an alle
+        Datenpunkte (Vorgabe), oder mit konstanten Koeffizienten (angepasst bis 1,5&#8239;T), auch mit klassischem <i>k</i><sub><i>c</i></sub>. Die Info
+        zur Sorte nennt den Fitfehler jedes Modells (poor fit markiert) und bis zu welchem <i>B</i> die Daten reichen.</li><li><b>Linear <i>μ</i><sub><i>r</i></sub></b> und <b>Custom</b> (B–H-Kurve eines Materials der Datenbank): Verlustdaten wie eingegeben.</li></ul>
+<p>Statorzähne und -joch werden mit dem Statorblech ausgewertet, der Rotor mit dem Rotorblech (Rotation, Verlustkennfeld, Wirkungsgrad);
+die Verlustintegrale des Rotors verwenden dessen <i>α</i>. Die Dichte des Rotorblechs geht in die Mechanik ein.
+Ein Wechsel zwischen Sorten mit derselben B–H-Kurve und demselben Stapelfaktor behält die FEMM-Ergebnisse; nur die Verluste werden live neu berechnet.</p>
+<p><b>Show B–H</b> schaltet die rechte Seite auf die Ansicht <b class="ui">B–H Curves</b>: die B–H-Kurven von Stator- und Rotorblech bzw. die
+Entmagnetisierungsgeraden <i>B</i> = <i>μ</i><sub>0</sub><i>μ</i><sub><i>r</i></sub>(<i>H</i> + <i>H</i><sub><i>c</i></sub>) der Magnete (Umschalter in der Ansicht; <i>H</i>-Achse linear, wahlweise logarithmisch).
+Jedes Bauteil hat eine Farbe; die Datenblattkurve ist gestrichelt (oben liegend), die kalibrierte Kurve durchgezogen, bei Magneten
+ebenso die Referenz ohne <i>k</i><sub><i>Br</i></sub>. Beim Überfahren eines Eintrags in einer
+Materialliste erscheint dessen Kurve als Vorschau (die Ansicht wechselt dabei zur passenden Art); die verwendeten Kurven werden leicht ausgegraut.</p>
+<a name="sec-magtemp"></a><h2 id="sec-magtemp">6.5&nbsp;&nbsp;Magnettemperatur</h2>
+<p>Bei PM-Maschinen folgt die Remanenz der Magnettemperatur <i>T</i><sub><i>M</i></sub> (Operating Point) mit dem reversiblen Temperaturkoeffizienten <i>α</i><sub><i>Br</i></sub>
+des Magneten (Materials; Standard −0,12&#8239;%/K für NdFeB, SmCo etwa −0,035&#8239;%/K, Ferrit etwa −0,2&#8239;%/K):</p>
+<p class="eq" align="center"><img src="../math/5dd3928822d0e35e.png" width="385" height="21"></p>
+<p>Die lineare Entmagnetisierungsgerade behält ihre Permeabilität <i>μ</i><sub><i>r</i></sub>, <i>H</i><sub><i>c</i></sub> folgt <i>B</i><sub><i>r</i></sub>. Bibliotheks- und eigene Werte gelten als
+20-°C-Werte; <i>k</i><sub><i>Br</i></sub> ist der Remanenzfaktor der Kalibrierung. Die Magnettemperatur geht in das FEMM-Modell ein (eine Änderung verwirft die Ergebnisse).
+Die B–H-Ansicht zeigt die Gerade bei der Magnettemperatur.</p>
+<a name="sec-lossmodels"></a><h2 id="sec-lossmodels">6.6&nbsp;&nbsp;Verlustmodelle (Loss Models)</h2>
+<p>Der Tab <b class="ui">Loss Models</b> sammelt alle Eingaben, die bestimmen, wie die Verluste gerechnet werden:</p>
+<ul>
+<li><b>Iron Losses</b>: die Auswertung (<b class="ui">Iron-loss evaluation</b>: harmonische Überlagerung, Zeitbereich mit Rainflow oder mit der Lavers-Korrektur und deren Faktor
+<i>k</i><sub><i>L</i></sub>, Abschnitt&nbsp;<a href="100_static.html#sec-iron-time">9.4.2</a>), je Blech das Verlustmodell und die Verlustdaten (bei eigenen Daten) sowie der Verlustfaktor <i>k</i><sub><i>Fe</i></sub>, darunter die wirksamen Koeffizienten.</li>
+<li><b>Phase Resistance (Copper Losses)</b> und <b>AC Winding Losses</b> mit den Faktoren <i>k</i><sub><i>R</i></sub>, <i>k</i><sub><i>Rf</i></sub> und <i>k</i><sub><i>AC</i>,<i>cal</i></sub>.</li>
+<li><b>Magnet Losses</b> (Leitfähigkeit, Segmentierung, <i>k</i><sub><i>PM</i></sub>), <b>Sleeve Losses</b> und <b>Wedge Losses</b> (Leitfähigkeit eigener Materialien, <i>k</i><sub><i>SL</i></sub>, <i>k</i><sub><i>WD</i></sub>), soweit die Maschine diese Teile hat.</li>
+<li><b>Mechanical Losses</b>: Lagerreibung und Luftreibung (Abschnitt&nbsp;<a href="060_exc.html#sec-friction">6.6.1</a>).</li>
+</ul>
+<p>Die Sorten und Materialien selbst wählt der Materials-Tab; die Werte sind dieselben wie dort und im Calibration-Tab und werden im Projekt an derselben Stelle gespeichert.
+Nicht modelliert sind Umrichterverluste und PWM-Oberschwingungen sowie Zusatzverluste. In TorqueForge&nbsp;3D (Axial- und Transversalfluss) zeigt der Tab nur die Kupferverluste.</p>
+<a name="sec-friction"></a><h3 id="sec-friction">6.6.1&nbsp;&nbsp;Mechanische Verluste (Reibung, Lüftung)</h3>
+<p>Die mechanischen Verluste <i>P</i><sub><i>fw</i></sub>(<i>n</i>) hängen nur von der Drehzahl ab, nicht vom Strom. Sie verschieben daher keinen Betriebspunkt einer Strategie und werden wie die Eisenverluste zur
+Summe addiert: am Arbeitspunkt (Ergebnis <i>mechanical</i>, Bremsmoment <i>P</i>/Ω) und in jeder Zelle des Wirkungsgradkennfelds (<i>P</i><sub><i>in</i></sub> = <i>T</i>Ω + <i>P</i><sub><i>loss</i></sub>,
+im Generatorbetrieb <i>P</i><sub><i>el</i></sub> = <i>T</i>Ω−<i>P</i><sub><i>loss</i></sub>), live und ohne neuen Lauf. Die Fahrzyklus-Auswertung zählt sie mit (<i>E_fw</i>), unterhalb der ersten Kennfeldspalte bei der tatsächlichen Drehzahl.
+<b class="ui">Mechanical losses</b> wählt das Modell:</p>
+<ul>
+<li><b>Off</b> (Standard): keine mechanischen Verluste.</li>
+<li><b>Estimate</b> (aus der Geometrie): Lager nach Palmgren (lastunabhängiger Anteil) je Lager</li>
+</ul>
+<p class="eq" align="center"><img src="../math/6c69d16920ed5957.png" width="676" height="18"></p>
+<p>mit der kinematischen Viskosität <i>ν</i> des Schmierstoffs bei Betriebstemperatur [mm²/s], <i>n</i> in min⁻¹ und dem mittleren Lagerdurchmesser <i>d</i><sub><i>m</i></sub> = (<i>d</i> + <i>D</i>)/2 [mm].
+Die Lagerbohrung <i>d</i> folgt aus der Welle: 80&#8239;% des Wellendurchmessers am Blechpaket (der abgesetzte Lagersitz), abgerundet auf ein Vielfaches von 5&#8239;mm (Außenläufer: die feste Achse in der Statorbohrung);
+mit dem Außendurchmesser eines Rillenkugellagers der Reihe 62, <i>D</i> ≈ 1,6&#8239;<i>d</i> + 15 mm, ist <i>d</i><sub><i>m</i></sub> ≈ 1,3&#8239;<i>d</i> + 7,5 mm.
+Standard: zwei Lager, <i>f</i><sub>0</sub> = 1 (Rillenkugellager mit Fett etwa 0,7 … 2), <i>ν</i> = 20&#8239;mm²/s. Der Lastanteil <i>M</i><sub>1</sub> = <i>f</i><sub>1</sub><i>P</i><sub>1</sub><i>d</i><sub><i>m</i></sub> (Rotorgewicht) ist vernachlässigt.
+Dazu die Luftreibung im Luftspalt (Taylor-Couette-Strömung, Bilgen und Boulos) und an den beiden Stirnseiten des Rotors (rotierende Scheibe):</p>
+<p class="eq" align="center"><img src="../math/f303b3f2df9a20b7.png" width="592" height="25"></p>
+<p><i>C</i><sub><i>d</i></sub> = 10&#8239;(<i>δ</i>/<i>r</i>)<sup>0,3</sup>/Re<sub><i>δ</i></sub> (Re<sub><i>δ</i></sub> &lt; 64), 2&#8239;(<i>δ</i>/<i>r</i>)<sup>0,3</sup>/Re<sub><i>δ</i></sub><sup>0,6</sup> (&lt; 500), 1,03&#8239;(<i>δ</i>/<i>r</i>)<sup>0,3</sup>/Re<sub><i>δ</i></sub><sup>0,5</sup> (&lt; 10⁴),
+sonst 0,065&#8239;(<i>δ</i>/<i>r</i>)<sup>0,3</sup>/Re<sub><i>δ</i></sub><sup>0,2</sup>; <i>C</i><sub><i>M</i></sub> = max&#8239;(3,87/Re<sub><i>r</i></sub><sup>0,5</sup>, 0,146/Re<sub><i>r</i></sub><sup>0,2</sup>) (laminar oder turbulent, der größere Wert: stetig, turbulent ab Re<sub><i>r</i></sub> ≈ 5,5·10<sup>4</sup>).
+<i>r</i>: Rotorradius am Luftspalt, <i>δ</i>: Luftspalt, <i>L</i>: Paketlänge, <i>r</i><sub><i>i</i></sub>,<i>r</i><sub><i>o</i></sub>: innerer und äußerer Radius der Stirnflächen; Luft bei etwa 60&#8239;°C
+(<i>ρ</i> = 1,06&#8239;kg/m³, <i>μ</i> = 2,0·10<sup>−5</sup>&#8239;Pa&#8239;s). Der Rauigkeitsfaktor <i>k</i><sub><i>r</i></sub> ist 1 für einen glatten Zylinder, bei genuteten oder ausgeprägten Rotoren etwa 1,5 … 2,5; 0 lässt die Luftreibung weg.
+Dichtungen, Lüfter und Ölreibung sind nicht enthalten. Die Standard-SPMSM (Wellendurchmesser 70&#8239;mm, also <i>d</i> = 55&#8239;mm) hat so etwa 120&#8239;W bei 5000&#8239;min⁻¹ und 400&#8239;W bei 10&#8239;000&#8239;min⁻¹, überwiegend Lagerreibung.</p>
+<ul>
+<li><b>Loss curve (table)</b>: eine Tabelle aus Drehzahl [min⁻¹] und Verlust [W], z.&#8239;B. aus einem Auslaufversuch (<b class="ui">Edit Loss Curve…</b>). Sie startet mit der Schätzung, die sich im Editor jederzeit wieder einsetzen lässt.
+Zwischen den Punkten linear, <i>P</i>(0) = 0 sofern nicht angegeben, oberhalb des letzten Punkts ein Potenzgesetz durch die letzten beiden (Exponent 1 … 3).</li>
+</ul>
+<p><b class="ui">Show Mechanical Losses</b> zeigt die Verluste rechts im Reiter <b class="ui">Mechanical Losses</b> über der Drehzahl: die Schätzung nach Anteilen (Lager, Luftspalt, Stirnseiten) gestapelt bzw. die Verlustkurve mit ihren Punkten und der Schätzung zum Vergleich, darunter das Schleppmoment <i>P</i>/Ω. Markiert sind die Drehzahl des Arbeitspunkts und die Maximaldrehzahl. Sind die mechanischen Verluste aus, zeigt der Reiter die Schätzung blass als Vorschau – sie geht dann in keine Summe ein.</p>
+<p>Im Skript: <code>model.set_mechanical_losses("estimate", bearing_friction_factor=1.5)</code>, <code>model.set_mechanical_losses("table", curve=[(5000, 80), (10000, 250)])</code>, <code>model.mechanical_losses(n)</code>.</p>
+<a name="sec-cal"></a><h2 id="sec-cal">6.7&nbsp;&nbsp;Kalibrierung</h2>
+<p>Der Calibration-Tab enthält Faktoren auf die Materialdaten, um das Modell an Messungen anzupassen (1 = Materialdaten unverändert,
+nach unten auf 0,05 begrenzt, <i>k</i><sub><i>Br</i></sub> auf 0,1, ohne obere Grenze). Neben dem Tab öffnet sich die B–H-Ansicht mit den kalibrierten Kurven. Die Verlust- und Widerstandsfaktoren werden im Tab <b class="ui">Loss Models</b> bearbeitet (Abschnitt&nbsp;<a href="060_exc.html#sec-lossmodels">6.6</a>); der Calibration-Tab zeigt nur noch die Sättigungs- und Remanenzfaktoren.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Gruppe</b></th><th><b>Faktor</b></th><th><b>wirkt auf</b></th><th><b>neuer Lauf</b></th></tr>
+<tr><td>Statorblech</td><td>Sättigung <i>k</i><sub><i>H</i></sub></td><td>Feldstärke, die die Polarisation des Statorblechs braucht: <i>B</i> = <i>J</i>(<i>H</i>/<i>k</i><sub><i>H</i></sub>) + <i>μ</i><sub>0</sub><i>H</i>, der Vakuumanteil <i>μ</i><sub>0</sub><i>H</i> unskaliert (lineares Blech: <i>μ</i><sub><i>r</i></sub>/<i>k</i><sub><i>H</i></sub>)</td><td>ja</td></tr>
+<tr><td>Statorblech</td><td>Eisenverluste <i>k</i><sub><i>Fe</i></sub></td><td>alle Eisenverluste des Stators (Hysterese, Wirbelstrom, Excess)</td><td>nein, live</td></tr>
+<tr><td>Rotorblech</td><td>Sättigung <i>k</i><sub><i>H</i></sub></td><td>ebenso für die B–H-Kurve des Rotors</td><td>ja</td></tr>
+<tr><td>Rotorblech</td><td>Eisenverluste <i>k</i><sub><i>Fe</i></sub></td><td>alle Eisenverluste des Rotors</td><td>nein, live</td></tr>
+<tr><td>Magnete (PM)</td><td><i>k</i><sub><i>Br</i></sub></td><td>Remanenz nach der Temperaturkorrektur, <i>H</i><sub><i>c</i></sub> folgt</td><td>ja</td></tr>
+<tr><td>Magnete (PM)</td><td>Magnetverluste <i>k</i><sub><i>PM</i></sub></td><td>Wirbelstromverluste der Magnete (z.&#8239;B. PWM-Stromwelligkeit und Feldrückwirkung, nicht im Modell)</td><td>nein, live</td></tr>
+<tr><td>Bandage</td><td>Bandagenverluste <i>k</i><sub><i>SL</i></sub></td><td>Wirbelstromverluste der Bandage</td><td>nein, live</td></tr>
+<tr><td>Rotorkeile (EESM)</td><td><i>k</i><sub><i>WD</i></sub></td><td>Wirbelstromverluste der Rotorkeile und Polseparatoren</td><td>nein, live</td></tr>
+<tr><td>Wicklungen</td><td><i>k</i><sub><i>R</i></sub>, <i>k</i><sub><i>Rf</i></sub></td><td>geschätzter Strang- und Erregerwiderstand (Kupferverluste, Spannungsabfall, Erregerspannung)</td><td>nein, live</td></tr>
+</table>
+<p><i>k</i><sub><i>H</i></sub> &gt; 1 bedeutet mehr Feldstärke für dieselbe Induktion, der Stahl sättigt früher (z.&#8239;B. Schädigung durch Stanzen und Pressen).
+<i>k</i><sub><i>Fe</i></sub> ist ein Bearbeitungszuschlag (typisch 1,2 … 2). Ein manuell vorgegebener Strangwiderstand wird unverändert verwendet.
+Projekte speichern Kalibrierung und Magnettemperatur.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="050_wdg.html">‹ zurück: 5&nbsp;&nbsp;Wicklung</a></td><td width="20%" align="center"><a href="index.html">Inhalt</a></td><td width="40%" align="right"><a href="070_femm.html">weiter ›: 7&nbsp;&nbsp;Das FEMM-Modell</a></td></tr></table></body></html>

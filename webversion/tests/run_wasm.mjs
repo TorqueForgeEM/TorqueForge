@@ -1,0 +1,5 @@
+// A run in WebAssembly: node tests/run_wasm.mjs <name of the output> <ticked analyses>
+import{start}from'./env.mjs';const{py,call,fs}=await start();const want=process.argv[3].split(',');
+call('set_type',{type_id:'ipmsm_v'});for(const a of['run_static','run_rotation','run_fluxmap','run_mech','run_demag','run_thermal']){const n={run_fluxmap:'run_flux_map',run_mech:'run_mechanics',run_demag:'run_demagnetization'}[a]??a;const i=call('state').inputs.find(d=>d.section==='analyses'&&(d.key===a||d.name===a));if(!i){console.log('missing',a);continue}call('edit',{section:'analyses',name:i.name,value:want.includes(a)})}
+const y=call('sync');console.log(y.status.pending,y.status.solutions,y.status.check);const r=call('run',{inputs:call('inputs'),processes:1});console.log(r.seconds.toFixed(1),'s');
+fs.writeFileSync(`out/wasm_${process.argv[2]}.tqf`,py.FS.readFile('/tmp/out.tqf'));const o=call('results');console.log(o.figures.map(f=>`${f.label} ${f.value}`).join(' | '));fs.writeFileSync(`out/wasm_${process.argv[2]}.json`,JSON.stringify(o.rows));

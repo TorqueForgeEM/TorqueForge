@@ -1,0 +1,95 @@
+<h1 id="ch-femm">The FEMM model</h1>
+<h2 id="sec-sym">Symmetry</h2>
+<p>Only the smallest symmetric sector is drawn (<code>model_symmetry</code>). With <span class="m">t = \gcd(Q,p)</span>:</p>
+<ul><li>If <span class="m">Q/t</span> is even (and the rotor antiperiodic), half a period repeats with the opposite sign:
+  sector <span class="m">180^\circ/t</span> with <i>antiperiodic</i> boundaries, <span class="m">Q/(2t)</span> slots, <span class="m">p/t</span> poles, <span class="m">2t</span> repetitions.</li><li>otherwise sector <span class="m">360^\circ/t</span> with <i>periodic</i> boundaries (<span class="m">t</span> repetitions); for <span class="m">t=1</span> the full machine.</li></ul>
+<p>Consequent-pole rotors are not antiperiodic: there only whole pole pairs repeat. Alternatively the full machine can be selected.
+Example <span class="m">Q=48</span>, <span class="m">2p=8</span>: <span class="m">t=4</span>, <span class="m">Q/t=12</span> even, so a <span class="m">45^\circ</span> sector with 6 slots and 1 pole, antiperiodic, <span class="m">\times8</span>.</p>
+<h2>Air-gap element</h2>
+<p>Rotor and stator are coupled via an <i>Air-Gap Element</i> (AGE) between two arcs at <span class="m">r_{out}+\delta/3</span> (rotor side) and
+<span class="m">r_{out}+2\delta/3</span> (stator side). The rotor position is the inner angle of the AGE (<code>mi_modifyboundprop(AGE, 10, angle)</code>).
+A rotation therefore requires no redrawing and no remeshing. The torque follows from the air-gap field
+(<code>mo_gapintegral(AGE, 0)</code>, already referred to the whole machine). AGE format: 6 (periodic) or 7 (antiperiodic).
+In the full machine the ring between the AGE arcs is not meshed (<code>&lt;No Mesh&gt;</code>).</p>
+<p>Outer rotor: the rotor lies outside the AGE; its position is the <i>outer angle</i>, set with
+<code>mi_modifyboundprop(AGE, 11, angle)</code>; since <code>mo_gapintegral</code> delivers the torque on the inner part,
+the rotor torque is its reaction (<span class="m">-1</span>). The rotor is a ring from the AGE arc to its outer radius (A0 boundary), the
+stator ends on the inside at <span class="m">R_{in}</span> (A0). Double rotor: two AGEs (<code>AGE</code>, <code>AGE2</code>), torque
+<span class="m">T = T_{AGE} - T_{AGE2}</span> (gap integrals), the coil sides of the outer slots have their own materials
+(<code>Coil A+ o</code>, …), groups (<span class="m">20\ldots25</span>) and current densities (same ampere-turns, own area); the
+flux linkage sums both sides, each divided by its own coil side area. Two field windings
+(EESM double rotor) are in series (<code>Field +/-</code>, <code>Field o+/o-</code>). For the iron losses the stator yoke is the
+region between the slot bottoms (<code>FemmModel.yoke_band</code>).</p>
+<h2>Sketch and topology check</h2>
+<p>The model is first described as a FEMM-independent <code>Sketch</code>: nodes (merged within a tolerance),
+line segments, arcs (split into pieces <span class="m">\le90^\circ</span>, with a maximum segment angle), block labels (material, mesh size, magnetisation direction, group).
+<code>finalize</code> splits segments and arcs at nodes lying on them and removes duplicates.
+<code>region_report</code> checks the topology before every solve: all edges are polygonised, and every closed region must carry exactly one label.
+Reported are regions without a label, regions with several labels and labels outside every region.
+If there are problems, the run aborts with an error message before FEMM is started.
+<code>pair_periodic</code> names the segments on the two sector boundaries in pairs for the (anti)periodic boundary conditions.</p>
+<h2>Mesh sizes</h2>
+<p><code>mesh_sizes</code> derives the element sizes from the geometry. With the quality factor <span class="m">s</span>
+(coarse 1.0 · normal 1.6 · fine 2.5 · very fine 4.0):</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Region</th><th>Element size</th></tr>
+<tr><td>Air gap</td><td><span class="m">\delta/(2s)</span></td></tr>
+<tr><td>Magnet</td><td><span class="m">h_m/(2s)</span></td></tr>
+<tr><td>Iron</td><td><span class="m">b_z/(1.5s)</span></td></tr>
+<tr><td>Coil</td><td><span class="m">\min(B_{s1},H_{s2})/(2s)</span></td></tr>
+<tr><td>Shaft</td><td><span class="m">3\times</span> iron</td></tr>
+<tr><td>AGE arc</td><td><span class="m">\delta/(2s R_{in})</span> in degrees</td></tr>
+<tr><td>Other arcs</td><td><span class="m">\max(\text{AGE},\,0.25^\circ)</span></td></tr>
+</table>
+<p>With “Automatic” the mesher chooses all sizes itself. Air regions in the rotor get</p>
+<div class="eq">h_{air} = \min\big(h_{iron},\;\max(h_{gap},\,t/2)\big)</div>
+<p>with the mean thickness <span class="m">t = 2A/U</span> of the region (area <span class="m">A</span>, perimeter <span class="m">U</span>); regions at the air gap get the air-gap size.</p>
+<h2>Stator model</h2>
+<p>For every slot of the sector the contour lines are drawn from the slot profile (opening, wedge, coil space, dividing line between the coil sides,
+exact arcs where there is a corner radius). The tooth tips are exact arcs on <span class="m">R_{in}</span> between the openings, the outer edge an arc on <span class="m">R_{out}</span>
+with boundary condition <span class="m">A=0</span> (<code>A0</code>). Labels: wedge (air), stator iron in the yoke at <span class="m">(R_{out}+R_{in}+h_s)/2</span>, one coil side per half slot.</p>
+<h2>Rotor model</h2>
+<p><b>SPMSM</b> is drawn directly from the parameters with exact arcs (magnet surfaces lie on circles).</p>
+<p><b>All other rotors</b> are created from the preview geometry (<code>_draw_generic_rotor</code>):</p>
+<ol><li>Create the rotor for the number of poles of the sector; assign roles: <code>iron</code> → rotor iron, <code>shaft</code> → shaft,
+        <code>magnets_*</code> → magnet, <code>coil*</code> → field coil, <code>wedge</code>, <code>separator_*</code> → wedge (material
+        <code>Wedge</code>, group 31; touching pieces, e.g. the two halves of a pole separator in the full model, are one wedge,
+        their outlines are in <code>FemmModel.wedge_pieces</code>). Everything else in the rotor becomes air
+        (barriers, insulation, slot openings, pole gaps, rotor-side air gap).</li><li>Clean the polygons (<code>_clean</code>): remove collinear points and zero-width spikes from Boolean operations;
+        discard pieces below <span class="m">0.05</span>&#8239;mm<span class="m">^2</span> (slivers between arcs discretised differently).</li><li>Remaining air = rotor region up to the AGE arc minus solids, computed on a snap grid of <span class="m">10^{-7}</span>&#8239;mm.
+        Otherwise corners from different Boolean operations would form zero-width channels connecting separate air pockets.</li><li>Edges approximating circles with <span class="m">r_{in}</span>, <span class="m">r_{out}</span> or <span class="m">r_{Fe}</span> are replaced by exact arcs (corners first pulled onto the circle);
+        edges on the sector boundaries are dropped (the model draws there itself).</li><li>Labels: iron, shaft, air (one per pocket, also for pockets connected only via a neck of zero width),
+        magnet with magnetisation direction, field coil with sign.</li></ol>
+<h2>Element groups and boundary conditions</h2>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Group</th><th>Content</th></tr>
+<tr><td>1</td><td>Rotor: air, shaft, field coils, AGE inner arc</td></tr>
+<tr><td>2</td><td>Stator: wedges, air, AGE outer arc</td></tr>
+<tr><td>3</td><td>Stator iron</td></tr>
+<tr><td>4</td><td>Rotor iron</td></tr>
+<tr><td>5</td><td>Magnets</td></tr>
+<tr><td><span class="m">10+2k+\{0,1\}</span></td><td>Coil sides of phase <span class="m">k\in\{0,1,2\}</span>, positive/negative</td></tr>
+</table>
+<p>Groups 1, 4 and 5 move with the rotor; for display their nodes are rotated by the rotor position.
+Boundary conditions: <code>A0</code> (format 0) outside, sector boundaries format 4 (periodic) or 5 (antiperiodic), AGE format 6/7.</p>
+<h2>Materials in FEMM</h2>
+<p>Library materials are fetched with <code>mi_getmaterial</code> and renamed so that several roles can use the same library entry
+(e.g. “Stator iron” and “Rotor iron”). The laminations get the stacking factor as lamination fill and the B–H curve calibrated with <span class="m">k_H</span>,
+the magnets <span class="m">B_r</span> and <span class="m">H_c</span> at magnet temperature and with <span class="m">k_{Br}</span> (Sections&nbsp;{ref:sec-lam}–{ref:sec-cal}). Coil materials <code>Coil A+</code> … <code>Coil C-</code> and <code>Field +</code>/<code>Field -</code> are linear materials
+(<span class="m">\mu_r=1</span>) with source current density <span class="m">J</span> in A/mm<span class="m">^2</span>; between the solutions only <span class="m">J</span> is changed.</p>
+<h2 id="sec-skew">Rotor step skew (multi-slice model)</h2>
+<p>Geometry › <b class="ui">Active Length – Stator and Rotor</b>: number of steps <span class="m">N_{sk}</span> (<code>skew_steps</code>, 1 = unskewed) and skew angle <span class="m">\theta_{sk}</span>
+(<code>skew_angle</code>, ° mech.), for every rotor type (<code class="file">femm/skew.py</code>). The rotor consists of <span class="m">N_{sk}</span> axial segments of equal length;
+segment <span class="m">k</span> is rotated by</p>
+<div class="eq">\theta_k = \theta_{sk}\Big(\frac{k+\frac12}{N_{sk}}-\frac12\Big),\qquad k = 0\ldots N_{sk}-1,</div>
+<p>symmetric about the unskewed position – the step approximation of a continuous skew by <span class="m">\theta_{sk}</span> (one slot pitch <span class="m">360^\circ/Q</span> cancels the
+slot harmonics, one cogging period <span class="m">360^\circ/\operatorname{lcm}(Q,2p)</span> the fundamental of the cogging torque). Every analysis solves one 2D slice per
+segment (same stator currents, rotor rotated by <span class="m">\theta_k</span>, full stack length; one batch): torque and flux linkages are the
+means of the slices per position, flux maps and current angle sweep average <span class="m">\psi_d</span>, <span class="m">\psi_q</span> (in the frame of the unskewed rotor) and
+torque per point, the losses are the mean of the losses of the slices, the loss maps average their loss integrals, the
+demagnetisation check takes the positions of all slices. This is exact for a step skew in the 2D model (no skew factor;
+axial flux between the segments not modelled). The number of solutions multiplies by <span class="m">N_{sk}</span> (Chapter&nbsp;{ref:ch-plan}). The magnets
+are split into the segments (their axial segmentation follows the steps or a multiple of them), the field plots show the
+middle slice. A warning appears if the step <span class="m">\theta_{sk}/N_{sk}</span> is an integer multiple of the cogging period or of the
+slot pitch (then every segment sees the same cogging torque). Example (IPMSM, 54 slots, 3 steps over one slot pitch): cogging torque
+0.91 <span class="m">\to</span> 0.06&#8239;Nm, ripple 4.1 <span class="m">\to</span> 1.9&#8239;Nm, mean torque <span class="m">-0.5</span>&#8239;%.</p>

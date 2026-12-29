@@ -1,0 +1,106 @@
+<html><head><meta charset="utf-8"><title>Introduction</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="015_modelle.html">next ›: 2&nbsp;&nbsp;Model overview: which model is behind which result</a></td></tr></table><a name="ch-intro"></a><h1 id="ch-intro">1&nbsp;&nbsp;Introduction</h1>
+<a name="s-010_einfuehrung-1"></a><h2 id="s-010_einfuehrung-1">1.1&nbsp;&nbsp;Purpose and scope</h2>
+<p>TorqueForge is a tool written in Python for the electromagnetic design
+of rotating-field machines. It combines</p>
+<ul><li>a parametric <b>cross-section editor</b> for 68 machine types: 20 rotor topologies (EESM, PMSM, SynRM, PMa-SynRM) in the three arrangements
+        inner rotor, outer rotor and double rotor, plus 8 hybrid-excited rotors (HESM) as inner rotors, each with a slotted stator,</li><li>a <b>winding generator</b> (slot star, winding factors, phase belt layout, parallel connection, star/delta, winding diagram),</li><li>the automatic generation of a <b>FEMM 5 model</b> (magnetostatic, 2D, smallest symmetry sector, air-gap element),</li><li><b>analyses</b>: single solution, multistatic rotation (over a full period with copper and iron losses and
+        eddy-current losses in magnets, sleeve and wedges), open circuit (cogging torque, induced voltage),
+        flux maps <i>ψ</i><sub><i>d</i></sub>(<i>i</i><sub><i>d</i></sub>,<i>i</i><sub><i>q</i></sub>) (fixed rotor position or averaged over the rotation), torque-speed characteristic
+        (MTPA/field weakening or constant flux), loss and efficiency maps with various operating strategies
+        for motor and generator operation, losses along a <b>load profile</b> (drive cycle with vehicle model, duty type
+        S1/S2/S3/S6 or imported; Chapter&nbsp;<a href="150_lp.html#ch-lp">15</a>), demagnetisation check of the magnets (overcurrent, three-phase
+        short circuit) and centrifugal stresses in the rotor (own FE solver); a <b>rotor step skew</b> is computed in all
+        analyses as a multi-slice model (Section&nbsp;<a href="070_femm.html#sec-skew">7.9</a>),</li><li><b>DXF import</b> of rotor and/or stator from a drawing and DXF export of the cross-section
+        (Section&nbsp;<a href="040_geo.html#sec-dxf">4.3.8</a>),</li><li>a <b>calibration</b> of the material data against measurements (saturation, iron losses, remanence, magnet, sleeve and wedge losses, resistances),</li><li>a graphical user interface (PySide6) with step bar, live preview, dimension display, material highlighting,
+        result plots, image and CSV export and project files (<code class="file">.tqf</code>),</li><li>a <b>scripting interface</b> (<code>torqueforge.api</code>) for Python and MATLAB that can do everything the user interface can (Chapter&nbsp;<a href="190_api.html#ch-api">21</a>).</li></ul>
+<p>The field solver is FEMM&nbsp;5 (<i>pyfemm-qt</i>), which is remote-controlled through a TCP session. FEMM&nbsp;5 offers
+only magnetostatic and time-harmonic analyses, no transient solver. All rotations are therefore computed
+<i>multistatically</i>: a sequence of magnetostatic solutions with the currents carried along synchronously.</p>
+<p>Axial-flux and transverse-flux machines as well as a 3D view of the radial-flux machines are offered by <b>TorqueForge 3D</b>
+(package <code class="file">torqueforge3d</code>, own 3D FE solver based on NGSolve; Chapter&nbsp;<a href="230_3d.html#ch-3d">26</a>). This handbook describes
+the 2D part; the 3D classes are documented in <code class="file">docs/3d/</code>.</p>
+<a name="s-010_einfuehrung-2"></a><h2 id="s-010_einfuehrung-2">1.2&nbsp;&nbsp;Installation and start</h2>
+<p><b>Windows installer.</b>  <code class="file">packaging/build.ps1</code> builds a program folder with Nuitka
+(<code class="file">TorqueForge3D.exe</code>, <code class="file">TorqueForge3DScript.exe</code>; 2D and 3D part) and the installer with Inno Setup (<code class="file">packaging/installer.iss</code>).
+The installer sets up TorqueForge (per machine or per user, Start menu, uninstallation, file association <code class="file">.tqf</code>).
+No license key is needed. FEMM&nbsp;5 is optional and has its own installer (<a href="https://www.femm.info">femm.info</a>); a setup built with it
+offers to run it first, unmodified and with its own license pages.
+FEMM is not copied into the TorqueForge folder and is not removed when TorqueForge is uninstalled.
+The source code is under the PolyForm Strict License 1.0.0 (<code class="file">LICENSE</code>).
+The program may not be passed on or changed.
+Companies and self-employed persons need a commercial license for their business, including an evaluation. None is available yet; if you are interested, write to licence@torqueforge.de.
+The installer shows this license and the disclaimer for acceptance; the licenses of pyfemm-qt and all
+Python packages are in the subfolder <code class="file">licenses</code> of the program folder, see <code class="file">packaging/THIRD_PARTY_NOTICES.txt</code>.</p>
+<p><b>3D solver NGSolve</b>: the Windows setup contains NGSolve as an own build from the unmodified source code (LGPL-2.1), without the solvers UMFPACK and CHOLMOD, which have parts under the GNU GPL. TorqueForge solves with MKL Pardiso and needs neither of them (<code class="file">packaging/ngsolve</code>).</p>
+<p><b>Finding FEMM</b>  (<code class="file">femm/locate.py</code>): TorqueForge searches for the FEMM program folder in this order:
+environment variable <code>FEMM_DIR</code>, the installation folder entered in the registry by the FEMM installer
+(machine-wide and per user), the default folder <code class="file">C:\femm-qt</code>; in each case the folder itself or its <code class="file">bin</code>.
+The result is passed via <code>FEMM_DIR</code> to pyfemm and to the search for the material library. FEMM is needed only
+when it is chosen as the field solver (Section&nbsp;<a href="080_solve.html#sec-ownsolver">23.3</a>); at start-up the program warns only if neither FEMM nor the built-in solver can be used.</p>
+<p><b>Development environment.</b></p>
+<ol><li>Install FEMM&nbsp;5.0 (e.g. to <code class="file">C:\femm-qt</code>, otherwise set <code>FEMM_DIR</code>).</li><li>Install <a href="https://docs.astral.sh/uv/">uv</a>, then in the project folder:<br>
+  <code>uv sync</code> &emsp;·&emsp; <code>uv run python scripts/check_setup.py</code> &emsp;·&emsp; <code>uv run pytest</code></li><li>Start: <code>uv run torqueforge</code> or double-click <code class="file">TorqueForge.bat</code>; <code>uv run torqueforge projekt.tqf</code>
+        opens a project, <code>uv run torqueforge modell.py</code> runs a model script (Chapter&nbsp;<a href="190_api.html#ch-api">21</a>).</li></ol>
+<p>Dependencies (<code class="file">pyproject.toml</code>): Python ≥ 3.12, <code>numpy</code>&nbsp;≥ 2.0, <code>scipy</code>&nbsp;≥ 1.14,
+<code>shapely</code>&nbsp;≥ 2.0, <code>matplotlib</code>&nbsp;≥ 3.9, <code>pyside6</code>&nbsp;≥ 6.7, <code>ezdxf</code>&nbsp;≥ 1.3 (DXF import and export)
+and <code>pyfemm-qt</code> (from the FEMM folder). TorqueForge 3D additionally needs the dependency group <code>3d</code>
+(<code>uv sync --group 3d</code>: NGSolve/Netgen, pyqtgraph, PyOpenGL); the Windows installer includes it, except for NGSolve (see below).</p>
+<p><b>Disclaimer.</b>  At the start the program shows a disclaimer
+(<code class="file">gui/resources/DISCLAIMER.txt</code>, in German <code class="file">DISCLAIMER_DE.txt</code>, shipped with the installer) that must be accepted. <b class="ui">Accept</b> is for this start;
+<b class="ui">Yes, don't show again</b> remembers it until the text changes; <b class="ui">Quit</b> closes the program.
+TorqueForge is based on simplified numerical models; the results are approximations and must be verified independently before design,
+manufacturing or safety decisions.</p>
+<a name="s-010_einfuehrung-3"></a><h2 id="s-010_einfuehrung-3">1.3&nbsp;&nbsp;Structure of this documentation</h2>
+<p>Chapter&nbsp;<a href="020_arch.html#ch-arch">C</a> gives an overview of modules and data flow, Chapter&nbsp;<a href="030_gui.html#ch-gui">3</a> of the user interface.
+Chapters&nbsp;<a href="040_geo.html#ch-geo">4</a> to&nbsp;<a href="070_femm.html#ch-femm">7</a> describe the model building (geometry, winding, excitation, FEMM model),
+Chapter&nbsp;<a href="080_solve.html#ch-solve">23</a> the solving and parallelisation, Chapter&nbsp;<a href="090_dq.html#ch-dq">8</a> the coordinate conventions.
+The analyses and their mathematics follow in Chapters&nbsp;<a href="100_static.html#ch-static">9</a> to&nbsp;<a href="150_lp.html#ch-lp">15</a> (load profile) and&nbsp;<a href="160_mech.html#ch-mech">17</a> (mechanics).
+The handbook closes with result presentation and export, project files, the scripting interface, analysis planning,
+verification, limits, an overview of TorqueForge 3D (Chapter&nbsp;<a href="230_3d.html#ch-3d">26</a>) and a parameter reference.</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="015_modelle.html">next ›: 2&nbsp;&nbsp;Model overview: which model is behind which result</a></td></tr></table></body></html>

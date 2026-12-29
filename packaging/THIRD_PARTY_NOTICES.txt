@@ -1,0 +1,118 @@
+TorqueForge - Third-party software
+===================================
+
+TorqueForge itself is licensed under the PolyForm Strict License 1.0.0 (file LICENSE; in an installed
+program licenses\TorqueForge-LICENSE.txt). The third-party software below is NOT covered by this license;
+each component keeps its own license.
+
+As far as the GNU Lesser General Public License (LGPL) of a library named below requires it, the licensor of
+TorqueForge permits you, in addition to the license of TorqueForge, to modify TorqueForge for your own use and to
+reverse engineer it for debugging such modifications. This does not cover passing on TorqueForge or modified versions
+of it.
+
+
+FEMM 5 (Finite Element Method Magnetics) - a separate program
+--------------------------------------------------------------
+Copyright (C) David Meeker and contributors - https://www.femm.info
+
+FEMM is NOT part of TorqueForge. It is an independent program that is installed by its own, original
+and unmodified installer (from the FEMM website, or as step 1 of a setup that offers it), under its own
+license terms, which that installer shows and installs together with FEMM (MIT; the finite element
+field solvers under the GNU General Public License v3 or later; bundled Qt under the LGPL v3).
+FEMM has its own uninstaller; uninstalling TorqueForge does not remove FEMM.
+
+TorqueForge runs the installed FEMM as a separate process and communicates with it through FEMM's
+documented scripting interface. The source code of FEMM is available from https://www.femm.info.
+A FEMM installer offered by a TorqueForge setup is the original file published and signed by D. Meeker.
+
+FEMM is not developed by TorqueForge. Please do not contact the FEMM author about TorqueForge.
+
+
+Parts of FEMM 5 under the MIT License
+-------------------------------------
+TorqueForge contains the following parts of FEMM 5 and FEMM-compatible functions based on them, all under the MIT
+License, Copyright (c) 2026 David Meeker and contributors (full text below):
+  * tangle, the mesh generator, as part of the built-in field solver (torqueforge/femm/own/tfcore.dll)
+  * nine entries of the material library distributed with FEMM 5 (torqueforge/femm/own/matlib.dat)
+  * the B-H curves of the CoFe50 grades, entries of the same library (torqueforge/materials/soft/cofe50-*.json)
+  * functions that read out and draw solutions in the way FEMM does (torqueforge/femm)
+  * pyfemm-qt, the Python interface of FEMM 5 (Windows program only)
+FEMM's field solvers are not part of TorqueForge.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+  to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+
+
+Built-in field solver (torqueforge/femm/own/tfcore.dll)
+-------------------------------------------------------
+Besides tangle (above) the library contains run-time parts of its compiler:
+  * mingw-w64 run-time library (Zope Public License 2.1 and other permissive licenses; mingw-w64-COPYING.txt)
+  * LLVM libc++, libc++abi, libunwind and compiler-rt (Apache-2.0 with LLVM exceptions; LLVM-LICENSE.txt)
+
+
+Drive cycles (torqueforge/loadprofile/cycles)
+---------------------------------------------
+  * US EPA dynamometer drive schedules (UDDS, FTP-75, HWFET, US06, SC03, LA92, NYCC, and the ECE-15 / EUDC parts of
+    the NEDC): works of the US Government (public domain),
+    https://www.epa.gov/vehicle-and-fuel-emissions-testing/dynamometer-drive-schedules
+  * WLTC classes 1, 2, 3a, 3b (wltc*.csv): speed tables of Commission Regulation (EU) 2017/1151, Annex XXI,
+    Sub-Annex 1, https://eur-lex.europa.eu/eli/reg/2017/1151/oj (reuse of EU legislation: Commission Decision
+    2011/833/EU)
+  * Artemis CADC Urban, Rural Road, Motorway 130 / 150 (artemis_*.csv): the cycles of the EU ARTEMIS project
+    (M. André, 2004), speed tables from the Drive Cycles Blockset, Copyright (c) 2017, Cranfield University,
+    BSD 3-clause licence:
+      Redistribution and use in source and binary forms, with or without modification, are permitted
+      provided that the following conditions are met: Redistributions of source code must retain the
+      above copyright notice, this list of conditions and the following disclaimer. Redistributions in
+      binary form must reproduce the above copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided with the distribution. Neither the
+      name of the university nor the names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+      THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR
+      IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+      FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+      CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+      DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+      DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+      IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
+      THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Libraries contained in the Windows program
+------------------------------------------
+The source code of TorqueForge contains none of these. An installed program has their license texts in
+licenses\python-packages and licenses\texts.
+  * Python 3.12 (PSF License) with OpenSSL (Apache-2.0), libffi (MIT), Expat (MIT), liblzma (0BSD / public domain),
+    bzip2 and zlib (their own permissive licenses)
+  * Qt 6.12.0 and Qt for Python (PySide6, Shiboken6) 6.12.0, Copyright (C) The Qt Company Ltd. and other
+    contributors, used under the GNU Lesser General Public License v3 (texts: LGPL-3.0.txt, GPL-3.0.txt). They are
+    ordinary DLLs and modules in the installation folder and may be replaced by compatible, modified versions; the
+    licensor of TorqueForge permits the reverse engineering that debugging such changes needs. Source code:
+    https://download.qt.io/official_releases/qt/6.12/6.12.0/ and
+    https://download.qt.io/official_releases/QtForPython/pyside6/
+  * Shapely (BSD-3-Clause) with GEOS 3.14.1 (GNU Lesser General Public License v2.1; separate DLLs, replaceable).
+    Source code: https://download.osgeo.org/geos/geos-3.14.1.tar.bz2
+  * NumPy (BSD-3-Clause), SciPy (BSD-3-Clause), both with OpenBLAS and LAPACK (BSD) and the run-time library of GCC
+    (GPL-3.0 with the GCC Runtime Library Exception)
+  * Matplotlib (Matplotlib License, PSF-based; fonts DejaVu and STIX under their own licenses), Pillow (MIT-CMU, with
+    the image libraries named in its license), contourpy, cycler, fonttools, kiwisolver, packaging, pyparsing,
+    python-dateutil, six (BSD / MIT / Apache-2.0)
+  * cryptography (Apache-2.0 OR BSD-3-Clause) with OpenSSL (Apache-2.0), cffi (MIT), pycparser (BSD-3-Clause)
+  * ezdxf (MIT; DXF import and export) with typing-extensions (PSF-2.0)
+  * the run-time part of Nuitka, which compiles the program (GNU Affero General Public License v3 with the Nuitka
+    Runtime Library Exception, which allows distributing compiled programs under any license; LICENSE-RUNTIME.txt)
+  * Microsoft Visual C++ run-time libraries (msvcp140.dll, vcruntime140.dll), distributed under the terms of
+    Microsoft for its redistributable files
+
+Source code of the LGPL libraries: should an address given in this file no longer work, write to
+info@torqueforge.de. For at least three years after the release of a version you get the source code of the LGPL
+libraries it contains.

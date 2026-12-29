@@ -1,0 +1,47 @@
+<h1 id="ch-limits">Assumptions and limits</h1>
+<ul><li><b>2D, magnetostatic</b>: no end effects, no end-winding leakage, no transient solver for the machine. Voltage-fed operation is not included; eddy currents do not act back on the
+        field. Current displacement (skin and proximity effect) in the stator winding is computed by the slot submodel
+        of the AC winding losses when an AC method is chosen (Chapter&nbsp;{ref:ch-ac}).</li><li><b>Rotor step skew</b> as a multi-slice model (2D slices, no axial flux between the segments); a continuous skew
+        is approximated by steps.</li><li><b>Magnet eddy-current losses</b> (<code class="file">femm/magnet_losses.py</code>) from the rotation over a full period (also in the
+        loss and efficiency maps): <span class="m">A_z</span> of every magnet element is Fourier-decomposed in the rotor frame, per insulated segment
+        the mean value is subtracted (zero net current), loss density <span class="m">\sigma\omega_n^2|\hat A_n-\langle\hat A_n\rangle|^2/2</span> per harmonic.
+        Segmentation across the width in post-processing, axial segmentation and finite length via an analytical
+        end factor of the rectangular segment; conductivity and segmentation act live, loss <span class="m">\propto f^2</span>. Limit: resistance-limited,
+        the reaction of the eddy currents on the field is neglected – for segments that are not narrow compared with the penetration depth,
+        the loss is overestimated (warning). Ferrite is an insulator (no magnet losses).</li><li><b>Homogenised coils</b>: current density uniform over the coil side; individual conductors are not resolved.</li><li><b>Sinusoidal currents</b>; voltages as fundamental (characteristics, maps).</li><li><b>Flux maps</b> by default at a fixed rotor position (optionally averaged over 1/6 or a full rotation); loss maps always average over a full period.</li><li><b>Iron losses</b> according to Bertotti per harmonic (rotating fields as the sum of two components), without minor-loop correction,
+        reaction of the eddy currents on the field neglected; rotor loss for non-integer <span class="m">Q/p</span> only an estimate.</li><li><b>Copper losses</b> with DC resistance at a fixed temperature specified per winding; current displacement only with
+        an AC method (Chapter&nbsp;{ref:ch-ac}; otherwise it is missing). PWM harmonics are always missing. Without an AC
+        method the efficiency is therefore overestimated, most at high speed.</li><li><b>Temperatures</b> are inputs; there is no thermal model.</li><li><b>Load profile</b>: quasi-static, operating points from the steady-state efficiency maps (no control dynamics).</li><li><b>Short circuit</b>: at constant speed, damping by eddy currents in the rotor neglected (conservative); the linear model
+        is not conservative for buried magnets (marked).</li><li><b>Magnets</b>: linear demagnetisation line, reversible temperature dependence of <span class="m">B_r</span>.</li><li><b>Demagnetisation</b> – two analyses with their own tick box, their own done mark and their own fingerprint:
+        the <b>check</b> (card D, <b class="ui">Demagnetisation check</b>) solves only the load cases (single current points) and gives per case the
+        demagnetised share and “safe” / “DEMAGNETISED” – fast; coercivity, knee factor and tolerance are evaluated
+        live; the <b>critical current</b> (card Ic, <b class="ui">Critical current</b>) re-solves the cases along their current direction and over
+        temperature (below) – an option of the check: it runs only with the check ticked (unticked, its tick stays set invisibly, but none of it runs) and computes on the check's solutions;
+        a new grade, <span class="m">H_{cJ}</span>, knee factor or tolerance make only it out of date (HESM: the tolerance selects the field end, so also the
+        check). The d-q map and the short-circuit map are checks at many single current points and options of the check. The 3D machine classes (AFM, TFM) have only the check (their critical current remains
+        the linear estimate between the solutions, marked as unconfirmed). Per magnet element, the
+        field component along the magnetisation <span class="m">H_\parallel = \bm B\cdot\hat{\bm m}/(\mu_0\mu_r) - H_c</span> is compared with the knee field
+        <span class="m">H_k(T) = k\,H_{cJ}(T)</span> (knee factor <span class="m">k</span>, <span class="m">H_{cJ}</span> with temperature coefficient at magnet temperature), in the load cases
+        open circuit, overcurrent <span class="m">-i_d = k_{OC}\hat I_{max}</span>, a user-defined operating point (<span class="m">i_d = -\hat I\sin\gamma</span>, <span class="m">i_q = \hat I\cos\gamma</span>) and
+        peak of the three-phase short circuit (“Automatic”: the flux maps if they
+        cover the whole transient, otherwise saturated characteristics from FEMM solutions on its path, re-solved at the peak; linear
+        – marked as not conservative – or manual), each over one slot pitch. Results: margin per element, demagnetised
+        volume share per magnet and critical current (tolerated volume share, default 1&#8239;%), also over the magnet temperature. The critical
+        current is re-solved with FEMM until two solutions bracket it within 1&#8239;% (a linear extrapolation from one load case is off by up to
+        80&#8239;%, for buried magnets on the unsafe side); over the temperature it is re-solved until solutions bracket every point
+        within <span class="m">\times1.5</span> (otherwise dashed). Extensions: d-q map of the demagnetised share (<span class="m">\hat I = 0\ldots
+        k\hat I_{max}</span>) and short-circuit map over operating points of the efficiency map.
+        <b>HESM</b>: the field winding acts on the magnets like a second, rotor-fixed d current in the field-current range
+        <span class="m">I_{f,min}\ldots I_{f,max}</span>. Which end is less favourable depends on the flux path: magnets in series with the flux of the field winding are demagnetised by the
+        field current that weakens them; magnets in a parallel path can also be demagnetised by the field current that reinforces the air-gap flux
+        (the winding then drives part of its flux backwards through the magnets). Neither is assumed. <span class="m">H_\parallel</span> is (apart from saturation) linear in <span class="m">i_f</span>, so the
+        least favourable field current lies at one end of the range: open circuit and overcurrent (without an overcurrent case: open circuit) are solved at
+        both ends (<span class="m">I_{f,min}</span> and <span class="m">I_{f,max}</span>; <span class="m">2\times</span> the positions more); the end with the smaller <span class="m">H_\parallel</span> at the tolerated volume share
+        is the field current of all load cases, of the re-solving of the critical current and of the d-q map. The table states it and both values.
+        Even with <span class="m">I_{f,min} = 0</span>, <span class="m">i_f = 0</span> (excitation off) is usually the less favourable end
+        (<code>hesm_v</code> 70 instead of 123&#8239;A, <code>hesm_bar</code> 207 instead of 340&#8239;A). A negative <span class="m">I_{f,min}</span> exposes the magnets to the
+        demagnetising end: with <span class="m">I_{f,min} = -I_{f,max}</span> the default HESMs demagnetise at much smaller currents (FEMM, coarse mesh, critical
+        current <span class="m">-i_d</span>: <code>hesm_v</code> 21 instead of 123&#8239;A, <code>hesm_surface</code> 31 instead of 98&#8239;A, <code>hesm_spoke</code> 63 instead of 204&#8239;A).
+        There is no short-circuit case with a field winding.
+        Limit: the FEMM model remains linear; the check finds the <i>onset</i> of irreversible demagnetisation, the field
+        afterwards and the loss of remanence are not calculated.</li><li><b>Mechanical losses</b> not included; torque = air-gap torque.</li><li><b>Rotor mechanics</b> centrifugal force only, linear elastic, all parts bonded (Chapter&nbsp;{ref:ch-mech}).</li></ul>

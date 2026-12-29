@@ -1,0 +1,80 @@
+<h1 id="ch-lp">Lastprofil, Fahrzyklen und Verluste entlang des Profils</h1>
+<p>Ein <b>Lastprofil</b> ist eine Zeitreihe von Drehzahl und Wellenmoment der Maschine (positives Moment: motorisch, negatives:
+Bremsen/Generieren; <code class="file">loadprofile/</code>). Es wird im Operating-Point-Schritt (<b class="ui">Load Profile</b>) festgelegt; die Analyse
+<b class="ui">Drive-cycle losses</b> (<code>run_cycle_losses</code>) wertet die Verluste entlang des Profils aus dem Wirkungsgradkennfeld aus – ohne eigenen
+FEMM-Lauf, sie hakt das Wirkungsgradkennfeld mit an (ausgegraut). Die Karte <b class="ui">Drive-Cycle Losses</b> (Symbol <span class="m">\int</span>) im
+Analyses-Schritt hat nur die Einstellung <b class="ui">Evaluated with</b>; ihr <b class="ui">Run</b> rechnet das Wirkungsgradkennfeld (falls es noch
+fehlt) und danach die Verluste entlang des Profils.</p>
+<h2>Quellen</h2>
+<dl>
+<dt><b>Fahrzyklus mit Fahrzeugmodell</b></dt><dd>Fahrzeuggeschwindigkeit <span class="m">v(t)</span> eines Standardzyklus oder eines importierten Zyklus (CSV: Zeit [s],
+  Geschwindigkeit [km/h]; mph oder m/s nach der Kopfzeile). Längsdynamik:
+<div class="eq">F = m(1+\lambda)\,a + m g c_r + \tfrac12\rho c_w A v^2\;(+\,m g\sin\alpha),\qquad
+  \lambda = \lambda_{add} + \frac{n_M J i^2}{m r^2},</div>
+<p><span class="m">\lambda</span> enthält den Maschinenrotor (Trägheit <span class="m">J</span> aus der Geometrie, <span class="m">n_M</span> Maschinen), auf die Räder bezogen, und einen eigenen Anteil
+  für Räder und Antriebsstrang. Maschinenmoment <span class="m">T = F r/(i\,\eta_G\,n_M)</span> beim Antreiben und <span class="m">T = F r\,\eta_G/(i\,n_M)</span> beim Bremsen
+  (Getriebewirkungsgrad <span class="m">\eta_G</span>), Drehzahl <span class="m">n = v\,i/r</span> (Übersetzung <span class="m">i</span>, dynamischer Radradius <span class="m">r</span>). Abtastung mit dem Zeitschritt
+  (Standard 1&#8239;s; linear interpoliert, ein Schritt gröber als die Zyklusdaten tastet ohne Mittelung ab, Hinweis), Wiederholungen wählbar.
+  Standardwerte: typischer Pkw.</p></dd>
+<dt><b>Lastspiel nach IEC 60034-1</b></dt><dd>S1 Dauerbetrieb, S2 Kurzzeitbetrieb, S3 Aussetzbetrieb, S6 Durchlaufbetrieb mit Aussetzbelastung,
+  jeweils bei Drehzahl und Moment der Maschine; exakt ausgewertet (die Segmentgrenzen sind die Stützstellen).</dd>
+<dt><b>Importiertes Lastprofil</b></dt><dd>CSV mit Zeit [s], Drehzahl [min<span class="m">^{-1}</span>], Moment [Nm], ausgewertet an seinen eigenen Stützstellen;
+  nicht lesbare Zeilen werden mit Zeile und Grund gemeldet.</dd>
+</dl>
+<p><b>Fahrzyklen</b> (<code class="file">loadprofile/cycles/</code>, Quellen und Lizenzen in <code class="file">packaging/THIRD_PARTY_NOTICES.txt</code>): NEDC (ECE-15 <span class="m">\times</span> 4 +
+EUDC), WLTC Klasse 3b / 3a / 2 / 1 (WLTP, UN GTR Nr.&nbsp;15), Artemis CADC Urban, Rural Road, Motorway 130 / 150 sowie die
+Prüfstandszyklen der US EPA UDDS, FTP-75, HWFET, US06, SC03, LA92, NYCC.</p>
+<h2>Auswertung</h2>
+<p>Jede Stützstelle wird im Wirkungsgradkennfeld interpoliert (Strategie <b class="ui">Evaluated with</b>, Standard maximaler Wirkungsgrad, sonst das erste
+Kennfeld; <code>core.profile_maps</code>; ein nicht angehakter Wunsch fällt auf maximalen Wirkungsgrad zurück, mit Hinweis; mit dem Preset
+<b class="ui">Ultra fast</b> gibt es nur das MTPA-Kennfeld mit den Kupferverlusten allein, Abschnitt&nbsp;{ref:sec-eff-presets}): motorische Punkte im Motorkennfeld, Bremspunkte im Generatorkennfeld (gelöste Generatorpunkte, sonst der gespiegelte
+Motorbetrieb, Abschnitt&nbsp;{ref:sec-generator}). Bremsmoment über der Generatorgrenze übernimmt die mechanische Bremse; Motormoment über der
+Grenzkennlinie wird gemeldet und an der Grenze ausgewertet. <b>Stützstellen ohne Betriebspunkt</b> – über <span class="m">n_{max}</span> oder jenseits der
+Drehzahl, die das Kennfeld innerhalb <span class="m">\hat I_{max}</span> und <span class="m">U_{dc}</span> erreicht – werden nicht ausgewertet und nie als 0&#8239;W gezählt: Der erste
+Hinweis nennt ihre Zeit, ihren Anteil, den Grund und die dort geforderte Wellenenergie; Energien, Zykluswirkungsgrad und Wh/km gelten für
+die übrigen Stützstellen und sagen das. Unterhalb der ersten Kennfelddrehzahl wird die erste Spalte exakt mit der Drehzahl skaliert
+(Hysterese <span class="m">\propto n</span>, Wirbelstrom <span class="m">\propto n^2</span>, Excess <span class="m">\propto n^{1{,}5}</span>; im Stillstand keine Eisenverluste), Stillstand mit Moment
+wird gesondert verbucht. Mit mehreren Antriebsmaschinen gelten die Energien je Maschine (Wh/km des Fahrzeugs im Hinweis).</p>
+<h2 id="sec-lp-energy">Interpolation und Energiebilanz</h2>
+<p>Die Interpolation (<code>loadprofile._MapInterp</code>) arbeitet spaltenweise: In jeder Drehzahlspalte des Kennfelds linear über dem Moment
+(die gültigen Rasterpunkte und der Punkt auf der Grenzkennlinie), dann linear zwischen den beiden benachbarten Spalten. Eine Spalte ohne
+Betriebspunkt bei diesem Moment liefert NaN – die Stützstelle gilt dann als ohne Betriebspunkt. Das Maschinenmoment wird auf die
+Grenzkennlinien begrenzt, <span class="m">T_M = \min(T, T_{env,mot})</span> motorisch und <span class="m">T_M = -\min(-T, T_{env,gen})</span> beim Bremsen; der Rest
+des Bremsmoments geht an die mechanische Bremse, <span class="m">P_{brake} = (T_M - T)\,\omega</span>. Mit <span class="m">P_{mech} = T_M\,\omega</span> und
+<span class="m">P_{el} = P_{mech} + P_{loss}</span> integriert <code>loadprofile.evaluate</code> jede Leistung mit Trapezgewichten
+(<code>LoadProfile.dt</code>) über die ausgewerteten Stützstellen <span class="m">k\in K</span>:</p>
+<div class="eq align">\Delta t_0 = \tfrac12(t_1-t_0),\quad \Delta t_k = \tfrac12(t_{k+1}-t_{k-1}),\quad \Delta t_N = \tfrac12(t_N-t_{N-1}),\\
+E_x = \frac{1}{3600}\sum_{k\in K}\Delta t_k\,P_{x,k}\quad[\mathrm{Wh}] .</div>
+<p>Daraus (Summen jeweils über die Stützstellen mit der genannten Bedingung):</p>
+<div class="eq align">E_{mech,mot} = \sum_{P_{mech}&gt;0} P_{mech},\quad E_{el,mot} = \sum_{P_{mech}&gt;0} P_{el},\quad
+E_{mech,gen} = \sum_{P_{mech}&lt;0} |P_{mech}|,\quad E_{el,gen} = \sum_{P_{mech}&lt;0} (-P_{el}),\\
+\eta_{mot} = \frac{E_{mech,mot}}{E_{el,mot}},\qquad \eta_{gen} = \frac{E_{el,gen}}{E_{mech,gen}},\qquad
+\eta_{cycle} = \frac{E_{mech,mot} + \max(E_{el,gen},0)}{E_{el,mot} + E_{mech,gen} + E_{idle} + E_{hold}} .</div>
+<p><span class="m">E_{idle}</span> sind die Verluste bei <span class="m">T = 0</span> und <span class="m">n &gt; 0</span> (Leerlauf, Ausrollen, Pausen von S6), <span class="m">E_{hold}</span> die bei
+<span class="m">n = 0</span> mit Moment (Halten, Anfahren; nur Kupferverluste), beide als verbraucht gezählt. Die Verlustenergie je Komponente ist
+<span class="m">E_x</span> von <span class="m">P_{Cu}</span> (darin ggf. der AC-Anteil, Kapitel&nbsp;{ref:ch-ac}), <span class="m">P_f</span>, Eisen (Hysterese, Wirbelstrom, Excess),
+<span class="m">P_{PM}</span>, <span class="m">P_{SL}</span>, <span class="m">P_{WD}</span>; die elektrische Nettoenergie <span class="m">E_{el,net} = \sum P_{el}</span> geteilt durch die Strecke der
+ausgewerteten Stützstellen gibt Wh/km. Stillstand ohne Moment hat keine Verluste. Für Stützstellen ohne Betriebspunkt nennt der erste Hinweis die
+dort geforderte Wellenenergie <span class="m">\sum \Delta t_k \max(\pm T\omega, 0)/3600</span>, getrennt nach Motor- und Bremsbetrieb.</p>
+<h2 id="sec-lp-run">Wann die Verluste berechnet werden</h2>
+<p>Die Auswertung selbst ist schnell: Die Spalten jeder Kennfeldgröße werden einmal vorbereitet, eine Neubewertung dauert etwa 0,02&#8239;s. Das
+Fenster (<code class="file">gui/app.py</code>, <code>_derived</code>) rechnet sie trotzdem nicht bei jeder Eingabe, weil sie die Wirkungsgradkennfelder
+braucht: Anhaken der Karte oder eine geänderte Eingabe von Profil oder Kennfeld nennt die Verluste im Hinweis <b class="ui">Stale – re-run: …</b>;
+<b class="ui">Run Analyses</b> (oder <b class="ui">Run</b> der Karte) wertet sie aus – nach dem FEMM-Lauf mit den Kennfeldern dieses Laufs, sobald diese im
+Hintergrund fertig sind, und ohne FEMM-Lauf, wenn alle FEMM-Analysen erledigt sind und nur die Kennfelder neu berechnet werden. Mit dem
+Projekt werden die gezeigten Verluste zusammen mit ihren Eingaben gespeichert und beim Öffnen wieder gezeigt, wenn diese Eingaben und die
+gespeicherten Kennfelder übereinstimmen (Kapitel&nbsp;{ref:ch-project}).</p>
+<p><b>Ergebnisse</b>: Zykluswirkungsgrad, motorischer und generatorischer Wirkungsgrad und Energien, Verlustenergie nach Komponenten
+(Statorkupfer, Erregerkupfer, Eisen, Magnete, Bandage, Keile), Leerlaufverluste, elektrische Nettoenergie (bei Fahrzyklen je km),
+mechanische Bremse, Zeit über den Grenzen. Diagramme (Results › <b class="ui">Load Profile</b>): Größen über der Zeit (gestapelt, frei wählbar über <b class="ui">Signals</b> über jedem Diagramm, <b class="ui">+ Plot</b> fügt ein leeres an,
+auch jede Größe des Wirkungsgradkennfelds entlang des Profils), Verluste und Verlustenergie über der Zeit, Verlustenergie nach Komponenten,
+Verlustenergie über Drehzahl und Moment; das Profil lässt sich in Drehmoment-Drehzahl-Kennlinie und Wirkungsgradkennfelder einzeichnen
+(Spannen ohne Betriebspunkt schattiert). Die Ansicht <b class="ui">Load Profile</b> rechts zeigt Zyklus und Betriebspunkte als Drehzahl-Moment-Karte mit
+<span class="m">n_{max}</span>, der Drehmomentgrenze der letzten Ergebnisse und der elektrischen Grenze (Moment bei <span class="m">\hat I_{max}</span>, dann <span class="m">S = \tfrac32\hat U\hat I_{max}</span>)
+und folgt jeder Eingabe live. Export (<b class="ui">Export CSV…</b> / <b class="ui">Export Excel…</b>, Auswahl <b class="ui">Drive-Cycle Losses</b>):
+<code class="file">load_profile.csv</code> mit jeder Größe, die die Diagramme zeigen (Fahrzeuggeschwindigkeit und -beschleunigung, Fahrwiderstände,
+Radkraft, -moment und -leistung, Drehzahl und Moment der Maschine, jede Größe des Wirkungsgradkennfelds entlang des Profils, Verluste,
+Verlustenergie, ob eine Stützstelle ausgewertet wurde; einzeln abwählbar) und <code class="file">load_profile_vehicle.csv</code> mit den Fahrzeug- und
+Zyklusdaten, mit denen das Profil erzeugt wurde (Kapitel&nbsp;{ref:ch-results}); <b class="ui">Export Load Profile…</b> schreibt das Profil der Maschine (Zeit, Drehzahl,
+Moment). Skripte: <code>model.set_load_profile(...)</code>, <code>import_drive_cycle</code>, <code>import_load_profile</code>, <code>load_profile()</code>,
+<code>results.profile_losses</code>.</p>

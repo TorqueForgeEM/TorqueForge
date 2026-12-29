@@ -1,0 +1,185 @@
+<h1 id="ch-eff">Loss and Efficiency Maps</h1>
+<h2>Loss map (FEMM)</h2>
+<p>On a polar grid <span class="m">I = 0\ldots\hat I_{max}</span> (incl. 0) <span class="m">\times\;\gamma = \gamma_{min}\ldots90^\circ</span> (default <span class="m">\gamma_{min} = -30^\circ</span>, so that field strengthening is covered as well),
+for EESM and HESM additionally <span class="m">\times\;i_f = I_{f,min}\ldots I_{f,max}</span> (Fast/Medium/Accurate over <span class="m">0\ldots I_{f,max}</span>: 4/5/9 uniform levels,
+the same spacing over the range – <span class="m">-I_{f,max}</span>: 7/9/17; plus the partial-load levels; the levels of all presets in Table&nbsp;{ref:tab-eff-presets}), <i>every current point is rotated over a full electrical period</i>,
+with the current vector fixed in the rotor (multistatic). For position <span class="m">k</span> of <span class="m">N_{pos}</span>:</p>
+<div class="eq">\vartheta_{m,k} = \vartheta_{m,0} + \frac{360^\circ k}{N_{pos}\,p},\qquad \varphi_k = \theta(\vartheta_{m,k}) + 90^\circ + \gamma .</div>
+<p>As soon as the last position of a point is solved, it is reduced to: mean torque, ripple (peak-to-peak), mean <span class="m">\psi_d</span>, <span class="m">\psi_q</span> and the
+<b>material-independent loss integrals</b> per region <span class="m">r\in\{</span>teeth, yoke, rotor<span class="m">\}</span> for a fundamental frequency of 1&#8239;Hz:</p>
+<div class="eq">S_{h,r} = \sum_{e\in r} V_e\sum_k k\,B_{k,e}^{\alpha},\qquad
+S_{c,r} = \sum_{e\in r} V_e\sum_k (k B_{k,e})^2,\qquad
+S_{e,r} = \sum_{e\in r} V_e\sum_k (k B_{k,e})^{1.5}</div>
+<p>(<span class="m">V_e</span> element volume of the whole machine). The losses at the fundamental frequency <span class="m">f_1 = np/60</span> then follow without a new FEMM run:</p>
+<div class="eq">P_h = k_{Fe}\rho k_s k_h f_1 S_h,\qquad P_c = k_{Fe}\rho k_s k_c f_1^2 S_c,\qquad P_e = k_{Fe}\rho k_s k_e f_1^{1.5}S_e</div>
+<p>(<span class="m">B</span> in the integrals is, as in Section&nbsp;{ref:sec-iron}, the flux density in the steel <span class="m">B/k_s</span>).
+This is exact for the Bertotti model per harmonic, because the magnetostatic field does not depend on the speed
+(reaction of eddy currents on the field neglected). The loss data (<span class="m">k_h</span>, <span class="m">\sigma</span>, <span class="m">d</span>, <span class="m">k_e</span>, <span class="m">\rho</span>) and <span class="m">k_{Fe}</span> can be changed live;
+only the hysteresis exponent <span class="m">\alpha</span> is fixed by the run, and for coefficients over <span class="m">B</span> also their shape
+<span class="m">\varphi_x(B) = k_x(B)/k_x(1.5\,\mathrm{T})</span>, which enters the integrals (<span class="m">S_h = \sum V_e \sum_k k\,B_k^\alpha\,\varphi_h(B_k)</span> etc.;
+<span class="m">k_h</span>, <span class="m">k_c</span>, <span class="m">k_e</span> in <span class="m">P_h</span>, <span class="m">P_c</span>, <span class="m">P_e</span> are then the values at 1.5&#8239;T). In addition, every point stores the material-independent
+integrals of the eddy-current losses of magnets, sleeve and wedges (<span class="m">\propto\sigma f_1^2</span>). For half-wave symmetric machines only
+the first half of every period is solved (Section&nbsp;{ref:sec-halfwave}): in the example with 54 slots and 6 poles Fast 444, Accurate 4608 solutions (Table&nbsp;{ref:tab-eff-presets}).</p>
+<h3 id="sec-eff-presets">Presets of the loss maps</h3>
+<p><b class="ui">Loss map resolution</b> (<code>em_resolution</code>, script <code>efficiency_map_resolution</code>) selects one of five grids
+(<code class="file">femm/settings.py</code>: <code>EFFMAP_RESOLUTION</code>, <code>EFFMAP_LOW_PARTS</code>, <code>EFFMAP_PER_SLOT_PITCH</code>,
+<code>EFFMAP_FLUX_ONLY</code>; resolved in <code>analysis_plan</code>). Every preset has uniform current levels <span class="m">0\ldots\hat I_{max}</span>
+plus partial-load levels at fractions of the first level (<code>with_low_level</code>), 9 angles in <span class="m">15^\circ</span> steps from
+<span class="m">\gamma_{min} = -30^\circ</span> to <span class="m">90^\circ</span> (the step <span class="m">90^\circ/6</span> stays when <span class="m">\gamma_{min}</span> is changed) and,
+with a field winding, uniform field levels plus partial-load levels next to <span class="m">i_f = 0</span>. The default is <b class="ui">Medium</b> (key
+<code>standard</code>).</p>
+<p class="tcaption" id="tab-eff-presets">Grids of the loss-map presets (<code>analysis_plan</code>, uniform levels, <span class="m">I_{f,min} = 0</span>).
+Solutions: example with 54 slots, 6 poles, half-wave symmetric (<span class="m">Q/p = 18</span>), PM machine / EESM, recomputed with
+<code>analysis_plan</code>.</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th>Preset</th><th>Current levels <span class="m">\hat I/\hat I_{max}</span></th><th>Field levels <span class="m">i_f/I_{f,max}</span></th><th>Positions per period</th><th>Points (PM / EESM)</th><th>Losses in the map</th><th>Solutions (PM / EESM)</th></tr>
+<tr><td>Ultra fast (flux only, MTPA)</td><td>0, <span class="m">\tfrac16</span>, <span class="m">\tfrac13</span>, <span class="m">\tfrac23</span>, 1</td><td>0, <span class="m">\tfrac16</span>, <span class="m">\tfrac13</span>, <span class="m">\tfrac23</span>, 1</td><td>1 … 24 (default 1) over <span class="m">60^\circ</span> el., not halved</td><td class="num">37 / 185</td><td>none (only <span class="m">T</span>, <span class="m">\psi_d</span>, <span class="m">\psi_q</span>)</td><td class="num">37 / 185</td></tr>
+<tr><td>Fast (estimate)</td><td>as Ultra fast</td><td>as Ultra fast</td><td>24 (independent of <span class="m">Q/p</span>)</td><td class="num">37 / 185</td><td>iron, magnets, sleeve, wedges, AC if selected</td><td class="num">444 / 2220</td></tr>
+<tr><td>Medium (default)</td><td>0, <span class="m">\tfrac1{12}</span>, <span class="m">\tfrac16</span>, <span class="m">\tfrac13</span>, <span class="m">\tfrac23</span>, 1</td><td>0, <span class="m">\tfrac1{16}</span>, <span class="m">\tfrac18</span>, <span class="m">\tfrac14</span>, <span class="m">\tfrac12</span>, <span class="m">\tfrac34</span>, 1</td><td><span class="m">\max(24,\,4Q/p)</span>: 72</td><td class="num">46 / 322</td><td>as Fast</td><td class="num">1656 / 11592</td></tr>
+<tr><td>Accurate</td><td>0, <span class="m">\tfrac1{12}</span>, <span class="m">\tfrac16</span>, <span class="m">\tfrac13</span>, <span class="m">\tfrac12</span> … 1 in sixths</td><td>0, <span class="m">\tfrac1{16}</span>, <span class="m">\tfrac18</span> … 1 in eighths</td><td><span class="m">\max(36,\,8Q/p)</span>: 144</td><td class="num">64 / 640</td><td>as Fast</td><td class="num">4608 / 46080</td></tr>
+<tr><td>Custom</td><td><span class="m">n_I</span> uniform levels (default 5), no partial-load levels</td><td><span class="m">n_f</span> levels (default 3)</td><td>free (default 24; note below 4 per slot pitch)</td><td class="num"><span class="m">((n_I-1)n_\gamma+1)\,n_f</span></td><td>as Fast</td><td></td></tr>
+</table>
+<p>Additions to Table&nbsp;{ref:tab-eff-presets}: <b class="ui">Level placement</b> = <i>Adaptive</i> adds one stator and
+one field level to every preset (<code>EFFMAP_ADAPTIVE_EXTRA</code>, Section&nbsp;{ref:sec-adaptive}; Custom: <code>em_add_i</code>, <code>em_add_f</code>, default 1 / 2),
+plus the probes: in the example 79 / 343 (Ultra fast), 585 / 3379 (Fast), 2013 / 15&#8239;907 (Medium) and 5289 / 57&#8239;883 (Accurate) solutions.
+<b class="ui">Motor and generator</b> extends the angles up to <span class="m">180^\circ-\gamma_{min}</span> (17 instead of 9 angles; PM: 69 / 86 / 120 points).
+With <span class="m">I_{f,min}\ne0</span> the field levels keep their spacing over <span class="m">I_{f,min}\ldots I_{f,max}</span>, the partial-load levels lie on both sides
+of <span class="m">i_f=0</span> (<span class="m">I_{f,min} = -I_{f,max}</span>: 9 / 13 / 19 field levels for Fast / Medium / Accurate). The positions of Medium and Accurate are
+raised to <span class="m">4Q/p</span> or <span class="m">8Q/p</span> and rounded up to an even number (<code>positions_for_slots</code>); half-wave symmetric
+machines solve half of them (Section&nbsp;{ref:sec-halfwave}), Ultra fast does not.</p>
+<p><b>Which model is behind the map</b> (per preset):</p>
+<ul><li><b>Ultra fast</b> – FEMM 2D magnetostatic, per point only torque and flux linkages (<code>loss_map_jobs(flux_only=True)</code>:
+        no reading of the flux density, all loss integrals zero, no field plots). The positions (<b class="ui">Rotor positions (Ultra fast)</b>,
+        <code>em_flux_positions</code>) lie over <span class="m">60^\circ</span> el., over which the d-q quantities of a three-phase machine repeat (without this
+        symmetry over <span class="m">360^\circ</span>): with 1 position, torque and fluxes are those of this one position (help text: torque about <span class="m">\pm5</span>&#8239;%,
+        limit torque up to <span class="m">\pm9</span>&#8239;% for an EESM with 48 slots and 8 poles), with 4 positions exactly the period mean of the other presets
+        (the same positions <span class="m">0^\circ, 15^\circ, 30^\circ, 45^\circ</span> of every <span class="m">60^\circ</span> section). The map is MTPA only
+        (<code>efficiency_strategies</code> returns only <code>mtpa</code>, the other strategies are hidden), its losses are only the
+        copper losses <span class="m">P_{Cu} = \tfrac32 R_s I^2</span> (DC) and <span class="m">P_f = c_f i_f^2</span>: <span class="m">\eta</span> is too high, most at high speed and
+        partial load; the first note of the map says so. No AC winding losses (Chapter&nbsp;{ref:ch-ac}); the losses along the
+        load profile are then evaluated with this MTPA map.</li>
+<li><b>Fast (estimate)</b> – FEMM 2D multistatic over the full period, 24 positions whatever the number of slots. For <span class="m">24 &lt; 4Q/p</span>
+        (more than 6 slots per pole pair) the slot harmonics alias; magnet and rotor iron losses come out far too small (help text, 54 slots /
+        6 poles: magnet losses <span class="m">-80\ldots-90</span>&#8239;%, rotor iron <span class="m">-55\ldots-80</span>&#8239;%, <span class="m">\eta</span> up to about 0.7 percentage points too high,
+        also in the drive cycle). The analysis plan and the notes of the map warn (<code>resolution_for_slots</code>).</li>
+<li><b>Medium</b> – the same model, at least 4 positions per slot pitch: the first slot harmonic is resolved (help text: magnet losses
+        about <span class="m">-10</span>&#8239;%, rotor iron about <span class="m">-20</span>&#8239;%).</li>
+<li><b>Accurate</b> – at least 8 positions per slot pitch, also the second slot harmonic; the rotor losses are converged.</li></ul>
+<p>In all presets except Ultra fast, the iron losses are the Bertotti losses from the integrals <span class="m">S</span> (above), the eddy-current losses
+of magnets, sleeve and wedges are resistance-limited (reaction on the field neglected), and with an AC method in the Windings step
+the AC part <span class="m">P_{AC}-P_{DC}</span> of the conductors is added to <span class="m">P_{Cu}</span> (Chapter&nbsp;{ref:ch-ac}).</p>
+<p>In all presets the angles run in steps of <span class="m">15^\circ</span> from <span class="m">\gamma_{min} = -30^\circ</span> to <span class="m">90^\circ</span> (<span class="m">30^\circ</span> is too coarse for
+reluctance machines, non-uniform angle sets depend on the machine).
+<b>Current levels</b>: uniform levels plus partial-load levels at fractions of the first level (Fast, Accurate: <span class="m">\tfrac12</span>; Medium: <span class="m">\tfrac12</span> and
+<span class="m">\tfrac14</span>), for the stator current <span class="m">0, \tfrac16, \tfrac13, \tfrac23, 1</span> (Fast), <span class="m">0, \tfrac1{12}, \tfrac16, \tfrac13, \tfrac23, 1</span> (Medium) or <span class="m">0, \tfrac1{12}, \tfrac16, \tfrac13, \tfrac12\ldots1\cdot\hat I_{max}</span> in sixths (Accurate),
+for the field current <span class="m">0, \tfrac16, \tfrac13, \tfrac23, 1</span> (Fast, the same rule as for the stator current), <span class="m">0, \tfrac1{16}, \tfrac18, \tfrac14, \tfrac12, \tfrac34, 1</span> (Medium) or <span class="m">0, \tfrac1{16}, \tfrac18\ldots1\cdot I_{f,max}</span> in eighths (Accurate) (with <span class="m">I_{f,min}&lt;0</span> also on the negative side of <span class="m">i_f=0</span>). The partial-load points lie at low current between 0 and the first level, where the interpolation
+over coarse levels is least accurate (<span class="m">i_f=0</span> is a pure reluctance machine: without an intermediate level the optimiser easily chooses
+<span class="m">\gamma&lt;0</span> there). The rule follows from the load, not from the saturation, and therefore applies independently of the machine; only both levels together
+bring the accuracy at low torque (for the example of an EESM: <span class="m">|\Delta\eta|</span> at <span class="m">T&lt;0.2\,T_{max}</span> from 1.8 to 0.3 percentage points).</p>
+<p><b>Grading of the presets</b> (grid study on EESM, IPMSM and SynRM against a fine reference map): for PM and
+reluctance machines almost only the number of positions matters (grid error below 0.04 percentage points), for the EESM the field levels.
+With <i>Even</i>/<i>Adaptive</i> there are five grades of increasing effort: Even Fast, Adaptive Fast, Even Medium,
+Adaptive Medium, Even Accurate (Adaptive: <span class="m">+1</span> stator current and <span class="m">+1</span> field level each). EESM with field saturation at about
+10&#8239;% of <span class="m">I_{f,max}</span>, mean <span class="m">|\Delta\eta|</span> against the reference at the same positions: 0.30 / 0.28 / 0.13 / 0.14 / 0.05 percentage points
+(at low torque 0.47 / 0.55 / 0.12 / 0.09 / 0.09; the additional stator level of Adaptive mainly makes the limit torque more
+accurate, for a second EESM 7 instead of 3&#8239;% error); solutions of the default EESM (54 slots, 6 poles, half-wave symmetric):
+2220 / 3379 / 11&#8239;592 / 15&#8239;907 / 46&#8239;080. The lower limit: fewer than five stator levels or coarser than <span class="m">15^\circ</span> distorts
+the limit torque by 1.5–4&#8239;%, four field levels leave an error of 0.5–0.7 percentage points for the EESM (Fast with
+<span class="m">0, \tfrac14, \tfrac12, 1</span>: 0.73). The positions alone (EESM, Medium grid): 24 positions 0.10, 48 positions 0.03 percentage points.
+<b>Slot harmonics</b>: Medium (default) and Accurate raise the positions per period to at least 4 or 8 per slot pitch, <span class="m">4Q/p</span> or <span class="m">8Q/p</span> (54 slots, 6 poles: 72 or 144 positions; the standard IPMSM thus solves 1656 or 4608 solutions with half-wave symmetry), with a note.
+With fewer positions the slot harmonics (orders <span class="m">kQ/p</span> in the rotor frame) alias onto lower orders, and magnet and rotor iron losses
+come out far too small. <b>Fast (estimate)</b> keeps its 24 positions for a first estimate of the dominant
+losses (copper, stator iron): for <span class="m">Q/p &gt; 6</span> magnet and rotor iron losses are underestimated and <span class="m">\eta</span> is reported too high;
+the help and a note in the results say so. A test checks that the documented numbers of solutions match the analysis plan.
+<b>Ultra fast</b> lies below these grades: the same grid as Fast, but without losses and without averaging over the period – a first
+look at the limit curve and MTPA operation of a design with one twelfth of the solutions of Fast (one position, half-wave symmetric).</p>
+<h2>Fine interpolation</h2>
+<p>For the optimisation, <span class="m">\psi_d</span>, <span class="m">\psi_q</span>, <span class="m">T</span> and the six integrals <span class="m">S_{Stator}</span> (teeth + yoke) and <span class="m">S_{Rotor}</span> per component
+are interpolated onto a fine grid: 161 currents <span class="m">0\ldots\hat I_{max}</span>, <span class="m">\gamma</span> in <span class="m">0.2^\circ</span> steps over the map range (bicubic splines per field level).
+For the EESM a spline along <span class="m">i_f</span> follows (order <span class="m">\le 3</span>) with 81 levels between the smallest and largest <span class="m">i_f</span> (over <span class="m">I_{f,min}\ldots I_{f,max}</span> the same step, <span class="m">-I_{f,max}\ldots I_{f,max}</span>: 161
+levels); <span class="m">\gamma</span> then in <span class="m">1^\circ</span> steps
+(the crossings with the voltage limit are interpolated exactly, so the coarser angle step costs nothing). Negative interpolated
+integrals are clipped to 0.
+In addition, the same quantities are interpolated onto a <b>Cartesian</b> grid: <span class="m">i_q = 0\ldots\hat I_{max}</span> in 161 steps, <span class="m">i_d</span> over the angle range
+of the map with the same step <span class="m">\hat I_{max}/160</span>, <span class="m">i_d=0</span> exactly on the grid; points outside the current circle or the angle range are dropped.</p>
+<h2>Sequence of the map computation</h2>
+<p>Figure&nbsp;{ref:fig-upd-effmap-flow} shows the order in the code: only the loss map needs FEMM solutions; everything else
+(<code>efficiency_maps</code> in <code class="file">femm/efficiency.py</code>, called via <code>core.efficiency_maps_of</code>) computes from the
+stored <code>LossMapResult</code>. <code>efficiency_maps</code> caches the maps of the last calls: the same loss-map content with the same
+inputs returns a copy without recomputing.</p>
+<div class="figure" id="fig-upd-effmap-flow"><img src="figures/upd_effmap_flow.png" width="70%"><p class="caption">Sequence of the
+efficiency-map computation in the order of the code (<code class="file">femm/runner.py</code>, <code class="file">femm/efficiency.py</code>,
+<code class="file">loadprofile/__init__.py</code>). Blue: FEMM solutions (2D magnetostatic, multistatic); light orange: without FEMM. On the right the
+deviations of the preset Ultra fast. Method sketch, no data (<code class="file">docs/handbook/make_figures_upd.py</code>).</p></div>
+<ol><li><b>Limit curve</b>: for all fine points of all levels, <span class="m">\omega_{max}</span> (as in Chapter&nbsp;{ref:ch-ts}, voltage limit with factor <span class="m">1+10^{-9}</span>) is computed once.
+        <span class="m">T_{env}(\omega)</span> is the largest torque among all points with <span class="m">\omega_{max}\ge\omega</span>, evaluated via a running maximum.
+        Current and voltage limits are thus respected.</li><li><b>Torque grid</b>: <span class="m">n_T = 80</span> torques <span class="m">0\ldots\max T_{env}</span> and <span class="m">n_n = 80</span> speeds <span class="m">n_{max}/80\ldots n_{max}</span>.</li><li><b>Iso-torque candidates</b>: for every fine angle <span class="m">\gamma</span> (and every field level), the currents are searched at which <span class="m">T(I,\gamma)</span>
+        crosses a grid torque (sign change of <span class="m">T-T_j</span> along <span class="m">I</span>). All quantities are interpolated linearly between the two neighbouring currents to the crossing
+        point; the torque thus hits the grid value exactly. For <span class="m">T=0</span>, the open-circuit point and the pure <span class="m">-i_d</span> points
+        (open-circuit field weakening) are added, so that no empty row remains above the corner speed.
+        The parametrisation over <span class="m">\gamma</span> resolves the point where the iso-torque line touches the current circle (MTPA) to <span class="m">0.1^\circ</span>.
+        With a search along fixed currents, the found <span class="m">\gamma</span> would jump there between current rows and produce stripes in <span class="m">\gamma</span>, <span class="m">\cos\varphi</span> and <span class="m">v</span>.
+        The same candidates are also searched along <span class="m">i_q</span> on the Cartesian grid: at partial load in field weakening, the
+        iso-torque line near <span class="m">\gamma = 90^\circ</span> runs almost along <span class="m">i_d</span>; there a <span class="m">\gamma</span> step would be a large current step (<span class="m">I = i_q/\cos\gamma</span>), and the
+        operating point would lie clearly inside the voltage limit. With steps in <span class="m">i_d</span>, partial-load field weakening stays on the voltage limit.</li><li><b>Per speed</b>: candidates with <span class="m">\omega_{max}\ge\omega</span> are admissible. Losses per candidate:
+<div class="eq">P_{Cu} = \tfrac32R_sI^2 + P_{AC},\quad P_f = c_f i_f^2,\quad P_{Fe,St} = \bm A_{St}\cdot\bm f,\quad P_{Fe,Rot} = \bm A_{Rot}\cdot\bm f,</div>
+<p>with <span class="m">\bm A = \rho k_s(k_h,k_c,k_e)\odot\bm S</span> and <span class="m">\bm f = (f_1,f_1^2,f_1^{1.5})</span> (matrix-vector product), plus the eddy-current losses
+  <span class="m">P_{PM} = k_{PM}\,c_{PM}\,f_1^2\,S_{PM}</span> of the magnets, <span class="m">P_{SL}</span> of the sleeve and <span class="m">P_{WD}</span> of the wedges (likewise <span class="m">\propto f_1^2</span>, with <span class="m">k_{SL}</span>, <span class="m">k_{WD}</span>). <span class="m">P_{AC}</span> is the AC part
+  <span class="m">P_{AC}-P_{DC}</span> of the stator conductors at <span class="m">f_1</span> if an AC method is chosen in the Windings step (Chapter&nbsp;{ref:ch-ac}), otherwise 0;
+  it enters every objective function and every quantity.</p></li><li><b>Minimise the objective function</b> of the chosen strategy (Section&nbsp;{ref:sec-strat}), first for every combination (torque, field level).
+        With equal objective values (e.g. MTPA with <span class="m">R_s = 0</span>) the smaller current wins.</li><li><b>Continuous <span class="m">i_f</span></b> (EESM): a parabola is fitted through the best level minimum <span class="m">M_0</span> and the neighbours <span class="m">M_\pm</span>,
+<div class="eq">\delta = \frac{M_- - M_+}{2\,(M_- - 2M_0 + M_+)}\in[-\tfrac12,\tfrac12],</div>
+<p>and the operating points of the best and the neighbouring level are blended linearly with weight <span class="m">|\delta|</span> (<span class="m">i_d</span>, <span class="m">i_q</span>, <span class="m">\psi_d</span>, <span class="m">\psi_q</span>, <span class="m">S</span>, <span class="m">i_f</span>).
+  The blended point is rejected (discrete optimum kept) if it violates the voltage or current limit or worsens the objective function.
+  At the edges, or if a neighbour is not admissible, the discrete value remains.</p></li><li><b>Evaluation always with all losses</b>:
+<div class="eq">P_{mech} = T\,\frac{\omega}{p},\qquad P_{loss} = P_{Cu}+P_f+P_{Fe,St}+P_{Fe,Rot}+P_{PM}+P_{SL}+P_{WD},\qquad \eta = \frac{100\,P_{mech}}{P_{mech}+P_{loss}}\;[\%].</div></li></ol>
+<p>The voltage limit is <span class="m">U_{dc}/\sqrt3</span> in star and <span class="m">U_{dc}</span> in delta. With a loss map
+<b class="ui">Ultra fast</b>, the iron, magnet, sleeve and wedge losses and the strategies other than MTPA are dropped
+(<code>efficiency_strategies</code>, <code>_efficiency_maps</code>); the map notes say so.</p>
+<p><b>When the maps are computed</b> (<code class="file">gui/app.py</code>): after a FEMM run with a loss map, the window computes
+the efficiency maps in a separate thread; only then is the run considered finished (status line "FEMM done … – computing the efficiency
+maps …", <b class="ui">Run Analyses</b> locked until then), and with them the losses along the load profile are evaluated
+(Chapter&nbsp;{ref:ch-lp}). The recomputation needs no FEMM, but takes seconds up to about half a minute; it therefore does not run on every
+input. If loss data, calibration, <span class="m">R_s</span>, temperatures, <span class="m">U_{dc}</span>, connection, <span class="m">n_{max}</span>, <span class="m">k_R</span>
+or the strategies change, the maps of the earlier inputs are no longer shown and are named in the note <b class="ui">Stale – re-run: …</b>;
+<b class="ui">Run Analyses</b> then recomputes them from the stored loss map (without a FEMM run if all FEMM analyses are done:
+"All selected FEMM analyses are already done …"). If the inputs return, the earlier maps reappear immediately (cache).
+The maps shown are saved with the project, together with the inputs they were computed from; an opened project shows them
+without recomputation if these inputs match, otherwise it recomputes them in the background (Chapter&nbsp;{ref:ch-project}).</p>
+<h2 id="sec-strat">Operating strategies</h2>
+<p>Selectable by checkbox, several at once; each gets its own map:</p>
+<table class="data" width="100%" cellspacing="0" cellpadding="4">
+<tr><th><b>Strategy</b></th><th><b>Quantity minimised per (speed, torque)</b></th></tr>
+<tr><td>MTPA – minimum copper losses</td><td><span class="m">J = P_{Cu} + P_f</span> (PMSM: minimum current; EESM: stator and field copper)</td></tr>
+<tr><td>Weighted losses (loss shifting; only machines with a field winding)</td><td><span class="m">J = (P_{Cu} + P_{Fe,St}) + k_R\,(P_f + P_{Fe,Rot} + P_{PM} + P_{SL} + P_{WD})</span>; <span class="m">k_R&gt;1</span> shifts losses from the rotor to the stator, <span class="m">k_R&lt;1</span> the other way round (default <span class="m">k_R = 2</span>)</td></tr>
+<tr><td>Maximum efficiency</td><td><span class="m">J = P_{loss}</span> (all losses)</td></tr>
+<tr><td>Constant flux (CF) – <span class="m">i_d = 0</span></td><td><span class="m">J = P_{Cu} + P_f</span> only among points with <span class="m">i_d = 0</span> (EESM: field current for minimum copper losses); without field weakening this
+map has its own, smaller limit curve</td></tr>
+</table>
+<h2 id="sec-generator">Generator operation</h2>
+<p><b class="ui">Operation</b> (<code>em_operation</code>): with <b class="ui">Motor and generator (both solved)</b>, the loss map also solves the generator half of the
+current plane (<span class="m">\gamma = 90^\circ\ldots180^\circ-\gamma_{min}</span>, <span class="m">i_q&lt;0</span>; about twice as many solutions). The map gets a generator part
+below the torque axis (braking torque, <span class="m">P_{mech}&lt;0</span>) with</p>
+<div class="eq">\eta_{gen} = \frac{100\,P_{el}}{|P_{mech}|} = \frac{100\,(|P_{mech}|-P_{loss})}{|P_{mech}|}\;[\%];</div>
+<p>in generator operation the resistance lowers the terminal voltage, so the limit curve differs from that of the motor.
+With <b class="ui">Motor only (braking mirrored)</b> (default), the load profile takes the braking points from the motor operation mirrored at the d axis
+(exact for rotors symmetric about the d axis). Export: <code class="file">efficiency_map_&lt;s&gt;_generator.csv</code> and <code class="file">…_generator_limit.csv</code>.</p>
+<h2>Display</h2>
+<p>The Results tab <b class="ui">Efficiency</b> has a sub-tab per strategy, with at least two strategies <b class="ui">Comparison</b>, and
+the loss map <b class="ui">Loss map</b> (<code>ResultsPanel._fill_efficiency</code>); <b class="ui">Show load profile</b> at the top right draws the
+operating points of the load profile (marked with <span class="m">\times</span> above the limit curve):</p>
+<ul><li><b>Ordinate</b>: torque or mechanical power <span class="m">P = T\omega_m</span> over the speed (selection <b class="ui">over speed</b>, applies to all map tabs).</li><li><b>Map per strategy</b>: contour plot of a selectable quantity over speed and torque (or power) with limit curve and <span class="m">\eta_{max}</span> marker.
+        Quantities: <span class="m">\eta</span>; total, copper, field and iron losses (also per component); stator and rotor losses; mechanical and electrical power;
+        <span class="m">\hat I</span>, <span class="m">I_{rms}</span>, <span class="m">i_d</span>, <span class="m">i_q</span>, <span class="m">\gamma</span>, <span class="m">i_f</span>; phase voltage (peak), line voltage (rms, <span class="m">v\sqrt3/\sqrt2</span>); <span class="m">\cos\varphi</span>; <span class="m">|\psi|</span>.
+        All entries are visible without scrolling; the selection is remembered per tab.</li><li><b>Up to the limit curve</b>: for every speed, the operating point <i>on</i> the limit curve
+        (the point that gives the maximum torque in the envelope search) is additionally evaluated with all quantities. In the contour plot,
+        the cells above the highest valid grid torque are placed on the limit curve and receive its values
+        (<code>EfficiencyMap.contour_grid</code>); thus no staircase-shaped gap remains between grid and curve.</li><li><b>Comparison</b>: difference A&nbsp;<span class="m">-</span>&nbsp;B of any quantity between two strategies (diverging colour scale, symmetric).</li><li><b>Loss map</b>: iron losses per component over the current plane at a selectable speed (500 … 20000&#8239;min<span class="m">^{-1}</span>).</li></ul>
+<div class="figure" id="fig-auto13"><img src="figures/eff_pmsm_eta.png" width="75%"><p class="caption">Efficiency map of the example IPMSM (Maximum Efficiency, loss map Fast, <span class="m">R_s=30</span>&#8239;m<span class="m">\Omega</span>):
+<span class="m">\eta_{max} = 98.2</span>&#8239;% at 2500&#8239;min<span class="m">^{-1}</span> and 45.8&#8239;Nm.</p></div>
+<div class="figure" id="fig-auto14"><img src="figures/lossmap_pmsm.png" width="85%"><p class="caption">Loss map: iron losses per component over the current plane at 6000&#8239;min<span class="m">^{-1}</span>.</p></div>
+<div class="figure" id="fig-auto15"><img src="figures/eff_eesm_mtpa_eta.png" width="49%"><img src="figures/eff_eesm_me_eta.png" width="49%"><img src="figures/eff_eesm_mtpa_i_f.png" width="49%"><img src="figures/eff_eesm_mtpa_power_factor.png" width="49%"><p class="caption">EESM with salient poles (<span class="m">\hat I_{max}=100</span>&#8239;A, <span class="m">I_{f,max}=10</span>&#8239;A, loss map Fast): efficiency with MTPA and with maximum efficiency; field current and power factor with MTPA.</p></div>
+<div class="figure" id="fig-auto16"><img src="figures/eff_eesm_diff.png" width="49%"><img src="figures/eff_eesm_diff_rotor.png" width="49%"><p class="caption">Comparison: <span class="m">\eta_{ME}-\eta_{MTPA}</span> (left; the gain lies at partial load and high speed, where less excitation and more field weakening lower the iron losses);
+rotor losses weighted (<span class="m">k_R=3</span>) minus ME (right).</p></div>
+<div class="assume"><p class="boxtitle">Assumption</p><p>The efficiency maps use the air-gap torque; mechanical losses (friction, windage) are included only when switched on in the Loss Models tab (Section&nbsp;{ref:sec-friction}).
+The eddy-current losses of magnets, sleeve and wedges are included (resistance-limited, see Chapter&nbsp;{ref:ch-limits}); current displacement in the stator winding is included only with an AC method (Chapter&nbsp;{ref:ch-ac}); PWM harmonics are not modelled.</p></div>

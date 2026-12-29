@@ -1,0 +1,93 @@
+<html><head><meta charset="utf-8"><title>Assumptions and limits</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="210_verif.html">‹ previous: 24&nbsp;&nbsp;Verification</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="230_3d.html">next ›: 26&nbsp;&nbsp;TorqueForge 3D</a></td></tr></table><a name="ch-limits"></a><h1 id="ch-limits">25&nbsp;&nbsp;Assumptions and limits</h1>
+<ul><li><b>2D, magnetostatic</b>: no end effects, no end-winding leakage, no transient solver for the machine. Voltage-fed operation is not included; eddy currents do not act back on the
+        field. Current displacement (skin and proximity effect) in the stator winding is computed by the slot submodel
+        of the AC winding losses when an AC method is chosen (Chapter&nbsp;<a href="135_ac.html#ch-ac">13</a>).</li><li><b>Rotor step skew</b> as a multi-slice model (2D slices, no axial flux between the segments); a continuous skew
+        is approximated by steps.</li><li><b>Magnet eddy-current losses</b> (<code class="file">femm/magnet_losses.py</code>) from the rotation over a full period (also in the
+        loss and efficiency maps): <i>A</i><sub><i>z</i></sub> of every magnet element is Fourier-decomposed in the rotor frame, per insulated segment
+        the mean value is subtracted (zero net current), loss density <i>σ</i><i>ω</i><sub><i>n</i></sub><sup>2</sup>|<i>Â</i><sub><i>n</i></sub>−⟨<i>Â</i><sub><i>n</i></sub>⟩|<sup>2</sup>/2 per harmonic.
+        Segmentation across the width in post-processing, axial segmentation and finite length via an analytical
+        end factor of the rectangular segment; conductivity and segmentation act live, loss ∝ <i>f</i><sup>2</sup>. Limit: resistance-limited,
+        the reaction of the eddy currents on the field is neglected – for segments that are not narrow compared with the penetration depth,
+        the loss is overestimated (warning). Ferrite is an insulator (no magnet losses).</li><li><b>Homogenised coils</b>: current density uniform over the coil side; individual conductors are not resolved.</li><li><b>Sinusoidal currents</b>; voltages as fundamental (characteristics, maps).</li><li><b>Flux maps</b> by default at a fixed rotor position (optionally averaged over 1/6 or a full rotation); loss maps always average over a full period.</li><li><b>Iron losses</b> according to Bertotti per harmonic (rotating fields as the sum of two components), without minor-loop correction,
+        reaction of the eddy currents on the field neglected; rotor loss for non-integer <i>Q</i>/<i>p</i> only an estimate.</li><li><b>Copper losses</b> with DC resistance at a fixed temperature specified per winding; current displacement only with
+        an AC method (Chapter&nbsp;<a href="135_ac.html#ch-ac">13</a>; otherwise it is missing). PWM harmonics are always missing. Without an AC
+        method the efficiency is therefore overestimated, most at high speed.</li><li><b>Temperatures</b> are inputs; there is no thermal model.</li><li><b>Load profile</b>: quasi-static, operating points from the steady-state efficiency maps (no control dynamics).</li><li><b>Short circuit</b>: at constant speed, damping by eddy currents in the rotor neglected (conservative); the linear model
+        is not conservative for buried magnets (marked).</li><li><b>Magnets</b>: linear demagnetisation line, reversible temperature dependence of <i>B</i><sub><i>r</i></sub>.</li><li><b>Demagnetisation</b> – two analyses with their own tick box, their own done mark and their own fingerprint:
+        the <b>check</b> (card D, <b class="ui">Demagnetisation check</b>) solves only the load cases (single current points) and gives per case the
+        demagnetised share and “safe” / “DEMAGNETISED” – fast; coercivity, knee factor and tolerance are evaluated
+        live; the <b>critical current</b> (card Ic, <b class="ui">Critical current</b>) re-solves the cases along their current direction and over
+        temperature (below) – an option of the check: it runs only with the check ticked (unticked, its tick stays set invisibly, but none of it runs) and computes on the check's solutions;
+        a new grade, <i>H</i><sub><i>cJ</i></sub>, knee factor or tolerance make only it out of date (HESM: the tolerance selects the field end, so also the
+        check). The d-q map and the short-circuit map are checks at many single current points and options of the check. The 3D machine classes (AFM, TFM) have only the check (their critical current remains
+        the linear estimate between the solutions, marked as unconfirmed). Per magnet element, the
+        field component along the magnetisation <i>H</i><sub>∥</sub> = <b><i>B</i></b>·<b><i>m̂</i></b>/(<i>μ</i><sub>0</sub><i>μ</i><sub><i>r</i></sub>)−<i>H</i><sub><i>c</i></sub> is compared with the knee field
+        <i>H</i><sub><i>k</i></sub>(<i>T</i>) = <i>k</i>&#8239;<i>H</i><sub><i>cJ</i></sub>(<i>T</i>) (knee factor <i>k</i>, <i>H</i><sub><i>cJ</i></sub> with temperature coefficient at magnet temperature), in the load cases
+        open circuit, overcurrent −<i>i</i><sub><i>d</i></sub> = <i>k</i><sub><i>OC</i></sub><i>Î</i><sub><i>max</i></sub>, a user-defined operating point (<i>i</i><sub><i>d</i></sub> = −<i>Î</i>sin&#8239;<i>γ</i>, <i>i</i><sub><i>q</i></sub> = <i>Î</i>cos&#8239;<i>γ</i>) and
+        peak of the three-phase short circuit (“Automatic”: the flux maps if they
+        cover the whole transient, otherwise saturated characteristics from FEMM solutions on its path, re-solved at the peak; linear
+        – marked as not conservative – or manual), each over one slot pitch. Results: margin per element, demagnetised
+        volume share per magnet and critical current (tolerated volume share, default 1&#8239;%), also over the magnet temperature. The critical
+        current is re-solved with FEMM until two solutions bracket it within 1&#8239;% (a linear extrapolation from one load case is off by up to
+        80&#8239;%, for buried magnets on the unsafe side); over the temperature it is re-solved until solutions bracket every point
+        within ×1.5 (otherwise dashed). Extensions: d-q map of the demagnetised share (<i>Î</i> = 0…<i>k</i><i>Î</i><sub><i>max</i></sub>) and short-circuit map over operating points of the efficiency map.
+        <b>HESM</b>: the field winding acts on the magnets like a second, rotor-fixed d current in the field-current range
+        <i>I</i><sub><i>f</i>,<i>min</i></sub>…<i>I</i><sub><i>f</i>,<i>max</i></sub>. Which end is less favourable depends on the flux path: magnets in series with the flux of the field winding are demagnetised by the
+        field current that weakens them; magnets in a parallel path can also be demagnetised by the field current that reinforces the air-gap flux
+        (the winding then drives part of its flux backwards through the magnets). Neither is assumed. <i>H</i><sub>∥</sub> is (apart from saturation) linear in <i>i</i><sub><i>f</i></sub>, so the
+        least favourable field current lies at one end of the range: open circuit and overcurrent (without an overcurrent case: open circuit) are solved at
+        both ends (<i>I</i><sub><i>f</i>,<i>min</i></sub> and <i>I</i><sub><i>f</i>,<i>max</i></sub>; 2× the positions more); the end with the smaller <i>H</i><sub>∥</sub> at the tolerated volume share
+        is the field current of all load cases, of the re-solving of the critical current and of the d-q map. The table states it and both values.
+        Even with <i>I</i><sub><i>f</i>,<i>min</i></sub> = 0, <i>i</i><sub><i>f</i></sub> = 0 (excitation off) is usually the less favourable end
+        (<code>hesm_v</code> 70 instead of 123&#8239;A, <code>hesm_bar</code> 207 instead of 340&#8239;A). A negative <i>I</i><sub><i>f</i>,<i>min</i></sub> exposes the magnets to the
+        demagnetising end: with <i>I</i><sub><i>f</i>,<i>min</i></sub> = −<i>I</i><sub><i>f</i>,<i>max</i></sub> the default HESMs demagnetise at much smaller currents (FEMM, coarse mesh, critical
+        current −<i>i</i><sub><i>d</i></sub>: <code>hesm_v</code> 21 instead of 123&#8239;A, <code>hesm_surface</code> 31 instead of 98&#8239;A, <code>hesm_spoke</code> 63 instead of 204&#8239;A).
+        There is no short-circuit case with a field winding.
+        Limit: the FEMM model remains linear; the check finds the <i>onset</i> of irreversible demagnetisation, the field
+        afterwards and the loss of remanence are not calculated.</li><li><b>Mechanical losses</b> not included; torque = air-gap torque.</li><li><b>Rotor mechanics</b> centrifugal force only, linear elastic, all parts bonded (Chapter&nbsp;<a href="160_mech.html#ch-mech">17</a>).</li></ul>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="210_verif.html">‹ previous: 24&nbsp;&nbsp;Verification</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="230_3d.html">next ›: 26&nbsp;&nbsp;TorqueForge 3D</a></td></tr></table></body></html>

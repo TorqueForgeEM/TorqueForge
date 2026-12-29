@@ -1,0 +1,342 @@
+<h1>Axial-flux machines</h1>
+
+<p>Everything described so far concerns radial-flux machines, whose geometry is an extrusion of a 2D cross-section.
+Axial-flux machines (AFM) are not extrusions: the air gap is a plane perpendicular to the shaft, stator and rotor are
+discs along the axis, and the flux crosses the gap axially. The subpackage <code>torqueforge3d/afm/</code> adds them as
+a second machine class, with its own geometry, a 2.5D multi-slice model in FEMM and a full 3D model in NGSolve. First
+step: surface permanent magnets (SPMSM) and tooth-coil windings (concentrated, coil span one slot, double layer).</p>
+
+<h2>Topologies</h2>
+<p class="tcaption" id="tab-afm-topologies">AFM topologies (stack along the axis, bottom to top).</p>
+<table class="data" width="100%" cellpadding="3">
+<tr><th width="18%">Id</th><th width="40%">Arrangement</th><th>Options</th></tr>
+<tr><td><code>sssr</code></td><td>rotor (back iron + magnets) – gap – stator (slots, yoke)</td><td>–</td></tr>
+<tr><td><code>double_rotor</code></td><td>rotor – gap – stator – gap – rotor</td><td>stator <b>yokeless</b> (
+segmented teeth, one coil per tooth, the flux passes axially, "NS") or <b>with yoke</b> (slots and coils on both
+faces, the flux of each face closes in the yoke, "NN")</td></tr>
+<tr><td><code>double_stator</code></td><td>stator – gap – rotor – gap – stator</td><td>inner rotor <b>coreless</b>
+(one magnet layer magnetised through) or with an <b>iron core</b> (magnets on both faces)</td></tr>
+<tr><td><code>multistack</code></td><td><i>n</i> stator discs between <i>n</i> + 1 rotors</td><td>stators yokeless or
+with yoke, inner rotors coreless or with iron core, <i>n</i> = 2 … 6</td></tr>
+</table>
+
+<div class="figure" id="fig-afm-topologies"><img src="figures/afm_topologies.png" width="100%"><p class="caption">The
+topologies as unrolled axial sections at the mean radius (default dimensions: R<sub>o</sub> = 100 mm,
+R<sub>i</sub> = 60 mm, 24 slots, 20 poles, g = 1 mm, h<sub>m</sub> = 4 mm). Red/blue: magnets pointing up/down (the
+arrows), grey: iron, orange/green/purple: coil sides of phases A/B/C. The magnet directions follow the flux path: a
+stator yoke or a rotor iron core mirrors them (NN), a yokeless stator or a coreless rotor keeps them (NS).</p></div>
+
+<h2>Layered geometry</h2>
+<p>The machine is a stack of discs, each cut into axial <b>layers</b> – end air, rotor back iron, magnets, air gap,
+tooth shoes, the coil layer (teeth and coils), stator yoke – whose cross-section in the x-y plane is a set of faces
+(polygon, material class, magnet direction, coil). This one description feeds every model: the 3D mesh, the 2.5D
+slices, the drawings and the 3D viewer. All shapes are built exactly in polar terms – arcs on exact circles, slot walls
+as exact offset lines (parallel slots: constant slot width b<sub>s</sub>, the tooth widens with the radius) – so faces
+of different layers share their arcs and corners. Each tooth coil is a ring around its tooth of width
+(b<sub>s</sub> − clearance)/2, with end turns beyond R<sub>i</sub> and R<sub>o</sub> of the same width and round
+outer corners (radius = coil width about the tooth corners): the cross-section of a wound coil all the way round. Only the smallest symmetric
+sector is modelled (as for the radial machines: <code>model_symmetry</code>, anti-periodic where possible); it starts at
+the centre of a slot, so no coil of the plain machine is cut by the sector sides. Every coil current is multiplied by the direction of the
+magnets across its air gap, so all coils of a phase add up and pole 0 is the d-axis seen by every stator.</p>
+
+<div class="figure" id="fig-afm-layers"><img src="figures/afm_layers.png" width="100%"><p class="caption">Front views
+of three layers of the double-rotor machine (four sectors): magnets, tooth shoes and the coil layer with the teeth
+(grey) and the tooth coils (phase colours).</p></div>
+
+<h3>Shape options</h3>
+<p>Further inputs of the Geometry step shape stator and rotor; without them the plain construction above is used
+unchanged.</p>
+<ul>
+<li><b>Tooth skew</b> Δθ from R<sub>i</sub> to R<sub>o</sub>, <i>curved</i> (θ grows linearly with the radius, every
+radius shifted in proportion – the classic skew) or <i>straight</i> (the slot centre line is the straight line from
+R<sub>i</sub>∠−Δθ/2 to R<sub>o</sub>∠+Δθ/2: straight, tilted tooth flanks). The slot walls are parallel to the slot
+centre line, so slots and coil sides keep their width.</li>
+<li><b>Tooth corner radius</b> r<sub>f</sub>: the corners of teeth and shoes rounded in the plane of the disc,
+tangent to the slot wall and meeting the arc at R<sub>i</sub> / R<sub>o</sub> under 20° – a tangent junction would
+leave a needle-thin gap against the arcs of the other layers that the 3D mesher cannot mesh.</li>
+<li><b>Single-layer winding</b>: only every other tooth wound, the coil side fills the slot; each coil is placed in
+the 60° phase belt of its EMF phasor and the three phases are checked for balance. The unwound teeth may span k slot
+pitches, the wound ones 2 − k. 12 slots / 10 poles: k<sub>w1</sub> = 0.966 against 0.933 for the double layer.</li>
+<li><b>Magnet focal point</b>: the straight magnet sides run through a point at the radius d on the magnet's centre
+line (0: sector magnets, d &lt; 0: towards parallel sides, 0 &lt; d &lt; R<sub>i</sub>: more tapered); α<sub>m</sub>
+holds at the mean radius. <b>Magnet skew</b> as the tooth skew, <b>magnet overhang</b> beyond R<sub>i</sub> and
+R<sub>o</sub> for magnets and rotor back iron.</li>
+</ul>
+<p>The coil is the tooth outline offset by the coil width, built piece by piece (walls, concentric corner arcs, end
+turns on R<sub>i</sub> − w and R<sub>o</sub> + w). Skewed teeth and the shifted slots of unequal teeth cross the sector
+sides: the faces are cut there, and every cut face keeps its whole outline – the 3D Model view draws cut coils, teeth and magnets whole, each once. The 2.5D slices give every coil side its own
+current density with the area of the whole side, the 3D coil potential is solved across the periodic sides. A
+single-layer winding repeats only after an even number of teeth; sector and winding symmetry of the rotor positions
+take that into account.</p>
+<p><b>Limits.</b> In 2.5D a skew is a stepped skew: from slice to slice the teeth move by Δθ/n, which must stay well
+below a cogging period 360°/lcm(Q, 2p) – with 5 slices and Δθ = 15° on 24 slots / 20 poles the cogging torque is not
+reduced in 2.5D, in 3D it falls from 4.1 to 0.4 Nm. Strongly tilted straight teeth carry currents that are no longer
+radial (2.5D −18 % against 3D at 15°), and a magnet overhang brings flux into the teeth from beyond their ends: both
+only in the 3D and the hybrid model (the slices cover R<sub>i</sub> … R<sub>o</sub>). For a tooth-coil winding the
+skew against cogging is one cogging period, not a slot pitch (150° el. for 24/20, skew factor 0.74). Torque 2.5D /
+3D on the default single-sided machine at 40 A: plain 65.78 / 65.79 Nm, corner radius 2 mm 65.79 / 65.49, single layer
+(half the series turns) 33.68 / 33.38, magnet focal point −300 mm (α<sub>m</sub> 0.7) 59.99 / 60.47, magnet skew 15°
+48.72 / 49.36 Nm. Skew by one cogging period (3°) with 15 slices: tooth skew 63.52 / 63.63 Nm, the cogging torque falls from 2.74 to 0.80 Nm in 2.5D and from 4.13 to 1.65 Nm in 3D; magnet skew 64.67 / 64.92 Nm, cogging torque 0.78 Nm (2.5D) and 1.77 Nm (3D).</p>
+
+<h3>CAD model and STEP export</h3>
+<p><code>torqueforge3d.afm.cad</code> turns the layers into a CAD model: every face of every layer becomes one prism
+over the axial extent of its layer – magnets, back irons, shoes, teeth, the tooth coils and, on request, the air of
+each layer up to the boundary of the model domain. The outlines are the CAD curves of the 3D mesh (true arcs, the round
+coil corners as arcs), the faces of a layer are glued in 2D and extruded together, all layers glued in 3D: neighbouring
+solids share their faces. The solids are named like the domains of the 3D mesh (<code>magnet/L2/0u</code>: layer 2,
+magnetised along +z; <code>coil/L5/c0</code>, <code>tooth/L5/c0</code>, …); <code>cad.manifest</code> lists material,
+magnetisation, coil phase and sign and a point inside every solid. The air of a layer is the model domain minus its
+faces on a 10<sup>−9</sup> mm grid – a plain polygon difference keeps hairline channels of 10<sup>−12</sup> mm along the
+sector sides that would join pieces of air that are apart. The GUI writes the whole machine or the modelled sector,
+with or without the air (<b>Export STEP</b> in the Geometry step); the command line with
+<code>--step FILE [--step-sector] [--step-air]</code>. Every solid has the volume of its region (true arcs instead of
+chords: &lt; 10<sup>−3</sup>), the sector with air fills the model domain, the STEP file keeps names and volumes and is
+meshed by Netgen as it is.</p>
+
+<h2>2.5D model: FEMM slices</h2>
+<p>The active radial range is split into <i>n</i> rings of equal width Δr. The ring at radius r<sub>k</sub> is cut out
+of every layer and unrolled (x = r<sub>k</sub>·θ, y = z): a planar FEMM problem of depth Δr with (anti-)periodic
+sides and A = 0 beyond the end air. Currents flow radially, i.e. out of the plane; each coil side carries all
+ampere-turns of its coil over its own cross-section at that radius, magnets point along ±y. Per slice FEMM gives the
+circumferential force on the rotor parts (weighted stress tensor) and the flux linkages from the mean vector potential
+of the coil sides; the machine values are T = repeats · Σ r<sub>k</sub> F<sub>x,k</sub> and
+ψ = repeats · Σ ψ<sub>k</sub>. The slices of all rotor positions run in parallel FEMM processes. By construction the
+model has no radial edges and no coil end turns.</p>
+
+<h2>3D model: NGSolve</h2>
+<p>The faces of all layers are glued with OpenCASCADE into one planar arrangement with exact arcs (the overlay), meshed
+once in 2D with the sector sides identified periodically, and extruded through all layers into prisms (two prism layers
+across each air gap); every prism takes the material of its layer's face. The formulation is the one of chapter
+{ch:50_fem}: H(curl) vector potential, nonlinear B–H curves with Newton, n × A = 0 on the outer boundaries beyond the end
+air and the coil end turns.</p>
+<p><b>Mesh settings.</b> Three values set the mesh (Analyses › Model card › <i>3D: mesh</i>): the element size h of the 2D
+mesh in the cross-section (thin faces such as slot openings and coil clearances are meshed finer anyway), the number of
+prism layers across each air gap and the largest prism height in the discs (magnets and shoes get at least two layers,
+the end air is graded). Presets fill them; <i>Custom</i> makes them editable. Measured on the default single-sided
+machine, the yokeless double rotor and the double stator with an iron core at rated current (relative to <i>very
+fine</i>):</p>
+<p class="tcaption" id="tab-afm-mesh-presets">3D mesh presets: element size h, prism layers across the air gap,
+largest prism height dz, prisms of the default single-sided machine, time of one rotor position relative to
+<i>normal</i>, and the deviation of the torque (rated current) and of ψ<sub>d</sub> (no load) from <i>very fine</i>
+over the three machines.</p>
+<table class="datasm" width="100%" cellpadding="2">
+<tr><th>preset</th><th>h [mm]</th><th>gap layers</th><th>dz [mm]</th><th>prisms</th><th>time [× normal]</th><th>ΔT [%]</th>
+<th>Δψ<sub>d</sub> [%]</th></tr>
+<tr><td>coarse</td><td class="num">5</td><td class="num">1</td><td class="num">6</td><td class="num">108 k</td>
+<td class="num">0.65–0.85</td><td class="num">−0.6 … −1.6</td><td class="num">−0.4 … −0.5</td></tr>
+<tr><td><b>normal</b> (default)</td><td class="num">3</td><td class="num">2</td><td class="num">4</td><td class="num">143 k</td>
+<td class="num">1</td><td class="num">+0.2 … +0.4</td><td class="num">−0.1 … −0.2</td></tr>
+<tr><td>fine</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">225 k</td>
+<td class="num">1.7–1.8</td><td class="num">−0.2 … +0.3</td><td class="num">−0.1</td></tr>
+<tr><td>very fine</td><td class="num">1.5</td><td class="num">4</td><td class="num">2</td><td class="num">406 k</td>
+<td class="num">4–4.7</td><td class="num">–</td><td class="num">–</td></tr>
+</table>
+<p><b>Axial mirror symmetry.</b> The stack is centred at z = 0. When the mirrored layers are identical and magnets and
+coil currents repeat (yokeless stator, double stator with a coreless rotor: the flux crosses the mid-plane at right angles) or
+reverse (double stator with an iron rotor core, double rotor with a yoked stator: the flux runs along the
+mid-plane), only z ≥ 0 is meshed, with the
+natural condition n × H = 0 or n × A = 0 on the mid-plane. Torque and flux linkage are those of the whole machine; against
+the whole model (12 slots / 10 poles) torque, flux linkage and the field are identical to the solver tolerance, with half
+the unknowns and a 2.7× (yokeless) to 9× (multi-stack with three stators) faster solve.</p>
+<p><b>Tooth coils as closed rings.</b> The current density of a coil is J = N·i/(a·h) · curl(T e<sub>z</sub>) with a
+scalar T(x, y) that is 1 on the tooth, 0 outside the ring and harmonic in the ring (a 2D Laplace problem on the overlay
+mesh). This J is exactly divergence-free and carries N·i/a through any cut of the ring; it enters the energy functional
+as −N·i/(a·h) ∫ T B<sub>z</sub> dV, without assembling J itself. The flux linkage of a coil,
+ψ = N/(a·h) ∫ T B<sub>z</sub> dV, is the flux through the coil averaged over its height and weighted across its width;
+unlike the line integral of A over open coil sides it is gauge-invariant, and it includes the end turns. This is the
+T-source idea of the roadmap (end windings, chapter {ch:80_future}) in its simplest form.</p>
+<p><b>Torque</b> from the Maxwell stress in every air gap, averaged over the gap volume:
+T = ±1/(μ<sub>0</sub> g) ∫ r B<sub>θ</sub> B<sub>z</sub> dV (+ for a rotor below the gap) – the axial-gap counterpart
+of Arkkio's method.</p>
+
+<div class="figure" id="fig-afm-mesh"><img src="figures/afm_mesh.png" width="100%"><p class="caption">3D mesh of the
+SSSR machine: the 2D overlay mesh of all layers (coloured: the coil layer with teeth and coil rings) and the prism
+layers in z.</p></div>
+
+<h3>Speed of the 3D model</h3>
+<p>The 3D solution was made faster without changing the problem or adding approximations (report
+({tab:afm-speed}):</p>
+<ul>
+<li><b>MKL Pardiso</b> as the direct solver (<code>fem/pardiso.py</code>, pip package <code>mkl</code>): the tangent
+matrix of every Newton step has the same sparsity pattern, so it is analysed once per rotor position and only refactored
+in parallel – about six times faster per factorisation than NGSolve's <code>sparsecholesky</code>, the same direct
+solution (fallback to <code>sparsecholesky</code> without MKL).</li>
+<li><b>Tree gauge</b> (<code>fem/gauge.py</code>): the lowest-order edge unknowns contain the gradients, the null space
+of curl, which a small regularisation term fixed so far. Fixing the unknowns on a spanning tree of the mesh edges
+instead (periodic partners identified, the Dirichlet boundary one node) removes exactly the gradients: a quarter fewer
+unknowns, factors three times smaller and faster, no regularisation; B unchanged (torque and ψ to about 10<sup>−6</sup>).
+Also used by the radial-flux 3D solver.</li>
+<li><b>Winding symmetry of the rotor positions</b> (<code>afm/positions.py</code>): turning the machine by k slot
+pitches maps the winding onto itself with the phases permuted (π, sign s). Where the operating currents at θ + β are the
+permuted currents of θ – checked for every k – the machine at θ + β is the machine at θ turned:
+T(θ + β) = T(θ), ψ<sub>π(a)</sub>(θ + β) = s·ψ<sub>a</sub>(θ). With the anti-periodicity a rotation over 180° el.
+needs field solutions in 60° el. only: a third of the positions for the usual tooth-coil windings, for the 2.5D and the
+3D model. The other positions differ from separately solved ones only by the mesh noise between independently meshed
+positions; their field pictures are the solved field, turned.</li>
+<li><b>Only the iron per Newton step</b> (<code>fem/newton.py</code>): air, magnets and coil sources are quadratic in A, so
+their Hessian and gradient are assembled once per position; the iron with its B–H curves is evaluated in native code at the
+same integration points – the same discrete problem and the same steps, 1.6–2 times faster per position.</li>
+<li><b>Several currents at one rotor position</b> (maps) share mesh and set-up and start from the nearest solution with a
+tighter stopping criterion: a further current takes about a fifth of the time of a position.</li>
+<li><b>Positions in parallel processes</b> (<code>afm/parallel.py</code>): two thirds of a position are
+factorisations, limited by the memory bandwidth, so two or three positions at once with the threads split raise the
+throughput only by about 1.25× and 1.4×. The number is chosen
+from the positions to solve and the free memory; in the GUI the 3D process starts the workers, and Stop ends the
+whole process tree.</li>
+<li>The mean of B per element (field pictures) as one L2 projection instead of four integrations.</li>
+</ul>
+<p>A warm start from the neighbouring rotor position (its vector potential, or its secant reluctivity in the iron)
+saved at most one Newton step of 10–12 and was dropped: the Newton matrix is the exact Hessian (finite-difference
+check), and the saturated iron needs that many steps also with a perfectly smooth B–H curve.
+Positions that are physically identical but meshed on their own differ by 0.4–0.9 % in torque (0.1 % in ψ): the mesh
+noise of the 3D torque, with and without the symmetry. A finer mesh lowers it only a little (h = 1.5 mm: 0.13 →
+0.09 Nm at twice the time), elements of second order to 0.05 Nm at twenty times the time.</p>
+<p><b>Hybrid model.</b> As a fourth model next to 2.5D, 3D and both: the 2.5D model at every rotor position, corrected
+with the 3D model at one or two reference positions (the first one and the one 30° el. later) – the torque scaled by
+T<sub>3D</sub>/T<sub>2.5D</sub>, ψ<sub>d</sub> and ψ<sub>q</sub> shifted by ψ<sub>3D</sub> − ψ<sub>2.5D</sub> (the
+harmonics of ψ stay those of the 2.5D model; at no load the cogging torque is scaled by the square of the |ψ<sub>dq</sub>|
+ratio). Unlike the speed-ups above this is an approximation by design: the 3D effects are taken as constant over the
+rotation. It costs about the 2.5D model plus two 3D solutions; the correction is listed in the results table.</p>
+<p class="tcaption" id="tab-afm-speed">3D model before and after the speed-up, rated current, default dimensions. One position: the earlier solver (sparsecholesky refactored in every Newton step, all edge unknowns, regularised) against the new one (tree gauge, MKL Pardiso, only the iron assembled per Newton step). Rotation over 180° el. in 12 positions, in parallel processes (all: 3, symmetry: 2): every position solved against the winding symmetry (4 solved); ΔT, Δψ: largest difference over the positions (mesh noise of separately meshed positions). Hybrid: mean torque against the 3D rotation.</p>
+<table class="datasm" width="100%" cellpadding="2">
+<tr><th width="18%">case</th><th>unknowns old / new</th><th>1 position old [s]</th><th>new [s]</th><th>speed-up</th><th>T old / new [Nm]</th><th>rotation all [s]</th><th>symmetry [s]</th><th>max ΔT [Nm]</th><th>max Δψ / ψ</th><th>hybrid [s]</th><th>T hybrid / 3D</th></tr>
+<tr><td>sssr</td><td class="num">300892 / 233651</td><td class="num">112</td><td class="num">7.5</td><td class="num">15.0×</td><td class="num">33.2623 / 33.2623</td><td class="num">62</td><td class="num">24</td><td class="num">0.132</td><td class="num">9.3e-04</td><td class="num">22</td><td class="num">0.9981</td></tr>
+<tr><td>double rotor yokeless</td><td class="num">199371 / 153364</td><td class="num">35</td><td class="num">3.6</td><td class="num">9.9×</td><td class="num">33.7409 / 33.7409</td><td class="num">34</td><td class="num">15</td><td class="num">0.293</td><td class="num">1.1e-03</td><td class="num">17</td><td class="num">0.9963</td></tr>
+<tr><td>double rotor yoked</td><td class="num">242880 / 189795</td><td class="num">71</td><td class="num">5.2</td><td class="num">13.6×</td><td class="num">60.8036 / 60.8036</td><td class="num">47</td><td class="num">19</td><td class="num">0.271</td><td class="num">1.1e-03</td><td class="num">23</td><td class="num">0.9982</td></tr>
+<tr><td>double stator coreless</td><td class="num">213343 / 163923</td><td class="num">48</td><td class="num">4.8</td><td class="num">10.1×</td><td class="num">66.7008 / 66.7009</td><td class="num">41</td><td class="num">18</td><td class="num">0.300</td><td class="num">9.0e-04</td><td class="num">20</td><td class="num">0.9991</td></tr>
+<tr><td>double stator iron</td><td class="num">242277 / 189327</td><td class="num">59</td><td class="num">5.2</td><td class="num">11.3×</td><td class="num">52.1967 / 52.1967</td><td class="num">47</td><td class="num">20</td><td class="num">0.206</td><td class="num">1.0e-03</td><td class="num">22</td><td class="num">0.9975</td></tr>
+<tr><td>multistack yokeless 3</td><td class="num">416916 / 317824</td><td class="num">321</td><td class="num">11.3</td><td class="num">28.3×</td><td class="num">101.4289 / 101.4289</td><td class="num">101</td><td class="num">39</td><td class="num">0.894</td><td class="num">1.2e-03</td><td class="num">42</td><td class="num">0.9976</td></tr>
+</table>
+
+<h2>Analyses and GUI</h2>
+<p><code>torqueforge3d.afm.study.run_study</code> runs a static solution, a rotation (positions over half an electrical
+period, the other half by anti-periodicity, currents following the rotor) or a no-load rotation with either model, and
+returns torque, ψ<sub>abc</sub>, ψ<sub>d</sub>/ψ<sub>q</sub>, torque ripple, cogging and the back EMF (spectral
+derivative of ψ at the given speed). The same is available on the command line
+(<code>python -m torqueforge3d.afm double_rotor --solver slices --study rotation</code>).</p>
+<p>In the GUI (<code>TorqueForge.bat</code>) the Topology step has a switch <b>Radial Flux | Axial Flux</b>. The
+axial-flux class keeps the steps and tabs of the radial-flux machines ({tab:afm-gui}): only Topology, the Stator and
+Rotor forms of the Geometry step and a model card in the Analyses step are AFM pages; Windings, Materials, Operating
+Point, Calibration, FEMM and Display are the TorqueForge tabs as they are, the AFM parameters are read from them
+(<code>gui_afm.shared_values</code>). Hovering or editing an input shows its dimension or component in the Cross-Section
+view, on the unrolled section and the front views ({fig:afm-gui-section}, {fig:afm-gui-materials}); the Pole Slot
+Combination Matrix offers the tooth-coil windings only ({fig:afm-gui-matrix}). The 2.5D runs in a thread (FEMM
+processes), the 3D in a separate process that Stop terminates; the results of every ticked analysis are shown side by
+side for 2.5D and 3D ({fig:afm-gui-results}). The AFM state is stored in the project file under the key
+<code>afm</code>.</p>
+
+<p class="tcaption" id="tab-afm-gui">The TorqueForge steps in the axial-flux class.</p>
+<table>
+<tr><th>Step</th><th>Axial Flux</th></tr>
+<tr><td>Topology</td><td>the four AFM topologies (schematics) and their options: stator yoke, inner rotor, stator discs</td></tr>
+<tr><td>Geometry</td><td>Stator (Q, R<sub>o</sub>, R<sub>i</sub>, g, slot, shoes, yoke, coil clearance), Rotor (Z<sub>p</sub>,
+magnets, back iron, core), Pole Slot Combination Matrix of the tooth coils (y = 1, q ≤ ½)</td></tr>
+<tr><td>Windings</td><td>TorqueForge tab: turns, parallel paths (the possible ones), connection, fill factor; phase
+resistance from the tooth coils</td></tr>
+<tr><td>Materials</td><td>TorqueForge tab (material database), the components of an AFM</td></tr>
+<tr><td>Operating Point</td><td>TorqueForge tab: speed, current or current density, current angle γ or φ, temperatures</td></tr>
+<tr><td>Analyses</td><td>Axial-flux model card (pictogram buttons 2.5D slices / 3D model / hybrid / both; slices, 3D mesh, winding symmetry) and the cards Single position, Rotor rotation, Open
+circuit, Flux map generation, Torque–speed envelope and Demagnetisation check of the magnets
+(<code>docs/3d/ANALYSES3D.md</code>); done marks</td></tr>
+<tr><td>Calibration, FEMM, Display</td><td>TorqueForge tabs: k<sub>H</sub>, k<sub>Br</sub>, k<sub>R</sub>; rotor
+position, mesh, precision, processes; colours and overlays</td></tr>
+</table>
+
+<div class="figure" id="fig-afm-gui-section"><img src="figures/afm_gui_section.png" width="100%"><p class="caption">Geometry step of a double-rotor machine: the Stator form, the slot width b<sub>s</sub> hovered – its dimension on the unrolled axial section at r = 80 mm and on the front view of the coil layer.</p></div>
+
+<div class="figure" id="fig-afm-gui-materials"><img src="figures/afm_gui_materials.png" width="100%"><p class="caption">Materials step: the TorqueForge tab with the components of an AFM; on the right the 3D model.</p></div>
+
+<div class="figure" id="fig-afm-gui-matrix"><img src="figures/afm_gui_matrix.png" width="100%"><p class="caption">Pole Slot Combination Matrix of the tooth-coil windings (q ≤ ½, coil span 1) next to the TorqueForge winding view of Q = 24, 2p = 20.</p></div>
+
+<div class="figure" id="fig-afm-exploded"><img src="figures/afm_exploded.png" width="100%"><p class="caption">What the
+3D view shows (rendered here with matplotlib): double-rotor machine assembled and exploded – the discs move apart, the
+magnets lift off the back irons (split into 2 × 2 segments), the coils move radially off their teeth – and a two-stator
+multi-stack machine.</p></div>
+
+<div class="figure" id="fig-afm-rotation"><img src="figures/afm_rotation.png" width="100%"><p class="caption">2.5D
+rotation of the double-rotor machine with a yokeless stator, 5 slices, 36 positions over 180° el.: torque at Î = 20 A (γ = 0) and
+cogging torque, back EMF at 1000 rpm over the electrical period, axial air-gap flux density in both gaps at the mean
+radius.</p></div>
+
+<p>All AFM views use the colours of the TorqueForge cross-section (Display › Colors: magnets N red / S green, coils by
+phase; every coil side in the colour of its current direction as in the 2D section – outwards light, inwards dark,
+the end turns in between – also in the front views and the 3D model). The <b>Field</b> tab of the results shows the field of the 2.5D slices or of the 3D
+model, with the colour range bar of the TorqueForge field plots (limits typed or dragged, values above the upper limit in
+the over-range colour).</p>
+
+<p><b>2.5D slices</b> ({fig:afm-gui-field}): every slice keeps B and A on a common grid (fraction of the sector length ×
+z). The FEMM element values are smoothed as in FEMM's own plots – B averaged onto the nodes per material group, so that
+the jumps at iron/air interfaces stay sharp, A onto the nodes – and interpolated linearly inside the triangle that
+contains the grid point. A section at any radius is the linear interpolation of the two neighbouring slices, the radius
+slider marks the solved slices and a second slider steps through (or animates) the rotor positions; |B|,
+B<sub>z</sub> or B<sub>θ</sub> with flux lines (contours of A), the outlines of the layers and, on a solved slice, its
+FEMM mesh.</p>
+
+<p><b>3D model</b> ({fig:afm-gui-field3d}): B of every prism of the 3D solution, smoothed the same way per domain and
+interpolated over the triangle and along z. The 3D model is shown with its surfaces coloured by |B|, B<sub>z</sub>,
+B<sub>r</sub> or B<sub>θ</sub> just inside each body. <i>Cut</i> opens three cuts, each with a slider and a button
+that chooses the half of the model that is kept – axial (plane z = const), circumferential (r–z half-plane θ = const)
+and radial (cylinder r = const, the unrolled 2.5D slice); the cut faces show the field inside the bodies and in the air
+gaps, with arrows of the in-plane flux density; the prism mesh can be drawn on the surfaces and cut faces. A rotation
+is stepped through (or animated) with a rotor-position slider. <i>Whole machine</i> (and <i>Whole circumference</i> in the
+2.5D view) repeats the solved part around the axis and mirrors it to the lower half – exact, since the modelled sector is
+the period of winding and magnets (anti-periodic sectors reversed in every other copy).</p>
+<p><b>Components.</b> The 3D Model view and the 3D field view have a <i>Components</i> menu with a tick per component –
+the iron, magnets and coils of every disc, e.g. <i>Stator 1 – coils</i> – and per kind (all coils, all magnets, rotor
+iron, stator iron). Unticked components disappear; in the field view also from the cut faces and the arrows, and the
+field surface closes over the shown neighbours as if the hidden bodies were air: with the coils hidden the tooth flanks
+appear, coloured by the field inside the teeth. With an axial mirror symmetry the mirrored half shows the components of
+its own disc.</p>
+
+<p><b>Meshing of the slices.</b> FEMM's mesher puts no points on the segments of the model. A long layer interface between
+the corners of two layers – a magnet edge below, a tooth-shoe edge above – made it fail at some rotor positions of a
+double rotor ("meshing failed", positions 1.25° + k·2.5° of an 18-slot, 16-pole machine, slices beyond r ≈ 91 mm).
+Every interface is now drawn in pieces of at most 10 mm; a stress test of 1280 slices (all topologies, 40 rotor
+positions, 4 radii) meshes without a failure.</p>
+
+<p><b>Meshing of the 3D model.</b> Where a rotor arc lies on a circle of the stator layers (R<sub>i</sub>,
+R<sub>o</sub>) but is split at other corners, OCC sometimes keeps two curves 10<sup>−7</sup> mm apart instead of one –
+a sliver face of ~10<sup>−5</sup> mm² that the surface mesher cannot mesh; at a few positions Netgen also fails on an
+exact coincidence of rotor and stator edges (e.g. 24 slots / 14 poles and 18 / 16). The overlay detects both and shifts
+the rotor by a negligible angle (≤ 0.03° mech., recorded in the mesh info); 6 pole/slot combinations × 3 topologies ×
+36 rotor positions mesh without a failure.</p>
+
+<div class="figure" id="fig-afm-gui-field"><img src="figures/afm_gui_field.png" width="100%"><p class="caption">Results › Field: |B| and flux lines of the 2.5D rotation at a radius between two solved slices (marked ▲ on the radius slider), interpolated linearly; the rotor-position slider steps through the rotation.</p></div>
+
+<div class="figure" id="fig-afm-gui-field3d"><img src="figures/afm_gui_field3d.png" width="100%"><p class="caption">Results › Field › 3D model: B<sub>z</sub> of the 3D solution on the surfaces of the bodies, the model cut at the air gap (upper half kept) and circumferentially, with the field on the cut faces.</p></div>
+
+<div class="figure" id="fig-afm-gui-results"><img src="figures/afm_gui_results.png" width="100%"><p class="caption">Analyses step with the axial-flux model card and the done marks; the results of a 2.5D rotation and open circuit (24 positions each) of the double-rotor machine.</p></div>
+
+<h2>2.5D or 3D</h2>
+
+<p>The two models share nothing but the layer geometry (<code>geometry.py</code>): the 2.5D model is FEMM on unrolled
+rings, the 3D model NGSolve on a prism mesh with closed coil rings and air beyond R<sub>i</sub>, R<sub>o</sub> and the
+discs.</p>
+<ul>
+<li><b>Machines without saturated iron between the gaps:</b> both models give nearly the same ψ<sub>d</sub> and torque.
+The 3D model adds the radial edge effect at R<sub>i</sub> and R<sub>o</sub>.</li>
+<li><b>Iron that carries the flux of both gaps</b> (yoked double rotor, double stator with an iron rotor core) saturates
+when it is thin. In 3D the flux can then spread radially and leak through the air beyond R<sub>i</sub> and
+R<sub>o</sub>; the slices force it to stay in the ring. For strongly saturated back irons use the 3D model.</li>
+<li><b>q-axis flux linkage:</b> ψ<sub>q</sub> is higher in 3D, because the closed coil rings have end turns whose
+leakage flux is linked. The 2.5D inductances are too small by this end-turn leakage. It does not change the torque of a
+surface-PM machine at γ = 0, but it matters for field weakening and the power factor – use the 3D model with
+h = 1.5 mm there.</li>
+<li><b>Torque ripple:</b> the 3D model contains the field at the radial ends of teeth and magnets, which the slices do
+not have.</li>
+<li><b>Cost:</b> the 2.5D model is the tool for maps and optimisation, the 3D model the check of the end effects.</li>
+</ul>
+
+<h2>Not included yet</h2>
+<ul>
+<li>Other rotor types (interior magnets, consequent pole, Halbach arrays), distributed windings.</li>
+<li>Shapes that change along the axis (bread-loaf magnets, chamfered tooth tips – the prism mesh extrudes every
+layer), magnet segmentation in the FEM model (display only), eddy-current losses in magnets and solid back irons, iron
+losses.</li>
+<li>Axial forces between the discs (attraction of an SSSR rotor); mechanical stresses beyond the centrifugal stresses of
+the rotor discs (axisymmetric plane stress, from Python only: <code>torqueforge3d.afm.points.afm_mechanics</code>).</li>
+<li>Anisotropic tape-wound cores in 3D (the 3D model uses the homogenised curve in every direction; the 2.5D slices have
+the laminations in their plane, as in a tape-wound core).</li>
+<li>A sliding interface instead of remeshing per rotor position (meshing takes &lt; 1 s of the ≈ 5–15 s of a 3D
+position now; it would allow a warm start of the Newton iteration from the neighbouring position).</li>
+</ul>

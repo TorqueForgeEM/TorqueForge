@@ -1,0 +1,74 @@
+<html><head><meta charset="utf-8"><title>Scripting interface (Python, MATLAB)</title><style>/* Stylesheet of the TorqueForge documentation – Qt rich-text CSS subset (QTextBrowser / QTextDocument).
+   Units: px = 1/96 in, pt for fonts. */
+body { font-family: "Segoe UI"; font-size: 10pt; color: #1f2937; background-color: #ffffff; }
+p { margin-top: 0px; margin-bottom: 7px; line-height: 130%; }
+h1 { font-size: 19pt; font-weight: 600; color: #1e3a8a; margin-top: 6px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; font-weight: 600; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; font-weight: 600; color: #1f2937; margin-top: 13px; margin-bottom: 4px; }
+h4 { font-size: 10pt; font-weight: 600; color: #1f2937; margin-top: 12px; margin-bottom: 2px; }
+ul, ol { margin-top: 0px; margin-bottom: 7px; }
+li { margin-bottom: 3px; line-height: 125%; }
+dt { margin-top: 4px; }
+dd { margin-bottom: 4px; }
+a { color: #1d4ed8; text-decoration: none; }
+code, tt { font-family: "Consolas"; font-size: 9pt; color: #0f3d73; }
+code.file { color: #374151; }
+code.tex { color: #b91c1c; }
+pre { font-family: "Consolas"; font-size: 8.5pt; margin: 0px; color: #111827; }
+b.ui { color: #111827; }
+span.fn { font-size: 8.5pt; color: #4b5563; }
+span.pname { font-weight: normal; }
+table.code { background-color: #f3f4f6; border-style: none; margin-top: 2px; margin-bottom: 9px; }
+table.note { background-color: #eff6ff; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+table.assume { background-color: #fff7ed; border-style: none; margin-top: 4px; margin-bottom: 10px; }
+p.boxtitle { font-weight: 600; color: #1e3a8a; margin-bottom: 3px; }
+table.assume p.boxtitle { color: #9a3412; }
+div.figure { margin-top: 6px; margin-bottom: 10px; text-align: center; }
+p.caption { font-size: 8.5pt; color: #374151; text-align: left; margin-top: 3px; margin-bottom: 10px; }
+p.tcaption { font-size: 8.5pt; color: #374151; margin-top: 8px; margin-bottom: 4px; }
+p.eq { margin-top: 4px; margin-bottom: 8px; }
+table.eq { margin-top: 2px; margin-bottom: 6px; }
+table.data { border-collapse: collapse; border-style: solid; border-width: 1px; border-color: #9ca3af;
+             margin-bottom: 10px; font-size: 9pt; }
+table.data th { background-color: #e5e7eb; font-weight: 600; text-align: left; border-color: #9ca3af; }
+table.data td { border-color: #d1d5db; }
+td.num { text-align: right; }
+span.missing { color: #b91c1c; font-weight: 600; }
+p.lead { font-size: 10.5pt; color: #111827; }
+p.small { font-size: 8.5pt; color: #4b5563; }
+p.phelp { margin-left: 14px; margin-bottom: 2px; }
+p.pmeta { margin-left: 14px; font-size: 8.5pt; color: #4b5563; margin-bottom: 8px; }
+table.nav { font-size: 8.5pt; color: #4b5563; margin-bottom: 6px; }
+table.toc { border-style: none; margin-bottom: 8px; }
+td.toc1n { font-weight: 600; color: #1e3a8a; }
+td.toc1 { font-weight: 600; }
+table.matrix { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; font-size: 10pt; }
+table.eqrow { margin-top: 4px; margin-bottom: 8px; }
+</style></head><body><table class="nav top" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="180_project.html">‹ previous: 20&nbsp;&nbsp;Project files</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="200_plan.html">next ›: 22&nbsp;&nbsp;Analysis plan and solution counts</a></td></tr></table><a name="ch-api"></a><h1 id="ch-api">21&nbsp;&nbsp;Scripting interface (Python, MATLAB)</h1>
+<p><code>torqueforge.api</code> makes everything the user interface can do available by script: build a model, compute every analysis, read every result.
+Scripts run invisibly by default (no window, FEMM hidden); <code>Model(..., visible=True)</code> shows the TorqueForge window,
+<code>model.show()</code> hands the model over to the window. Input names follow a convention (English, <code>snake_case</code>, part first,
+no units in the name, e.g. <code>pole_pairs</code>, <code>stator_steel_grade</code>, <code>run_flux_map</code>); the short keys of the
+project files are accepted as well. Checks and couplings are the same as in the user interface (<code class="file">core.py</code>),
+<code class="file">.tqf</code> projects serve as templates. <b class="ui">Save as…</b> with file type <code class="file">.py</code> or <code class="file">.m</code> writes a model as a Python or MATLAB script (MATLAB via
+its Python interface), <b class="ui">Open</b> loads a <code class="file">.py</code> script. Run it with <code>python modell.py</code>, <code>uv run torqueforge modell.py</code>
+or <code>TorqueForge3DScript.exe modell.py</code>.</p>
+<p><code>model.run()</code> computes the ticked analyses; <code>model.run("rotation", "effmap", …)</code> ticks the named ones and unticks all others
+(<code>api.ANALYSES</code>: <code>static</code>, <code>rotation</code>, <code>open_circuit</code>, <code>flux_map</code>, <code>torque_speed</code>,
+<code>efficiency_map</code>/<code>effmap</code>, <code>drive_cycle_losses</code>, <code>mechanics</code>, <code>demagnetization</code>,
+<code>critical_current</code>, <code>simulation_model</code>). As in the user interface, <code>drive_cycle_losses</code> also ticks the efficiency map;
+conversely, <code>run("rotation")</code> also unticks ticked load-profile losses, which would otherwise pull in the whole loss map. As in the
+user interface, analyses whose results for the inputs are present are not solved again (<code>force=True</code>: everything anew).
+The preset of the loss maps is called <code>efficiency_map_resolution</code> (<code>"ultra"</code>, <code>"fast"</code>, <code>"standard"</code> = Medium,
+<code>"accurate"</code>, <code>"custom"</code>; Section&nbsp;<a href="140_eff.html#sec-eff-presets">14.1.1</a>), the positions of Ultra fast <code>efficiency_map_flux_positions</code>;
+the smallest field current <code>min_field_current</code> (−<i>I</i><sub><i>f</i>,<i>max</i></sub> ≤ <i>I</i><sub><i>f</i>,<i>min</i></sub> &lt; <i>I</i><sub><i>f</i>,<i>max</i></sub> for every machine with a field winding),
+the end-winding factor of the field winding <code>field_end_winding_factor</code>, the current densities of the drive limits <code>max_current_density</code>
+and <code>max_field_current_density</code>.
+<code>results.export_csv(folder, analyses=…, load_profile_quantities=…)</code> and <code>results.export_xlsx(…)</code> select, like the export dialog,
+the analyses (<code>results.export_analyses()</code>) and the columns of <code class="file">load_profile.csv</code>
+(<code>results.load_profile_quantities()</code>); <code>model.save("x.tqf")</code> writes a project with inputs and results
+(Chapter&nbsp;<a href="180_project.html#ch-project">20</a>).</p>
+<p>Detailed documentation: <code class="file">docs/scripting/README.md</code> (concepts, methods, MATLAB, examples),
+<code class="file">docs/scripting/reference.md</code> (all inputs, generated with <code class="file">tools/make_scripting_reference.py</code>) and
+<code class="file">docs/scripting/results.md</code> (all result paths).</p>
+<table class="nav bottom" width="100%" cellspacing="0" cellpadding="2"><tr><td width="40%"><a href="180_project.html">‹ previous: 20&nbsp;&nbsp;Project files</a></td><td width="20%" align="center"><a href="index.html">Contents</a></td><td width="40%" align="right"><a href="200_plan.html">next ›: 22&nbsp;&nbsp;Analysis plan and solution counts</a></td></tr></table></body></html>
